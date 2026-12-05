@@ -1,0 +1,337 @@
+{
+ "origem": "HUB_ECO_E33_leve__1_.html",
+ "unidades": 9919,
+ "arestas": 26169,
+ "componentes_fortemente_conexos": 9801,
+ "maiores_ciclos": [
+  [
+   "matarVermeAreiaPorJogador",
+   "adicionarItemInventario",
+   "descartarItemInventario",
+   "usarPowerupInventario",
+   "consumirItemInventario",
+   "fabricarItem",
+   "abrirPainelFabricacao",
+   "renderizarPainelFabricacao",
+   "consertarArmaAntiDragao",
+   "evoluirArmaAntiDragao",
+   "abrirPainelMochila",
+   "renderizarPainelMochila",
+   "comprarUpgradeMochila",
+   "abrirModalCombinarFlor",
+   "confirmarCombinarFlor",
+   "iniciarModoPlantio",
+   "executarSoco",
+   "atirar",
+   "aplicarAcertoArma",
+   "consumirUmaTochaDoInventario",
+   "fixarTochaNaHotbarSeLivre",
+   "equiparTochaDoInventario",
+   "acenderTocha",
+   "alternarTocha",
+   "acaoPrincipalTocha",
+   "golpearComTocha",
+   "colocarItemNoHotbar",
+   "selecionarSlotHotbar",
+   "equiparSoco",
+   "usarItemSlotHotbarSelecionado",
+   "alternarPinHotbarConsumivel",
+   "abrirMochilaParaSlotHotbar",
+   "colocarItemEmSlotHotbar",
+   "trocarSlotsHotbar",
+   "renderizarHotbar",
+   "CONFIG_ACAO_TOQUE",
+   "obterConfigAcaoAtual",
+   "atualizarVisibilidadeBotoesAcaoToque",
+   "renderizarInventario"
+  ],
+  [
+   "krArvoresTick",
+   "krArvoresAtualizarAvatar",
+   "krArvNarrPlantar",
+   "krArvNarrTrilha",
+   "krArvNarrCinzas",
+   "krArvNarrVisual",
+   "krArvNarrDialogo",
+   "krArvNarrPrompt",
+   "krArvNarrSpecPedestal",
+   "krArvNarrSpecCanteiro",
+   "krArvNarrSpecCinza",
+   "krArvNarrAbrir",
+   "krArvInteragir",
+   "krArvNarrTick",
+   "krArvGuardTick",
+   "krArvFinalTela",
+   "krArvBussolaTick",
+   "krArvToqueAgir",
+   "krArvToqueTick",
+   "atualizarAvatar",
+   "animarInterno",
+   "animar"
+  ],
+  [
+   "refugioDesafioIniciar",
+   "refugioDesafioCancelar",
+   "_refugioDesFim",
+   "refugioDesafioParar",
+   "refugioSustoUsar",
+   "_refugioDesAvancarD",
+   "_refugioChipArena",
+   "_refugioChipSusto",
+   "_refugioArenaEl",
+   "refugioArenaPainelAbrir"
+  ]
+ ],
+ "tamanho_maiores_ciclos": [
+  39,
+  22,
+  10
+ ],
+ "niveis": {
+  "0": 4347,
+  "1": 1681,
+  "2": 893,
+  "3": 473,
+  "4": 457,
+  "5": 390,
+  "6": 301,
+  "7": 195,
+  "8": 236,
+  "9": 156,
+  "10": 116,
+  "11": 73,
+  "12": 76,
+  "13": 57,
+  "14": 81,
+  "15": 77,
+  "16": 76,
+  "17": 75,
+  "18": 49,
+  "19": 25,
+  "20": 14,
+  "21": 10,
+  "22": 23,
+  "23": 2,
+  "24": 1,
+  "25": 22,
+  "26": 9,
+  "27": 2,
+  "28": 1,
+  "29": 1
+ },
+ "folhas": 4347,
+ "mais_referenciados": [
+  [
+   "THREE",
+   1241
+  ],
+  [
+   "estadoJogador",
+   574
+  ],
+  [
+   "mostrarToast",
+   474
+  ],
+  [
+   "grupoAvatar",
+   468
+  ],
+  [
+   "cena",
+   274
+  ],
+  [
+   "salvarEstado",
+   221
+  ],
+  [
+   "FATOR_ESCALA_MUNDO",
+   114
+  ],
+  [
+   "dentroDeCasa",
+   114
+  ],
+  [
+   "alturaTerrenoAvatar",
+   110
+  ],
+  [
+   "NIVEL_OCEANO",
+   94
+  ],
+  [
+   "entidadesMundo",
+   91
+  ],
+  [
+   "tempoTotal",
+   89
+  ],
+  [
+   "AvatarDynamics",
+   83
+  ],
+  [
+   "dentroDeCaverna",
+   80
+  ],
+  [
+   "pulando",
+   78
+  ],
+  [
+   "alturaTerreno",
+   75
+  ],
+  [
+   "ESCALA_CASTELO",
+   68
+  ],
+  [
+   "dentroExocraft",
+   66
+  ],
+  [
+   "mostrarBalaoFala",
+   66
+  ],
+  [
+   "explodirEstrelas",
+   65
+  ],
+  [
+   "REFUGIO",
+   65
+  ],
+  [
+   "mundoAtivoAtual",
+   61
+  ],
+  [
+   "ctxAudio",
+   59
+  ],
+  [
+   "atualizarCreditosHUD",
+   58
+  ],
+  [
+   "alturaTerrenoBase",
+   57
+  ]
+ ],
+ "mais_dependentes": [
+  [
+   "animarInterno",
+   247
+  ],
+  [
+   "atualizarAvatar",
+   209
+  ],
+  [
+   "tentarInteragir",
+   105
+  ],
+  [
+   "atualizarPromptInteracaoGeral",
+   72
+  ],
+  [
+   "atualizarLumi",
+   69
+  ],
+  [
+   "atualizarEntidadesMundo",
+   66
+  ],
+  [
+   "inicializarEditorAvatarThree",
+   64
+  ],
+  [
+   "atualizarClima",
+   62
+  ],
+  [
+   "animarMembrosAvatar",
+   57
+  ],
+  [
+   "atirar",
+   57
+  ],
+  [
+   "atualizarMalignos",
+   57
+  ],
+  [
+   "atualizarLobosSelvagens",
+   55
+  ],
+  [
+   "iniciar",
+   53
+  ],
+  [
+   "entrarNaSubmersaCS",
+   52
+  ],
+  [
+   "atualizarDragoes",
+   52
+  ],
+  [
+   "atualizarCamera",
+   50
+  ],
+  [
+   "aplicarAcertoArma",
+   50
+  ],
+  [
+   "atualizarNadoAvatarOceanoOC",
+   46
+  ],
+  [
+   "refugioEntrar",
+   42
+  ],
+  [
+   "executarSoco",
+   41
+  ],
+  [
+   "golpearComTocha",
+   40
+  ],
+  [
+   "testarRefugioE2V375",
+   40
+  ],
+  [
+   "refugioAtualizarAvatar",
+   39
+  ],
+  [
+   "atualizarVermesAreia",
+   38
+  ],
+  [
+   "atualizarErrantes",
+   38
+  ]
+ ],
+ "nucleo": [
+  "THREE",
+  "estadoJogador",
+  "salvarEstado",
+  "cena",
+  "grupoAvatar",
+  "mostrarToast"
+ ],
+ "fecho_do_nucleo": 15,
+ "referenciam_o_nucleo_direto": 2335
+}

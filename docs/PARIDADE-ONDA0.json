@@ -1,0 +1,107 @@
+{
+ "original": {
+  "globais": 1717,
+  "scripts": 82,
+  "modulos": 1,
+  "estilos": 49,
+  "links_css": 0,
+  "canvas": 7,
+  "three": "185",
+  "qr": "undefined/undefined",
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "elementos": 1745,
+  "ids": 834,
+  "regrasCSS": 1428,
+  "dcl_ms": 1601,
+  "status": 200,
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ]
+ },
+ "modular": {
+  "globais": 1717,
+  "scripts": 82,
+  "modulos": 1,
+  "estilos": 10,
+  "links_css": 39,
+  "canvas": 7,
+  "three": "185",
+  "qr": "undefined/undefined",
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "elementos": 1745,
+  "ids": 834,
+  "regrasCSS": 1428,
+  "captura": "indisponivel",
+  "dcl_ms": 3033,
+  "status": 200,
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ]
+ },
+ "difGlobais": {
+  "soNoOriginal": [],
+  "soNoModular": []
+ },
+ "difErros": {
+  "soNoOriginal": [],
+  "soNoModular": []
+ },
+ "audio": [
+  {
+   "u": "uivo-lobo.mp3",
+   "status": 200,
+   "bytes": 229041,
+   "duracao_s": 7.16
+  },
+  {
+   "u": "rosnado-lobo.mp3",
+   "status": 200,
+   "bytes": 769044,
+   "duracao_s": 24.03
+  },
+  {
+   "u": "musica-abertura.mp3",
+   "status": 200,
+   "bytes": 3310236,
+   "duracao_s": 103.44
+  },
+  {
+   "u": "fairytail-quest.mp3",
+   "status": 200,
+   "bytes": 4526592,
+   "duracao_s": 141.46
+  },
+  {
+   "u": "som-aproximacao-dragao.wav",
+   "status": 200,
+   "bytes": 2107326,
+   "duracao_s": 10.97
+  },
+  {
+   "u": "som-coleta-moeda.mp3",
+   "status": 200,
+   "bytes": 162168,
+   "duracao_s": 5.07
+  }
+ ],
+ "vendor": [
+  {
+   "arquivo": "vendor/jsqr/1.4.0/jsQR.js",
+   "global": "function/undefined"
+  },
+  {
+   "arquivo": "vendor/qrcode/1.5.3/qrcode.min.js",
+   "global": "function/object"
+  }
+ ]
+}

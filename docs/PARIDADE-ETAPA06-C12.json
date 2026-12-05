@@ -1,0 +1,156 @@
+{
+ "original": {
+  "scripts": 82,
+  "modulos": 1,
+  "canvas": 7,
+  "three": "185",
+  "elementos": 1746,
+  "ids": 835,
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x<id>]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ],
+  "registro": null,
+  "n_globais": 1717
+ },
+ "modular": {
+  "scripts": 82,
+  "modulos": 1,
+  "canvas": 7,
+  "three": "185",
+  "elementos": 1745,
+  "ids": 834,
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x<id>]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ],
+  "registro": [
+   {
+    "nome": "carregador-three",
+    "estado": "ativo",
+    "ms": 434.1,
+    "depende": []
+   },
+   {
+    "nome": "log-diagnostico",
+    "estado": "ativo",
+    "ms": 104.8,
+    "depende": []
+   },
+   {
+    "nome": "estado-padrao",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-jogador",
+    "estado": "ativo",
+    "ms": 11.2,
+    "depende": [
+     "estado-padrao"
+    ]
+   },
+   {
+    "nome": "cena-base",
+    "estado": "ativo",
+    "ms": 14.2,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "toast",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-interior",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "avatar-grupo",
+    "estado": "ativo",
+    "ms": 0.3,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "mundo-dinamica-cena",
+    "estado": "ativo",
+    "ms": 2,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "entidades-mundo",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "flags-paineis",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-mundo-dinamica",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-construcao",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "modulo-principal",
+    "estado": "ativo",
+    "ms": 8787.3,
+    "depende": [
+     "carregador-three",
+     "log-diagnostico",
+     "estado-padrao",
+     "estado-jogador",
+     "cena-base",
+     "toast",
+     "estado-interior",
+     "avatar-grupo",
+     "mundo-dinamica-cena",
+     "entidades-mundo",
+     "flags-paineis",
+     "estado-mundo-dinamica",
+     "estado-construcao"
+    ]
+   }
+  ],
+  "n_globais": 1718
+ },
+ "so_original": [],
+ "so_modular": [
+  "HUB_MODULOS"
+ ],
+ "erros_iguais": true,
+ "paridade_ok": true,
+ "so_modular_inesperado": []
+}

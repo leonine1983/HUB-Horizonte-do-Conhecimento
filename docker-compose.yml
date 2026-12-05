@@ -1,0 +1,9 @@
+# M8 — docker compose up -d --build ; proxy TLS por fora (porta 8000 só em 127.0.0.1)
+services:
+  horizonte:
+    build: .
+    restart: unless-stopped
+    env_file: .env          # copiar deploy/env.example para .env e preencher
+    environment:
+      GUNICORN_FORWARDED_ALLOW_IPS: "*"   # atrás do proxy do compose; restrinja ao IP/rede do proxy se possível
+    ports: ["127.0.0.1:8000:8000"]

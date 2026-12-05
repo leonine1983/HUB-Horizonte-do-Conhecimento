@@ -1,0 +1,18 @@
+import re,json
+s=open('/mnt/user-data/outputs/HUB_ECO_E33_leve.html',encoding='utf-8').read()
+items=json.load(open('items.json'))
+def body(i): return s[items[i]['start']:items[i]['end']]
+b15=body(15); b16=body(16)
+i=b15.find('__HUB_URL_THREE')
+seg=b15[i-200:i+700]; print(re.sub(r'[A-Za-z0-9+/=]{200,}','<B64…>',seg))
+print('tamanho b64 maiores em script15:',sorted([len(m.group(0)) for m in re.finditer(r'[A-Za-z0-9+/=]{50000,}',b15)],reverse=True)[:6])
+print('\n--- import() no modulo')
+for m in re.finditer(r'[^\w.]import\(',b16): print(' ',repr(b16[max(0,m.start()-60):m.start()+130]))
+print('\n--- WebSocket')
+for m in re.finditer(r'WebSocket',b16): print(' ',repr(b16[max(0,m.start()-100):m.start()+160]))
+print('\n--- fetch(')
+for m in re.finditer(r'fetch\(',b16): print(' ',repr(b16[m.start():m.start()+110]))
+print('\n--- RTCPeer (1o)')
+m=re.search('RTCPeer',b16); print(repr(b16[m.start()-200:m.start()+200]))
+print('\n--- xr')
+for m in list(re.finditer(r'navigator\.xr|xr\.enabled',b16))[:5]: print(' ',repr(b16[max(0,m.start()-80):m.start()+120]))

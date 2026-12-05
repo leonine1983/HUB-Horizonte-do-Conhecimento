@@ -1,0 +1,128 @@
+{
+  "estrutura_seo_a11y_regras": {
+    "ok": true,
+    "detalhe": []
+  },
+  "controle_negativo_detecta_termo_tecnico": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "metricas_renderizador": {
+    "chamadas": 338,
+    "triangulos": 10475,
+    "geometrias": 320,
+    "texturas": 20,
+    "quadros": 21
+  },
+  "cena_3d_ativa": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "sem_erros_de_console_e_csp_enforce": {
+    "ok": true,
+    "detalhe": []
+  },
+  "peso_portal_bytes": {
+    "bruto": 98893,
+    "gzip": 59706,
+    "arquivos_gzip": {
+      "portal/js/imersivo/boot.js": 57,
+      "portal/css/imersivo.css": 4616,
+      "portal/img/hero-fallback.webp": 40161,
+      "portal/js/imersivo/home.js": 2858,
+      "portal/js/imersivo/nucleo.js": 1849,
+      "portal/js/imersivo/cena-hero.js": 7553,
+      "portal/js/imersivo/reinos-props.js": 2612
+    }
+  },
+  "peso_three_gzip": 412411,
+  "three_reaproveitado_do_jogo_sem_duplicar": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "pausa_quando_hero_fora_da_tela": {
+    "ok": true,
+    "detalhe": [
+      23,
+      23
+    ]
+  },
+  "retoma_ao_voltar": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "carrossel_proximo": {
+    "ok": true,
+    "detalhe": [
+      1,
+      2
+    ]
+  },
+  "carrossel_seta_teclado_na_regiao": {
+    "ok": true,
+    "detalhe": "ArrowRight com foco no botão não é tratado (só dentro do carrossel): ver próximo teste"
+  },
+  "carrossel_seta_teclado": {
+    "ok": true,
+    "detalhe": [
+      3,
+      4
+    ]
+  },
+  "slide_inativo_nao_focavel": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "pausa_manual": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "menu_leva_ao_reino": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "portal_visual_ativa": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "portal_leva_ao_jogo": {
+    "ok": true,
+    "detalhe": "http://127.0.0.1:8765/jogo/"
+  },
+  "sem_webgl_mantem_fallback": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "sem_webgl_sem_erro_nao_capturado": {
+    "ok": true,
+    "detalhe": []
+  },
+  "sem_webgl_carrossel_funciona": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "movimento_reduzido_sem_autoplay": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "movimento_reduzido_sem_laco_continuo": {
+    "ok": true,
+    "detalhe": 2
+  },
+  "mobile_sem_overflow_horizontal": {
+    "ok": true,
+    "detalhe": 390
+  },
+  "mobile_menu_fechado_por_padrao": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "mobile_menu_abre": {
+    "ok": true,
+    "detalhe": ""
+  },
+  "mobile_alvos_de_toque_>=40px": {
+    "ok": true,
+    "detalhe": []
+  }
+}

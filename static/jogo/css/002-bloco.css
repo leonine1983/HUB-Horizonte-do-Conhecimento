@@ -1,0 +1,1153 @@
+/* ===================== HUD ===================== */
+  #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; color: var(--cor-texto-hud); }
+  #hud-top {
+    position: fixed; top: 12px; left: 12px; right: 12px;
+    display: none; grid-template-columns: 1fr 1fr;
+    align-items: start; gap: 8px;
+  }
+  /* NOVO (pedido do usuário): painel do jogador (perfil + esquadrão) fica
+     OCULTO por padrão — antes ficava sempre visível e o painel-squad
+     (canto superior direito) sobrepunha visualmente os botões do
+     dock-direita (ferramentas/lua/olho), como no print enviado pelo
+     usuário. Agora só aparece ao clicar em #botao-perfil-toggle (dock
+     esquerda), via classe .visivel. Usa display grid/none (em vez do
+     padrão opacity/.ativo dos outros painéis) porque hud-top é um
+     CONTÊINER DE LAYOUT (grid de 2 colunas), não um painel único com
+     transição. */
+  #hud-top.visivel { display: grid; }
+  #hud-top > .painel:first-child { justify-self: start; }
+  #hud-top > .painel:last-child { justify-self: end; }
+  /* [v220 — REDESIGN DE HUD, a pedido do usuário (documento anexado de
+     UX/UI mobile): "slots rápidos devem ficar na parte inferior central
+     da tela, alcançáveis pelo polegar direito" + "informações
+     ambientais (Dia/Clima/Estação) devem virar um único cartão
+     compacto, discreto, acima do joystick — não precisam ocupar o
+     topo"] #hud-bottom antes era um grid de 2 colunas (indicadores de
+     clima à esquerda + hotbar à direita, `justify-self:end`). Os 3
+     indicadores de clima (#indicador-ciclo/#indicador-clima/
+     #indicador-estacao) SAÍRAM daqui nesta sessão — foram pro novo
+     #painel-ambiente-hud (ver logo abaixo dele no HTML e no <style>).
+     Sobrou só a hotbar (e #controles-info, dica de teclado, já
+     `display:none` no toque). Por isso #hud-bottom agora é só um
+     contêiner simples, centralizado embaixo — supera as regras de
+     orientação da v218/v219 que existiam só por causa do conflito de
+     espaço entre o clima e o joystick/grade de ação (esse conflito não
+     existe mais, o clima nem mora mais aqui). As regras dentro dos
+     `@media (orientation: ...)` foram atualizadas de acordo (ver
+     comentários lá). */
+  #hud-bottom {
+    position: fixed; bottom: calc(12px + var(--inset-base));
+    left: 50%; right: auto; transform: translateX(-50%);
+    display: flex; justify-content: center; align-items: end; gap: 8px;
+    /* [NOVO v224 — Fase 6] `max-width` muda em retrato (ver @media
+       orientation: portrait, mais abaixo) — anima em vez de saltar. */
+    transition: max-width 0.3s ease;
+  }
+  /* [v220, mesmo redesign] Cartão único e compacto de informações
+     ambientais (Dia/Clima/Estação), reposicionado para SEMPRE ficar
+     discretamente acima do joystick (zona natural do polegar
+     esquerdo), em vez de disputar espaço com a hotbar/horizonte no
+     topo ou no fundo da tela. Os 3 filhos (#indicador-ciclo/
+     #indicador-clima/#indicador-estacao) mantêm os MESMOS ids e a
+     MESMA lógica JS de sempre (nada no JS foi tocado) — só mudaram de
+     pai no DOM e perderam o próprio fundo/borda individual (a regra
+     logo abaixo zera isso) para virarem, visualmente, um único cartão
+     em vez de 3 pílulas separadas. Posição base (portrait): acima do
+     joystick padrão (`left:22px, bottom:110px, 112x112` → topo em
+     222px) com ~10px de respiro. Paisagem tem override próprio (ver
+     bloco `@media (orientation: landscape)`, o joystick lá é menor e
+     mais baixo). */
+  #painel-ambiente-hud {
+    position: fixed; z-index: 22;
+    left: calc(22px + var(--inset-esquerda));
+    bottom: calc(262px + var(--inset-base));
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--sombra-chunky);
+    padding: 6px 10px;
+    /* [AJUSTADO — pedido do usuário: "o painel de dia/sol/estação, desce
+       30px" junto com a subida do joystick] bottom 232px→262px (+30px),
+       acompanhando #joystick-base (bottom:110→140px, mesmo +30px, ver
+       comentário lá) — mantém exatamente os mesmos ~10px de respiro
+       acima do topo do joystick que já existiam antes (232 = 110+112+10;
+       262 = 140+112+10). Só retrato: paisagem tem override próprio no
+       `@media (orientation: landscape)`, intocado.
+       [NOVO v224 — Fase 6] left/bottom mudam entre paisagem e retrato
+       (ver @media orientation: landscape acima) — mesma lógica do
+       #joystick-base logo acima, pelo mesmo motivo. */
+    transition: left 0.3s ease, bottom 0.3s ease;
+  }
+  #painel-ambiente-hud #indicador-ciclo,
+  #painel-ambiente-hud #indicador-clima,
+  #painel-ambiente-hud #indicador-estacao {
+    background: none; border: none; box-shadow: none; backdrop-filter: none;
+    padding: 1px 0;
+  }
+  #hotbar { justify-self: end; }
+  /* NOVO (v185 — correção do bug real "mochila não abre no celular"):
+     #botao-mochila SAIU daqui (era o 1º filho deste grid, coluna
+     "auto") e virou um botão do #dock-esquerda. Motivo: em telas de
+     toque, #controle-toque (z-index:15, ativado via JS ao detectar
+     toque) tem #area-look cobrindo a tela inteira pra capturar o
+     arrasto de câmera — e como #hud-bottom vive dentro de #hud
+     (z-index:10, MENOR que 15), qualquer clique nele era sempre
+     interceptado antes de chegar ao botão, sem erro nenhum no console
+     (por isso nunca aparecia como bug óbvio). #dock-esquerda/
+     #dock-direita já tinham z-index:20 (MAIOR que 15) desde sempre —
+     por isso os outros botões (Missões, VR, Mapa etc.) sempre
+     funcionaram normalmente no toque, só a Mochila ficava presa. Ver
+     também o novo botão dentro de #dock-esquerda no HTML. */
+  /* [NOVO v173 — pedido do usuário: "botões estão atrapalhando outros,
+     ficando por cima, e não dando pra usar"] Os indicadores de evento
+     (Invasão/Proteção/Montaria/Exocraft/Caverna) viviam dentro da coluna
+     central de #hud-bottom, junto com Dia/Chuva/Estação. Como essa coluna
+     central é `flex-wrap`, quando um indicador de evento aparecia (ex.:
+     "⚠️ Invasão! 53s" durante o evento, ver print do usuário) o texto
+     quebrava linha e a linha extra invadia visualmente a fileira do
+     inventário/hotbar (mesma base, sem largura reservada) — os botões
+     Machado/ferramentas ficavam parcial ou totalmente cobertos e sem
+     clique. Agora os indicadores de evento têm um contêiner PRÓPRIO,
+     fixo, centralizado, empilhado bem acima da fileira de
+     inventário/hotbar — nunca compete por espaço horizontal com eles.
+     Puramente estrutural: nenhum indicador foi removido, só mudou de
+     contêiner (mesmos ids, mesma lógica JS de show/hide/texto). */
+  #indicadores-eventos-hud {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(88px + var(--inset-base)); z-index: 25;
+    display: flex; flex-direction: column-reverse; align-items: center; gap: 6px;
+    max-width: min(92vw, 340px);
+  }
+  .painel {
+    background: var(--cor-fundo-hud);
+    backdrop-filter: blur(4px);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    padding: 8px 14px;
+    box-shadow: var(--sombra-chunky);
+    max-width: min(46vw, 260px);
+  }
+  /* Perfil */
+  #painel-perfil { display: flex; align-items: center; gap: 8px; }
+  #avatar-mini {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #7fe9e0, #0f6e66);
+    border: 2px solid var(--cor-destaque-secundaria);
+  }
+  #painel-perfil .nome { font-size: 13px; font-weight: 700; white-space: nowrap; }
+  #painel-perfil .creditos { font-size: 12px; color: var(--cor-destaque-terciaria); font-weight: 600; }
+  /* NOVO (Etapa 6.5 — Redesign do HUD): migra SÓ #painel-perfil pra
+     paleta Mario Wonder — escopado por ID pra não afetar .painel base
+     (#painel-squad continua com o estilo antigo, fora do escopo desta
+     etapa, que é "topo": corações/estrela/XP/nível). Número de moedas e
+     números de vida/XP passam pra --fonte-mw-destaque (Fredoka One),
+     mesma decisão validada em preview pro HUD compacto. */
+  #painel-perfil {
+    background: var(--mw-claro); border: none; border-radius: var(--mw-raio-botao);
+    box-shadow: var(--mw-sombra-suave);
+  }
+  #painel-perfil .nome { color: var(--mw-escuro); font-family: var(--fonte-mw-destaque); }
+  #painel-perfil .creditos, #painel-perfil #valor-xp-texto { color: var(--mw-escuro); font-family: var(--fonte-mw-destaque); }
+  /* Esquadrão */
+  #painel-squad .titulo { font-size: 10px; letter-spacing: 2px; opacity: 0.7; margin-bottom: 4px; }
+  .membro-squad { display: flex; align-items: center; gap: 6px; font-size: 12px; margin-top: 3px; }
+  .ponto-status { width: 7px; height: 7px; border-radius: 50%; background: var(--cor-destaque-quaternaria); }
+  .ponto-status.vazio { background: #b0bec5; }
+  /* Bússola — substitui o antigo minimapa radar (pedido do usuário nesta
+     sessão: "remova o gps e ponha uma bussola no lugar"). Continua um
+     filho flex do #dock-esquerda (ver DOCKS DE AÇÃO), em vez de fixado
+     num top pixel próprio: acompanha automaticamente a altura variável
+     do dock (menos botões visíveis = bússola sobe), sem risco de
+     sobrepor nada. Mesmo tamanho/moldura do widget antigo, só o
+     conteúdo do canvas mudou (ver desenharBussola). */
+  #painel-bussola {
+    flex: none; z-index: 12;
+    padding: 6px; background: var(--cor-fundo-hud);
+    border-radius: var(--raio-chunky);
+    border: var(--borda-chunky) solid var(--cor-dourado);
+    box-shadow: var(--sombra-chunky), 0 0 8px rgba(255,201,74,0.4);
+  }
+  #bussola {
+    width: clamp(72px,18vw,120px); height: clamp(72px,18vw,120px);
+    border-radius: 50%; display: block; cursor: pointer;
+    border: 2px solid var(--cor-dourado-claro);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.25);
+  }
+  /* Mochila (v177 — substitui a antiga fileira #painel-inventario sempre
+     visível por um botão compacto que abre um painel modal em grade; ver
+     abrirPainelMochila/renderizarPainelMochila no JS). v185: o botão em
+     si virou um `.botao-dock` dentro de #dock-esquerda (ver comentário
+     acima de #hud-bottom) — os estilos abaixo cuidam só da animação de
+     chamar atenção e do badge de contagem "0/12" (maior que o badge
+     padrão de notificação, que só tem 1-2 dígitos). */
+  @keyframes pulso-mochila {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,201,74,0)); }
+    50% { transform: scale(1.12); filter: drop-shadow(0 0 6px rgba(255,201,74,0.85)); }
+  }
+  #botao-mochila.chamando-atencao { animation: pulso-mochila 1.6s ease-in-out infinite; }
+  #botao-mochila.chamando-atencao:hover,
+  #botao-mochila.chamando-atencao:active { animation-play-state: paused; }
+  /* [NOVO v224 — Fase 6 do redesign de HUD, "animações de transição"]
+     Pulso ÚNICO (não repete, ao contrário de pulso-mochila acima) no
+     cartão #indicador-estacao quando a estação do ano muda de verdade
+     (Primavera→Verão etc.) — antes só o texto trocava, sem nenhum
+     aviso visual de que algo mudou. Classe aplicada por JS em
+     verificarMudancaEstacao() e removida sozinha no fim da animação
+     (evento 'animationend', ver JS) — nunca fica "grudada". */
+  @keyframes pulsoTrocaEstacao {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  #indicador-estacao.pulso-troca-estacao { animation: pulsoTrocaEstacao 0.5s ease-in-out; }
+  #contagem-mochila {
+    position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    min-width: 30px; padding: 1px 5px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--cor-destaque-terciaria);
+    color: #1a1206; font-size: 9px; font-weight: 800;
+    border-radius: 999px; line-height: 1.4; white-space: nowrap;
+    border: 2px solid var(--vidro-dock);
+  }
+  /* NOVO — Álbum de Figurinhas: mesmo estilo de "contador de texto" do
+     #contagem-mochila acima (não o círculo pulsante de #badge-missoes,
+     que é pra alertas urgentes de missão — aqui é só progresso
+     informativo "descobertos/total"). */
+  #badge-album {
+    position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    min-width: 30px; padding: 1px 5px;
+    display: flex; align-items: center; justify-content: center;
+    background: #D4A017;
+    color: #241c08; font-size: 9px; font-weight: 800;
+    border-radius: 999px; line-height: 1.4; white-space: nowrap;
+    border: 2px solid var(--vidro-dock);
+  }
+  /* ETAPA 6.8 (Redesign Visual — Mochila, grid de ícones grandes):
+     .slot-inv migrado do visual "chunky" antigo (--cor-fundo-hud/
+     --borda-chunky/--sombra-chunky) pros tokens --mw-* já usados pelo
+     HUD do topo e painel de perfil desde a v370.91 (Etapa 6.5) — mesma
+     convenção de reskin, só trocando a "pele" visual, nenhuma classe
+     nova nem alteração de estrutura/lógica (mesmos data-attributes,
+     mesmos listeners). Tamanho do ícone aumentado (piso 38→48px, teto
+     52→64px) a pedido explícito do roadmap ("grid de ícones grandes").
+     .hotbar-slot NÃO foi tocado — é uma classe inteiramente separada,
+     fora do escopo desta etapa (só a Mochila estava no roadmap 6.8). */
+  .slot-inv {
+    width: clamp(48px,11vw,64px); height: clamp(48px,11vw,64px);
+    border-radius: var(--mw-raio-botao);
+    background: var(--mw-claro);
+    border: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(20px,5.5vw,28px);
+    position: relative;
+    pointer-events: auto;
+    box-shadow: var(--mw-sombra-suave);
+    transition: var(--transicao-padrao);
+  }
+  .slot-inv:hover { transform: translateY(-2px); box-shadow: var(--mw-sombra-suave), 0 6px 14px rgba(0,0,0,0.16); }
+  .slot-inv:active { transform: translateY(1px) scale(0.96); box-shadow: var(--mw-sombra-suave); }
+  .slot-inv.consumivel { cursor: pointer; box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-amarelo) inset, 0 0 8px rgba(255,217,61,0.5); }
+  .slot-inv.consumivel:hover { transform: translateY(-2px) scale(1.08); box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-amarelo) inset, 0 0 12px rgba(255,217,61,0.55); }
+  .slot-inv.consumivel:active { transform: translateY(1px) scale(0.94); box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-amarelo) inset; }
+  /* [NOVO — Fase 8b, seleção de bloco pra colocar] Mesmo padrão visual do
+     .consumivel (borda dourada = "toque pra agir"), só que com o acento
+     vermelho da Picareta de Blocos (#ff6b6b, mesma cor dos 3 botões de
+     dock ⛏️✅🧱) pra não confundir com "toque pra consumir". Selecionado
+     ganha um contorno sólido extra, mesmo princípio do .slot-equipavel.equipada. */
+  .slot-inv.bloco-colocavel { cursor: pointer; box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-vermelho) inset, 0 0 8px rgba(255,107,107,0.4); }
+  .slot-inv.bloco-colocavel:hover { transform: translateY(-2px) scale(1.08); box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-vermelho) inset, 0 0 12px rgba(255,107,107,0.5); }
+  .slot-inv.bloco-colocavel:active { transform: translateY(1px) scale(0.94); box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-vermelho) inset; }
+  .slot-inv.bloco-colocavel.selecionado-colocar { box-shadow: 0 0 0 3px var(--mw-vermelho) inset, 0 0 10px rgba(255,107,107,0.6); background: rgba(255,107,107,0.18); }
+  /* [NOVO — Fase 8c] Selo ✅ no canto do item selecionado pra colocar —
+     reforço visual pedido pelo usuário, além da borda/fundo vermelhos. */
+  .selo-selecionado-colocar { position: absolute; top: -4px; left: -4px; font-size: 13px; line-height: 1; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.6)); }
+  .slot-inv .qtd { position: absolute; bottom: 3px; right: 5px; font-size: 11px; color: var(--mw-escuro); font-weight: 800; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
+  .slot-inv.vazio { opacity: 0.4; background: rgba(223,230,233,0.5); box-shadow: none; }
+  .slot-inv.vazio:hover, .slot-inv.vazio:active { transform: none; box-shadow: none; }
+  .slot-mochila { width: 100%; height: clamp(56px,13vw,72px); position: relative; }
+  /* NOVO (v178): grade de Armas/Ferramentas (equipar rápido na hotbar) e
+     botão de descarte por item consumível/recurso — ver
+     renderizarPainelMochila. */
+  .slot-equipavel { font-size: clamp(22px,6vw,30px); }
+  .slot-equipavel.equipada { box-shadow: var(--mw-sombra-suave), 0 0 0 2.5px var(--mw-verde) inset; }
+  .btn-descartar-item {
+    position: absolute; top: -8px; right: -8px; width: 22px; height: 22px;
+    border-radius: 50%; border: 2px solid #fff; background: var(--mw-vermelho); color: #fff;
+    font-size: 11px; line-height: 18px; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .btn-descartar-item:active { transform: scale(0.9); }
+  /* NOVO v327 — Integração Hotbar↔Mochila (passo e): botão de "fixar
+     atalho na hotbar" pros consumíveis, canto oposto ao de descartar,
+     mesmo estilo circular pequeno. */
+  .btn-pin-hotbar-item {
+    position: absolute; top: -8px; left: -8px; width: 22px; height: 22px;
+    border-radius: 50%; border: 2px solid #fff; background: var(--mw-verde); color: #fff;
+    font-size: 11px; line-height: 18px; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .btn-pin-hotbar-item.fixado { background: #2e7d32; }
+  .btn-pin-hotbar-item:active { transform: scale(0.9); }
+  /* Hotbar estilo Minecraft — substitui os antigos #slot-arma/#slot-ferramenta
+     separados por um único conjunto de 9 slots (armas e ferramentas
+     compartilham o mesmo espaço; só um item fica ativo por vez). */
+  #hotbar {
+    display: flex; gap: 4px;
+    /* CORREÇÃO DEFINITIVA (v330 — bug relatado: "hotbar não abre nenhum
+       modal pra selecionar itens" / "ainda não funciona no celular").
+       TENTATIVA 1 (insuficiente, mantida pelos motivos explicados
+       abaixo): só pointer-events:auto não bastava. #hotbar vivia dentro
+       de #hud, que tem pointer-events:none E cria seu próprio stacking
+       context (position:fixed + z-index:10 — ver #hud no <style>).
+       pointer-events é herdado, então auto aqui já libera os
+       .hotbar-slot filhos — mas isso sozinho só resolveria o caso de
+       MOUSE (não havia nada por cima disputando o clique no desktop).
+       CAUSA-RAIZ REAL, específica de TOQUE/CELULAR: #controle-toque
+       (z-index:15, cobre a TELA INTEIRA via #area-look pra capturar o
+       arrasto de câmera — ver bloco '<!-- CONTROLES DE TOQUE -->' mais
+       abaixo no HTML) é IRMÃO de #hud no DOM, não filho. Como #hud
+       (z-index:10) cria seu próprio stacking context, QUALQUER z-index
+       interno a ele (mesmo 9999) fica preso DENTRO desse contexto — de
+       fora, o grupo inteiro de #hud é tratado como um bloco só, na
+       cota 10, sempre atrás de #controle-toque (15). Resultado: no
+       celular, todo toque na área da hotbar era capturado por
+       #area-look antes de chegar aos slots — exatamente a MESMA causa-
+       raiz já documentada e corrigida nos comentários v185 (#botao-
+       mochila) e v265 (📖/⚙️/🐞) logo acima no <style>, só que a hotbar
+       tinha ficado de fora dessas correções até agora.
+       CORREÇÃO: #hotbar saiu de dentro de #hud/#hud-bottom (ver HTML,
+       busca por "MOVIDO v330") e virou elemento de nível superior, com
+       position:fixed própria (mesma posição visual de sempre: fundo,
+       centralizado) e z-index:20 — igual a #dock-esquerda/#dock-direita,
+       que por estarem FORA de #hud desde sempre nunca tiveram esse
+       problema. pointer-events:auto continua necessário (mantido)
+       porque #hotbar deixou de herdar de um ancestral pointer-events:
+       none, mas agora precisa declarar por si (não tem mais #hud como
+       pai pra herdar "auto" de outro lugar). */
+    position: fixed;
+    left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + var(--inset-base));
+    z-index: 20;
+    pointer-events: auto;
+    transition: max-width 0.3s ease;
+  }
+  .hotbar-slot {
+    width: clamp(28px,8vw,40px); height: clamp(28px,8vw,40px);
+    border-radius: var(--raio-chunky-pequeno);
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(12px,3vw,18px);
+    position: relative;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  .hotbar-slot:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover), 0 4px 12px rgba(124,77,255,0.3); }
+  .hotbar-slot:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.97); box-shadow: var(--sombra-chunky-ativa); }
+  .hotbar-slot.selecionado { border-color: var(--cor-destaque-primaria); box-shadow: var(--sombra-chunky), 0 0 0 2px rgba(124,77,255,0.35); }
+  .hotbar-slot .numero-slot { position: absolute; top: 1px; left: 4px; font-size: 8px; color: rgba(255,255,255,0.55); font-weight: 700; }
+  .hotbar-slot .dica-arma { position: absolute; bottom: 2px; right: 4px; font-size: 8px; color: var(--cor-destaque-primaria); font-weight: 700; max-width: 46px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hotbar-slot.vazio { opacity: 0.55; }
+  .hotbar-slot.arrastando { opacity: 0.35; }
+  .hotbar-slot.alvo-drop { border-color: var(--cor-destaque-primaria); box-shadow: var(--sombra-chunky), 0 0 0 2px rgba(124,77,255,0.6) inset; }
+  /* NOVO v327 — Integração Hotbar↔Mochila (passo e): visual distinto pra
+     slots de consumível (borda esverdeada, mesma linguagem de "🧰
+     Consumíveis" da mochila) e badge de quantidade no canto, mesmo
+     espírito de .slot-inv .qtd já usado na grade da mochila. */
+  .hotbar-slot-consumivel { border-color: #4CAF50; }
+  /* NOVO (v372.104) — slot fixo do soco (ver equiparSoco()/renderizarHotbar()): cor própria pra diferenciar visualmente dos slots de arma/ferramenta/consumível. */
+  .hotbar-slot-soco { border-color: #FF8A65; }
+  .hotbar-slot .qtd-hotbar { position: absolute; bottom: 1px; right: 3px; font-size: 8px; color: #4CAF50; font-weight: 700; background: rgba(0,0,0,0.35); border-radius: 4px; padding: 0 2px; }
+  /* [NOVO — Item 9-B, v373.049] 4 slots de pose no HUD — mesmo padrão
+     visual de .hotbar-slot acima (tamanho um pouco menor, pra não competir
+     visualmente com a hotbar principal), ancorados ACIMA dela via
+     --altura-hotbar (mesmo token que #barra-acoes-unificada/
+     #mw-grupo-ferramenta-voxel já usam pra se posicionar em relação à
+     hotbar — ver atualizarAlturaHotbarVar()). Mesmo motivo de #hotbar
+     (comentário completo logo acima) pra viver FORA de #hud com
+     position:fixed própria e z-index:20. */
+  #hud-slots-pose {
+    display: flex; gap: 4px;
+    position: fixed;
+    left: 50%; transform: translateX(-50%);
+    bottom: calc(12px + var(--inset-base) + var(--altura-hotbar, 44px) + 8px);
+    z-index: 20;
+    pointer-events: auto;
+  }
+  .slot-pose-hud {
+    width: clamp(24px,7vw,34px); height: clamp(24px,7vw,34px);
+    border-radius: var(--raio-chunky-pequeno);
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(11px,2.6vw,16px);
+    position: relative;
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  .slot-pose-hud:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); }
+  .slot-pose-hud:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.97); }
+  .slot-pose-hud.vazio { opacity: 0.5; }
+  .slot-pose-hud.ativa { border-color: var(--cor-destaque-primaria); box-shadow: var(--sombra-chunky), 0 0 0 2px rgba(124,77,255,0.35); }
+  .slot-pose-hud.arrastando { opacity: 0.35; }
+  .slot-pose-hud.alvo-drop { border-color: var(--cor-destaque-primaria); box-shadow: var(--sombra-chunky), 0 0 0 2px rgba(124,77,255,0.6) inset; }
+  /* Mesmo estilo circular pequeno de .btn-descartar-item (mochila), só que
+     ligado à remoção da pose de um slot do HUD. */
+  .btn-limpar-slot-pose {
+    position: absolute; top: -7px; right: -7px; width: 16px; height: 16px;
+    border-radius: 50%; border: 2px solid #fff; background: var(--mw-vermelho); color: #fff;
+    font-size: 9px; line-height: 12px; padding: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  }
+  .btn-limpar-slot-pose:active { transform: scale(0.9); }
+  /* Mira (crosshair) — visível apenas com arma ou ferramenta equipada */
+  #mira {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 26px; height: 26px; pointer-events: none; z-index: 20;
+    display: none;
+  }
+  #mira.visivel { display: block; }
+  #mira::before, #mira::after {
+    content: ''; position: absolute; background: rgba(255,255,255,0.85);
+    box-shadow: 0 0 3px rgba(0,0,0,0.6);
+  }
+  #mira::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+  #mira::after { left: 50%; top: 0; height: 100%; width: 2px; transform: translateX(-50%); }
+  #mira .ponto-central {
+    position: absolute; top: 50%; left: 50%; width: 4px; height: 4px;
+    background: var(--cor-destaque-primaria); border-radius: 50%;
+    transform: translate(-50%,-50%);
+  }
+  /* [NOVO v308 — Fase 7a] Barra de progresso da mineração segurada — logo
+     abaixo da mira central, mesmo espírito visual "chunky" do resto do HUD
+     (cantos levados a 90°/bordas grossas, sem gradientes suaves). */
+  #barra-mineracao-container {
+    position: fixed; top: calc(50% + 22px); left: 50%; transform: translateX(-50%);
+    width: 84px; height: 8px; z-index: 21; pointer-events: none;
+    background: rgba(20,20,25,0.55); border: 2px solid rgba(255,255,255,0.35);
+    border-radius: 3px; overflow: hidden;
+  }
+  #barra-mineracao-preenchimento {
+    width: 0%; height: 100%; background: var(--cor-destaque-primaria, #7c4dff);
+    transition: width 0.05s linear;
+  }
+  /* Indicador de ciclo dia/noite */
+  #indicador-ciclo {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--sombra-chunky);
+  }
+  #indicador-ciclo .icone { font-size: 16px; }
+  #indicador-ciclo .barra {
+    width: 40px; height: 4px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  #indicador-ciclo .barra .preenchida {
+    height: 100%;
+    background: var(--cor-destaque-terciaria);
+    transition: width 0.5s ease;
+  }
+  /* [NOVO — Item 17, Acelerador de Tempo, v373.054] botão pequeno dentro
+     do próprio indicador de ciclo dia/noite — faz sentido ficar ao lado
+     do que ele está acelerando, em vez de morar dentro do painel de
+     Configuração Global (aquele é pra ajustes "de sessão", este é uma
+     ação rápida repetida o tempo todo durante o jogo). */
+  #btn-acelerar-tempo {
+    font-size: 10px; font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--cor-borda);
+    background: rgba(255,255,255,0.15);
+    color: inherit;
+    cursor: pointer;
+    line-height: 1.4;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #btn-acelerar-tempo.acelerado {
+    background: var(--cor-destaque-terciaria);
+    color: #1a1a1a;
+  }
+  /* Indicador de clima (NOVO: sol/chuva/neve) — mesmo visual do indicador
+     de ciclo dia/noite, só que sem a barra de progresso. */
+  #indicador-clima {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--sombra-chunky);
+  }
+  #indicador-clima .icone { font-size: 16px; }
+  /* Indicador de estação do ano (NOVO — sistema de Estações, integrado às
+     árvores). Mesmo visual chunky do indicador de clima/ciclo. */
+  #indicador-estacao {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    backdrop-filter: blur(4px);
+    box-shadow: var(--sombra-chunky);
+  }
+  /* Prompt interação */
+  #prompt-interacao {
+    position: fixed; left: 50%; bottom: 130px; transform: translateX(-50%);
+    text-align: center; padding: 10px 22px; font-size: 14px;
+    opacity: 0; transition: opacity .25s ease, box-shadow .25s ease; z-index: 11;
+    background: var(--cor-fundo-hud);
+    border-radius: var(--raio-chunky);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    box-shadow: var(--sombra-chunky);
+  }
+  #prompt-interacao.ativo { opacity: 1; }
+  #prompt-interacao b { color: var(--cor-destaque-primaria); }
+  /* Tela carregamento */
+  #tela-carregamento {
+    position: fixed; inset: 0; background: #040b10; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; transition: opacity .8s ease;
+  }
+  #tela-carregamento h1 { font-size: 28px; letter-spacing: 4px; color: var(--cor-destaque-secundaria); margin-bottom: 14px; }
+  #barra-carga { width: 280px; height: 6px; background: #0e1a1f; border-radius: 3px; overflow: hidden; }
+  #barra-carga-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cor-destaque-secundaria), var(--cor-destaque-primaria)); transition: width .3s ease; }
+  #dica-carga { margin-top: 14px; font-size: 12px; opacity: 0.6; max-width: 320px; text-align: center; }
+  /* =====================================================================
+     TELA DE BOAS-VINDAS / GESTO DE INÍCIO (NOVO v371.10) — a Fairytail
+     Quest (música de abertura) só toca de verdade se o navegador já viu
+     um gesto real do usuário (toque/clique/tecla) ANTES da 1ª tentativa
+     de tocar áudio com som; sem isso, a política de autoplay do navegador
+     bloqueia o som silenciosamente (o jogo carrega normal, só sem
+     música), o que é exatamente o bug relatado. Esta tela cobre a tela
+     de carregamento (z-index maior) e não desaparece sozinha — só o
+     clique/toque no botão "Iniciar Jogo" a remove, e é esse mesmo clique
+     que serve de gesto válido para o navegador liberar o áudio. Depois
+     do clique, #tela-carregamento (já presente por trás, no estado
+     padrão do HTML) assume normalmente.
+  ===================================================================== */
+  #tela-boas-vindas {
+    position: fixed; inset: 0; background: #040b10; z-index: 101; overscroll-behavior: contain; touch-action: pan-y;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; transition: opacity .5s ease;
+  }
+  #tela-boas-vindas h1 { font-size: 28px; letter-spacing: 4px; color: var(--cor-destaque-secundaria); margin-bottom: 10px; text-align: center; padding: 0 20px; }
+  #tela-boas-vindas p { font-size: 13px; opacity: 0.65; margin-bottom: 26px; text-align: center; max-width: 320px; padding: 0 20px; }
+  #botao-iniciar-jogo {
+    padding: 16px 40px; font-size: 18px; font-weight: bold; letter-spacing: 2px;
+    color: #04141c; background: linear-gradient(90deg, var(--cor-destaque-secundaria), var(--cor-destaque-primaria));
+    border: none; border-radius: 30px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  #botao-iniciar-jogo:active { transform: scale(0.96); }
+  /* NOVO (pedido do usuário): console de carregamento visível abaixo do
+     botão Iniciar — mesma paleta escura/translúcida da tela de
+     boas-vindas, painel pequeno e rolável pra não estourar a tela em
+     celulares pequenos (max-height em vh, não em px fixo). */
+  #console-debug-carga {
+    margin-top: 22px; width: min(92vw, 420px); max-height: 34vh;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  #console-debug-carga-cabecalho {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 6px 10px; font-size: 11px; letter-spacing: 1px; opacity: 0.75;
+    border-bottom: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04);
+  }
+  #console-debug-carga-limpar {
+    background: none; border: none; color: inherit; opacity: 0.7; cursor: pointer; font-size: 13px; padding: 2px 4px;
+  }
+  #console-debug-carga-lista {
+    overflow-y: auto; max-height: 28vh; padding: 6px 10px 10px 10px;
+    font-family: monospace; font-size: 11px; line-height: 1.5; text-align: left;
+  }
+  .console-debug-carga-vazio { opacity: 0.5; font-style: italic; }
+  .console-debug-carga-linha { white-space: pre-wrap; word-break: break-word; padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+  .console-debug-carga-linha.erro { color: #ff8a8a; }
+  .console-debug-carga-linha.aviso { color: #ffd97a; }
+  /* =====================================================================
+     INTRODUÇÃO CINEMATOGRÁFICA — barras de "cinema" (letterbox) + rótulo
+     de local sobreposto + botão de pular. Reaproveita as variáveis de cor
+     do HUD (--cor-destaque-secundaria etc.) em vez de introduzir paleta
+     nova. z-index 96: acima do HUD/painéis normais (até 80), abaixo da
+     tela de carregamento (100) — a introdução só começa depois que a
+     tela de carregamento já iniciou o fade-out.
+  ===================================================================== */
+  /* =====================================================================
+     VINHETA SUBMERSO (nova nesta sessão) — feedback visual claro de que a
+     cabeça do avatar está debaixo d'água. Antes o único sinal de afogamento
+     era o toast de texto; o usuário relatou que às vezes a mensagem de
+     afogamento aparecia "sem ele estar na água" — na prática ele ESTAVA
+     (o terreno de vale pode ficar abaixo do nível do oceano em pontos
+     distantes da costa principal, formando lagos que antes não tinham
+     nenhuma pista visual clara: sem cor de fundo de lago, sem peixes, e
+     ainda com árvores plantadas dentro d'água camuflando o lago como se
+     fosse floresta normal). Esta vinheta soma-se às demais correções desta
+     sessão (fundo de lago com cor própria, remoção de árvores submersas,
+     peixes) para que "estar na água" seja sempre visualmente óbvio.
+  ===================================================================== */
+  #vinheta-submerso {
+    position: fixed; inset: 0; z-index: 40; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(20,70,110,0.05) 0%, rgba(10,40,70,0.55) 100%);
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  #vinheta-submerso.ativa { opacity: 1; }
+  #intro-cinematica-overlay {
+    position: fixed; inset: 0; z-index: 96; pointer-events: none;
+    opacity: 0; transition: opacity 1s ease;
+  }
+  #intro-cinematica-overlay.ativa { opacity: 1; }
+  #intro-cinematica-overlay .barra-cinema {
+    position: absolute; left: 0; right: 0; height: 10vh; background: #000;
+  }
+  #intro-cinematica-overlay .barra-cinema.topo { top: 0; }
+  #intro-cinematica-overlay .barra-cinema.base { bottom: 0; }
+  #intro-legenda {
+    position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%);
+    color: #fdf6e3; font-size: 15px; letter-spacing: 1px; text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.9); opacity: 0; transition: opacity .6s ease;
+    width: min(420px, 84vw);
+  }
+  #intro-legenda.visivel { opacity: 1; }
+  #intro-pular {
+    position: absolute; right: 16px; bottom: calc(10vh + 14px); pointer-events: auto;
+    background: rgba(10,14,18,0.72); color: #fdf6e3;
+    border: var(--borda-chunky) solid var(--cor-destaque-secundaria);
+    border-radius: var(--raio-chunky-pequeno); padding: 8px 14px;
+    font-size: 12px; cursor: pointer; letter-spacing: 0.5px;
+  }
+  #intro-pular:hover { background: rgba(10,14,18,0.9); }
+  body.intro-ativa #hud, body.intro-ativa #controle-toque,
+  body.intro-ativa #mira, body.intro-ativa #rotulos-mundo { display: none; }
+  /* Rótulos portais */
+  .rotulo-portal {
+    position: absolute; pointer-events: none; transform: translate(-50%,-100%);
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky-pequeno);
+    padding: 5px 10px; font-size: 12px; white-space: nowrap;
+    box-shadow: var(--sombra-chunky);
+  }
+  /* [NOVO v373.008 — Roadmap 100/100, Item 3a: Feedback de combate]
+     Número flutuante de dano/cura — ver função criarFeedbackImpacto().
+     z-index:12, acima dos rótulos de portal (sem z-index explícito,
+     empilhamento padrão) mas abaixo de #controle-toque=15/
+     #hud-moedas-compacto=20/#botao-tema=30, respeitando a convenção de
+     camadas do projeto (ver REGRAS DE OURO em
+     CONTROLE-ETAPAS-ROADMAP-100.md). pointer-events:none pra nunca
+     capturar toque/clique — é só feedback visual passageiro. */
+  .dano-flutuante {
+    position: absolute; pointer-events: none; z-index: 12;
+    transform: translate(-50%,-50%);
+    font-weight: 800; font-size: 18px; line-height: 1;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.7), 0 0 2px rgba(0,0,0,0.9);
+    animation: subida-dano-flutuante 0.9s ease-out forwards;
+    white-space: nowrap;
+  }
+  @keyframes subida-dano-flutuante {
+    0%   { opacity: 1; transform: translate(-50%,-50%) translateY(0) scale(1); }
+    15%  { transform: translate(-50%,-50%) translateY(-6px) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%,-50%) translateY(-48px) scale(0.9); }
+  }
+  /* Painel de placas de descoberta (texto educativo ao se aproximar) */
+  #painel-descoberta {
+    position: fixed; left: 50%; bottom: 100px; z-index: 17;
+    width: min(360px, 84vw);
+    transform: translate(-50%, 12px);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.35), transparent 40%),
+      linear-gradient(135deg, var(--cor-pergaminho), var(--cor-pergaminho-escuro));
+    border: var(--borda-chunky) solid var(--cor-dourado);
+    border-radius: var(--raio-chunky-pequeno);
+    /* Chunky + glow reduzido (16px -> 8px de blur), sombra sólida no lugar
+       do drop-shadow difuso de 20px anterior. */
+    box-shadow: var(--sombra-chunky), 0 0 8px rgba(255,201,74,0.3);
+    padding: 10px 16px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #painel-descoberta.ativo { opacity: 1; transform: translate(-50%, 0); }
+  #descoberta-titulo { font-size: 13px; font-weight: 800; color: #5a4326; margin-bottom: 4px; }
+  #descoberta-texto { font-size: 12px; color: #4a3a1e; line-height: 1.4; }
+  /* Painel de aviso de proximidade de NFT maligno (termo de computação +
+     explicação breve, mostrado ao se aproximar, ANTES/além da Enciclopédia
+     completa que só abre depois de derrotar). Paleta de alerta (vermelho/
+     roxo escuro) pra diferenciar visualmente do pergaminho educativo das
+     placas de descoberta, mesmo reaproveitando a mesma estrutura de painel. */
+  #painel-info-maligno {
+    position: fixed; left: 50%; bottom: 100px; z-index: 17;
+    width: min(360px, 84vw);
+    transform: translate(-50%, 12px);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,80,80,0.25), transparent 45%),
+      linear-gradient(135deg, #2a1030, #1a0a1e);
+    border: var(--borda-chunky) solid #ff4d6d;
+    border-radius: var(--raio-chunky-pequeno);
+    box-shadow: var(--sombra-chunky), 0 0 8px rgba(255,77,109,0.35);
+    padding: 10px 16px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #painel-info-maligno.ativo { opacity: 1; transform: translate(-50%, 0); }
+  #info-maligno-titulo { font-size: 13px; font-weight: 800; color: #ff8fa3; margin-bottom: 4px; }
+  #info-maligno-texto { font-size: 12px; color: #f0d8dd; line-height: 1.4; }
+  /* Painel "Nomear Aldeia" — NOVO (sessão #29, pedido do usuário: "o
+     personagem ao descobrir uma aldeia pode nomear essa aldeia"). Mesma
+     família visual chunky, paleta esverdeada/terrosa pra remeter à
+     aldeia indígena, diferente do azul (lua) e do dourado (estrela). */
+  #painel-nomear-aldeia {
+    position: fixed; left: 50%; top: 18%; z-index: 26;
+    width: min(360px, 86vw);
+    transform: translate(-50%, -10px);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.14), transparent 45%),
+      linear-gradient(150deg, #3a4a2e, #1e2a18);
+    border: var(--borda-chunky) solid #8fbf6a;
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky), 0 0 14px rgba(150,200,110,0.3);
+    padding: 16px 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    color: #eaf3e2;
+  }
+  #painel-nomear-aldeia.ativo { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #painel-nomear-aldeia-titulo { font-size: 14px; font-weight: 800; color: #d7f0c4; margin-bottom: 8px; }
+  #painel-nomear-aldeia-texto { font-size: 12px; line-height: 1.5; opacity: 0.9; margin-bottom: 10px; }
+  #campo-nome-aldeia {
+    width: 100%; box-sizing: border-box; font-size: 13px; padding: 8px 10px;
+    border-radius: 8px; border: 1px solid #8fbf6a; background: rgba(255,255,255,0.1);
+    color: #eaf3e2; outline: none;
+  }
+  #campo-nome-aldeia::placeholder { color: rgba(234,243,226,0.5); }
+  #painel-nomear-aldeia-acoes { margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px; }
+  #botao-confirmar-nome-aldeia, #botao-pular-nome-aldeia {
+    cursor: pointer; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid #8fbf6a; border-radius: 8px;
+    padding: 6px 14px; color: #eaf3e2;
+  }
+  #botao-confirmar-nome-aldeia { background: #4f7a35; font-weight: 700; }
+  #botao-confirmar-nome-aldeia:hover { background: #5c8e3d; }
+  #botao-pular-nome-aldeia:hover { background: rgba(255,255,255,0.22); }
+  /* Botão "Perguntar" e Painel "Perguntar ao NPC" — NOVO (v296): dá uma
+     UI de verdade pra Ponte GenAI (v293), que até agora só era testável
+     pelo console. Mesma família visual "chunky" dos outros painéis
+     modais, paleta arroxeada pra remeter a "tecnologia/IA" e diferenciar
+     do verde (aldeia), azul (lua) e dourado (estrela) já usados. O botão
+     fica fora do emaranhado if/else de #prompt-interacao (compartilhado
+     por vários sistemas — portal, robô quiz, objetos etc., ver
+     atualizarNPCs) e é sincronizado direto com npcProximo, então nunca
+     compete por prioridade com esses outros prompts nem precisa entender
+     a lógica deles. */
+  #botao-perguntar-npc {
+    position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
+    padding: 8px 18px; font-size: 13px; cursor: pointer;
+    background: linear-gradient(150deg, #4a2e5c, #241830);
+    border: var(--borda-chunky) solid #b98fdf;
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky);
+    color: #f0e6f7; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 11;
+  }
+  #botao-perguntar-npc.ativo { opacity: 1; pointer-events: auto; }
+  #botao-perguntar-npc:hover { background: linear-gradient(150deg, #5c3a72, #2e1f3d); }
+  #painel-perguntar-npc {
+    position: fixed; left: 50%; top: 18%; z-index: 27;
+    width: min(360px, 86vw);
+    transform: translate(-50%, -10px);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.14), transparent 45%),
+      linear-gradient(150deg, #4a2e5c, #241830);
+    border: var(--borda-chunky) solid #b98fdf;
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky), 0 0 14px rgba(185,143,223,0.3);
+    padding: 16px 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    color: #f0e6f7;
+  }
+  #painel-perguntar-npc.ativo { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #painel-perguntar-npc-titulo { font-size: 14px; font-weight: 800; color: #ecd9fb; margin-bottom: 8px; }
+  #painel-perguntar-npc-texto { font-size: 12px; line-height: 1.5; opacity: 0.9; margin-bottom: 10px; }
+  #campo-pergunta-npc {
+    width: 100%; box-sizing: border-box; font-size: 13px; padding: 8px 10px;
+    border-radius: 8px; border: 1px solid #b98fdf; background: rgba(255,255,255,0.1);
+    color: #f0e6f7; outline: none;
+  }
+  #campo-pergunta-npc::placeholder { color: rgba(240,230,247,0.5); }
+  #painel-perguntar-npc-acoes { margin-top: 12px; display: flex; justify-content: flex-end; gap: 8px; }
+  #botao-cancelar-pergunta-npc, #botao-enviar-pergunta-npc {
+    cursor: pointer; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid #b98fdf; border-radius: 8px;
+    padding: 6px 14px; color: #f0e6f7;
+  }
+  #botao-enviar-pergunta-npc { background: #6a3f87; font-weight: 700; }
+  #botao-enviar-pergunta-npc:hover { background: #7c4b9e; }
+  #botao-cancelar-pergunta-npc:hover { background: rgba(255,255,255,0.22); }
+  #botao-enviar-pergunta-npc[disabled] { opacity: 0.5; cursor: default; }
+  /* Painel "Conversar com a Lua" — NOVO (sessão Céu Vivo). Mesma família
+     visual "chunky" do resto do HUD, mas com paleta noturna/estelar para
+     diferenciar do pergaminho das placas de descoberta. */
+  #painel-lua {
+    position: fixed; left: 50%; top: 18%; z-index: 25;
+    width: min(380px, 86vw);
+    transform: translate(-50%, -10px);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.18), transparent 45%),
+      linear-gradient(150deg, #26305c, #141a33);
+    border: var(--borda-chunky) solid #7f9ee0;
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky), 0 0 14px rgba(140,170,255,0.35);
+    padding: 16px 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    color: #e6ecff;
+  }
+  #painel-lua.ativo { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #painel-lua-titulo { font-size: 14px; font-weight: 800; color: #cfe0ff; margin-bottom: 8px; }
+  #painel-lua-texto { font-size: 13px; line-height: 1.55; opacity: 0.92; }
+  #painel-lua-fechar {
+    margin-top: 12px; float: right; cursor: pointer; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid #7f9ee0; border-radius: 8px;
+    padding: 5px 12px; color: #e6ecff;
+  }
+  #painel-lua-fechar:hover { background: rgba(255,255,255,0.22); }
+  /* Painel do Banco — NOVO (Item 5 — Sistema Bancário). Segue o padrão
+     visual OBRIGATÓRIO de painéis modais do projeto: var(--cor-fundo-hud)
+     / var(--cor-texto-hud) / var(--cor-borda) — NUNCA var(--cor-texto)
+     sozinho (não existe, cai em branco invisível sobre fundo claro). */
+  #modal-banco {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,14,20,0.55);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  #modal-banco.ativo { opacity: 1; pointer-events: auto; }
+  #banco-container {
+    width: min(400px, 90vw); max-height: 84vh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    background: var(--cor-fundo-hud); color: var(--cor-texto-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky);
+    padding: 20px; backdrop-filter: blur(6px);
+  }
+  #banco-titulo { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  #banco-subtitulo { font-size: 12.5px; opacity: 0.75; margin-bottom: 14px; line-height: 1.4; }
+  .banco-linha-saldo {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--cor-cinza-claro); border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 14px; margin-bottom: 10px; font-weight: 700; font-size: 15px;
+  }
+  .banco-bloco-moeda { margin-bottom: 16px; }
+  .banco-bloco-moeda h4 { font-size: 13.5px; margin-bottom: 6px; opacity: 0.85; }
+  .banco-linha-acao { display: flex; gap: 8px; align-items: center; }
+  .banco-input {
+    flex: 1; min-width: 0; padding: 9px 10px; border-radius: 10px;
+    border: 2px solid var(--cor-borda); background: rgba(255,255,255,0.6);
+    color: var(--cor-texto-hud); font-size: 14px; font-weight: 600;
+  }
+  body.tema-escuro .banco-input { background: rgba(255,255,255,0.08); }
+  .banco-botao {
+    border: none; border-radius: 10px; padding: 9px 12px; font-weight: 800;
+    font-size: 13px; cursor: pointer; color: #fff; white-space: nowrap;
+    transition: var(--transicao-padrao);
+  }
+  .banco-botao:active { transform: scale(0.96); }
+  .banco-botao-depositar { background: var(--cor-destaque-quaternaria); }
+  .banco-botao-sacar { background: var(--cor-destaque-terciaria); color:#3a2a05; }
+  #banco-aviso {
+    font-size: 12px; opacity: 0.8; line-height: 1.5; margin-top: 6px;
+    border-top: 1px dashed var(--cor-borda); padding-top: 10px;
+  }
+  #banco-fechar {
+    display: block; margin: 16px auto 0; cursor: pointer; font-size: 13px;
+    background: var(--cor-cinza-claro); border: none; border-radius: 10px;
+    padding: 8px 20px; color: var(--cor-texto-hud); font-weight: 700;
+  }
+  #banco-fechar:hover { background: var(--cor-cinza-medio); }
+  /* NOVO (pedido do usuário, sessão 21-8-26): ícone clicável de ajuda ao
+     lado do contador de cristais coletados no HUD compacto — abre o
+     painel explicando pra que servem os cristais. */
+  #botao-ajuda-cristais { cursor: pointer; }
+  /* Painel "Pra que servem os cristais?" — NOVO (pedido do usuário,
+     sessão 21-8-26). Segue o mesmo padrão visual OBRIGATÓRIO de painéis
+     modais do projeto (ver comentário acima de #modal-banco):
+     var(--cor-fundo-hud) / var(--cor-texto-hud) / var(--cor-borda). */
+  #modal-ajuda-cristais {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,14,20,0.55);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  #modal-ajuda-cristais.ativo { opacity: 1; pointer-events: auto; }
+  #ajuda-cristais-container {
+    width: min(400px, 90vw); max-height: 84vh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    background: var(--cor-fundo-hud); color: var(--cor-texto-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky);
+    padding: 20px; backdrop-filter: blur(6px);
+  }
+  #ajuda-cristais-titulo { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+  .ajuda-cristais-bloco {
+    background: var(--cor-cinza-claro); border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 14px; margin-bottom: 10px; font-size: 13px; line-height: 1.5;
+  }
+  .ajuda-cristais-bloco h4 { font-size: 13.5px; margin-bottom: 4px; }
+  #ajuda-cristais-fechar {
+    display: block; margin: 16px auto 0; cursor: pointer; font-size: 13px;
+    background: var(--cor-cinza-claro); border: none; border-radius: 10px;
+    padding: 8px 20px; color: var(--cor-texto-hud); font-weight: 700;
+  }
+  #ajuda-cristais-fechar:hover { background: var(--cor-cinza-medio); }
+  /* Modal "Combinar Flores" — NOVO (Etapa 6/7: Combinação de Flores de
+     Fogo/Gelo). Mesmíssimo padrão visual OBRIGATÓRIO de painéis modais do
+     projeto usado acima por #modal-ajuda-cristais (var(--cor-fundo-hud)/
+     var(--cor-texto-hud)/var(--cor-borda)) — só os IDs mudam, nenhuma
+     regra nova de estilo "por fora" da convenção. */
+  #modal-combinar-flor {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: none; touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,14,20,0.55);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+    /* [CORREÇÃO — bugfix "reinicia o jogo" reportado ainda ativo] Este era
+       um dos 3 pontos citados no relato original do usuário ("figura rara,
+       desafio do Marcos, combinar flor de fogo") mas nunca tinha recebido o
+       reforço overscroll-behavior:none/touch-action:none — ficou parado na
+       proteção fraca (contain/pan-y), pensada só pra painéis com rolagem
+       comum, igual o #painel-album antes da correção v373.439 (ver
+       comentário lá). Corrigido agora pro mesmo padrão dos outros 2 casos.
+       O container interno (#combinar-flor-container, logo abaixo) PRECISA
+       rolar de verdade quando o jogador tem 3-4 flores e a lista de opções
+       fica mais alta que a tela — por isso ele mantém
+       overscroll-behavior:contain/touch-action:pan-y sem alteração; só o
+       overlay externo (que não rola, só recebe o toque de abrir/fechar)
+       ganhou a trava total. Ver também o reforço em JS (touchmove com
+       preventDefault) logo abaixo do sistema de Diálogo de Problema/
+       Reinício, escalada adicional porque a proteção só em CSS já tinha se
+       mostrado insuficiente no #album-tela-descoberta (testado pelo usuário
+       e reportado como ainda reproduzindo mesmo com overscroll-behavior/
+       touch-action corretos). */
+  }
+  #modal-combinar-flor.ativo { opacity: 1; pointer-events: auto; }
+  #combinar-flor-container {
+    width: min(400px, 90vw); max-height: 84vh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    background: var(--cor-fundo-hud); color: var(--cor-texto-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky);
+    padding: 20px; backdrop-filter: blur(6px);
+  }
+  #combinar-flor-titulo { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  #combinar-flor-desc { font-size: 13px; opacity: 0.85; line-height: 1.4; margin-bottom: 14px; }
+  #combinar-flor-opcoes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .combinar-flor-opcao {
+    text-align: left; font-size: 13px; font-weight: 700; line-height: 1.35;
+    background: var(--cor-cinza-claro); color: var(--cor-texto-hud);
+    border: none; border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 14px; cursor: pointer;
+  }
+  .combinar-flor-opcao:hover:not(:disabled) { background: var(--cor-cinza-medio); }
+  .combinar-flor-opcao:disabled { opacity: 0.4; cursor: not-allowed; }
+  #combinar-flor-cancelar {
+    display: block; margin: 0 auto; cursor: pointer; font-size: 13px;
+    background: var(--cor-cinza-claro); border: none; border-radius: 10px;
+    padding: 8px 20px; color: var(--cor-texto-hud); font-weight: 700;
+  }
+  #combinar-flor-cancelar:hover { background: var(--cor-cinza-medio); }
+  /* Modal "Diálogo de Problema/Reinício" — NOVO (Etapa 14). Mesmíssimo
+     padrão visual OBRIGATÓRIO de painéis modais do projeto, copiado 1:1
+     da estrutura de #modal-combinar-flor acima — só os IDs mudam.
+     z-index:97, maior que qualquer painel/modal do jogo (todos ficam
+     <=82 hoje) — este diálogo precisa aparecer POR CIMA de qualquer outra
+     tela quando um erro acontece, não importa o que estava aberto. */
+  #modal-diagnostico-reinicio {
+    position: fixed; inset: 0; z-index: 97; overscroll-behavior: contain; touch-action: pan-y;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,14,20,0.7);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  #modal-diagnostico-reinicio.ativo { opacity: 1; pointer-events: auto; }
+  #diagnostico-reinicio-container {
+    width: min(360px, 90vw);
+    background: var(--cor-fundo-hud); color: var(--cor-texto-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky);
+    padding: 20px; backdrop-filter: blur(6px);
+  }
+  #diagnostico-reinicio-titulo { font-size: 18px; font-weight: 800; margin-bottom: 10px; text-align: center; }
+  #diagnostico-reinicio-motivo { font-size: 13px; opacity: 0.9; line-height: 1.45; margin-bottom: 16px; }
+  #diagnostico-reinicio-botoes { display: flex; flex-direction: column; gap: 8px; }
+  #diagnostico-reinicio-aguardar, #diagnostico-reinicio-reiniciar {
+    text-align: center; font-size: 14px; font-weight: 700;
+    border: none; border-radius: var(--raio-chunky-pequeno);
+    padding: 11px 14px; cursor: pointer;
+  }
+  #diagnostico-reinicio-aguardar { background: var(--cor-cinza-claro); color: var(--cor-texto-hud); }
+  #diagnostico-reinicio-aguardar:hover { background: var(--cor-cinza-medio); }
+  #diagnostico-reinicio-reiniciar { background: #c0392b; color: #fff; }
+  #diagnostico-reinicio-reiniciar:hover { background: #a93226; }
+  /* [NOVO] Botão de fallback de download manual — mesmo padrão visual dos
+     outros dois, mas com espaço próprio abaixo do motivo, antes do grupo
+     Aguardar/Reiniciar (para não se misturar visualmente com a decisão
+     "aguardar vs reiniciar", que é a ação principal do diálogo). */
+  #diagnostico-reinicio-baixar {
+    display: block; width: 100%; text-align: center; font-size: 13px; font-weight: 700;
+    border: var(--borda-chunky) solid var(--cor-borda); border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 14px; cursor: pointer; margin-bottom: 14px;
+    background: rgba(255,255,255,0.12); color: var(--cor-texto-hud);
+  }
+  #diagnostico-reinicio-baixar:hover { background: rgba(255,255,255,0.2); }
+  #diagnostico-reinicio-baixar.baixado { opacity: 0.7; }
+  /* Modal "Presentear Jacaré" — NOVO (Etapa 11: Sistema de Presentes).
+     Mesmíssimo padrão visual OBRIGATÓRIO de painéis modais do projeto,
+     copiado 1:1 da estrutura de #modal-combinar-flor logo acima — só os
+     IDs mudam. */
+  #modal-presentear-jacare {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,14,20,0.55);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  #modal-presentear-jacare.ativo { opacity: 1; pointer-events: auto; }
+  #presentear-jacare-container {
+    width: min(400px, 90vw); max-height: 84vh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    background: var(--cor-fundo-hud); color: var(--cor-texto-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky);
+    padding: 20px; backdrop-filter: blur(6px);
+  }
+  #presentear-jacare-titulo { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  #presentear-jacare-desc { font-size: 13px; opacity: 0.85; line-height: 1.4; margin-bottom: 14px; }
+  #presentear-jacare-opcoes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .presentear-jacare-opcao {
+    text-align: left; font-size: 13px; font-weight: 700; line-height: 1.35;
+    background: var(--cor-cinza-claro); color: var(--cor-texto-hud);
+    border: none; border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 14px; cursor: pointer;
+  }
+  .presentear-jacare-opcao:hover:not(:disabled) { background: var(--cor-cinza-medio); }
+  .presentear-jacare-opcao:disabled { opacity: 0.4; cursor: not-allowed; }
+  #presentear-jacare-cancelar {
+    display: block; margin: 0 auto; cursor: pointer; font-size: 13px;
+    background: var(--cor-cinza-claro); border: none; border-radius: 10px;
+    padding: 8px 20px; color: var(--cor-texto-hud); font-weight: 700;
+  }
+  #presentear-jacare-cancelar:hover { background: var(--cor-cinza-medio); }
+  /* Batalha 2D Cinematográfica com Índios — NOVO (v50). Canvas cobre a
+     tela inteira, acima de todo o HUD 3D (z-index 80) mas abaixo da tela
+     de carregamento (100). Painel de resultado usa a mesma família visual
+     "chunky" do resto do jogo, paleta terrosa/dourada de floresta. */
+  #canvas-batalha2d {
+    /* [CORREÇÃO v53] Faltava width/height CSS explícitos. O <canvas> é um
+       "replaced element": com position:fixed + inset:0 mas SEM width/height
+       no CSS, o navegador não o estica pra preencher o viewport — ele usa o
+       tamanho intrínseco, ou seja, a própria resolução interna do canvas
+       (canvasBatalha2D.width/height, setada em pixels de tela por
+       iniciarBatalha2D). Em telas com densidade de pixel alta, ou sempre
+       que innerWidth/innerHeight mudam entre o momento em que a batalha
+       começa e o momento em que a tela é vista (ex.: barra de endereço do
+       navegador aparecendo/escondendo), o canvas ficava maior que a área
+       visível, obrigando a diminuir o zoom do navegador pra enxergar a
+       cena inteira. width/height:100% aqui forçam o elemento a sempre
+       ocupar exatamente o viewport, independente da resolução interna. */
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 80; display: none; background: #000;
+  }
+  #painel-resultado-batalha2d {
+    position: fixed; left: 50%; top: 50%; z-index: 81;
+    width: min(400px, 88vw);
+    transform: translate(-50%, -40%);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.18), transparent 45%),
+      linear-gradient(150deg, #3a2e1e, #201408);
+    border: var(--borda-chunky) solid #f0b25a;
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky), 0 0 18px rgba(255,190,90,0.4);
+    padding: 18px 22px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    color: #fff3e0;
+  }
+  #painel-resultado-batalha2d.ativo { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+  #resultado-batalha2d-titulo { font-size: 16px; font-weight: 800; margin-bottom: 10px; }
+  #resultado-batalha2d-recompensas { font-size: 13px; line-height: 1.6; margin-bottom: 10px; }
+  #resultado-batalha2d-curiosidade {
+    font-size: 12px; line-height: 1.55; opacity: 0.92;
+    background: rgba(255,255,255,0.08); border-radius: 8px; padding: 10px; margin-bottom: 12px;
+  }
+  #resultado-batalha2d-fechar {
+    cursor: pointer; text-align: center; font-size: 13px; font-weight: 700;
+    background: #c9832f; border: 1px solid #f0b25a; border-radius: 8px; padding: 8px 14px;
+  }
+  #resultado-batalha2d-fechar:hover { background: #dd9536; }
+  /* Painel "⭐ Fazer um Desejo" (Estrela Cadente) — NOVO (sessão Estrela
+     Cadente). Mesma família chunky do resto do HUD, paleta dourada/quente
+     para diferenciar do azul noturno do painel da Lua. */
+  #painel-estrela {
+    position: fixed; left: 50%; top: 18%; z-index: 25;
+    width: min(380px, 86vw);
+    transform: translate(-50%, -10px);
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,255,255,0.22), transparent 45%),
+      linear-gradient(150deg, #4a3410, #2a1c08);
+    border: var(--borda-chunky) solid #ffcf6b;
+    border-radius: var(--raio-chunky);
+    box-shadow: var(--sombra-chunky), 0 0 14px rgba(255,207,107,0.4);
+    padding: 16px 20px;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    color: #fff3dc;
+  }
+  #painel-estrela.ativo { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  #painel-estrela-titulo { font-size: 14px; font-weight: 800; color: #ffe6ad; margin-bottom: 8px; }
+  #painel-estrela-texto { font-size: 13px; line-height: 1.55; opacity: 0.95; }
+  #painel-estrela-fechar {
+    margin-top: 12px; float: right; cursor: pointer; font-size: 12px;
+    background: rgba(255,255,255,0.12); border: 1px solid #ffcf6b; border-radius: 8px;
+    padding: 5px 12px; color: #fff3dc;
+  }
+  #painel-estrela-fechar:hover { background: rgba(255,255,255,0.22); }
+  /* [CORREÇÃO hub-8-7-26-v5] Classe usada por aplicarVisibilidadeModoEdicao()
+     para esconder os controles de Modo Jogador (controle-toque, botao-vr,
+     etc.) ENQUANTO o Modo Editar está ativo, sem mexer no style.display
+     inline desses elementos. Antes, a função escrevia diretamente
+     el.style.display='none'/'' — o '' “esquecia” o display inline que o
+     próprio elemento já tinha (ex.: controle-toque.style.display='block'
+     setado uma única vez na detecção de dispositivo de toque, ou
+     botaoVR.style.display='block' setado de forma assíncrona quando o WebXR
+     confirma suporte). Ao sair do Modo Editar, o '' caía no display:none do
+     CSS (linha de #controle-toque abaixo, e de #botao-vr) e os controles
+     de navegação sumiam para sempre. Usar uma classe com !important preserva
+     o display inline de cada elemento e some SÓ durante a edição. */
+  .escondido-modo-editar { display: none !important; }
+  /* [NOVO v52] Mesmo padrão da classe acima, usado especificamente pra
+     esconder o botão flutuante de mudo (z-index 500, sempre presente)
+     enquanto a Batalha 2D está ativa — ele ficava perto demais do botão
+     "Jogar" (🎨) e, com z-index tão alto, podia interceptar toques que
+     deveriam ir pro botão de ação. */
+  .escondido-batalha2d { display: none !important; }
+  

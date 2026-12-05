@@ -1,0 +1,12 @@
+
+#hud-ciclo-4h{position:fixed;right:12px;top:116px;z-index:33;pointer-events:none;display:none;min-width:180px;max-width:255px;padding:7px 10px;border-radius:12px;background:rgba(18,18,22,.82);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 11px system-ui,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.2);backdrop-filter:blur(6px)}
+#hud-ciclo-4h .titulo{font-size:12px;margin-bottom:2px}#hud-ciclo-4h .sub{opacity:.78;font-weight:600}
+/* v373.331 — Especialização por equipamento: painel compacto e mobile-first. */
+.progressao-especializacao{display:flex;flex-direction:column;gap:10px;width:100%}
+.especializacao-card{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.045)}
+.especializacao-card.ativa{border-color:rgba(168,85,247,.65);box-shadow:0 0 0 1px rgba(168,85,247,.12) inset}
+.especializacao-topo{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800}
+.especializacao-desc{font-size:11px;opacity:.78;margin-top:3px;line-height:1.35}
+.especializacao-barra{height:7px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:8px}
+.especializacao-progresso{height:100%;width:0%;background:linear-gradient(90deg,#a855f7,#ffd95a);transition:width .2s ease}
+.especializacao-meta{display:flex;justify-content:space-between;gap:8px;font-size:10px;opacity:.72;margin-top:5px}

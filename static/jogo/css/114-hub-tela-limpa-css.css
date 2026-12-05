@@ -1,0 +1,17 @@
+
+/* [HUD-LIMPO.2] cantos: ⭐ e 🌿 lado a lado no topo direito (saem de cima do Pular); em telas <=340 px o painel Dia/Sol desce para baixo dos chips 0/4 e 🏅.
+   .hl-apagado = informação secundária esmaecida quando nada mudou há 8 s (um toque nela ou uma mudança de objetivo acende de novo). */
+@media (orientation:landscape) and (max-height:540px){
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-progressao-estrelas-4f.compacto { top: calc(44px + var(--inset-topo, 0px)) !important; right: calc(124px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #intro-pular { top: auto !important; bottom: calc(62px + var(--inset-base, 0px)) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) .hl-apagado { opacity: .28 !important; transition: opacity .6s ease; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-objetivo-atual, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #mq-caminho, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-ambiente-hud, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #pae8-botao, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #btn-expedicao-e11, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #ecologia-atalho-v375, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-progressao-estrelas-4f, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #trilhas-chip { transition: opacity .6s ease; }
+}
+@media (orientation:landscape) and (max-height:340px){
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-ambiente-hud { top: calc(124px + var(--inset-topo, 0px)) !important; bottom: auto !important; scale: .65; margin-top: 0 !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-login-diario > div { scale: .62; }
+}
+/* botão de tela cheia (só em aparelho de toque) */
+#hub-telacheia-btn { position: fixed; z-index: 90; top: calc(12px + var(--inset-topo, 0px)); right: calc(150px + var(--inset-direita, 0px)); width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: rgba(20,26,34,.55); color: #fff; font-size: 17px; line-height: 1; padding: 0; display: none; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.hub-telacheia-ok #hub-telacheia-btn { display: flex; }
+html[data-hub-limpo="off"] #hub-telacheia-btn { display: none !important; }

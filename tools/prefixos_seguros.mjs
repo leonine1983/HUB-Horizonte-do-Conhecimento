@@ -1,0 +1,29 @@
+// Etapa 5: quais prefixos contíguos do módulo principal podem virar um módulo ES separado SEM mudar o código?
+// Prefixo [0..k] é seguro se: (1) nenhum comando dele usa nome declarado em comando > k (nem hoisting vale: conservador);
+// (2) nenhum `let/var` declarado nele é reatribuído (com escopo resolvido) por comando > k.
+// Uso: ACORN_DIR=<node_modules> node tools/prefixos_seguros.mjs <modulo-principal.js> [limite_k=120]
+import fs from 'fs'; import { createRequire } from 'module';
+const require = createRequire((process.env.ACORN_DIR || (process.cwd() + '/node_modules')) + '/'); const acorn = require('acorn'), walk = require('acorn-walk');
+const src = fs.readFileSync(process.argv[2], 'utf8'); const LIM = +(process.argv[3] || 120);
+const ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'module', allowAwaitOutsideFunction: true, locations: true });
+const pad = (p, a) => { if (!p) return; if (p.type === 'Identifier') a.push(p.name); else if (p.type === 'ObjectPattern') p.properties.forEach(x => pad(x.value || x.argument, a)); else if (p.type === 'ArrayPattern') p.elements.forEach(x => pad(x, a)); else if (p.type === 'RestElement') pad(p.argument, a); else if (p.type === 'AssignmentPattern') pad(p.left, a); };
+const decl = new Map(); const kind = new Map(); // nome -> índice do comando; nome -> let/const/function...
+ast.body.forEach((st, i) => { const ns = []; let k = null; if (st.type === 'VariableDeclaration') { st.declarations.forEach(d => pad(d.id, ns)); k = st.kind; } else if (st.id && (st.type === 'FunctionDeclaration' || st.type === 'ClassDeclaration')) { ns.push(st.id.name); k = st.type === 'FunctionDeclaration' ? 'function' : 'class'; } ns.forEach(n => { if (!decl.has(n)) { decl.set(n, i); kind.set(n, k); } }); });
+const usa = ast.body.map(() => new Set()); const usadoFora = new Map(); // nome -> menor índice que o usa
+ast.body.forEach((st, i) => walk.full(st, n => { if (n.type === 'Identifier' && decl.has(n.name)) usa[i].add(n.name); }));
+const maxref = usa.map((s, i) => { let m = i; s.forEach(n => { m = Math.max(m, decl.get(n)); }); return m; });
+let run = -1; const validos = [];
+for (let i = 0; i < Math.min(LIM, ast.body.length); i++) { run = Math.max(run, maxref[i]); if (run <= i) validos.push(i); }
+// reatribuições com escopo (mesma lógica de escopo_reatribuicoes.mjs, simplificada: só declarações de função/var/let/const/param/catch)
+const ehF = n => n.type === 'FunctionDeclaration' || n.type === 'FunctionExpression' || n.type === 'ArrowFunctionExpression';
+const cF = new Map(), cB = new Map();
+function coletaVar(n, out, raiz) { if (!n || typeof n.type !== 'string') return; if (n !== raiz && ehF(n)) return; if (n.type === 'VariableDeclaration' && n.kind === 'var') n.declarations.forEach(d => pad(d.id, out)); for (const k in n) { if (k === 'type' || k === 'loc' || k === 'start' || k === 'end') continue; const v = n[k]; if (Array.isArray(v)) v.forEach(x => x && typeof x.type === 'string' && coletaVar(x, out, raiz)); else if (v && typeof v.type === 'string') coletaVar(v, out, raiz); } }
+const nF = f => { if (cF.has(f)) return cF.get(f); const o = []; f.params.forEach(p => pad(p, o)); if (f.type === 'FunctionExpression' && f.id) o.push(f.id.name); o.push('arguments'); if (f.body.type === 'BlockStatement') coletaVar(f.body, o, f); const s = new Set(o); cF.set(f, s); return s; };
+const lex = corpo => { const o = []; for (const st of corpo) { if (st.type === 'VariableDeclaration' && st.kind !== 'var') st.declarations.forEach(d => pad(d.id, o)); else if (st.type === 'ClassDeclaration' || st.type === 'FunctionDeclaration') o.push(st.id.name); } return o; };
+const nB = n => { if (cB.has(n)) return cB.get(n); const o = []; if (n.type === 'BlockStatement' || n.type === 'StaticBlock') o.push(...lex(n.body)); else if (n.type === 'SwitchStatement') n.cases.forEach(c => o.push(...lex(c.consequent))); else if (n.type === 'ForStatement') { if (n.init && n.init.type === 'VariableDeclaration' && n.init.kind !== 'var') n.init.declarations.forEach(d => pad(d.id, o)); } else if (n.type === 'ForInStatement' || n.type === 'ForOfStatement') { if (n.left.type === 'VariableDeclaration' && n.left.kind !== 'var') n.left.declarations.forEach(d => pad(d.id, o)); } else if (n.type === 'CatchClause') pad(n.param, o); const s = new Set(o); cB.set(n, s); return s; };
+const somb = (nome, anc) => { for (let i = anc.length - 2; i >= 1; i--) { const a = anc[i]; if (ehF(a)) { if (nF(a).has(nome)) return true; } else if (['BlockStatement', 'StaticBlock', 'SwitchStatement', 'ForStatement', 'ForInStatement', 'ForOfStatement', 'CatchClause'].includes(a.type)) { if (nB(a).has(nome)) return true; } } return false; };
+const reat = new Map(); // nome -> [índices de comando que o reatribuem]
+ast.body.forEach((st, i) => walk.fullAncestor(st, (n, _s, anc) => { const a2 = [ast, ...anc]; let nm = null; if (n.type === 'AssignmentExpression' && n.left.type === 'Identifier') nm = n.left.name; else if (n.type === 'UpdateExpression' && n.argument.type === 'Identifier') nm = n.argument.name; else if ((n.type === 'ForInStatement' || n.type === 'ForOfStatement') && n.left.type === 'Identifier') nm = n.left.name; if (nm && decl.has(nm) && !somb(nm, a2)) (reat.get(nm) || reat.set(nm, []).get(nm)).push(i); }));
+const saida = [];
+for (const k of validos) { const dentro = [...decl].filter(([n, i]) => i <= k).map(([n]) => n); const quebra = dentro.filter(n => (reat.get(n) || []).some(i => i > k)); const exp = new Set(); for (let j = k + 1; j < ast.body.length; j++) usa[j].forEach(n => { if (decl.get(n) <= k) exp.add(n); }); saida.push({ k, linha_fim: ast.body[k].loc.end.line, seguro: quebra.length === 0, reatribuidos_depois: quebra, declaracoes: dentro.length, exports_necessarios: exp.size }); }
+console.log(JSON.stringify({ total_comandos: ast.body.length, prefixos_validos_ate: LIM, candidatos: saida }, null, 1));

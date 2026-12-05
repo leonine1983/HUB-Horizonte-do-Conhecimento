@@ -1,0 +1,6 @@
+
+/* [HUD-LIMPO.5] Objetivo e "Mostrar caminho" no topo (faixa vazia entre Nv/corações e moedas); toast logo abaixo. Só CSS, paisagem baixa. */
+@media (orientation:landscape) and (max-height:420px){
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-objetivo-atual { top: calc(6px + var(--inset-topo, 0px)) !important; bottom: auto !important; max-width: min(430px, 50vw) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #toast-notificacao { top: calc(92px + var(--inset-topo, 0px)) !important; }
+}

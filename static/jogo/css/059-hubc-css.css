@@ -1,0 +1,17 @@
+/* HUB Etapa 6 — editor de controles. Só age com html[data-hubc-edit]; fora disso apenas o visual do painel. */
+html[data-hubc-edit] #controle-toque { display: block !important; }
+html[data-hubc-edit] #joystick-base, html[data-hubc-edit] #botao-pular-toque,
+html[data-hubc-edit] #botao-acao-toque, html[data-hubc-edit] #botao-interagir-toque { display: flex !important; opacity: 1; pointer-events: none !important; visibility: visible !important; }
+#hubc-editor { position: fixed; inset: 0; z-index: 2147483000; touch-action: none; background: rgba(0,0,0,.28); user-select: none; -webkit-user-select: none; }
+.hubc-alca { position: absolute; transform: translate(-50%,-50%); border: 3px dashed #FFE36B; border-radius: 16px; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; touch-action: none; cursor: grab; background: rgba(255,227,107,.12); }
+.hubc-alca span { font: 700 11px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.65); padding: 1px 6px; border-radius: 8px; transform: translateY(60%); white-space: nowrap; }
+.hubc-alca.hubc-sel { border-color: #6EE7FF; background: rgba(110,231,255,.18); }
+#hubc-barra { position: absolute; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(92vw, 420px); box-sizing: border-box; background: rgba(20,22,40,.94); color: #fff; border: 2px solid #6EE7FF; border-radius: 14px; padding: 10px 12px; font: 14px system-ui, sans-serif; }
+#hubc-barra.hubc-topo { bottom: auto; top: calc(10px + env(safe-area-inset-top, 0px)); }
+#hubc-barra .hubc-tit { margin-bottom: 6px; font-size: 13px; }
+#hubc-barra label { display: flex; align-items: center; gap: 8px; margin: 4px 0; } #hubc-barra input[type=range] { flex: 1; }
+.hubc-botoes, .hubc-linha { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 2px; }
+.hubc-botoes button, .hubc-linha button { flex: 1; min-height: 40px; padding: 6px 10px; border-radius: 10px; border: 2px solid #fff; background: #2F86D8; color: #fff; font-weight: 700; cursor: pointer; }
+.hubc-botoes button[data-a="cancelar"] { background: #6b7280; } .hubc-botoes button[data-a="salvar"] { background: #2FA84F; }
+.hubc-msg { font-size: 13px; margin-top: 6px; min-height: 1em; } .hubc-erro { color: #ff8a8a; }
+.hubc-secao { padding: 8px 4px; } .hubc-secao h3 { margin: 4px 0; } .hubc-secao p { margin: 4px 0; font-size: 13px; opacity: .85; }

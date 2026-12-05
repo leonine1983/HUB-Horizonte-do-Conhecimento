@@ -1,0 +1,23 @@
+
+/* Só vale onde a barra por toque (P7b) está ligada. No PC, o efeito de hover da P6 continua como era. */
+html.p7c-fx.p7b-toque .p6-botao { overflow: hidden; } /* a onda não vaza do círculo; badge fica dentro do botão */
+html.p7c-fx.p7b-toque .p6-badge { top: 1px; right: 1px; }
+.p7c-onda { position: absolute; left: var(--p7c-ox, 50%); top: var(--p7c-oy, 50%); width: 100%; height: 100%; margin: -50% 0 0 -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.75) 0%, rgba(255,255,255,.25) 45%, rgba(255,255,255,0) 70%); border: 2px solid rgba(255,255,255,.7);
+  transform: scale(.15); opacity: .9; animation: p7c-onda .55s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes p7c-onda { to { transform: scale(2.4); opacity: 0; } }
+/* gota de luz da barra segue o dedo (mesmo ::before da P6, que no toque ficava sempre apagado) */
+html.p7c-fx.p7b-toque #p6-barra-liquida.p7c-toque::before { opacity: 1; }
+/* pulo elástico ao soltar */
+html.p7c-fx.p7b-toque .p6-botao.p7c-pulo { animation: p7c-gota .42s cubic-bezier(.3,1.6,.5,1); }
+@keyframes p7c-gota { 0% { transform: scale(.9); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+/* entrada suave (a barra usa translateX(-50%) para centralizar: o keyframe mantém isso) */
+html.p7c-fx.p7b-toque.p6-barra #p6-barra-liquida { animation: p7c-entrada .4s cubic-bezier(.2,.8,.3,1) both; }
+@keyframes p7c-entrada { from { transform: translateX(-50%) translateY(-14px) scale(.96); opacity: 0; } to { transform: translateX(-50%); opacity: 1; } }
+/* perfil leve: sem animação de entrada nem gota (gradiente em tela cheia custa); a onda é leve e fica */
+html.p8-leve #p6-barra-liquida { animation: none !important; }
+html.p8-leve #p6-barra-liquida.p7c-toque::before { opacity: 0 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .p7c-onda { display: none; }
+  html.p7c-fx.p7b-toque .p6-botao.p7c-pulo, html.p7c-fx.p7b-toque.p6-barra #p6-barra-liquida { animation: none !important; }
+}

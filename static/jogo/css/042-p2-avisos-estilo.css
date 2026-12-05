@@ -1,0 +1,22 @@
+
+#p2-avisos-missao { position: fixed; left: 50%; transform: translateX(-50%); z-index: 65; pointer-events: none;
+  top: calc(var(--topo-toast-notificacao, calc(58px + var(--inset-topo, 0px))) + 50px);
+  width: min(88vw, 340px); display: flex; flex-direction: column; gap: 6px; }
+.p2-cartao { --p2-cor: #4FA8FF; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 14px;
+  background: rgba(14,30,46,0.93); color: #fff; border: 2px solid rgba(255,255,255,0.18); border-left: 6px solid var(--p2-cor);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.25), 0 6px 14px rgba(0,0,0,0.3); font-size: 13px; line-height: 1.2;
+  animation: p2Entrar 0.22s ease-out 1; transition: opacity .2s ease, transform .2s ease; }
+.p2-cartao.p2-saindo { opacity: 0; transform: translateY(-8px); }
+.p2-ic { font-size: 22px; flex: none; }
+.p2-tx { min-width: 0; flex: 1; }
+.p2-rot { font-size: 11px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; color: var(--p2-cor); }
+.p2-ti { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p2-barra { height: 6px; border-radius: 4px; background: rgba(255,255,255,0.18); margin-top: 5px; overflow: hidden; }
+.p2-barra-i { display: block; height: 100%; width: 0; background: var(--p2-cor); transition: width .25s ease; }
+.p2-t-nova { --p2-cor: #6EC6FF; } .p2-t-progresso { --p2-cor: #9BE87A; } .p2-t-concluida { --p2-cor: #FFD84A; }
+.p2-t-recompensa { --p2-cor: #FFB347; } .p2-t-contextual { --p2-cor: #C9A8FF; } .p2-t-indisponivel { --p2-cor: #B0B8C4; }
+html:not(.p2-avisos) #p2-avisos-missao { display: none; }
+html.p2-avisos #toast-notificacao.p2-oculto { display: none; }
+@keyframes p2Entrar { from { opacity: 0; transform: translateY(-10px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (max-height: 460px) { #p2-avisos-missao { width: min(60vw, 300px); } .p2-cartao { padding: 6px 10px; font-size: 12px; } .p2-ic { font-size: 18px; } }
+@media (prefers-reduced-motion: reduce) { .p2-cartao { animation: none; transition: none; } .p2-barra-i { transition: none; } }

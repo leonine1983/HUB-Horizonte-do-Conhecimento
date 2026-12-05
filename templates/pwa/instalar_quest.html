@@ -1,0 +1,108 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atalho no Meta Quest · Horizonte do Conhecimento</title>
+<meta name="description" content="Como deixar o Horizonte do Conhecimento a um clique no Meta Quest (Horizon OS).">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="/manifest-horizonte.webmanifest">
+<link rel="icon" href="{% static 'portal/img/pwa/icon-192.png' %}">
+<link rel="apple-touch-icon" href="{% static 'portal/img/pwa/icon-192.png' %}">
+<style>
+:root{--bg:#0b1020;--card:#141b34;--txt:#f2f4ff;--mut:#b4bbd8;--acc:#ffd678;--bd:#2a3560}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
+h2{font-size:1.25rem;margin:0 0 .5rem}
+p{margin:.4rem 0}
+.mut{color:var(--mut)}
+.topo{display:flex;gap:1rem;align-items:center}
+.topo img{width:72px;height:72px;border-radius:16px}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.2rem}
+@media(min-width:48rem){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.grande{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:1.1rem 1.2rem}
+.selo{display:inline-block;font-size:.8rem;font-weight:700;background:var(--acc);color:#1a1300;border-radius:99px;padding:.1rem .7rem;margin-bottom:.4rem}
+ol{margin:.4rem 0 0 1.2rem;padding:0}li{margin:.3rem 0}
+.qr{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.qr img{width:200px;height:200px;max-width:100%;border-radius:.6rem;background:#fff}
+.col{flex:1 1 14rem;min-width:0}
+.linha{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+input[type=text]{flex:1 1 10rem;min-width:0;font:inherit;padding:.6rem .8rem;border-radius:.6rem;border:1px solid var(--bd);background:#0b1020;color:var(--txt)}
+.btn{font:inherit;font-weight:700;padding:.65rem 1.2rem;border-radius:.7rem;border:0;background:var(--acc);color:#1a1300;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--bd)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ok{border-color:#4cc38a}
+code{background:#0b1020;border-radius:.3rem;padding:.05rem .35rem;font-size:.92em}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <header class="topo">
+    <img src="{% static 'portal/img/pwa/icon-192.png' %}" alt="" width="72" height="72">
+    <div>
+      <h1>Horizonte do Conhecimento no Meta Quest</h1>
+      <p class="mut">Deixe o jogo a um clique no seu headset. Escolha um dos caminhos abaixo.</p>
+    </div>
+  </header>
+
+  <p id="aviso-quest" class="card ok" hidden role="status">Você está no navegador do Quest. Siga o <strong>Caminho 1</strong>.</p>
+  <p id="aviso-pc" class="card" hidden>Esta página foi feita para ser aberta <strong>dentro do Meta Quest</strong>. Aponte a câmera para o QR Code abaixo para pegar o link no celular, ou digite o endereço no navegador do headset.</p>
+  <p id="aviso-instalado" class="card ok" hidden role="status">Atalho instalado. É só abrir pelo ícone.</p>
+
+  <div class="grade">
+    <section class="card grande" aria-labelledby="h-link">
+      <h2 id="h-link">Endereço do jogo</h2>
+      <div class="qr">
+        <img src="{% static 'portal/img/pwa/qr-quest.svg' %}" alt="QR Code para esta página" width="200" height="200">
+        <div class="col">
+          <p class="mut">No headset, digite este endereço no <strong>Navegador</strong> (ou leia o QR Code pelo celular e envie o link).</p>
+          <div class="linha">
+            <input id="link-quest" type="text" readonly value="{{ url_pagina }}" aria-label="Endereço desta página">
+            <button id="btn-copiar" class="btn sec" type="button">Copiar link</button>
+          </div>
+          <p class="linha"><a class="btn" href="{{ url_jogo }}">Abrir o jogo agora</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-c1">
+      <span class="selo">Mais rápido</span>
+      <h2 id="h-c1">Caminho 1 · Favorito e aba fixa</h2>
+      <p class="mut">Funciona em qualquer Quest, sem instalar nada.</p>
+      <ol>
+        <li>No <strong>Navegador</strong> do Quest, abra <a href="{{ url_jogo }}">o jogo</a>.</li>
+        <li>Toque na <strong>estrela</strong> (favoritar) na barra de endereço.</li>
+        <li>Da próxima vez: Navegador → <strong>Favoritos</strong> → Horizonte do Conhecimento.</li>
+        <li>Opcional: defina o jogo como <strong>página inicial</strong> do Navegador, nas configurações dele.</li>
+      </ol>
+    </section>
+
+    <section class="card" aria-labelledby="h-c2">
+      <span class="selo">Ícone próprio</span>
+      <h2 id="h-c2">Caminho 2 · Instalar como app</h2>
+      <p class="mut">Só aparece se a versão do seu Navegador oferecer instalação.</p>
+      <p><button id="btn-instalar" class="btn" type="button" hidden>Instalar atalho</button></p>
+      <ol>
+        <li>Se o botão acima aparecer, toque nele e confirme.</li>
+        <li>Se não aparecer, abra o menu do Navegador (⋯) e procure <strong>Instalar</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+        <li>Sem essa opção no seu headset, use o Caminho 1 ou o 3.</li>
+      </ol>
+      <p class="mut">Os nomes dos menus mudam entre versões do Horizon OS.</p>
+    </section>
+
+    <section class="card grande" aria-labelledby="h-c3">
+      <span class="selo">Para escolas e TI</span>
+      <h2 id="h-c3">Caminho 3 · App na Biblioteca (APK)</h2>
+      <p>Um APK instalado por <code>adb</code> ou SideQuest cria um ícone na Biblioteca do Quest, em <strong>Fontes desconhecidas</strong>, que abre o jogo direto, sem barra de endereço. É feito uma vez pela equipe e depois instalado em cada headset. Passo a passo no arquivo <code>docs/ATALHO-QUEST.md</code> do projeto.</p>
+    </section>
+  </div>
+</main>
+<script src="{% static 'portal/js/instalar-quest.js' %}" defer></script>
+</body>
+</html>

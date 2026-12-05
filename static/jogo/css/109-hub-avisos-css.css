@@ -1,0 +1,25 @@
+
+/* [v375.254 · UI-E09.3] Retrato/paisagem: avisos de topo em fila (toast abaixo do cartão MQ2), toast com quebra de linha,
+   🏅 fora da coluna esquerda (posição medida por JS), ⭐ afastado da coluna direita, "Invasão!" acima da grade de ação.
+   Escopo: html[data-hub-perfil]:not([data-hub-layout=off]). Kill-switch: ?hudNovo=off ou window.HUB_AVISOS.desligar(). Rollback: remover este bloco CSS e o script seguinte (hub-avisos-js). */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #toast-notificacao,
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #toast-notificacao {
+  white-space: normal !important; width: max-content; max-width: min(92vw, 360px) !important; text-align: center; padding: 8px 14px !important; box-sizing: border-box;
+}
+/* [09.5] Barra de XP (#hud-topo-centro, só visível em combate de chefe via body.mw-chefe-ativo): ficava ~70% embaixo do contador ⭐/💎 (#hud-topo-direita, fixed) nos 3 perfis.
+   Passa a ser uma faixa fixa logo ABAIXO da linha do HUD; não muda a regra de quando aparece (display continua no CSS original). */
+html[data-hub-perfil]:not([data-hub-layout="off"]) #hud-topo-centro {
+  position: fixed !important; top: calc(46px + var(--inset-topo, 0px)); left: calc(12px + var(--inset-esquerda, 0px));
+  width: min(240px, calc(100vw - 24px - var(--inset-esquerda, 0px) - var(--inset-direita, 0px))); min-width: 0 !important; max-width: none !important;
+  padding: 3px 8px !important; box-sizing: border-box; z-index: 20;
+}
+/* [09.3-D] Botão ☰ do menu (#mw-atalho-painel-acoes): fundo branco (--acento:#fff) + glifo branco (color:#fff) = ícone invisível. Glifo escuro + anel. */
+html[data-hub-perfil]:not([data-hub-layout="off"]) #mw-atalho-painel-acoes { color: #23233a !important; border: 2px solid rgba(35,35,58,.45) !important; box-sizing: border-box; font-weight: 800; }
+html.hub-cartao-ativo[data-hub-perfil]:not([data-hub-layout="off"]) #toast-notificacao { top: var(--hub-cartao-base) !important; }
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #hud-progressao-estrelas-4f.compacto {
+  right: calc(60px + var(--inset-direita, env(safe-area-inset-right, 0px))) !important;
+}
+html.hub-grade-medida[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #indicadores-eventos-hud {
+  bottom: calc(var(--hub-grade-base) + 8px) !important; left: auto !important; right: calc(12px + var(--inset-direita, 0px)) !important;
+  transform: none !important; align-items: flex-end !important;
+}

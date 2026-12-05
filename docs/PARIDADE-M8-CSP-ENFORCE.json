@@ -1,0 +1,531 @@
+{
+ "original": {
+  "scripts": 82,
+  "modulos": 1,
+  "canvas": 7,
+  "three": "185",
+  "elementos": 1746,
+  "ids": 835,
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x<id>]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ],
+  "registro": null,
+  "n_globais": 1717
+ },
+ "modular": {
+  "scripts": 82,
+  "modulos": 1,
+  "canvas": 7,
+  "three": "185",
+  "elementos": 1746,
+  "ids": 835,
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x<id>]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ],
+  "registro": [
+   {
+    "nome": "carregador-three",
+    "estado": "ativo",
+    "ms": 345.5,
+    "depende": []
+   },
+   {
+    "nome": "log-diagnostico",
+    "estado": "ativo",
+    "ms": 57.3,
+    "depende": []
+   },
+   {
+    "nome": "estado-padrao",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-jogador",
+    "estado": "ativo",
+    "ms": 11.4,
+    "depende": [
+     "estado-padrao"
+    ]
+   },
+   {
+    "nome": "cena-base",
+    "estado": "ativo",
+    "ms": 8.7,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "toast",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-interior",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "avatar-grupo",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "mundo-dinamica-cena",
+    "estado": "ativo",
+    "ms": 1.4,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "entidades-mundo",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "flags-paineis",
+    "estado": "ativo",
+    "ms": 0.1,
+    "depende": []
+   },
+   {
+    "nome": "estado-mundo-dinamica",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-construcao",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-poses-casa",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-editor-avatar",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "camera-principal",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": [
+     "carregador-three",
+     "cena-base"
+    ]
+   },
+   {
+    "nome": "lote-folha-01",
+    "estado": "ativo",
+    "ms": 17.4,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-02",
+    "estado": "ativo",
+    "ms": 0.3,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-03",
+    "estado": "ativo",
+    "ms": 2.6,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-04",
+    "estado": "ativo",
+    "ms": 0.9,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-05",
+    "estado": "ativo",
+    "ms": 0.4,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-06",
+    "estado": "ativo",
+    "ms": 0.3,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-07",
+    "estado": "ativo",
+    "ms": 6.9,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-08",
+    "estado": "ativo",
+    "ms": 0.6,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-09",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "lote-folha-10",
+    "estado": "ativo",
+    "ms": 24.1,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-11",
+    "estado": "ativo",
+    "ms": 28.4,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-12",
+    "estado": "ativo",
+    "ms": 21.1,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-13",
+    "estado": "ativo",
+    "ms": 0.7,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-14",
+    "estado": "ativo",
+    "ms": 1.9,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-15",
+    "estado": "ativo",
+    "ms": 0.1,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-16",
+    "estado": "ativo",
+    "ms": 31.7,
+    "depende": [
+     "carregador-three",
+     "lote-folha-10",
+     "lote-folha-01"
+    ]
+   },
+   {
+    "nome": "lote-folha-17",
+    "estado": "ativo",
+    "ms": 0.7,
+    "depende": [
+     "carregador-three",
+     "lote-folha-02",
+     "lote-folha-01",
+     "lote-folha-10",
+     "lote-folha-11",
+     "lote-folha-03",
+     "lote-folha-14",
+     "lote-folha-07"
+    ]
+   },
+   {
+    "nome": "lote-folha-18",
+    "estado": "ativo",
+    "ms": 10.4,
+    "depende": [
+     "carregador-three",
+     "lote-folha-03",
+     "lote-folha-11",
+     "lote-folha-12",
+     "lote-folha-04",
+     "lote-folha-01",
+     "lote-folha-10",
+     "lote-folha-02",
+     "lote-folha-05",
+     "lote-folha-06",
+     "lote-folha-13",
+     "lote-folha-07"
+    ]
+   },
+   {
+    "nome": "lote-folha-19",
+    "estado": "ativo",
+    "ms": 0.1,
+    "depende": [
+     "carregador-three",
+     "lote-folha-07",
+     "lote-folha-12",
+     "lote-folha-14",
+     "lote-folha-10",
+     "lote-folha-11",
+     "lote-folha-06",
+     "lote-folha-04",
+     "lote-folha-08",
+     "lote-folha-15",
+     "lote-folha-09"
+    ]
+   },
+   {
+    "nome": "lote-folha-20",
+    "estado": "ativo",
+    "ms": 0.5,
+    "depende": [
+     "carregador-three",
+     "lote-folha-16",
+     "lote-folha-10",
+     "lote-folha-17",
+     "lote-folha-11",
+     "lote-folha-01",
+     "lote-folha-02",
+     "lote-folha-03",
+     "lote-folha-12",
+     "lote-folha-18",
+     "lote-folha-04",
+     "lote-folha-05",
+     "lote-folha-13",
+     "lote-folha-08",
+     "lote-folha-19",
+     "lote-folha-14"
+    ]
+   },
+   {
+    "nome": "lote-folha-21",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": [
+     "carregador-three",
+     "lote-folha-20",
+     "lote-folha-02",
+     "lote-folha-17",
+     "lote-folha-11",
+     "lote-folha-16",
+     "lote-folha-10",
+     "lote-folha-01",
+     "lote-folha-18",
+     "lote-folha-04",
+     "lote-folha-12"
+    ]
+   },
+   {
+    "nome": "lote-estado-01",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "lote-folha-22",
+    "estado": "ativo",
+    "ms": 0.2,
+    "depende": [
+     "carregador-three",
+     "lote-estado-01",
+     "lote-folha-10",
+     "lote-folha-16",
+     "lote-folha-08",
+     "lote-folha-17",
+     "lote-folha-21",
+     "lote-folha-20",
+     "lote-folha-11",
+     "lote-folha-14",
+     "lote-folha-04",
+     "lote-folha-12",
+     "lote-folha-13",
+     "lote-folha-03",
+     "lote-folha-06",
+     "lote-folha-07"
+    ]
+   },
+   {
+    "nome": "lote-folha-23",
+    "estado": "ativo",
+    "ms": 0.5,
+    "depende": [
+     "carregador-three",
+     "lote-estado-01",
+     "lote-folha-13",
+     "lote-folha-07",
+     "lote-folha-19",
+     "lote-folha-14",
+     "lote-folha-08"
+    ]
+   },
+   {
+    "nome": "lote-folha-24",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": [
+     "carregador-three",
+     "lote-folha-22",
+     "lote-folha-10",
+     "lote-folha-16",
+     "lote-estado-01",
+     "lote-folha-02",
+     "lote-folha-11",
+     "lote-folha-03",
+     "lote-folha-17",
+     "lote-folha-12",
+     "lote-folha-07",
+     "lote-folha-14",
+     "lote-folha-23",
+     "lote-folha-04"
+    ]
+   },
+   {
+    "nome": "lote-folha-25",
+    "estado": "ativo",
+    "ms": 0.2,
+    "depende": [
+     "carregador-three",
+     "lote-folha-24",
+     "lote-folha-10",
+     "lote-folha-22",
+     "lote-folha-16",
+     "lote-folha-02",
+     "lote-estado-01",
+     "lote-folha-04"
+    ]
+   },
+   {
+    "nome": "lote-folha-26",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": [
+     "lote-folha-25",
+     "lote-estado-01",
+     "lote-folha-10",
+     "lote-folha-22",
+     "lote-folha-24"
+    ]
+   },
+   {
+    "nome": "lote-folha-27",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": [
+     "lote-folha-26",
+     "lote-folha-24",
+     "lote-folha-10",
+     "lote-folha-11"
+    ]
+   },
+   {
+    "nome": "modulo-principal",
+    "estado": "ativo",
+    "ms": 8204.8,
+    "depende": [
+     "carregador-three",
+     "log-diagnostico",
+     "estado-padrao",
+     "estado-jogador",
+     "cena-base",
+     "toast",
+     "estado-interior",
+     "avatar-grupo",
+     "mundo-dinamica-cena",
+     "entidades-mundo",
+     "flags-paineis",
+     "estado-mundo-dinamica",
+     "estado-construcao",
+     "estado-poses-casa",
+     "estado-editor-avatar",
+     "camera-principal",
+     "lote-folha-01",
+     "lote-folha-02",
+     "lote-folha-03",
+     "lote-folha-04",
+     "lote-folha-05",
+     "lote-folha-06",
+     "lote-folha-07",
+     "lote-folha-08",
+     "lote-folha-09",
+     "lote-folha-10",
+     "lote-folha-11",
+     "lote-folha-12",
+     "lote-folha-13",
+     "lote-folha-14",
+     "lote-folha-15",
+     "lote-folha-16",
+     "lote-folha-17",
+     "lote-folha-18",
+     "lote-folha-19",
+     "lote-folha-20",
+     "lote-folha-21",
+     "lote-estado-01",
+     "lote-folha-22",
+     "lote-folha-23",
+     "lote-folha-24",
+     "lote-folha-25",
+     "lote-folha-26",
+     "lote-folha-27"
+    ]
+   }
+  ],
+  "n_globais": 1718
+ },
+ "so_original": [],
+ "so_modular": [
+  "HUB_MODULOS"
+ ],
+ "erros_iguais": true,
+ "paridade_ok": true,
+ "so_modular_inesperado": []
+}

@@ -1,0 +1,28 @@
+
+/* [v375.249 · UI-E06.2] Interação contextual unificada: categoria no botão (cor + rótulo), painel de prompt sem cobrir joystick/grade em retrato.
+   Só apresentação: o atributo data-acao é escrito pelo bloco hub-interacao-js. Desliga com ?hudNovo=off ou removendo este <style> e o script. */
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao]:not(.montar-e104) { min-width: 76px !important; border-radius: 26px !important; padding: 0 6px; }
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao]:not(.montar-e104) .rotulo-interagir-toque { font-size: 10px; font-weight: 800; letter-spacing: 0; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao="conversar"]:not(.montar-e104) { background: radial-gradient(circle at 32% 28%, #B58CFF, #6B3FD6 72%); box-shadow: var(--sombra-chunky), 0 0 8px rgba(150,110,255,.5); }
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao="abrir"]:not(.montar-e104) { background: radial-gradient(circle at 32% 28%, #F2A93B, #B96F00 72%); box-shadow: var(--sombra-chunky), 0 0 8px rgba(242,169,59,.5); }
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao="coletar"]:not(.montar-e104) { background: radial-gradient(circle at 32% 28%, #7BE495, #1E9E4A 72%); box-shadow: var(--sombra-chunky), 0 0 8px rgba(80,220,120,.5); }
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao="sair"]:not(.montar-e104) { background: radial-gradient(circle at 32% 28%, #FF9AA2, #C23B55 72%); box-shadow: var(--sombra-chunky), 0 0 8px rgba(255,120,140,.5); }
+html:not([data-hub-layout="off"]) #botao-interagir-toque[data-acao="interagir"]:not(.montar-e104) { background: radial-gradient(circle at 32% 28%, #5EE0D0, #13897E 72%); box-shadow: var(--sombra-chunky), 0 0 8px rgba(70,210,195,.5); }
+/* 'entrar' mantém o azul original do botão */
+html:not([data-hub-layout="off"]) #prompt-interacao[data-acao="conversar"] { border-color: #8a63ea; }
+html:not([data-hub-layout="off"]) #prompt-interacao[data-acao="abrir"] { border-color: #d98e04; }
+html:not([data-hub-layout="off"]) #prompt-interacao[data-acao="coletar"] { border-color: #2fb35e; }
+html:not([data-hub-layout="off"]) #prompt-interacao[data-acao="sair"] { border-color: #d6455d; }
+html:not([data-hub-layout="off"]) #prompt-interacao[data-acao="interagir"] { border-color: #1fa89b; }
+/* retrato: a faixa livre fica entre o "Perguntar" do NPC (base a 92 px do fundo) e a hotbar (topo a 43 px), à esquerda do 🔊/🛠️; uma linha só para não subir sobre o "Perguntar" */
+/* toque: o painel vira "🖐️ <alvo>" (some o texto solto "para interagir com", que gerava "para interagir com Falar com X") em UMA linha com reticências; o nome completo continua no aria-label do botão */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #prompt-interacao,
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #prompt-interacao { font-size: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #prefixo-interacao,
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #prefixo-interacao { font-size: 15px; }
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #nome-zona-alvo,
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #nome-zona-alvo { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #prompt-interacao {
+  left: calc(16px + var(--inset-esquerda, 0px)); right: auto; transform: none; bottom: calc(50px + var(--inset-base, 0px));
+  max-width: min(248px, calc(100vw - 142px - var(--inset-esquerda, 0px))); text-align: left; padding: 8px 12px;
+}

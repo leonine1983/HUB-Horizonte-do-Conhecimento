@@ -1,0 +1,24 @@
+
+/* 1) Alvos de toque (só ponteiro grosso). Visual dos atalhos NÃO muda: a área tocável cresce por pseudo-elemento (botões de 26px com gap de 10px: cada um ganha o gap acima → 36px de altura tocável, sem sobreposição). */
+@media (pointer: coarse) {
+  html.p8-a11y #mw-atalho-loja, html.p8-a11y #mw-atalho-perspectiva, html.p8-a11y #mw-atalho-mochila, html.p8-a11y #mw-atalho-viagem-rapida, html.p8-a11y #mw-atalho-mapa { position: relative; }
+  html.p8-a11y #mw-atalho-loja::after, html.p8-a11y #mw-atalho-perspectiva::after, html.p8-a11y #mw-atalho-mochila::after, html.p8-a11y #mw-atalho-viagem-rapida::after, html.p8-a11y #mw-atalho-mapa::after {
+    content: ''; position: absolute; left: 0; right: 0; top: -10px; bottom: 0; } /* só p/ cima (o gap de 10px): overflow negativo no topo não cria rolagem no contêiner overflow:auto */
+  html.p8-a11y #botao-tema { min-width: 44px; min-height: 44px; }
+  /* painéis/modais e barra de construção têm espaço: altura mínima de 44px */
+  html.p8-a11y #intro-pular, html.p8-a11y #banco-depositar-estrelas, html.p8-a11y #banco-sacar-estrelas, html.p8-a11y #banco-fechar, html.p8-a11y #ajuda-cristais-fechar,
+  html.p8-a11y #combinar-flor-cancelar, html.p8-a11y #presentear-jacare-cancelar, html.p8-a11y #diagnostico-reinicio-baixar, html.p8-a11y #diagnostico-reinicio-aguardar,
+  html.p8-a11y #diagnostico-reinicio-reiniciar, html.p8-a11y #botao-desfazer, html.p8-a11y #botao-refazer,
+  html.p8-a11y #banco-input-estrelas, html.p8-a11y #campo-nome-aldeia, html.p8-a11y #campo-pergunta-npc { min-height: 44px; box-sizing: border-box; }
+}
+/* 2) Desfoque (backdrop-filter) é custo por quadro sobre o canvas WebGL: some em perfil gráfico leve e quando o sistema pede menos transparência. */
+html.p8-leve #p6-barra-liquida { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(45,52,54,.88); border-color: rgba(255,255,255,.35); }
+@media (prefers-reduced-transparency: reduce) {
+  html.p8-a11y #p6-barra-liquida { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(45,52,54,.94); }
+}
+/* 3) Alto contraste do sistema: botões da barra ganham borda e fundo sólido */
+@media (prefers-contrast: more) {
+  html.p8-a11y .p6-botao { background: #fff; border: 2px solid #2D3436; box-shadow: none; }
+  html.p8-a11y #p6-barra-liquida { background: rgba(20,24,25,.96); border: 2px solid #fff; }
+}
+@media (forced-colors: active) { html.p8-a11y .p6-botao { border: 2px solid ButtonText; } }

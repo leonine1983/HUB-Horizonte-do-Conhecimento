@@ -1,0 +1,19 @@
+# systemd (M8): /etc/systemd/system/horizonte.service ; systemctl enable --now horizonte
+[Unit]
+Description=Horizonte do Conhecimento (gunicorn)
+After=network.target
+
+[Service]
+User=horizonte
+Group=horizonte
+WorkingDirectory=/srv/horizonte_conhecimento
+EnvironmentFile=/etc/horizonte.env
+ExecStart=/srv/horizonte_conhecimento/.venv/bin/gunicorn config.wsgi:application -c deploy/gunicorn.conf.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

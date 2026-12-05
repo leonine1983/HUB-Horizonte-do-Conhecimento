@@ -1,0 +1,31 @@
+{
+ "url": "http://127.0.0.1:8793/jogo-modular/",
+ "politicas": {
+  "P0_atual(inline+eval+blob)": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:",
+  "P1_sem_eval": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' blob:",
+  "P2_sem_inline": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-eval' blob:",
+  "P3_estrita(self)": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; script-src 'self'"
+ },
+ "resultado": {
+  "P0_atual(inline+eval+blob)": {
+   "total": 0,
+   "por_diretiva": {}
+  },
+  "P1_sem_eval": {
+   "total": 0,
+   "por_diretiva": {}
+  },
+  "P2_sem_inline": {
+   "total": 1,
+   "por_diretiva": {
+    "script-src-elem <- inline": 1
+   }
+  },
+  "P3_estrita(self)": {
+   "total": 1,
+   "por_diretiva": {
+    "script-src-elem <- inline": 1
+   }
+  }
+ }
+}

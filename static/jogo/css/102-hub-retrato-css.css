@@ -1,0 +1,48 @@
+
+/* [v375.245 · UI-E03.2] Perfil MOBILE RETRATO — alvos de toque >= 48px e fim da sobreposição do PAE.
+   Só CSS, só com html[data-hub-perfil=retrato]; desliga com ?hudNovo=off (data-hub-layout=off) ou removendo este <style>.
+   Não mexe em IDs, filhos nem listeners. */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) {
+  --hr-alvo: var(--hl-toque-min, 48px);
+}
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) .mw-botao-atalho-canto {
+  width: var(--hr-alvo) !important; height: var(--hr-alvo) !important; min-width: var(--hr-alvo); min-height: var(--hr-alvo);
+}
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-tema {
+  width: var(--hr-alvo) !important; height: var(--hr-alvo) !important; top: calc(44px + var(--inset-topo, 0px)) !important;
+}
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-mudo-sons,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-abrir-console-debug,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #ecologia-atalho-v375,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #btn-expedicao-e11,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #hud-progressao-estrelas-4f.compacto {
+  min-width: var(--hr-alvo) !important; min-height: var(--hr-alvo) !important;
+}
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-mudo-sons,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-abrir-console-debug,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #ecologia-atalho-v375,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #btn-expedicao-e11 {
+  width: var(--hr-alvo) !important; height: var(--hr-alvo) !important;
+}
+/* o atalho de ecologia é posicionado por JS (left/top, base 40px): ao crescer p/ 48px estourava a borda direita */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #ecologia-atalho-v375 { margin: -4px 0 0 -8px !important; }
+/* [03.3] folga entre som e debug (antes 2 px de sobreposição) + safe-area lateral direita */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-mudo-sons { right: calc(14px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #botao-abrir-console-debug { right: calc(14px + var(--inset-direita, 0px) + var(--hr-alvo) + 8px) !important; }
+/* [03.4] telas curtas (<800 px de altura): a posição padrão do atalho de ecologia cai sobre a coluna direita de atalhos; desloca para a esquerda da coluna */
+@media (max-height: 799px) {
+  html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #ecologia-atalho-v375 { margin: -4px 0 0 calc(-8px - var(--hr-alvo) - 28px) !important; }
+}
+/* PAE sai de cima da coluna esquerda de atalhos (12px + 48px + folga) */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #pae8-botao {
+  left: calc(max(10px, env(safe-area-inset-left)) + var(--hr-alvo) + 14px) !important; min-height: var(--hr-alvo) !important;
+}
+/* Botões de intro e dos modais */
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #intro-pular,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #album-descoberta-ver-album,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #album-descoberta-continuar,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #btn-tutorial-anterior,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #btn-tutorial-proximo,
+html[data-hub-perfil="retrato"]:not([data-hub-layout="off"]) #btn-tutorial-fechar {
+  min-height: var(--hr-alvo) !important;
+}

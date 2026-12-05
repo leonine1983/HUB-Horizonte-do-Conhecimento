@@ -1,0 +1,46 @@
+# Horizonte do Conhecimento — projeto Django
+
+Estado: **Etapa 4/14 (P1 · portal base e Home) concluída.** `/jogo/` serve o HTML original byte a byte; `/jogo-modular/` serve a versão com CSS/JS/áudio/vendor extraídos (gerada); `/` é a Home do portal (carrossel acessível; SEO só com dados verificados).
+
+## Executar
+```
+pip install -r requirements.txt
+python manage.py check
+python manage.py test
+python manage.py runserver        # http://127.0.0.1:8000/  e  /jogo/
+```
+Produção: defina `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS` (endurecimento completo na Etapa M8).
+
+## Regenerar a versão modular
+```
+python tools/gerar_jogo_modular.py   # lê jogo_original/, escreve static/jogo/ e apps/hub/jogo_modular/
+```
+Não edite `static/jogo/` nem `jogo_modular/` à mão: são gerados (hash no `manifesto.json`).
+
+## Paridade original x modular (Chromium)
+```
+cd testes_e2e && npm i && node paridade_jogo.mjs http://127.0.0.1:8000/jogo/ http://127.0.0.1:8000/jogo-modular/ ../apps/hub/jogo_modular/manifesto.json
+```
+
+## Portal (Chromium)
+```
+cd testes_e2e && npm i && node portal_carrossel.mjs http://127.0.0.1:8000/ [captura.png]
+node capturar_jogo.mjs http://127.0.0.1:8000/jogo-modular/ saida.png   # captura real do menu
+```
+
+## Teste de carga no Chromium
+```
+cd testes_e2e && npm i && node carga_jogo.mjs http://127.0.0.1:8000/jogo/
+```
+Saída esperada: status 200, 82 scripts (1 módulo), THREE r185, 7 canvas. Mensagens conhecidas e pré-existentes: 2 CDNs de `BufferGeometryUtils` (sem rede) e 3 HEAD 404 em `audio/voices/...` (vozes locais opcionais).
+
+## Estrutura
+- `config/` settings, urls, wsgi/asgi
+- `apps/hub/` views do jogo (`FileResponse`, sem templates), `jogo_modular/` (gerado) + testes
+- `tools/` gerador da Onda 0
+- `static/jogo/` arquivos extraídos (gerados)
+- `apps/site_publico/` portal (Home e `/sobre/`), testes em `tests/`
+- `templates/base_portal.html` base do portal; `static/portal/` CSS/JS/imagens do portal
+- `jogo_original/` HTML imutável (sha256 em `settings.JOGO_ORIGINAL_SHA256`)
+- `docs/etapa01/` documentos e scripts da auditoria
+- `testes_e2e/` Playwright + Chromium

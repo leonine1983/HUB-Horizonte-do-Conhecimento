@@ -1,0 +1,530 @@
+/* ===================== CONTROLES DE TOQUE — BATALHA 2D (NOVO v51) ===================== */
+  /* Escondido por padrão; classe .ativo (com !important) segue o mesmo
+     padrão de .escondido-modo-editar já usado no projeto pra visibilidade
+     concorrente, evitando mexer em style.display inline. */
+  /* [CORREÇÃO v52] Era z-index: 40 — ficava ATRÁS do #canvas-batalha2d
+     (z-index: 80, fundo opaco #000), então os botões existiam no DOM e
+     recebiam a classe .ativo corretamente, mas ficavam 100% escondidos
+     (visualmente cobertos) e o canvas por cima ainda roubava todos os
+     toques. Por isso o usuário via a cena de luta inteira (fundo, tronco/
+     pedra, índio) só que sem nenhum controle de toque na tela. Subindo pra
+     85 (acima do canvas 80, abaixo do painel de carregamento 100) resolve
+     visibilidade E captura de toque ao mesmo tempo. */
+  /* ===================== CONTROLES DE TOQUE — BATALHA 2D (v51, redesenhado v52) ===================== */
+  /* [CORREÇÃO v52] Visual totalmente refeito no estilo "gamepad" (D-pad +
+     botões de ação em leque, bordas grossas, gradiente, sombra) — mesma
+     linguagem visual dos botões de toque do MUNDO normal (Correr/Voar/
+     Pular, ver JS perto de `botaoCorrerToque`), que o usuário já usa sem
+     problema. Antes os botões da batalha eram círculos lisos flat, bem
+     diferentes visualmente E funcionalmente (ver JS: trocamos pointerdown/
+     up por touchstart/touchend, que é o padrão comprovado no resto do
+     projeto). */
+  #controle-toque-batalha2d {
+    display: none; position: fixed; inset: 0; z-index: 85; pointer-events: none;
+  }
+  #controle-toque-batalha2d.ativo { display: block !important; }
+  #controle-toque-batalha2d button {
+    position: absolute; pointer-events: auto; border: 2.5px solid rgba(255,255,255,0.85);
+    border-radius: 50%; color: #fff; font-weight: 800; text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35); -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none; user-select: none; touch-action: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    line-height: 1.05;
+  }
+  #controle-toque-batalha2d button:active { transform: scale(0.88); filter: brightness(1.15); }
+  /* D-pad de movimento (esquerda/direita) — canto inferior esquerdo, igual
+     par de "botões cruzados" de um controle de verdade. */
+  /* [ALTERADO v56 — pedido do usuário: "os controles da luta ficariam
+     melhor se fossem maiores e o botão agachar fizesse parte do
+     joystick"] Dois ajustes nesta seção:
+     1) Todos os botões da Batalha 2D cresceram de 62px pra 78px (e fontes
+        proporcionalmente maiores), mais fáceis de acertar no toque.
+     2) #b2d-agachar SAIU do cluster de ação (onde ficava ao lado de
+        Pular/Usar) e passou a ficar embaixo, centralizado entre
+        Esquerda/Direita — formando um D-pad de 3 direções (◀️ ▶️ com 🙇
+        embaixo), igual pedido: "parte do joystick" em vez de solto junto
+        dos botões de ação coloridos. */
+  #b2d-esquerda, #b2d-direita {
+    bottom: 96px; width: 78px; height: 78px; font-size: 30px;
+    background: radial-gradient(circle at 32% 28%, #7a8a99, #414f5c 75%);
+  }
+  #b2d-esquerda { left: 14px; border-radius: 18px 4px 4px 18px; }
+  #b2d-direita { left: 100px; border-radius: 4px 18px 18px 4px; }
+  /* Agachar agora usa o mesmo "peso visual" do D-pad (ícone único, sem
+     legenda embaixo), centralizado por baixo de esquerda/direita. */
+  #b2d-agachar {
+    left: 57px; bottom: 16px; width: 78px; height: 78px; font-size: 32px;
+    border-radius: 18px; background: radial-gradient(circle at 32% 28%, #6ec3ff, #1f7fd9 75%);
+  }
+  /* Botões de ação — leque no canto inferior direito, cada um com sua cor
+     (mesma lógica de "botão colorido" A/B/X/Y de controle de videogame). */
+  #controle-toque-batalha2d .b2d-btn-acao { width: 78px; height: 78px; font-size: 12px; font-weight: 800; }
+  #controle-toque-batalha2d .b2d-btn-acao span:first-child { font-size: 26px; line-height: 1; margin-bottom: 1px; }
+  #b2d-pular { right: 100px; bottom: 130px; background: radial-gradient(circle at 32% 28%, #6ee36e, #2f9e2f 75%); }
+  #b2d-usar { right: 14px; bottom: 130px; background: radial-gradient(circle at 32% 28%, #ffd35d, #d9930e 75%); }
+  #b2d-arremessar { right: 180px; bottom: 32px; background: radial-gradient(circle at 32% 28%, #ff8fd0, #d9399e 75%); }
+  /* ===================== CONTROLES DE TOQUE ===================== */
+  #controle-toque { position: fixed; inset: 0; z-index: 15; display: none; }
+  #area-look { position: absolute; inset: 0; touch-action: none; }
+  #joystick-base {
+    position: fixed; left: 22px; bottom: 140px;
+    width: 112px; height: 112px; border-radius: 50%;
+    background: rgba(0,0,0,0.3); border: var(--borda-chunky) solid var(--cor-borda);
+    touch-action: none; backdrop-filter: blur(4px);
+    box-shadow: var(--sombra-chunky);
+    /* [AJUSTADO — pedido do usuário: "levantar um pouco o joystick pra
+       ele não ficar sobreposto pelo menu de opções rápidas" (retrato)]
+       bottom 110px→140px (+30px). Causa: #barra-acoes-unificada (a barra
+       de ícones/"menu de opções rápidas", ver seu CSS mais abaixo) tem,
+       em retrato, `bottom: calc(12px + inset-base + altura-hotbar(~44px)
+       + 14px)` ≈ 70px + inset-base, e pode chegar a ~62px de altura (8
+       ícones + padding/borda) — ou seja, seu topo real fica perto de
+       ~132px + inset-base. O joystick antigo (bottom:110, altura 112)
+       tinha o topo em 222px mas a BASE (bottom:110) já entrava bem
+       dentro da faixa 70-132px que a barra ocupa, sobrepondo o canto
+       inferior do círculo do joystick — mais visível em telas menores/
+       com a barra num dos seus estados mais altos (ver --mw-botao-tam,
+       cresce em telas largas). Com bottom:140px, a base do joystick some
+       da faixa da barra unificada com folga (~8px acima do topo dela na
+       pior estimativa), sem precisar mexer na barra (que já passou por
+       várias rodadas de ajuste próprio, ver comentários v371.04/06/
+       v372.11 no CSS dela) nem no Hotbar. Não mexe em paisagem — lá o
+       joystick tem sua PRÓPRIA regra em @media (orientation: landscape),
+       intocada. AINDA SEM TESTE REAL — se 140px for pouco (ou demais),
+       só este número precisa mudar.
+       [NOVO v224 — Fase 6, Layout Manager/animações] Sem isto, a troca de
+       tamanho/posição entre retrato e paisagem (ver @media orientation)
+       era instantânea; agora anima suavemente junto com o resto do HUD.
+       `prefers-reduced-motion` (já existente no arquivo) zera esta
+       transição automaticamente. */
+    transition: left 0.3s ease, bottom 0.3s ease, width 0.3s ease, height 0.3s ease;
+  }
+  #joystick-manche {
+    position: absolute; left: 50%; top: 50%;
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(66,165,245,0.6); border: var(--borda-chunky) solid var(--cor-destaque-secundaria);
+    transform: translate(-50%,-50%); pointer-events: none;
+    box-shadow: var(--sombra-chunky-ativa);
+  }
+  @keyframes pulsarBrilhoBotao {
+    0%, 100% { filter: brightness(1) saturate(1); }
+    50% { filter: brightness(1.18) saturate(1.25); }
+  }
+  #botao-interagir-toque, #botao-acao-toque, #botao-pular-toque {
+    position: fixed; z-index: 16;
+    border: 2.5px solid rgba(255,255,255,0.85);
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+    backdrop-filter: blur(4px);
+    text-align: center;
+    animation: pulsarBrilhoBotao 2.6s ease-in-out infinite;
+  }
+  /* NOVO (pedido do usuário, print com marcação laranja): o cluster no
+     CANTO INFERIOR direito (v142) colidia com a barra de inventário/
+     hotbar e os indicadores (Dia, clima) que já ocupam essa faixa mais
+     baixa da tela — visível no print do usuário. O usuário marcou a
+     faixa vertical do MEIO da tela, encostada na borda direita, abaixo
+     dos ícones do dock direito (ferramentas/lua/olho/mapa/livro/pin) e
+     bem acima da hotbar. Reposicionado como uma ÚNICA COLUNA vertical
+     ali: Interagir > Pular > Correr > Agachar > Atacar/Cavar/Cortar (os
+     3 últimos dividem a mesma posição — nunca ficam ativos ao mesmo
+     tempo, pois arma e ferramenta são mutuamente exclusivas na hotbar,
+     ver selecionarSlotHotbar).
+     [CORREÇÃO pós-v143]: a v143 usava `top` em vh puro para cada botão
+     (34vh/43vh/51vh/60vh/65vh) — em telas mais baixas isso deixava
+     botões vizinhos quase colados/sobrepostos (reportado por print),
+     porque a DIFERENÇA em vh entre dois botões não leva em conta a
+     ALTURA REAL em pixels de cada um. Agora cada posição usa
+     `calc(30vh + Npx)`, onde `N` é a soma acumulada de
+     (altura do botão anterior + 16px de gap fixo) — assim o espaço
+     ENTRE os botões nunca fica menor que 16px, não importa a altura da
+     tela: só o ponto de partida (30vh) escala com o dispositivo, o
+     espaçamento entre eles é sempre em pixels absolutos. */
+  #botao-interagir-toque {
+    right: 16px; top: var(--topo-acoes-toque); width: 72px; height: 72px;
+    background: radial-gradient(circle at 32% 28%, #6EC6FF, #2F86D8 70%);
+    /* Antes usava --sombra-magica (glow dourado) num botão azul — cor
+       trocada pra combinar com o próprio botão, e blur reduzido (18px
+       -> 8px) por consistência chunky. */
+    box-shadow: var(--sombra-chunky), 0 0 8px rgba(110,198,255,0.45);
+    opacity: 0; pointer-events: none;
+  }
+  #botao-interagir-toque.ativo { opacity: 1; pointer-events: auto; }
+  #botao-interagir-toque:active { transform: scale(0.92); }
+  /* [v374.104 E1] estado "🐊 MONTAR": pílula verde, alvo de toque maior (≥ 96×72), contraste alto */
+  #botao-interagir-toque.montar-e104 { width: 100px; border-radius: 36px; background: radial-gradient(circle at 32% 28%, #7BE495, #1E9E4A 72%); border-color: #fff; box-shadow: var(--sombra-chunky), 0 0 10px rgba(80,220,120,0.6); }
+  #botao-interagir-toque.montar-e104 .icone-interagir-toque { font-size: 24px; }
+  #botao-interagir-toque.montar-e104 .rotulo-interagir-toque { font-size: 12px; letter-spacing: .5px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  /* NOVO (Etapa 1.3 — botão contextual): ícone maior, rótulo curto abaixo,
+     mesmo padrão já usado em #botao-pular-toque .icone-pulo. */
+  #botao-interagir-toque .icone-interagir-toque { font-size: 19px; line-height: 1; }
+  #botao-interagir-toque .rotulo-interagir-toque { display: block; }
+  #botao-pular-toque {
+    right: 16px; top: calc(var(--topo-acoes-toque) + 88px); width: 64px; height: 64px;
+    background: radial-gradient(circle at 32% 28%, var(--cor-esmeralda-clara), var(--cor-esmeralda) 75%);
+    color: #fff;
+    box-shadow: var(--sombra-chunky), 0 0 8px rgba(61,220,151,0.4);
+  }
+  #botao-pular-toque .icone-pulo { font-size: 19px; line-height: 1; margin-bottom: 1px; }
+  #botao-pular-toque:active { transform: scale(0.9); }
+  #botao-pular-toque.no-ar { opacity: 0.55; box-shadow: none; animation: none; }
+  /* [AJUSTADO v174 — pedido do usuário: "o botão atacar deve subir um
+     pouco 50 pix"] Atacar/Cavar/Cortar dividem a MESMA posição (nunca
+     ficam ativos ao mesmo tempo — arma e ferramenta são mutuamente
+     exclusivas na hotbar), então subir só o Atacar faria o ícone "pular"
+     de lugar ao trocar de item equipado. Os 3 foram movidos juntos:
+     +244px -> +194px (50px mais alto), mantendo a folga mínima de 16px
+     em relação ao botão Pular acima (top + 88px, 64px de altura). */
+  /* NOVO v329 — Botão de ação principal ÚNICO. Substitui os 6 blocos de
+     CSS que existiam antes (um por botão: Atacar/Cavar/Cortar/Demolir/
+     Acender/Cajado — todos na MESMA posição/tamanho, só a cor de fundo e
+     o ícone mudavam). Aqui fica só a geometria fixa (posição/tamanho/
+     borda/sombra/fonte, herdada de #botao-cavar-toque, que era a versão
+     mais completa); a cor de fundo passa a ser setada via JS
+     (`botaoAcaoToque.style.background`), de acordo com CONFIG_ACAO_TOQUE
+     — ver atualizarBotaoAcaoToque(). */
+  #botao-acao-toque {
+    position: fixed; z-index: 16;
+    right: 16px; top: calc(var(--topo-acoes-toque) + 194px); width: 64px; height: 64px;
+    border: 2.5px solid rgba(255,255,255,0.85); border-radius: 50%;
+    box-shadow: var(--sombra-chunky), 0 6px 14px rgba(0,0,0,0.25);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 800; color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+    animation: pulsarBrilhoBotao 2.6s ease-in-out infinite;
+    opacity: 0; pointer-events: none;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  #botao-acao-toque.ativo { opacity: 1; pointer-events: auto; }
+  #botao-acao-toque .icone-acao-toque { font-size: 24px; line-height: 1; }
+  #botao-acao-toque:active { transform: scale(0.88); }
+  /* NOVO (pedido do usuário: "a contagem da auréola de fogo/gelo fica no
+     meio da tela poluindo a visão, ponha a contagem no próprio botão de
+     atirar") — badge de contagem regressiva ancorado no canto do botão
+     de ação por toque (mesmo botão que já vira "Bola de Fogo"/"Bola de
+     Gelo" ao pegar a flor, ver CONFIG_ACAO_TOQUE/obterConfigAcaoAtual).
+     `position:absolute` porque o botão já é `position:fixed` (cria seu
+     próprio bloco de referência) — o badge segue o botão automaticamente
+     em qualquer media query de paisagem/retrato, sem precisar duplicar
+     regras de posição em lugar nenhum. Mesmo visual de
+     #badge-missoes/#contagem-mochila (contador pequeno e discreto), só
+     que ancorado no canto do círculo em vez do centro da tela. */
+  #contagem-acao-toque {
+    position: absolute; bottom: -4px; right: -4px;
+    min-width: 24px; height: 20px; padding: 0 4px;
+    display: none; align-items: center; justify-content: center;
+    background: var(--cor-destaque-terciaria);
+    color: #1a1206; font-size: 10px; font-weight: 800;
+    border-radius: 999px; line-height: 1;
+    border: 2px solid var(--vidro-dock);
+    box-shadow: var(--sombra-chunky);
+    pointer-events: none;
+  }
+  /* [NOVO — Fase 2 (Landscape), pedido do usuário] Posição/tamanho/cor de
+     Correr, Agachar e Voo livre SAEM do `style.cssText` inline (JS) e
+     passam a viver aqui, junto dos irmãos da coluna de ação
+     (#botao-ataque-toque etc.). Motivo: uma media query de orientação
+     não consegue sobrepor um estilo inline sem `!important` em CADA
+     propriedade — trazendo a posição pra cá, a Fase 2 (landscape, ver
+     seção RESPONSIVIDADE) consegue reposicionar os 3 com uma regra CSS
+     normal, do mesmo jeito que já funciona pros outros botões da coluna.
+     O JS (bloco `ehDispositivoTouch`) agora só define id/conteúdo/
+     eventos. Valores idênticos aos antigos do cssText — nenhuma mudança
+     visual em retrato/fora do modo paisagem. */
+  #botao-correr-toque, #botao-agachar-toque, #botao-voar-toque {
+    position: fixed; z-index: 16;
+    /* [CORREÇÃO v372.38 — bug "correr dá reload"] Faltava touch-action
+       aqui (todo outro elemento tocável do jogo tem `pan-y`/`none` — ver
+       #area-look, os overlays de painel etc.). Sem isso, o navegador
+       decide ele mesmo se um toque rápido repetido é um tap ou o início
+       de um gesto de scroll/pull-to-refresh ANTES do JS rodar; o
+       preventDefault() do touchstart (ver os listeners logo abaixo)
+       chega tarde demais em alguns WebViews Android, que interpretam a
+       sequência de toques rápidos como puxar-para-atualizar e recarregam
+       a página.
+       [CORREÇÃO v372.41 — Rogério reportou que o reload ainda acontecia
+       clicando várias vezes seguidas, mesmo após a v372.38] Achada a
+       causa raiz real: `touch-action: manipulation` NÃO desliga o pan
+       (rolagem por arrasto) — pela spec, `manipulation` equivale a
+       `pan-x pan-y pinch-zoom`, só remove o duplo-toque-pra-zoom. Ou
+       seja, o navegador continuava livre pra interpretar qualquer
+       micro-deslizamento do dedo entre toques rápidos (bem comum ao
+       tocar um botão repetidas vezes sem tirar o dedo exatamente no
+       mesmo pixel) como o INÍCIO de um gesto de rolagem/pull-to-refresh
+       da página — exatamente a falha que a v372.38 achava ter fechado.
+       Trocado para `touch-action: none`, que desliga TODO gesto nativo
+       do navegador neste elemento (pan e zoom, não só o duplo-toque),
+       deixando 100% do toque para o JS decidir — o mesmo valor já usado
+       em #area-look, no joystick e nos slots de item (`touchmove`) desde
+       muito antes; nenhum desses outros elementos jamais teve o bug do
+       reload, o que é evidência a mais de que `none` é o valor certo
+       aqui. `-webkit-tap-highlight-color` e `user-select` continuam
+       só cosméticos (flash cinza e seleção de texto), não a causa do
+       bug. */
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none; -webkit-user-select: none;
+    border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.85);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-weight: 800; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    /* [NOVO v224 — Fase 6] `top`/`right` adicionados à lista (não
+       substituídos — as 3 transições antigas continuam intactas): sem
+       isso, a troca de posição entre paisagem/retrato era instantânea,
+       diferente dos outros botões da mesma coluna de ação. */
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, top 0.25s ease, right 0.25s ease;
+  }
+  #botao-correr-toque {
+    right: 16px; top: calc(var(--topo-acoes-toque) + 328px);
+    width: 64px; height: 64px; font-size: 10px;
+    background: radial-gradient(circle at 32% 28%, #ffb84d, #d97e0e 75%);
+  }
+  #botao-agachar-toque {
+    right: 96px; top: calc(var(--topo-acoes-toque) + 328px);
+    width: 64px; height: 64px; font-size: 9px;
+    background: radial-gradient(circle at 32% 28%, #9ccc65, #4a7a2e 75%);
+  }
+  #botao-voar-toque {
+    right: 16px; top: calc(var(--topo-acoes-toque) + 402px);
+    width: 60px; height: 60px; font-size: 9px;
+    background: radial-gradient(circle at 32% 28%, #8ec6ff, #3d6fd9 75%);
+    display: none; /* JS controla via atualizarVisibilidadeUiVoo() / botaoVoarToqueEl */
+  }
+  /* [NOVO v172 — pedido do usuário: feedback visual de toque] Correr e
+     Agachar ganham destaque imediato ao serem pressionados: crescem
+     levemente (diferente do :active padrão dos outros botões de ação,
+     que encolhem — aqui o toque é "segurar" contínuo, não um toque
+     único, então crescer reforça "ação em andamento") e ganham uma
+     borda branca brilhante (glow) + leve aumento de brilho. Os ids só
+     existem pra viabilizar este seletor CSS — os botões continuam
+     criados via JS, sem HTML estático (ver `ehDispositivoTouch` perto do
+     fim do arquivo). */
+  #botao-correr-toque:active, #botao-agachar-toque:active,
+  #botao-correr-toque.pressionado-js, #botao-agachar-toque.pressionado-js {
+    /* [AJUSTADO v372.38 — pedido do usuário: reforçar a sensação de
+       "pressionando um botão"] Antes só crescia (scale 1.12) — mudança
+       puramente "para fora" não lê como pressionar algo físico. Adicionado
+       leve translateY (afunda 2px, como um botão real sendo empurrado) +
+       box-shadow interno (inset) simulando a sombra que aparece quando o
+       botão afunda, somado ao halo externo que já existia. A classe
+       `.pressionado-js` (ver JS logo abaixo) cobre o caso de o :active do
+       navegador não disparar de forma confiável em touch com
+       preventDefault() — reforço redundante, não substitui o :active. */
+    transform: scale(1.12) translateY(2px) !important;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.45), 0 0 0 4px rgba(255,255,255,0.65), 0 2px 8px rgba(0,0,0,0.4) !important;
+    filter: brightness(1.2);
+  }
+  /* ===================== DOCKS DE AÇÃO (NOVO) =====================
+     Substituem os antigos botões-pílula com texto, cada um fixo num
+     top/right calculado manualmente (histórico de bugs de sobreposição,
+     ver comentários removidos desta seção). Agora: dois contêineres flex
+     que empilham sozinhos (gap cuida do espaçamento), com botões
+     circulares só-ícone — alvo de toque maior, visual mais limpo e
+     compacto em telas pequenas. Cada botão pode receber uma cor de
+     destaque própria via --acento (anel + glow sutil na borda). */
+  #dock-esquerda, #dock-direita {
+    position: fixed; top: calc(70px + var(--inset-topo)); z-index: 20;
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--gap-dock);
+    /* [NOVO v224 — Fase 6] max-height muda entre paisagem/retrato (ver
+       @media orientation abaixo) — anima em vez de saltar. overflow-y:auto
+       já existente continua funcionando normalmente durante a transição. */
+    transition: max-height 0.3s ease;
+    /* NOVO (Fase 1 — correção definitiva do "controles somem no
+       celular", causa raiz nº2, a principal): #dock-esquerda empilha de
+       cima pra baixo (3 botões + o painel da bússola, que sozinho pode
+       chegar a ~140px) sem NENHUM limite de altura — numa tela baixa
+       (paisagem, ou um celular pequeno em retrato) a soma passava do
+       fundo da tela de verdade, e a bússola (ou o botão de baixo, VR/
+       Mochila) ficava fisicamente fora da área visível: não escondida
+       por z-index, ficava simplesmente fora da tela. max-height trava a coluna no
+       espaço realmente disponível (usando --vh-segura, já corrigido
+       pra dvh acima) e overflow-y:auto é só uma rede de segurança —
+       em qualquer tela normal isso nunca chega a ativar (o conteúdo
+       cabe), mas GARANTE que nenhum botão fique inacessível de verdade
+       mesmo num caso extremo (tela muito baixa, fonte do sistema muito
+       grande, etc.), cumprindo a exigência de "controles NUNCA devem
+       desaparecer". */
+    max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px);
+    overflow-y: auto; overflow-x: visible;
+    scrollbar-width: none; /* Firefox: mantém a rolagem funcional, some visualmente — não é uma barra de configurações, é HUD de jogo */
+  }
+  #dock-esquerda::-webkit-scrollbar, #dock-direita::-webkit-scrollbar { display: none; }
+  #dock-esquerda { left: calc(12px + var(--inset-esquerda)); }
+  #dock-direita { right: calc(12px + var(--inset-direita)); }
+  /* [v220, Fase 3 do redesign de HUD] Clusters visuais dentro de cada
+     dock — mesmo flex column do próprio dock, só que cada grupo ganha
+     um traço fino no topo (exceto o primeiro) como divisor discreto.
+     Sem rótulo de texto: o pedido explícito do documento era "ocupar
+     MENOS espaço", e um rótulo custaria mais altura do que economiza
+     num dock que já tem orçamento de altura apertado (ver comentário
+     da Fase 1 logo acima, sobre #dock-esquerda/#dock-direita). */
+  .dock-grupo {
+    display: flex; flex-direction: column; align-items: center;
+    gap: var(--gap-dock);
+  }
+  .dock-grupo:not(:first-child) {
+    margin-top: 6px; padding-top: 6px;
+    border-top: 1px solid color-mix(in srgb, var(--cor-borda) 45%, transparent);
+  }
+  /* NOVO (Etapa 1.4 — Dock mobile reduzido): grupos marcados com
+     .na-gaveta ficam escondidos por padrão (display:none) — só os
+     grupos "fixos" (Missões/Mochila, Ferramenta Voxel, VR+bússola no
+     dock esquerdo; Perspectiva/Mapa no dock direito) continuam sempre
+     visíveis. Um botão "➕ Mais" em cada dock alterna a classe
+     .gaveta-aberta no próprio contêiner do dock, revelando tudo de uma
+     vez — mesma técnica de toggle por classe já usada em todo o resto
+     do HUD (nunca style.display direto). Ao abrir/fechar a gaveta, o
+     código chama ajustarTopoAcoesTequePorAlturaRealDoDock() de novo
+     (função JS logo após os docks no HTML), porque a altura real do
+     #dock-direita muda e a coluna de ação por toque precisa saber disso
+     — o mesmo motivo pelo qual essa função já roda em resize/
+     orientationchange. */
+  .dock-grupo.na-gaveta { display: none; }
+  #dock-esquerda.gaveta-aberta .dock-grupo.na-gaveta,
+  #dock-direita.gaveta-aberta .dock-grupo.na-gaveta { display: flex; }
+  .botao-mais-dock { font-size: 22px; font-weight: 800; }
+  /* NOVO (Etapa 1.5 — Menu único de atalhos PC, v370.59): classe genérica
+     pra elementos que só fazem sentido com teclado físico (mouse+teclado).
+     Escondida por classe no <body> (nunca style.display direto — mesma
+     regra do projeto já usada na gaveta acima), aplicada 1 única vez no JS
+     via `if(ehDispositivoTouch) document.body.classList.add('dispositivo-touch')`
+     logo onde ehDispositivoTouch já é calculado. */
+  body.dispositivo-touch .somente-pc { display: none !important; }
+  .botao-dock {
+    position: relative;
+    width: var(--tam-botao-dock); height: var(--tam-botao-dock);
+    flex: none;
+    border-radius: 50%;
+    background: var(--vidro-dock);
+    backdrop-filter: blur(10px) saturate(1.4);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+    border: 2px solid var(--acento, var(--cor-borda));
+    color: var(--cor-texto-hud);
+    font-size: 19px; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 0 rgba(13,39,51,0.14), 0 5px 12px rgba(13,39,51,0.16), inset 0 1px 0 var(--vidro-dock-borda);
+    transition: var(--transicao-padrao);
+  }
+  .botao-dock:hover {
+    transform: translateY(-2px) scale(1.07);
+    box-shadow: 0 5px 0 rgba(13,39,51,0.14), 0 9px 18px rgba(13,39,51,0.22), 0 0 0 4px color-mix(in srgb, var(--acento, var(--cor-destaque-primaria)) 22%, transparent), inset 0 1px 0 var(--vidro-dock-borda);
+    border-color: var(--acento, var(--cor-destaque-primaria));
+  }
+  .botao-dock:active {
+    transform: translateY(1px) scale(0.94);
+    box-shadow: 0 1px 0 rgba(13,39,51,0.14), 0 2px 6px rgba(13,39,51,0.18), inset 0 1px 0 var(--vidro-dock-borda);
+  }
+  /* Rótulo flutuante: só aparece no hover (mouse/desktop) — em toque, o
+     ícone + `title` (tooltip nativo em long-press) já bastam, e manter o
+     rótulo sempre visível voltaria a ocupar o espaço horizontal que a
+     troca pra ícone-só queria evitar. */
+  .botao-dock::after {
+    content: attr(data-label);
+    position: absolute; top: 50%; white-space: nowrap;
+    background: rgba(20,24,32,0.92); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 5px 10px;
+    border-radius: 999px; pointer-events: none;
+    opacity: 0; transform: translateY(-50%) translateX(-6px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  #dock-esquerda .botao-dock::after { left: calc(100% + 10px); }
+  #dock-direita .botao-dock::after { right: calc(100% + 10px); transform: translateY(-50%) translateX(6px); }
+  @media (hover: hover) {
+    .botao-dock:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+  }
+  /* [NOVO — Etapa 2 (Item 4), v373.045] Ícones do HUD 2x maiores/modernos
+     no modo PC. Reaproveita 100% o token --tam-botao-dock já usado por
+     .botao-dock (ver Fase 3, "Docks de ação modernos", acima) — só
+     dobra o valor dentro do escopo `body:not(.dispositivo-touch)`
+     (mesmo padrão de detecção já usado por `.somente-pc` mais acima:
+     ehDispositivoTouch adiciona a classe 'dispositivo-touch' ao body,
+     então a ausência dela É o modo PC). border-radius quadrado
+     arredondado (em vez do círculo padrão) + sombra mais forte pra dar
+     a leitura "moderno" pedida, sem alterar nada do modo toque/celular
+     (nenhuma regra aqui tem seletor que alcance esse modo). */
+  body:not(.dispositivo-touch) {
+    --tam-botao-dock: 92px;
+  }
+  body:not(.dispositivo-touch) .botao-dock {
+    border-radius: 16px;
+    font-size: 38px;
+    box-shadow: 0 6px 0 rgba(13,39,51,0.16), 0 10px 22px rgba(13,39,51,0.24), inset 0 1px 0 var(--vidro-dock-borda);
+  }
+  #botao-vr { display: none; }
+  #badge-missoes {
+    position: absolute; top: -4px; right: -4px;
+    min-width: 18px; height: 18px; padding: 0 4px;
+    display: none; align-items: center; justify-content: center;
+    background: var(--cor-destaque-terciaria);
+    color: #1a1206; font-size: 10px; font-weight: 800;
+    border-radius: 999px; line-height: 1;
+    border: 2px solid var(--vidro-dock);
+  }
+  #botao-desfazer-refazer {
+    position: fixed; bottom: calc(100px + var(--inset-base)); left: 50%;
+    transform: translateX(-50%); z-index: 20;
+    display: flex; flex-direction: row; gap: 8px;
+  }
+  #botao-desfazer-refazer button {
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    color: var(--cor-texto-hud);
+    border-radius: var(--raio-chunky-pequeno); padding: 7px 14px; font-size: 12px;
+    cursor: pointer; backdrop-filter: blur(6px);
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  #botao-desfazer-refazer button:hover:not(:disabled) { transform: translateY(var(--deslocamento-chunky-hover)); box-shadow: var(--sombra-chunky-hover); }
+  #botao-desfazer-refazer button:active:not(:disabled) { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.96); box-shadow: var(--sombra-chunky-ativa); }
+  #botao-desfazer-refazer button:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+  #indicador-carregando {
+    position: fixed; bottom: 128px; left: 50%; transform: translateX(-50%);
+    z-index: 20; display: none; align-items: center; gap: 10px;
+    background: var(--cor-fundo-hud); border: var(--borda-chunky) solid var(--cor-borda);
+    color: var(--cor-texto-hud); border-radius: 999px; padding: 8px 10px 8px 16px;
+    backdrop-filter: blur(6px); font-size: 13px;
+    box-shadow: var(--sombra-chunky);
+  }
+  #indicador-carregando button {
+    background: var(--cor-destaque-primaria); color: #06231f; border: none;
+    border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 700;
+    cursor: pointer; box-shadow: var(--sombra-chunky-ativa); transition: var(--transicao-padrao);
+  }
+  #indicador-carregando button:hover { transform: translateY(var(--deslocamento-chunky-hover)); }
+  #indicador-carregando button:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.95); }
+  #botao-modo-editar {
+    /* Agora um botão circular pareado ao #botao-tema (mesmo tamanho,
+       mesma linha), em vez de pílula com texto — consistente com o
+       resto dos docks de ícone e sem risco de reabrir o bug de
+       sobreposição documentado antes (posição derivada do próprio
+       #botao-tema via calc, não um número solto). */
+    position: fixed; top: calc(12px + var(--inset-topo)); right: calc(62px + var(--inset-direita)); z-index: 30;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--vidro-dock); backdrop-filter: blur(10px) saturate(1.4);
+    border: 2px solid var(--cor-borda);
+    color: var(--cor-texto-hud); font-size: 17px; cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  #botao-modo-editar:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.06); box-shadow: var(--sombra-chunky-hover); }
+  #botao-modo-editar:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.98); box-shadow: var(--sombra-chunky-ativa); }
+  #botao-modo-editar.ativo {
+    background: var(--cor-destaque-primaria); color: #06231f; border-color: var(--cor-destaque-primaria);
+  }
+  #banner-modo-editar {
+    position: fixed; top: calc(60px + var(--inset-topo)); left: 50%; transform: translateX(-50%);
+    z-index: 21; display: none; background: rgba(20,20,30,0.85); color: #eafcff;
+    border: var(--borda-chunky) solid var(--cor-destaque-primaria); border-radius: var(--raio-chunky-pequeno);
+    padding: 6px 14px; font-size: 12px; backdrop-filter: blur(6px);
+    box-shadow: var(--sombra-chunky);
+    max-width: 92vw; text-align: center;
+  }
+  #banner-modo-editar.visivel { display: block; }
+  

@@ -1,0 +1,129 @@
+"""Configurações do Horizonte do Conhecimento (Etapa 2).
+
+Simples de propósito: a separação por ambiente (dev/prod, CSP, rate limit)
+entra na Etapa M8. Variáveis de ambiente já são respeitadas aqui.
+"""
+import os
+from pathlib import Path
+
+from .contato import ler_email, ler_redes, ler_telefone
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-inseguro-troque-em-producao")
+if not DEBUG and SECRET_KEY.startswith("dev-inseguro"):
+    raise RuntimeError("Defina DJANGO_SECRET_KEY em produção.")
+DOMINIO_PUBLICO = "horizonte-conhecimento.cauans.solutions.icu"
+ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", f"localhost,127.0.0.1,testserver,{DOMINIO_PUBLICO}").split(",") if h]
+CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", f"https://{DOMINIO_PUBLICO}").split(",") if o]
+
+INSTALLED_APPS = [
+    "django.contrib.staticfiles",
+    "apps.hub",
+    "apps.site_publico",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # M7: estáticos com gzip/brotli pré-comprimidos + ETag/Last-Modified
+    "django.middleware.gzip.GZipMiddleware",  # M7: HTML/JSON dinâmicos
+    "config.seguranca.SegurancaMiddleware",  # M8: CSP (modo por env) + Permissions-Policy
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",  # M8: sem formulários hoje; pronto para as contas (etapas futuras)
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",  # M8: aplica X_FRAME_OPTIONS
+]
+
+ROOT_URLCONF = "config.urls"
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [BASE_DIR / "templates"],
+        "APP_DIRS": True,
+        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "apps.site_publico.seo.contexto"]},
+    }
+]
+
+WSGI_APPLICATION = "config.wsgi.application"
+
+DATABASES = {
+    "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
+}
+
+LANGUAGE_CODE = "pt-br"
+TIME_ZONE = "America/Sao_Paulo"
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+# M7 (carga): `collectstatic` grava .gz e .br ao lado de cada arquivo comprimível (sem hash no nome: os módulos do jogo
+# se importam por caminho relativo). Cache: revalida por ETag (max-age curto); não usar "immutable" sem nome com hash.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
+WHITENOISE_MAX_AGE = int(os.environ.get("DJANGO_STATIC_MAX_AGE", "0" if DEBUG else "3600"))
+
+
+def _cache_estaticos(headers, path, url):
+    """Vendor (three.js etc., versão fixa) e áudio quase nunca mudam: 7 dias (ainda revalida por ETag depois)."""
+    if not DEBUG and (url.startswith("/static/jogo/vendor/") or url.startswith("/static/jogo/audio/")):
+        headers["Cache-Control"] = "public, max-age=604800"
+
+
+WHITENOISE_ADD_HEADERS_FUNCTION = _cache_estaticos
+WHITENOISE_USE_FINDERS = DEBUG
+WHITENOISE_AUTOREFRESH = DEBUG
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Jogo: arquivo original, imutável. Nunca passa pelo motor de templates.
+JOGO_ORIGINAL_PATH = BASE_DIR / "jogo_original" / "HUB_ECO_E33_leve.html"
+JOGO_ORIGINAL_SHA256 = "5caf5322e5514960dbdbc05daab05c3d3749a22446f664b95b84a0038078bf53"
+
+# --- M8: produção ---------------------------------------------------------------------------------------------------
+# Atrás do nginx com TLS: o proxy envia X-Forwarded-Proto. `DJANGO_HTTPS=1` liga redirecionamento, HSTS e cookies seguros.
+CSP_MODO = os.environ.get("DJANGO_CSP", "report-only")  # off | report-only | enforce
+if os.environ.get("DJANGO_HTTPS", "0") == "1":
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "3600"))  # subir (31536000) só após validar o TLS
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = False  # o domínio está sob cauans.solutions.icu: não forçar HTTPS em subdomínios de terceiros/irmãos
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+SECURE_REFERRER_POLICY = "same-origin"
+X_FRAME_OPTIONS = "DENY"  # nenhuma página do projeto é embutida em iframe
+SECURE_CONTENT_TYPE_NOSNIFF = True
+
+# --- Etapa 8: contato (página /sobre/) -------------------------------------------------------------------------------
+# Contatos institucionais NÃO existem ainda: tudo vazio por padrão (config/contato.py descarta valores inválidos).
+CONTATO = {
+    "email": ler_email(os.environ.get("DJANGO_CONTATO_EMAIL", "")),
+    "telefone": ler_telefone(os.environ.get("DJANGO_CONTATO_TELEFONE", "")),
+    "redes": ler_redes(os.environ.get("DJANGO_CONTATO_REDES", "")),  # "Nome=https://...;Outra=https://..."
+}
+# Quem RECEBE as mensagens do formulário. Vazio = formulário desativado (nada é enviado nem guardado).
+CONTATO_DESTINO = ler_email(os.environ.get("DJANGO_CONTATO_DESTINO", "")) or CONTATO["email"]
+# Atrás do nginx (X-Forwarded-For) o IP real é o ÚLTIMO item da lista; sem proxy confiável usa-se REMOTE_ADDR.
+CONTATO_PROXY_CONFIAVEL = os.environ.get("DJANGO_TRUST_PROXY", os.environ.get("DJANGO_HTTPS", "0")) == "1"
+CONTATO_LIMITE_POR_IP = int(os.environ.get("DJANGO_CONTATO_LIMITE_IP", "5"))  # tentativas por hora, por IP (guardado só como hash)
+CONTATO_LIMITE_GLOBAL = int(os.environ.get("DJANGO_CONTATO_LIMITE_GLOBAL", "100"))  # tentativas por hora, no site todo
+
+# E-mail: em desenvolvimento imprime no terminal; em produção usa SMTP configurado por ambiente.
+EMAIL_BACKEND = os.environ.get(
+    "DJANGO_EMAIL_BACKEND",
+    "django.core.mail.backends.console.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend",
+)
+EMAIL_HOST = os.environ.get("DJANGO_EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.environ.get("DJANGO_EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("DJANGO_EMAIL_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("DJANGO_EMAIL_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("DJANGO_EMAIL_TLS", "1") == "1"
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_EMAIL_REMETENTE", "webmaster@localhost")
+
+# --- Etapa 9: SEO ligado por padrão (domínio em DOMINIO_PUBLICO). DJANGO_INDEXAR=0 volta ao modo noindex. ---
+INDEXAR = os.environ.get("DJANGO_INDEXAR", "1") == "1"

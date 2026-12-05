@@ -1,0 +1,110 @@
+/* ===================== HUD INTELIGENTE (v221, Fase 4 do redesign de
+     HUD) ===================== Fade de opacidade por inatividade — ver
+     JS correspondente no fim do bloco de script principal (busca por
+     "HUD INTELIGENTE"). Só os controles de ROTINA entram na lista abaixo;
+     alertas (#indicadores-eventos-hud), toasts, o prompt de interação e
+     qualquer modal ficam de fora de propósito — não dá pra só baixar a
+     opacidade de um ancestral comum (afetaria os alertas também, opacity
+     em CSS é multiplicativo por herança visual), por isso cada contêiner
+     de rotina é listado explicitamente aqui. */
+  #hud-top, #painel-ambiente-hud, #hud-bottom, #dock-esquerda, #dock-direita,
+  #controle-toque, #botao-modo-editar, #btn-abrir-tutorial, #btn-abrir-acessibilidade,
+  #btn-abrir-config-global, #btn-abrir-galeria-lumi {
+    transition: opacity 0.4s ease;
+  }
+  body.hud-inativo #hud-top,
+  body.hud-inativo #painel-ambiente-hud,
+  body.hud-inativo #hud-bottom,
+  body.hud-inativo #dock-esquerda,
+  body.hud-inativo #dock-direita,
+  body.hud-inativo #controle-toque,
+  body.hud-inativo #botao-modo-editar,
+  body.hud-inativo #btn-abrir-tutorial,
+  body.hud-inativo #btn-abrir-acessibilidade,
+  body.hud-inativo #btn-abrir-config-global,
+  body.hud-inativo #btn-abrir-galeria-lumi {
+    opacity: 0.4;
+  }
+  /* ===================== MODO HUD MIRIM (v373, Item 4/roadmap 100/100,
+     sub-etapa 4b) ===================== Reaproveita 100% o sistema de
+     "gaveta" que já existia pros docks (`.dock-grupo.na-gaveta`, ver
+     comentário original no HTML de #dock-esquerda/#dock-direita): os
+     grupos marcados `na-gaveta` já ficam escondidos por padrão e só
+     aparecem com `.gaveta-aberta` no dock pai (toggle pelo botão ➕
+     `.botao-mais-dock`). Em vez de recriar uma lista própria de "botões
+     essenciais" (haveria 2 fontes de verdade descrevendo a mesma coisa,
+     arriscando divergir), o Modo Simples só ESCONDE o botão ➕ de abrir a
+     gaveta (pra criança não achar/abrir opções avançadas sem querer) —
+     o que estiver fora da gaveta (Missões, Picareta de Blocos, VR+Bússola,
+     Mochila, Câmera) já É, por definição do dock reduzido (Etapa 1.4), o
+     conjunto mínimo pensado pro jogador comum. `aplicarModoHudSimples()`
+     também fecha a gaveta se ela estiver aberta na hora de ligar o modo
+     (ver JS), pra nunca ligar o modo com a gaveta presa aberta e sem
+     botão pra fechar. */
+  body.hud-simples #botao-mais-dock-esquerda,
+  body.hud-simples #botao-mais-dock-direita {
+    display: none;
+  }
+  body.hud-simples {
+    /* aumenta os botões que sobram fora da gaveta, mais fáceis de tocar
+       pra mãos menores — mesma variável já usada por todo o dock, ver
+       @media (orientation: landscape) mais abaixo pro contraponto
+       (tela baixa, aumento mais discreto). */
+    --tam-botao-dock: 62px;
+  }
+  /* Balão "O que fazer agora?" — escondido por padrão (só existe com
+     Modo Simples ligado), texto grande e curto, canto superior central,
+     abaixo de #hud-top pra não brigar com estrelas/nível. z-index:20
+     (mesma camada dos docks) — abaixo de qualquer modal (>=60). */
+  #dica-proxima-missao-simples {
+    display: none;
+    position: fixed;
+    top: calc(72px + var(--inset-topo));
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: min(86vw, 420px);
+    z-index: 20;
+    background: rgba(124,77,255,0.94);
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: center;
+    padding: 8px 16px;
+    border-radius: 999px;
+    box-shadow: var(--mw-sombra-suave);
+    pointer-events: none;
+  }
+  body.hud-simples #dica-proxima-missao-simples.ativo {
+    display: block;
+  }
+  /* ===================== HUD CONTEXTUAL (v222, Fase 5 do redesign de
+     HUD) ===================== "Durante mineração: mostrar
+     ferramentas. Durante combate: mostrar atalhos de combate. Durante
+     exploração: priorizar mapa e missão." — O jogo JÁ tinha boa parte
+     disso implementado antes desta sessão, com outros nomes:
+     `atualizarVisibilidadeBotoesAcaoToque()` já mostra/esconde os
+     botões de Atacar/Cavar/Cortar/Demolir/Acender conforme a
+     arma/ferramenta equipada (ver função no bloco de script), e
+     `modoEditarAtivo`/`aplicarVisibilidadeModoEdicao()` já separa
+     "Modo Jogador" de "Modo Editar" (construção: Galeria, Editor de
+     Avatar etc. só aparecem no Modo Editar). O que faltava era só a
+     distinção entre EXPLORAR (nada equipado) e COMBATE/MINERAÇÃO
+     (arma ou ferramenta equipada) dentro do próprio "Modo Jogador":
+     os grupos de navegação (Câmera+Mapa, VR+Bússola, marcados com
+     `data-contexto="exploracao"` no HTML) ficam discretamente
+     apagados (não escondidos — mesmo princípio não-destrutivo da Fase
+     4: opacity, nunca display/pointer-events) enquanto o jogador está
+     de arma ou ferramenta na mão, priorizando visualmente os atalhos
+     de ação sem esconder navegação de vez (o jogador pode querer
+     checar o mapa no meio de uma luta). Classe aplicada em `<body>`
+     por `atualizarModoContextualHud()`, chamada de dentro de
+     `atualizarVisibilidadeBotoesAcaoToque()` (já disparada em toda
+     troca de item da hotbar) e de `alternarModoEditar()` (pra nunca
+     ficar com o dimming ligado por engano dentro do Modo Editar, que
+     já tem seu próprio sistema de visibilidade). */
+  .dock-grupo { transition: opacity 0.3s ease; }
+  body.hud-modo-atividade .dock-grupo[data-contexto="exploracao"] {
+    opacity: 0.45;
+  }
+  

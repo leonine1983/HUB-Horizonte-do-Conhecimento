@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar o Horizonte do Conhecimento · Android, iPhone, Windows e Quest</title>
+<meta name="description" content="Como deixar o Horizonte do Conhecimento como atalho/app no Android, iPhone, Windows e Meta Quest.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horizonte">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<style>
+:root{--bg:#0b1020;--card:#141b34;--txt:#f2f4ff;--mut:#b4bbd8;--acc:#ffd678;--bd:#2a3560}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
+h2{font-size:1.25rem;margin:0 0 .5rem}
+p{margin:.4rem 0}
+.mut{color:var(--mut)}
+.topo{display:flex;gap:1rem;align-items:center}
+.topo img{width:72px;height:72px;border-radius:16px}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.2rem}
+@media(min-width:48rem){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.grande{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:1.1rem 1.2rem}
+.selo{display:inline-block;font-size:.8rem;font-weight:700;background:var(--acc);color:#1a1300;border-radius:99px;padding:.1rem .7rem;margin-bottom:.4rem}
+ol{margin:.4rem 0 0 1.2rem;padding:0}li{margin:.3rem 0}
+.qr{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.qr img{width:200px;height:200px;max-width:100%;border-radius:.6rem;background:#fff}
+.col{flex:1 1 14rem;min-width:0}
+.linha{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+input[type=text]{flex:1 1 10rem;min-width:0;font:inherit;padding:.6rem .8rem;border-radius:.6rem;border:1px solid var(--bd);background:#0b1020;color:var(--txt)}
+.btn{font:inherit;font-weight:700;padding:.65rem 1.2rem;border-radius:.7rem;border:0;background:var(--acc);color:#1a1300;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--bd)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ok{border-color:#4cc38a}
+code{background:#0b1020;border-radius:.3rem;padding:.05rem .35rem;font-size:.92em}
+a{color:var(--acc)}
+.destaque{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.aviso{margin:1rem 0 0}
+kbd{background:#0b1020;border:1px solid var(--bd);border-radius:.3rem;padding:.05rem .4rem;font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+  <header class="topo">
+    <img src="data:image/png;base64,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" alt="" width="72" height="72">
+    <div>
+      <h1>Instale o Horizonte do Conhecimento</h1>
+      <p class="mut">Um ícone na tela inicial ou na área de trabalho abre o jogo direto. Funciona no Android, iPhone, Windows e Meta Quest.</p>
+    </div>
+  </header>
+
+  <p id="aviso-plataforma" class="card aviso" hidden role="status"></p>
+  <p id="aviso-instalado" class="card ok aviso" hidden role="status">Atalho instalado. É só abrir pelo ícone.</p>
+
+  <div id="grade-plataformas" class="grade">
+    <section id="p-android" class="card" aria-labelledby="h-android">
+      <span class="selo">Android</span>
+      <h2 id="h-android">Celular ou tablet Android</h2>
+      <p><button id="btn-instalar" class="btn" type="button" hidden>Instalar atalho</button></p>
+      <ol>
+        <li>Abra esta página no <strong>Chrome</strong>.</li>
+        <li>Se o botão <strong>Instalar atalho</strong> aparecer, toque nele e confirme.</li>
+        <li>Se não aparecer: menu <strong>⋮</strong> → <strong>Instalar app</strong> (ou <strong>Adicionar à tela inicial</strong>) → confirme.</li>
+        <li>O ícone surge na tela inicial e o jogo abre sem a barra do navegador.</li>
+      </ol>
+      <p class="mut">Samsung Internet: menu ☰ → <strong>Adicionar página a</strong> → <strong>Tela inicial</strong>. Firefox: menu ⋮ → <strong>Instalar</strong>.</p>
+    </section>
+
+    <section id="p-iphone" class="card" aria-labelledby="h-iphone">
+      <span class="selo">iPhone / iPad</span>
+      <h2 id="h-iphone">iPhone e iPad</h2>
+      <p class="mut">O iPhone não mostra botão de instalar: o caminho é pelo menu Compartilhar.</p>
+      <ol>
+        <li>Abra esta página no <strong>Safari</strong> (não em navegador de dentro de outro app, como o do WhatsApp ou Instagram).</li>
+        <li>Toque em <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
+        <li>Role e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Deixe ligada a opção <strong>Abrir como app da Web</strong>, se ela aparecer, e toque em <strong>Adicionar</strong>.</li>
+      </ol>
+      <p class="mut">Ao abrir pelo ícone, o jogo carrega em tela cheia.</p>
+    </section>
+
+    <section id="p-windows" class="card" aria-labelledby="h-windows">
+      <span class="selo">Windows</span>
+      <h2 id="h-windows">Windows (e outros computadores)</h2>
+      <ol>
+        <li>Abra esta página no <strong>Edge</strong> ou no <strong>Chrome</strong>.</li>
+        <li>Clique no ícone de <strong>instalar</strong> no fim da barra de endereço (ou no botão <strong>Instalar atalho</strong> desta página, quando aparecer).</li>
+        <li>Sem o ícone: Edge, menu <strong>⋯</strong> → <strong>Aplicativos</strong> → <strong>Instalar este site como um aplicativo</strong>. Chrome, menu <strong>⋮</strong> → <strong>Transmitir, salvar e compartilhar</strong> → <strong>Instalar página como app</strong>.</li>
+        <li>O app entra no menu Iniciar; use <strong>Fixar na barra de tarefas</strong> para deixá-lo à mão.</li>
+      </ol>
+      <p class="mut">O Firefox para computador não instala sites como app. No Mac e no Linux, Chrome e Edge funcionam do mesmo jeito.</p>
+    </section>
+
+    <section id="p-quest" class="card" aria-labelledby="h-quest">
+      <span class="selo">Meta Quest</span>
+      <h2 id="h-quest">Meta Quest (realidade virtual)</h2>
+      <p>Favorito, instalação pelo Navegador do headset ou APK para escolas: veja a <a href="https://horizonte-conhecimento.cauans.solutions.icu/quest/">página do Quest</a>.</p>
+    </section>
+
+    <section class="card grande" aria-labelledby="h-link">
+      <h2 id="h-link">Endereço desta página</h2>
+      <div class="qr">
+        <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzBiMTAyMCIgZD0iTTIgMi41aDdtMiAwaDJtMSAwaDJtMiAwaDVtMiAwaDFtMiAwaDdtLTMzIDFoMW01IDBoMW02IDBoM20yIDBoMW0zIDBoMW0xIDBoMW0xIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgxbTIgMGgzbTIgMGg2bTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMiAwaDNtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0zIDBoNG0yIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgxbTIgMGg1bTIgMGgxbTEgMGgxbTEgMGgxbTMgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTI1IDFoM20zIDBoMW0zIDBoNW0xIDBoMW0tMjUgMWgxbTEgMGg1bTIgMGgxbTEgMGgzbTEgMGgzbTEgMGgxbTIgMGgybTIgMGg1bS0zMSAxaDFtMSAwaDJtMyAwaDFtMSAwaDRtMyAwaDVtMiAwaDFtMiAwaDJtMSAwaDRtLTMyIDFoMm0xIDBoM20xIDBoMW0yIDBoMW0zIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW01IDBoMW0xIDBoMm0tMjUgMWgxbTIgMGgybTQgMGgxbTEgMGg0bTIgMGgzbTEgMGg0bS0zMiAxaDJtMyAwaDJtMiAwaDRtMyAwaDJtMSAwaDFtMiAwaDRtMiAwaDJtLTMwIDFoMW00IDBoMW0yIDBoMW0xIDBoNG0yIDBoMW0yIDBoMW0yIDBoMm0yIDBoMW0yIDBoNG0tMzMgMWgybTEgMGg3bTUgMGgybTMgMGgxbTEgMGgxbTEgMGg4bS0zMiAxaDFtNCAwaDFtMyAwaDJtMSAwaDFtMSAwaDJtNCAwaDJtMyAwaDJtMSAwaDNtLTMxIDFoM20zIDBoM20yIDBoMm0yIDBoMW0xIDBoMW00IDBoMW0xIDBoMm0xIDBoMm0zIDBoMW0tMzIgMWg0bTIgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGg2bTIgMGgybTEgMGgybTEgMGgxbS0zMiAxaDFtMSAwaDVtMiAwaDFtMSAwaDFtMSAwaDVtMSAwaDFtMyAwaDVtMSAwaDJtLTMyIDFoMW0xIDBoM20zIDBoM20xIDBoMW0xIDBoM20yIDBoMW0xIDBoMTJtLTMzIDFoMm0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW00IDBoMW0xIDBoM20tMzAgMWg1bTIgMGgybTMgMGgybTIgMGgxbTIgMGgzbTEgMGgxbTIgMGgybTIgMGgxbTEgMGgxbS0zMyAxaDFtMSAwaDVtMiAwaDNtMiAwaDJtMSAwaDJtMSAwaDNtMyAwaDFtMSAwaDRtLTMyIDFoMW0yIDBoMW0xIDBoMW0yIDBoMW0yIDBoM20xIDBoMm0yIDBoMW0xIDBoMW01IDBoMW0xIDBoM20tMzIgMWgxbTIgMGgxbTEgMGgybTMgMGgxbTEgMGgxbTEgMGgxbTIgMGgxbTQgMGgxbTEgMGg1bTIgMGgybS0yNSAxaDZtMiAwaDFtMSAwaDNtMiAwaDJtMyAwaDFtMSAwaDFtMSAwaDFtLTMzIDFoN20zIDBoM20xIDBoM20zIDBoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMm0tMzIgMWgxbTUgMGgxbTEgMGgxbTEgMGgxbTQgMGgybTEgMGgxbTEgMGgybTEgMGgybTMgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDFtMyAwaDFtNCAwaDFtMSAwaDFtMiAwaDFtMSAwaDZtMSAwaDJtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW0zIDBoNm0xIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGg0bTIgMGgzbTEgMGgxbTEgMGg0bTIgMGgybS0yOCAxaDFtNSAwaDFtNSAwaDJtMSAwaDFtNSAwaDNtMSAwaDJtMSAwaDNtLTMxIDFoN20xIDBoMm0zIDBoM20xIDBoMW0xIDBoMW0zIDBoMm0yIDBoMW0xIDBoMW0xIDBoMSIvPjwvZz48L3N2Zz4K" alt="QR Code para esta página" width="200" height="200">
+        <div class="col">
+          <p class="mut">Está no computador? Aponte a câmera do celular para o QR Code. Está no celular? Copie o link e envie a quem for instalar.</p>
+          <div class="linha">
+            <input id="link-instalar" type="text" readonly value="https://horizonte-conhecimento.cauans.solutions.icu/instalar/" aria-label="Endereço desta página">
+            <button id="btn-copiar" class="btn sec" type="button">Copiar link</button>
+          </div>
+          <p class="linha"><a id="abrir-jogo" class="btn" href="https://horizonte-conhecimento.cauans.solutions.icu/jogo-modular/">Abrir o jogo agora</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+/* Página /instalar/: detecta o aparelho, destaca o cartão certo, oferece "Instalar" quando o navegador permitir
+   (Android/Windows) e copia o link. Sem dependências; nada inline (a CSP do site é script-src 'self'). */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var ua = navigator.userAgent || '';
+
+  function detectar() {
+    if (/OculusBrowser|Quest/i.test(ua)) return 'quest';           // o Quest também diz "Android": testar primeiro
+    if (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iphone';
+    if (/Android/i.test(ua)) return 'android';
+    if (/Windows/i.test(ua)) return 'windows';
+    return 'computador';                                           // Mac/Linux: Chrome e Edge instalam como no Windows
+  }
+  var plat = detectar();
+  var NOMES = { quest: 'Meta Quest', iphone: 'iPhone/iPad', android: 'Android', windows: 'Windows', computador: 'computador' };
+  var alvo = plat === 'computador' ? 'windows' : plat;
+
+  var instalado = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var jogo = $('abrir-jogo');
+  // iPhone grava a página aberta no momento (nem sempre o start_url do manifesto): se abrir instalado aqui, segue para o jogo.
+  if (instalado && jogo && !/[?&]ficar=1/.test(location.search)) { location.replace(jogo.href); return; }
+
+  var aviso = $('aviso-plataforma');
+  if (aviso) { aviso.textContent = 'Detectamos: ' + NOMES[plat] + '. O passo a passo certo está em destaque abaixo.'; aviso.hidden = false; }
+  var grade = $('grade-plataformas'), cartao = $('p-' + alvo);
+  if (grade && cartao) { cartao.classList.add('destaque'); grade.insertBefore(cartao, grade.firstChild); }
+  if (document.body) document.body.setAttribute('data-plataforma', plat);
+
+  if ('serviceWorker' in navigator) {
+    Promise.reject().catch(function () { /* sem SW, o atalho manual continua valendo */ });
+  }
+
+  var evento = null, btn = $('btn-instalar');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); evento = e;
+    if (btn) btn.hidden = false;
+  });
+  if (btn) btn.addEventListener('click', function () {
+    if (!evento) return;
+    evento.prompt();
+    evento.userChoice.finally(function () { evento = null; btn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { if ($('aviso-instalado')) $('aviso-instalado').hidden = false; });
+
+  var copiar = $('btn-copiar'), campo = $('link-instalar');
+  if (copiar && campo) copiar.addEventListener('click', function () {
+    function ok() { copiar.textContent = 'Copiado!'; setTimeout(function () { copiar.textContent = 'Copiar link'; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(campo.value).then(ok, function () { campo.select(); });
+    else { campo.select(); try { document.execCommand('copy'); ok(); } catch (e) { /* seleção já feita */ } }
+  });
+})();
+
+</script>
+</body>
+</html>

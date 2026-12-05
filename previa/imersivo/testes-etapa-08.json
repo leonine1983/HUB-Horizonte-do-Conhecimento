@@ -1,0 +1,14 @@
+{
+ "etapa": 8,
+ "manage_py_test_apps.site_publico": {
+  "testes": 40,
+  "ok": true
+ },
+ "mutacoes_detectadas": "6/6",
+ "capturas_png": "nao_geradas_sem_chromium",
+ "hub_modulos_ok": [
+  "test_pwa",
+  "test_pwa_instalar",
+  "test_entrega"
+ ]
+}

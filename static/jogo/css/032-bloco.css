@@ -1,0 +1,4 @@
+
+#hud-raridade-5g{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:38;display:none;pointer-events:none;padding:6px 10px;border-radius:999px;background:rgba(16,18,24,.86);border:1px solid rgba(255,255,255,.2);color:#fff;font:800 11px system-ui,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.22);white-space:nowrap}
+#hud-raridade-5g .rar5g-nome{margin-right:6px}.rar5g-comum{color:#cfd8dc}.rar5g-incomum{color:#69e6a3}.rar5g-raro{color:#64b5f6}.rar5g-epico{color:#b388ff}.rar5g-lendario{color:#ffd54f}.rar5g-mitico{color:#ff8a80}
+@media(max-width:700px){#hud-raridade-5g{bottom:92px;max-width:78vw;overflow:hidden;text-overflow:ellipsis}}

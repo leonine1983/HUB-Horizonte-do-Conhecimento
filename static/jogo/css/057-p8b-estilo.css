@@ -1,0 +1,8 @@
+
+/* 1) Rótulo ao segurar (toque): o nome do botão aparece enquanto o dedo está apoiado ~0,4 s (a barra por toque não tem rótulos fixos: não cabem sem aumentar a barra). */
+html.p8b-fx.p7b-toque .p6-botao.p8b-rotulo .p6-rotulo { opacity: 1; font-size: 14px; padding: 8px 12px; background: rgba(20,24,25,.96); } /* 14px e fundo mais sólido: legível com o dedo ao lado; fundo/branco = 16:1 */
+html.p8b-fx.p7b-toque .p6-botao.p8b-rotulo { overflow: visible; }
+/* 2) Perfil leve / pouca transparência: desfoque (backdrop-filter) custa por quadro sobre o WebGL em TODO painel, não só na barra. Fundos continuam translúcidos (todos já têm cor de base). */
+html.p8b-fx.p8-leve *, html.p8b-fx.p8-leve *::before, html.p8b-fx.p8-leve *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+@media (prefers-reduced-transparency: reduce) { html.p8b-fx *, html.p8b-fx *::before, html.p8b-fx *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; } }
+/* 3) Contraste: ver tests/contraste (razões medidas). Todas as razões medidas passam AA (pior caso 6,9:1, rótulo "Indisponível"); sem alteração de cor necessária. */

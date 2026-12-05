@@ -1,0 +1,380 @@
+{% extends "base_imersivo.html" %}
+{% load static %}
+{% block conteudo %}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+  <symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+</svg>
+
+{# ============ HERO: A CHEGADA AO HORIZONTE ============ #}
+<section class="viagem" id="inicio" aria-labelledby="titulo-home">
+  <img class="viagem__fallback" src="{% static 'portal/img/hero-fallback.webp' %}" alt="" width="1600" height="900" fetchpriority="high">
+  <canvas class="viagem__tela" aria-hidden="true"></canvas>
+  <span class="dica3d" aria-hidden="true"></span>
+  <p class="so-leitor">{{ hero.descricao_cena }}</p>
+  <div class="contorno viagem__grade">
+    <div class="viagem__texto">
+      <p class="viagem__selo">Aventura · Criatividade · Aprendizagem</p>
+      <h1 id="titulo-home">{% for linha in hero.titulo %}<span>{{ linha }}</span>{% endfor %}</h1>
+      <p class="viagem__lead">{{ hero.texto }}</p>
+      <p class="viagem__acoes">
+        <a class="botao botao--grande" href="#reinos">Explorar o universo</a>
+        <a class="botao botao--sec botao--grande" href="#historia">Conhecer a jornada</a>
+        <a class="botao botao--sec botao--grande" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a>
+      </p>
+    </div>
+
+    <section class="carrossel" aria-roledescription="carrossel" aria-label="Apresentação do universo">
+      <div class="carrossel__prog" aria-hidden="true"><span></span></div>
+      <div class="carrossel__palco" aria-live="off">
+        {% for s in slides %}
+        <article class="carrossel__slide" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} de {{ slides|length }}" data-vista="{{ s.vista }}">
+          <h2>{{ s.titulo }}</h2>
+          <p>{{ s.texto }}</p>
+          {% if s.pronta %}<a class="carrossel__cta" href="#{{ s.alvo }}">{{ s.cta }} →</a>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      <div class="carrossel__barra">
+        <div class="carrossel__pontos" role="group" aria-label="Escolher slide">
+          {% for s in slides %}<button type="button" class="ponto" aria-label="Slide {{ forloop.counter }} de {{ slides|length }}"></button>{% endfor %}
+        </div>
+        <button type="button" class="ctl" data-acao="pausa" aria-pressed="false" aria-label="Pausar a apresentação automática" hidden><svg aria-hidden="true"><use href="#i-pausa"/></svg></button>
+        <button type="button" class="ctl" data-acao="anterior" aria-label="Slide anterior"><svg aria-hidden="true"><use href="#i-esq"/></svg></button>
+        <button type="button" class="ctl" data-acao="proximo" aria-label="Próximo slide"><svg aria-hidden="true"><use href="#i-dir"/></svg></button>
+      </div>
+    </section>
+  </div>
+</section>
+
+<svg class="nuvem-div" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true" focusable="false" style="margin-top:-4.4rem;position:relative"><path d="M0 80V46c40-30 90-34 130-8 30-26 90-30 130-4 34-28 100-30 140 0 38-26 96-26 134 2 40-30 104-28 142 2 36-26 96-26 136 2 38-28 100-24 134 4 34-20 70-18 154 2V80Z"/></svg>
+
+{# ============ A LENDA DOS SETE FRAGMENTOS ============ #}
+<section class="secao" id="historia" aria-labelledby="titulo-historia" style="padding-top:2rem">
+  <div class="contorno">
+    <p class="secao__rotulo revela">A história</p>
+    <h2 id="titulo-historia" class="revela">A Lenda dos Sete Fragmentos</h2>
+    <div class="lenda-grade">
+      <div class="lenda-texto">
+        {% for par in lenda %}<p class="revela">{{ par }}</p>{% endfor %}
+      </div>
+      <div class="lenda-coluna">
+        <div class="palco palco--lenda" data-palco="lenda" aria-hidden="true"><canvas aria-hidden="true"></canvas><span class="dica3d"></span></div>
+        <p class="palco__nota">Cenário ilustrativo: clique em um fragmento para conhecê-lo.</p>
+        <div class="lenda-acoes"><button type="button" class="botao botao--sec botao--mini" data-reunir aria-pressed="false" hidden>Reunir os fragmentos</button></div>
+      </div>
+    </div>
+    <h3 class="revela">Os sete fragmentos</h3>
+    <ol class="fragmentos" id="fragmentos">
+      {% for f in fragmentos %}
+      <li class="fragmento revela" style="--cor:{{ f.cor }}">
+        <button type="button" class="fragmento__btn" data-frag="{{ f.n }}" aria-pressed="false" aria-controls="painel-fragmento">
+          <span class="fragmento__gema" aria-hidden="true">{{ f.n }}</span>
+          <span><strong>{{ f.nome }}</strong><span>{{ f.reino }}</span><span>{{ f.regente }}, {{ f.titulo }}</span></span>
+        </button>
+      </li>
+      {% endfor %}
+    </ol>
+    <div class="painel" id="painel-fragmento" role="region" aria-live="polite" aria-label="Detalhes do fragmento" hidden></div>
+    <p class="secao__lead">{{ historia.regentes }}</p>
+  </div>
+</section>
+
+{# ============ OS DEZ REINOS: MAPA 3D ============ #}
+<section class="secao secao--azul" id="reinos" aria-labelledby="titulo-reinos">
+  <div class="contorno">
+    <p class="secao__rotulo revela">O universo</p>
+    <h2 id="titulo-reinos" class="revela">Dez reinos. Dez identidades.</h2>
+    <p class="secao__lead revela">Sete reinos guardam os fragmentos da Luz. Três reinos regentes completam o mapa e não guardam fragmento. Escolha um reino no mapa ou na lista.</p>
+    <div class="mapa-grade" id="mapa-reinos">
+      <div class="palco palco--mapa" data-palco="mapa" aria-hidden="true"><canvas aria-hidden="true"></canvas><span class="dica3d"></span></div>
+      <div class="painel painel--reino" id="painel-reino" role="region" aria-live="polite" aria-label="Detalhes do reino">
+        <p class="painel__vazio">Selecione um reino para ver o regente, as missões e o fragmento que ele guarda.</p>
+      </div>
+    </div>
+    <div class="mapa-chips" role="group" aria-label="Escolher reino">
+      {% for r in reinos %}<button type="button" class="chip" data-reino="{{ r.id }}" aria-pressed="false" style="--cor:{{ r.cor }}">{{ r.nome }}</button>{% endfor %}
+    </div>
+    <ul class="faixa-reinos">
+      {% for r in reinos %}
+      <li class="reino revela" id="reino-{{ r.id }}" style="--cor:{{ r.cor }}">
+        <div class="reino__topo"><span class="reino__n">Reino {{ r.n }}</span><h3>{{ r.nome }}</h3></div>
+        <div class="reino__corpo">
+          <p><span class="reino__reg">{{ r.regente }}</span> — {{ r.tema }}</p>
+          {% if r.fragmento %}<span class="etiqueta">{{ r.fragmento }}</span>{% else %}<span class="etiqueta">Reino regente · sem fragmento</span>{% endif %}
+          <ul class="reino__missoes">{% for m in r.missoes %}<li>{{ m }}</li>{% endfor %}</ul>
+          <button type="button" class="reino__ver" data-reino="{{ r.id }}" hidden>Ver no mapa</button>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ============ PERSONAGENS (versão preliminar: chefes do jogo; a galeria completa chega na etapa 6) ============ #}
+<section class="secao secao--sol" id="personagens" aria-labelledby="titulo-personagens">
+  <div class="contorno">
+    <p class="secao__rotulo revela">Habitantes</p>
+    <h2 id="titulo-personagens" class="revela">Personagens extraordinários. Histórias para descobrir.</h2>
+    <p class="secao__lead revela">Guias, regentes e criaturas que você encontra pelo caminho. Cada cartão mostra apenas o que já está confirmado no universo do jogo.</p>
+    <div class="filtros" role="group" aria-label="Filtrar personagens" hidden>
+      <button type="button" class="chip" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button type="button" class="chip" data-filtro="guias" aria-pressed="false">Guias</button>
+      <button type="button" class="chip" data-filtro="regentes" aria-pressed="false">Regentes</button>
+      <button type="button" class="chip" data-filtro="criaturas" aria-pressed="false">Criaturas do Santuário</button>
+    </div>
+    <ul class="galeria" id="galeria">
+      {% for p in personagens %}
+      <li class="pers revela" data-grupo="{{ p.grupo }}" id="pers-{{ p.id }}" style="--cor:{{ p.cor }}">
+        <span class="pers__medalha" aria-hidden="true">{{ p.icone }}</span>
+        <div class="pers__corpo"><h3>{{ p.nome }}</h3><p class="pers__papel">{{ p.papel }}</p><p class="pers__local">{{ p.local }}</p>{% if p.detalhe %}<p>{{ p.detalhe }}</p>{% endif %}</div>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="ecos revela"><h3>{{ ecos.titulo }}</h3><p>{{ ecos.texto }}</p></div>
+    <h3 class="revela">Quem vive nos ambientes</h3>
+    <ul class="habitantes">{% for h in habitantes %}<li class="chip-estatico">{{ h }}</li>{% endfor %}</ul>
+    <h3 class="revela" style="margin-top:2.2rem">Chefes da Arena</h3>
+    <p class="secao__lead">Dez chefes, da vila ao castelo nas nuvens. As imagens são ilustrações feitas para este portal; não são capturas do jogo.</p>
+    <ul class="chefes" id="chefes">
+      {% for c in chefes %}
+      <li class="chefe revela" id="chefe-{{ c.id }}">
+        <figure class="chefe__figura">
+          <img src="{% static c.img %}" width="640" height="400" alt="{{ c.alt }}" loading="lazy">
+          <span class="selo">Ilustração</span>
+        </figure>
+        <div class="chefe__corpo">
+          <h4><span aria-hidden="true">{{ c.icone }}</span> {{ c.nome }}</h4>
+          <p class="chefe__titulo">{{ c.titulo }}</p>
+          <p>{{ c.resumo }}</p>
+          <dl class="chefe__ficha">{% for nome, valor in c.ficha %}<div><dt>{{ nome }}:</dt><dd>{{ valor }}</dd></div>{% endfor %}</dl>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ============ AVENTURAS ============ #}
+<section class="secao" id="aventuras" aria-labelledby="titulo-aventuras">
+  <div class="contorno">
+    <p class="secao__rotulo revela">Aventuras e possibilidades</p>
+    <h2 id="titulo-aventuras" class="revela">Você escolhe como viver sua jornada.</h2>
+    <div class="aventuras">
+      {% for a in aventuras %}
+      <article class="aventura revela" style="--cor:{{ a.cor }}">
+        <div class="aventura__emblema" aria-hidden="true"><span>{{ a.icone }}</span></div>
+        <h3>{{ a.titulo }}</h3>
+        <ul>{% for i in a.itens %}<li>{{ i }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ AVATAR ============ #}
+<section class="secao secao--azul" id="avatar" aria-labelledby="titulo-avatar">
+  <div class="contorno avatar-grade">
+    <div>
+      <p class="secao__rotulo revela">O avatar</p>
+      <h2 id="titulo-avatar" class="revela">Sua trajetória, do seu jeito.</h2>
+      <p class="secao__lead revela">O jogador constrói a própria jornada: personaliza o avatar, equipa a mochila, desenvolve habilidades e evolui a cada descoberta.</p>
+      <ul class="habitantes">{% for r in avatar_recursos %}<li class="chip-estatico">{{ r }}</li>{% endfor %}</ul>
+      <div class="avatar-ctl" hidden>
+        <p class="avatar-ctl__rotulo" id="rot-acoes">Movimentos</p>
+        <div class="mapa-chips" role="group" aria-labelledby="rot-acoes">
+          {% for k, nome in avatar_acoes %}<button type="button" class="chip" data-acao-avatar="{{ k }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" style="--cor:#7fd3ff">{{ nome }}</button>{% endfor %}
+        </div>
+        <label class="avatar-ctl__rotulo" for="avatar-etapa">Evolução (demonstração ilustrativa): <strong id="avatar-etapa-nome">{{ avatar_etapas|first }}</strong></label>
+        <input type="range" id="avatar-etapa" data-nomes='{{ avatar_etapas_json }}' min="1" max="{{ avatar_etapas|length }}" step="1" value="1" aria-valuetext="{{ avatar_etapas|first }}">
+      </div>
+    </div>
+    <div>
+      <div class="palco palco--avatar" data-palco="avatar" aria-hidden="true"><canvas aria-hidden="true"></canvas></div>
+      <p class="palco__nota">Cenário ilustrativo: o avatar e as etapas de evolução são uma demonstração visual.</p>
+    </div>
+  </div>
+</section>
+
+{# ============ MOCHILA ============ #}
+<section class="secao secao--sol" id="mochila" aria-labelledby="titulo-mochila">
+  <div class="contorno">
+    <p class="secao__rotulo revela">Mochila e inventário</p>
+    <h2 id="titulo-mochila" class="revela">Tudo o que você reúne vira possibilidade.</h2>
+    <ul class="mochila">{% for nome, ic in mochila %}<li class="slot revela"><span aria-hidden="true">{{ ic }}</span>{{ nome }}</li>{% endfor %}</ul>
+    <ol class="passos">{% for t, d in mochila_acoes %}<li class="revela"><strong>{{ t }}</strong><span>{{ d }}</span></li>{% endfor %}</ol>
+  </div>
+</section>
+
+{# ============ CONSTRUÇÃO ============ #}
+<section class="secao" id="construcao" aria-labelledby="titulo-construcao">
+  <div class="contorno cons-grade">
+    <div>
+      <p class="secao__rotulo revela">Construção e transformação</p>
+      <h2 id="titulo-construcao" class="revela">O conhecimento também constrói mundos.</h2>
+      <p class="secao__lead revela">O jogador usa recursos para construir e transformar o ambiente. Arraste o controle e compare o antes e o depois.</p>
+      <ul class="habitantes">{% for c in construcao %}<li class="chip-estatico">{{ c }}</li>{% endfor %}</ul>
+    </div>
+    <figure class="antes-depois" style="--pos:50%">
+      <div class="ad__cena ad__antes" role="img" aria-label="Antes: um rio separa duas margens e a ilha está vazia">
+        <svg viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect width="400" height="260" fill="#cfeeff"/><circle cx="330" cy="50" r="26" fill="#ffe48a"/><path d="M0 170c80-18 140-18 200 0s140 18 200 0v90H0Z" fill="#7fdcea"/><path d="M0 150h120l20 35H0Z" fill="#74d67e"/><path d="M400 150H280l-20 35h140Z" fill="#74d67e"/><path d="M0 185h140v75H0ZM400 185H260v75h140Z" fill="#c4a183"/></svg>
+        <span class="ad__rotulo">Antes</span>
+      </div>
+      <div class="ad__cena ad__depois" role="img" aria-label="Depois: uma ponte de madeira liga as margens e uma torre foi construída">
+        <svg viewBox="0 0 400 260" aria-hidden="true" focusable="false"><rect width="400" height="260" fill="#cfeeff"/><circle cx="330" cy="50" r="26" fill="#ffe48a"/><path d="M0 170c80-18 140-18 200 0s140 18 200 0v90H0Z" fill="#7fdcea"/><path d="M0 150h120l20 35H0Z" fill="#74d67e"/><path d="M400 150H280l-20 35h140Z" fill="#74d67e"/><path d="M0 185h140v75H0ZM400 185H260v75h140Z" fill="#c4a183"/><g fill="#d9a066" stroke="#a9733e" stroke-width="2"><rect x="120" y="140" width="160" height="14" rx="3"/></g><g stroke="#a9733e" stroke-width="5"><path d="M150 154v30M200 154v30M250 154v30"/></g><rect x="40" y="80" width="46" height="70" fill="#fff1d6"/><path d="M32 82h62L63 44Z" fill="#ff7f6b"/><rect x="56" y="118" width="14" height="32" fill="#7a4f3a"/><g fill="#ffd86b"><rect x="298" y="118" width="24" height="24"/><rect x="322" y="118" width="24" height="24" fill="#7fd3ff"/><rect x="310" y="94" width="24" height="24" fill="#ff8fc2"/></g></svg>
+        <span class="ad__rotulo ad__rotulo--d">Depois</span>
+      </div>
+      <input class="ad__controle" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da construção" hidden>
+      <figcaption class="palco__nota">Ilustração conceitual da transformação do ambiente.</figcaption>
+    </figure>
+  </div>
+</section>
+
+{# ============ MISSÕES, CONFLITOS E DESAFIOS ============ #}
+<section class="secao secao--azul" id="missoes" aria-labelledby="titulo-missoes">
+  <div class="contorno">
+    <p class="secao__rotulo revela">Missões, conflitos e desafios</p>
+    <h2 id="titulo-missoes" class="revela">Investigar, compreender e reconstruir a confiança.</h2>
+    <p class="secao__lead revela">As missões são experiências de investigação, descoberta e resolução de problemas. Entre os reinos, seis conflitos pedem que o Guardião da Jornada ouça os dois lados antes de agir.</p>
+    <ol class="disputas disputas--num">
+      {% for titulo, reinos_em_disputa in historia.disputas %}<li class="revela"><strong>{{ titulo }}</strong><span>{{ reinos_em_disputa }}</span></li>{% endfor %}
+    </ol>
+    <div class="extras">
+      <article class="extra revela" style="--cor:#ff7a45"><h3>{{ missoes_extras.arena.titulo }}</h3><p>{{ missoes_extras.arena.texto }}</p></article>
+      <article class="extra revela" style="--cor:#b69cff"><h3>{{ missoes_extras.santuario.titulo }}</h3><ul>{% for m in missoes_extras.santuario.missoes %}<li>{{ m }}</li>{% endfor %}</ul></article>
+      <article class="extra revela" style="--cor:#27b5cc"><h3>{{ missoes_extras.oceano.titulo }}</h3><p>{{ missoes_extras.oceano.texto }}</p></article>
+    </div>
+  </div>
+</section>
+
+{# ============ APRENDIZAGEM ============ #}
+<section class="secao" id="aprendizagem" aria-labelledby="titulo-aprendizagem">
+  <div class="contorno">
+    <p class="secao__rotulo revela">A aprendizagem é parte da aventura</p>
+    <h2 id="titulo-aprendizagem" class="revela">Aprender não é apenas responder. É experimentar, criar e transformar.</h2>
+    <p class="secao__lead revela">A proposta pedagógica é inspirada em quatro grandes referências da educação. Em cada uma, um exemplo de como a ideia aparece na aventura.</p>
+    <div class="pedagogia">
+      {% for p in pedagogia %}
+      <article class="pedag revela" style="--cor:{{ p.cor }}">
+        <h3>{{ p.autor }}</h3>
+        <p>{{ p.foco }}</p>
+        <p class="pedag__ex"><strong>Na aventura:</strong> {{ p.exemplo }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ============ BNCC DA COMPUTAÇÃO ============ #}
+<section class="secao secao--azul" id="bncc" aria-labelledby="titulo-bncc">
+  <div class="contorno">
+    <p class="secao__rotulo revela">BNCC da Computação</p>
+    <h2 id="titulo-bncc" class="revela">Três eixos, vividos como experiências.</h2>
+    <div class="eixos">
+      {% for e in bncc %}
+      <article class="eixo revela" style="--cor:{{ e.cor }}">
+        <div class="eixo__icone" aria-hidden="true">{{ e.icone }}</div>
+        <h3>{{ e.nome }}</h3>
+        <p>{{ e.texto }}</p>
+        <p class="eixo__rot">Experiências relacionadas</p>
+        <ul>{% for j in e.jogo %}<li>{{ j }}</li>{% endfor %}</ul>
+      </article>
+      {% endfor %}
+    </div>
+    <p class="nota-pequena">{{ bncc_nota }}</p>
+  </div>
+</section>
+
+{# ============ REINO DAS LETRAS ============ #}
+<section class="secao secao--letras" id="letras" aria-labelledby="titulo-letras">
+  <div class="contorno">
+    <p class="secao__rotulo secao__rotulo--rosa revela">Reino das Letras · Mestra Vírgula</p>
+    <h2 id="titulo-letras" class="revela">Quando as palavras ganham vida, aprender se torna uma aventura.</h2>
+    <p class="secao__lead revela">Biblioteca, torre, jardim, observatório e oficina: um reino inteiro de linguagem, sílabas, palavras, frases, interpretação e algoritmos.</p>
+    <ul class="habitantes">{% for l in letras.lugares %}<li class="chip-estatico">{{ l }}</li>{% endfor %}{% for l in letras.elementos %}<li class="chip-estatico chip-estatico--rosa">{{ l }}</li>{% endfor %}</ul>
+    <div class="letras-grade">
+      <div class="letras-demo">
+        <div class="mapa-chips" role="group" aria-label="Escolher demonstração" data-letras-modos hidden>
+          <button type="button" class="chip" data-modo="palavra" aria-pressed="true" style="--cor:#ff8fc2">Formar uma palavra</button>
+          <button type="button" class="chip" data-modo="frase" aria-pressed="false" style="--cor:#7fd3ff">Dar vida a uma frase</button>
+        </div>
+        <div class="letras-painel" data-modo-painel="palavra">
+          <p class="letras-ajuda" id="letras-ajuda">Toque nas letras na ordem certa para formar <strong>{{ letras.palavra }}</strong>.</p>
+          <p class="letras-slots" id="letras-slots" data-palavra="{{ letras.palavra }}" aria-live="polite" aria-label="Palavra em construção">{% for c in letras.palavra %}<span class="slot-letra">_</span>{% endfor %}</p>
+          <div class="letras-teclas" role="group" aria-label="Letras disponíveis">
+            {% for l in letras.letras_embaralhadas %}<button type="button" class="tecla" data-cubo="{{ forloop.counter0 }}" data-letra="{{ l }}">{{ l }}</button>{% endfor %}
+            <button type="button" class="botao botao--sec botao--mini" data-letras-reset>Recomeçar</button>
+          </div>
+          <p class="letras-msg" id="letras-msg" role="status"></p>
+        </div>
+        <div class="letras-painel" data-modo-painel="frase" hidden>
+          <p class="letras-ajuda">Uma frase é uma construção de significado. Veja a frase se transformar no mundo.</p>
+          <p class="frase" aria-label="OS PEIXES NADAM NO MAR.">{% for w in letras.frase %}<span class="frase__palavra">{{ w }}</span> {% endfor %}</p>
+          <button type="button" class="botao botao--mini" data-frase-viva aria-pressed="false">Dar vida à frase</button>
+          <p class="letras-msg" id="frase-msg" role="status"></p>
+        </div>
+      </div>
+      <div>
+        <div class="palco palco--letras" data-palco="letras" aria-hidden="true"><canvas aria-hidden="true"></canvas></div>
+        <p class="palco__nota">{{ letras.aviso }}</p>
+      </div>
+    </div>
+    <h3>Missões do reino</h3>
+    <ul class="habitantes">{% for m in letras.missoes %}<li class="chip-estatico">{{ m }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
+{# ============ PROGRESSÃO E CONQUISTAS ============ #}
+<section class="secao" id="progressao" aria-labelledby="titulo-progressao">
+  <div class="contorno">
+    <p class="secao__rotulo revela">Progressão e conquistas</p>
+    <h2 id="titulo-progressao" class="revela">Uma jornada que cresce com você.</h2>
+    <ol class="trilha">
+      {% for nome, ic in progressao %}<li class="revela"><span class="trilha__no" aria-hidden="true">{{ ic }}</span><span class="trilha__nome">{{ nome }}</span></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+
+{# ============ UM MUNDO VIVO ============ #}
+<section class="secao secao--azul" id="mundo" aria-labelledby="titulo-mundo">
+  <div class="contorno mundo-grade">
+    <div>
+      <p class="secao__rotulo revela">Um mundo vivo</p>
+      <h2 id="titulo-mundo" class="revela">O Horizonte muda enquanto você explora.</h2>
+      <ul class="habitantes">{% for m in mundo_vivo %}<li class="chip-estatico">{{ m }}</li>{% endfor %}</ul>
+      <div class="mapa-chips" role="group" aria-label="Clima da cena" data-mundo-ctl hidden>
+        <button type="button" class="chip" data-mundo="dia" aria-pressed="true" style="--cor:#ffd86b">Dia</button>
+        <button type="button" class="chip" data-mundo="noite" aria-pressed="false" style="--cor:#7a8cff">Noite</button>
+        <button type="button" class="chip" data-mundo="chuva" aria-pressed="false" style="--cor:#7fd3ff">Chuva</button>
+      </div>
+    </div>
+    <div class="janela-mundo" data-mundo-cena="dia" role="img" aria-label="Paisagem ilustrada com ilhas flutuantes, que muda entre dia, noite e chuva">
+      <div class="jm__astro"></div><div class="jm__chuva"></div>
+      <svg viewBox="0 0 400 220" aria-hidden="true" focusable="false"><path d="M30 150c40-30 100-30 140 0l-20 40c-30 18-70 18-100 0Z" fill="#c4a183"/><path d="M20 140c50-26 110-26 160 0v14H20Z" fill="#74d67e"/><path d="M230 120c30-20 80-20 110 0l-14 30c-24 12-58 12-82 0Z" fill="#c4a183"/><path d="M222 112c36-18 90-18 126 0v10H222Z" fill="#74d67e"/><g fill="#3fae5a"><path d="m70 130 14-34 14 34ZM110 132l10-26 10 26Z"/><path d="m280 112 10-28 10 28Z"/></g><g><rect x="140" y="122" width="26" height="18" fill="#fff1d6"/><path d="m134 124 19-18 19 18Z" fill="#ff7f6b"/></g></svg>
+    </div>
+  </div>
+</section>
+
+{# ============ PARA QUEM É O HORIZONTE ============ #}
+<section class="secao secao--sol" id="escolas" aria-labelledby="titulo-escolas">
+  <div class="contorno">
+    <p class="secao__rotulo revela">Para quem é</p>
+    <h2 id="titulo-escolas" class="revela">Para quem é o Horizonte?</h2>
+    <div class="publico">
+      {% for p in publico %}
+      <article class="publ revela" style="--cor:{{ p.cor }}"><div class="publ__icone" aria-hidden="true">{{ p.icone }}</div><h3>{{ p.nome }}</h3><p>{{ p.texto }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="chamada" aria-labelledby="titulo-chamada">
+  <div class="contorno">
+    <h2 id="titulo-chamada" class="revela">Pronto para explorar o horizonte?</h2>
+    <p><a class="botao botao--grande" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a></p>
+  </div>
+</section>
+{{ dados_cena|json_script:"dados-cena" }}
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'portal/js/imersivo/home.js' %}"></script>{% endblock %}

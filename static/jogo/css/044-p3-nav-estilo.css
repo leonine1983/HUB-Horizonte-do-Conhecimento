@@ -1,0 +1,7 @@
+
+html.p3-nav .p3-grupo { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+html.p3-nav .p3-grupo-titulo { font-size: 12px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; opacity: .7; padding: 2px 2px 0; }
+html.p3-nav .p3-dev { margin-top: 10px; border-top: 1.5px dashed rgba(128,128,128,.4); padding-top: 8px; }
+html.p3-nav .p3-dev > summary { cursor: pointer; font-size: 12px; font-weight: 700; opacity: .65; padding: 8px 2px; min-height: 36px; list-style-position: inside; }
+html.p3-nav .p3-oculto { display: none !important; }
+html.p3-nav .botao-item-painel-acoes { min-height: 64px; }

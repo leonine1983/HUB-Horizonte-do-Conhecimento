@@ -1,0 +1,1843 @@
+{
+ "origem_bytes": 11356186,
+ "minimo_bytes": 3000,
+ "descartados": 0,
+ "modulos": [
+  {
+   "nome": "lote-folha-01",
+   "bytes": 102722,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const uniformsCeu = {\n  topColor:    { value: new THREE.Color(0x6fb0e6) },\n  bottomColor: { value: n",
+     "fim": ");\n    }\n  `,\n  side: THREE.BackSide\n});\nconst domeCeu = new THREE.Mesh(geometriaCeu, materialCeu);\n",
+     "apos": "cena.add(domeCeu);\n// ==========================================================",
+     "nomes": [
+      "uniformsCeu",
+      "geometriaCeu",
+      "materialCeu",
+      "domeCeu"
+     ],
+     "bytes": 4491
+    },
+    {
+     "ini": "function gerarTexturaGrama(){\n  const tam = 256;\n  const cv = document.createElement('canvas');\n  cv",
+     "fim": "*0.04)*1.1\n       + Math.sin(x*0.11 - z*0.09 + 4.2)*0.5\n       + Math.sin(x*0.004 + z*0.006)*4.0;\n}\n",
+     "apos": "function alturaTerrenoBase(x,z){\n  const dist = Math.sqrt(x*x + z*z);\n  let h = ",
+     "nomes": [
+      "gerarTexturaGrama",
+      "gerarTexturaCobblestone",
+      "TAMANHO_MAPA",
+      "COORDS_PORTAIS",
+      "suave",
+      "ruidoTerreno"
+     ],
+     "bytes": 3766
+    },
+    {
+     "ini": "const HUB_MONTANHA_CFG = Object.freeze({\n  id: 'montanha-gigante', nome: 'Montanha Gigante',\n  centr",
+     "fim": "lvo; return true;\n}\nconst HUB_MONTANHA = { ativa: false, malha: null, triangulos: 0, vertices: 0 };\n",
+     "apos": "try{\n  if(HUB_RELEVO.permitido && typeof cena !== 'undefined' && cena && typeof ",
+     "nomes": [
+      "HUB_MONTANHA_CFG",
+      "hubMontanhaAlturaEnv",
+      "_hubMontanhaRug",
+      "_hubCorMista",
+      "hubMontanhaGerarDados",
+      "hubMontanhaEmpurrar",
+      "HUB_MONTANHA"
+     ],
+     "bytes": 4464
+    },
+    {
+     "ini": "const OBSTACULOS_VEGETACAO_POR_CHUNK = new Map();\n// [NOVO — Fase 5.4] chave do chunk -> array de es",
+     "fim": "= escala * 0.55;\n  }\n  return { grupo, raioColisao: grande ? 1.8 : 0.7, alturaTopo: yAcumulado };\n}\n",
+     "apos": "// Versão desértica de criarVegetacaoChunk: chamada em vez da vegetação\n// genér",
+     "nomes": [
+      "OBSTACULOS_VEGETACAO_POR_CHUNK",
+      "ARVORES_CHUNK_POR_CHUNK",
+      "OBSTACULOS_ALDEIA_POR_CHUNK",
+      "geoRochaDesertoA",
+      "geoRochaDesertoB",
+      "matRochaDeserto",
+      "matRochaDesertoClaro",
+      "geoPedraSoltaDeserto",
+      "matPedraSoltaDeserto",
+      "_matriz248",
+      "_quat248",
+      "_euler248",
+      "_vec248",
+      "_escalaVec248",
+      "geoFossil",
+      "matFossil",
+      "geoTroncoCacto",
+      "geoBracoCacto",
+      "matCacto",
+      "geoArbustoSeco",
+      "matArbustoSeco",
+      "criarCactoDeserto",
+      "criarFormacaoRochosaDeserto"
+     ],
+     "bytes": 5862
+    },
+    {
+     "ini": "const RAIO_PATRULHA_VERME = 32;           // nunca sai daqui do centro do território (spec) — agora ",
+     "fim": "d:'essencia_deserto', icone:'🏜️', chance:0.30 },\n  { id:'areia_viva', icone:'⏳', chance:0.22 },\n];\n",
+     "apos": "let vermesAreiaAtivos = [];\nlet tweensVermeAreia = [];\n// NOVO (pedido do usuári",
+     "nomes": [
+      "RAIO_PATRULHA_VERME",
+      "RAIO_DETECCAO_BASE_VERME",
+      "RAIO_ATAQUE_VERME",
+      "HP_VERME_NORMAL",
+      "HP_VERME_GIGANTE",
+      "ESCALA_VERME_NORMAL",
+      "ESCALA_VERME_GIGANTE",
+      "FATOR_TAMANHO_VERME",
+      "CHANCE_VERME_GIGANTE",
+      "PROB_TERRITORIO_VERME_POR_CHUNK",
+      "CHANCE_SEGUNDO_VERME_POR_CHUNK",
+      "TEMPO_DESCANSO_MIN_VERME",
+      "TEMPO_DESCANSO_MAX_VERME",
+      "RAIO_MAX_ATIVO_VERME",
+      "RAIO_TICK_LENTO_VERME",
+      "ANGULO_REARING_VERME",
+      "TEMPO_AMEACA_VERME",
+      "TEMPO_AMEACA_VERME_GIGANTE",
+      "TEMPO_AGARRAR_NPC_VERME",
+      "TEMPO_ENGOLIR_NPC_VERME",
+      "DISTANCIA_EMERGENCIA_VERME",
+      "PONTO_LOCAL_CABECA_VERME",
+      "obterPosMundoCabecaVerme",
+      "VIBRACAO",
+      "LOOT_VERME_AREIA"
+     ],
+     "bytes": 5872
+    },
+    {
+     "ini": "const NOMES_ABORIGENES = ['Cauã','Iara','Potyra','Ubirajara','Jaci','Araci','Piraju','Moema','Yandê'",
+     "fim": "6a, roughness: 0.8 }));\n    enfeite.position.y = 1.4;\n    grupo.add(enfeite);\n  }\n  return grupo;\n}\n",
+     "apos": "function criarModeloOca(){\n  const g = new THREE.Group();\n  const matPalha = new",
+     "nomes": [
+      "NOMES_ABORIGENES",
+      "FALAS_ABORIGENES",
+      "hashChunkAldeia",
+      "ESCALA_OCA_EXTRA",
+      "criarModeloConstrucaoNpc"
+     ],
+     "bytes": 4770
+    },
+    {
+     "ini": "const _cacheMateriaisIndio = {};\nfunction obterMateriaisIndio(paletaId, cfg){\n  if(_cacheMateriaisIn",
+     "fim": "A, corCabelo:0x1A0F05, corPintura:0xFF6666, corTanga:0x8B4513, coresPenas:[0x33CC33,0xFFCC00] },\n};\n",
+     "apos": "// cfg: { variante, escala, corPele, corPeleEscura, corCabelo, corPintura,\n//   ",
+     "nomes": [
+      "_cacheMateriaisIndio",
+      "obterMateriaisIndio",
+      "PALETAS_INDIO"
+     ],
+     "bytes": 3901
+    },
+    {
+     "ini": "const PROFUNDIDADE_MAXIMA_POCO_VOXEL = 100000;\n// Catálogo de tipos de bloco — só dados (id, nome, r",
+     "fim": " >>> 0;\n  return h / 4294967296;\n}\nfunction chaveChunkVoxel(cx, cy, cz){ return cx+','+cy+','+cz; }\n",
+     "apos": "function mundoParaChunkVoxel(x, y, z){\n  return {\n    cx: Math.floor(x / TAMANHO",
+     "nomes": [
+      "PROFUNDIDADE_MAXIMA_POCO_VOXEL",
+      "TIPOS_BLOCO_VOXEL",
+      "TIPOS_BLOCO_VOXEL_POR_ID",
+      "TIPOS_BLOCO_VOXEL_POR_DROP_ID",
+      "CAMADAS_PROFUNDIDADE_VOXEL",
+      "PROB_MINERIO_POR_VOXEL",
+      "obterCamadaProfundidadeVoxel",
+      "hashDeterministicoVoxel",
+      "chaveChunkVoxel"
+     ],
+     "bytes": 6705
+    },
+    {
+     "ini": "const CS_VERSAO_GRAFO = 1;\nconst CS_OBJETIVOS = ['encontrar_saida', 'resgatar_npc', 'recuperar_tesou",
+     "fim": "smoExtras=(\\d+)/.exec(location.search); return m ? Math.min(30, parseInt(m[1], 10)) : 12; })() : 0;\n",
+     "apos": "if(CS_ESCALA_HUB_ATIVA){\n  Object.keys(CS_LAYOUT_ESTRUTURA).forEach(function(k){",
+     "nomes": [
+      "CS_VERSAO_GRAFO",
+      "CS_OBJETIVOS",
+      "CS_MODULOS_DESAFIO",
+      "CS_TIPOS_BOLSAO",
+      "CS_MIN_TUNEL",
+      "CS_TUNEL_BASE",
+      "CS_ALCANCE_OXIGENIO",
+      "CS_MARGEM_SUPERFICIE",
+      "CS_MAX_TENTATIVAS_GRAFO",
+      "CS_PREFIXO_IDENTIDADE",
+      "CS_LAYOUT_ESTRUTURA",
+      "CS_ESCALA_HUB_ATIVA",
+      "CS_ESCALA_HUB_FATOR",
+      "CS_ESCALA_HUB_ALTURA",
+      "CS_EXTRAS_HUB"
+     ],
+     "bytes": 3262
+    },
+    {
+     "ini": "function _csAresta(A, B, L, principal){\n  const eixo = A.i !== B.i ? 'x' : (A.j !== B.j ? 'y' : 'z')",
+     "fim": "is[no.id]) erros.push('no_isolado:' + no.id); });\n  }\n  return { ok: erros.length === 0, erros };\n}\n",
+     "apos": "// ---- Entrada pública: gera os `dados` de UMA visita. Nunca devolve null (fall",
+     "nomes": [
+      "_csAresta",
+      "_csIntervalo",
+      "validarDadosSubmersaCS"
+     ],
+     "bytes": 3139
+    },
+    {
+     "ini": "function _csGCorGrad(geo, cB, cC){\n  const p = geo.attributes.position; let mn = 1e9, mx = -1e9;\n  f",
+     "fim": "30, -0.66]], [[0, 1, 2], [0, 2, 3]], 0xffe14a, 0xff5fc8, [0, 0, -0.45]));\n  return _csGJuntar(L);\n}\n",
+     "apos": "// Geometria da espécie: modelo final (lanterna/cristal) ou placeholder (peixe_c",
+     "nomes": [
+      "_csGCorGrad",
+      "_csGParte",
+      "_csGLeque",
+      "_csGJuntar",
+      "_csGEsfera",
+      "_csGOlho",
+      "_csGBochecha",
+      "_csGBolinha",
+      "_csConstruirGeoLanternaCS",
+      "_csConstruirGeoCristalCS"
+     ],
+     "bytes": 6271
+    },
+    {
+     "ini": "function _csCalotaCS(G, r, theta, fn){\n  const g = G(new THREE.SphereGeometry(r, 20, 8, 0, Math.PI *",
+     "fim": "0.34, 0.08); g.add(sob);\n  return { g: g, bola: bola, pup: pup, lid: lid, lidBot: lidBot, s: s };\n}\n",
+     "apos": "function criarModeloEngolidorCS(){\n  const mats = [], geos = [], cache = {};\n  c",
+     "nomes": [
+      "_csCalotaCS",
+      "_csOlhoRealEngCS"
+     ],
+     "bytes": 3273
+    },
+    {
+     "ini": "const CS_CRIATURAS_INFO = Object.freeze({   // ASSUMIDO (calibrar no playtest): visita mínima e mult",
+     "fim": "Of(id) >= 0) p *= CS_CRIATURAS_PENAL_REPETIR;\n  if(ctx.dicas[id]) p *= ctx.dicas[id];\n  return p;\n}\n",
+     "apos": "// Seleção de uma visita. opts: { visitaAnterior: [ids da seleção anterior], dad",
+     "nomes": [
+      "CS_CRIATURAS_INFO",
+      "CS_CRIATURAS_ORCAMENTO_PERIGO",
+      "CS_CRIATURAS_MAX_PERIGO",
+      "CS_CRIATURAS_VIES_AFINIDADE",
+      "CS_CRIATURAS_PENAL_REPETIR",
+      "CS_CRIATURAS_VIES_MODULO",
+      "CS_CRIATURAS_TEMP_PADRAO",
+      "_csEhPerigosaCriaturaCS",
+      "_csPesoCriaturaCS"
+     ],
+     "bytes": 3096
+    },
+    {
+     "ini": "const OC_ZONAS = Object.freeze([\n  Object.freeze({ id: 'superficie', min: 0,  max: 2 }), Object.free",
+     "fim": "LOGIAS = Object.freeze(['praia', 'ilha', 'rochosa', 'tropical', 'vulcanica']);\nconst OC_CELULA = 64;",
+     "apos": "   // u — a célula do oceano que dá identidade ao DNA (entrar em pontos próximos",
+     "nomes": [
+      "OC_ZONAS",
+      "zonaDeProfundidadeOC",
+      "OC_REGIOES",
+      "OC_REGIAO_IDS",
+      "OC_ESPECIES",
+      "OC_MINIBOSS",
+      "OC_FLORA_POR_REGIAO",
+      "OC_ESTRUTURAS_POR_REGIAO",
+      "OC_GEOLOGIAS",
+      "OC_CELULA"
+     ],
+     "bytes": 8503
+    },
+    {
+     "ini": "function KR_descartarProfundo(raiz, opt){\n  const r = { objetos:0, geometrias:0, materiais:0, textur",
+     "fim": "ction') return function(){}; ouvintes.add(fn); return function(){ ouvintes.delete(fn); }; }\n  });\n}\n",
+     "apos": "window.testarKrCicloE2 = async function(){\n  const R = [], t = function(n, ok){ ",
+     "nomes": [
+      "KR_descartarProfundo",
+      "KR_criarEscopo",
+      "KR_criarCiclo"
+     ],
+     "bytes": 11214
+    },
+    {
+     "ini": "function KR_criarMotor(D){\n  const reinos = new Map(); let chamadas = 0;\n  const U32 = function(n){ ",
+     "fim": "/' + M.semente('KR_T_FIXO'));\n  return R;\n}\nconst KR_E3_DOURADO = { A:672432142, FIXO:1867824932 };\n",
+     "apos": "/* KR-E3-PURO-FIM */\n// Integração: só liga as funções JÁ EXISTENTES do jogo (re",
+     "nomes": [
+      "KR_criarMotor",
+      "KR_testarMotor",
+      "KR_E3_DOURADO"
+     ],
+     "bytes": 7706
+    },
+    {
+     "ini": "function KR_criarPersistencia(D){\n  const LIM_MUNDO = 204800, LIM_TOTAL = 1048576, ATRASO = 1500, ID",
+     "fim": "e. Carrega de forma preguiçosa (nada é lido/gravado no boot).\nconst KR_SAVE_CHAVE = 'zc_reinos_v1';\n",
+     "apos": "function KR_fazerDSave(chave){\n  return {\n    ler:function(){ return localStorag",
+     "nomes": [
+      "KR_criarPersistencia",
+      "KR_testarPersistencia",
+      "KR_SAVE_CHAVE"
+     ],
+     "bytes": 11676
+    },
+    {
+     "ini": "function KR_criarTransicao(D){\n  const carregadores = new Map(), hist = []; let emTransicao = false,",
+     "fim": "o', carregadores:Array.from(carregadores.keys()), ultima:ultima, historico:hist.slice(-8) }; } };\n}\n",
+     "apos": "async function KR_testarFronteiraTransicao(){\n  const R = [], ok = function(nome",
+     "nomes": [
+      "KR_criarTransicao"
+     ],
+     "bytes": 4751
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-02",
+   "bytes": 106772,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const KR_DADOS_HISTORIA = {\n  supremo: { id:'GUARDIAO_SUPREMO', nome:'Aurion', titulo:'Guardião Supr",
+     "fim": ").confianca.GOV_JATOBA === 30 && w.K.reino('REINO_GELO').nome === 'Reino do Gelo'); }\n  return R;\n}\n",
+     "apos": "/* KR-E6-PURO-FIM */\n// ---- Integração (nada roda até alguém chamar; só registr",
+     "nomes": [
+      "KR_DADOS_HISTORIA",
+      "KR_validarHistoria",
+      "KR_criarHistoria",
+      "KR_desenharLetreiro",
+      "KR_testarHistoria"
+     ],
+     "bytes": 26286
+    },
+    {
+     "ini": "const KR_LETRAS_REINO = 'REINO_LETRAS', KR_LETRAS_CHUNK = 64, KR_LETRAS_PIX = 0.35;\nconst KR_FONTE_G",
+     "fim": "rações', x:-56, z:56, glifo:'+', escala:2.2, raioLivre:14, area:'operações matemáticas' })\n  ])\n});\n",
+     "apos": "function KR_criarLetras(D){\n  const ID = KR_LETRAS_REINO, T = KR_LETRAS_CHUNK, C",
+     "nomes": [
+      "KR_LETRAS_REINO",
+      "KR_LETRAS_CHUNK",
+      "KR_LETRAS_PIX",
+      "KR_FONTE_GLIFOS",
+      "KR_LETRAS_NUCLEO"
+     ],
+     "bytes": 4748
+    },
+    {
+     "ini": "const KR_ARV_NARR = {\n  abertura:[\n    { ic:'🌳', t:'Há muito tempo, as árvores do Horizonte convers",
+     "fim": "-121, z:-58 }, { x:-110, z:-61 }, { x:-99, z:-58 } ],\n  aceiro:{ x:100, z:-60, larg:5, comp:26 }\n};\n",
+     "apos": "window.KR_ARV_NARR = KR_ARV_NARR;\nfunction krArvNarrVazio(){ return { v:1, abert",
+     "nomes": [
+      "KR_ARV_NARR"
+     ],
+     "bytes": 4152
+    },
+    {
+     "ini": "function _krArvRotulo(txt, fundo, cor){\n  const cv = document.createElement('canvas'); cv.width = 25",
+     "fim": "y(0.34, 8, 6), L(0xf08ac0)); f.position.y = 0.45; f.scale.set(1, 0.8, 1); g.add(f); }\n  return g;\n}\n",
+     "apos": "function krArvNarrConstruir(M){\n  const G = new THREE.Group(); G.name = 'krArvNa",
+     "nomes": [
+      "_krArvRotulo",
+      "_krArvRotuloTxt",
+      "_krArvNpcMalha",
+      "_krArvPlantaMalha"
+     ],
+     "bytes": 4337
+    },
+    {
+     "ini": "const KR_AULAS_ACERTOS_NIVEL = 5, KR_AULAS_NIVEL_MAX = 3, KR_AULAS_RAIO_RESPOSTA = 2.6, KR_AULAS_RAI",
+     "fim": "null, chipArea:null, painel:null, t:0, erro:null, btnRel:null, relPainel:null, relSig:'', relT:0 };\n",
+     "apos": "try{ KR_AULAS.motor = KR_criarAulasLetras(); }catch(e){ KR_AULAS.erro = 'motor:'",
+     "nomes": [
+      "KR_AULAS_ACERTOS_NIVEL",
+      "KR_AULAS_NIVEL_MAX",
+      "KR_AULAS_RAIO_RESPOSTA",
+      "KR_AULAS_RAIO_CHIP",
+      "KR_AULAS_RAIO_ABANDONO",
+      "KR_AULAS_ESCOPO",
+      "KR_AULAS_AREAS",
+      "KR_criarAulasLetras",
+      "KR_testarAulasPuro",
+      "KR_AULAS"
+     ],
+     "bytes": 24933
+    },
+    {
+     "ini": "const OC_CRIATURA_RAPIDO = 5;   // u/s: acima disso (dash) o mergulhador conta como \"rápido\" e as am",
+     "fim": "ice). Orienta cada triângulo para fora do centro da peça.\nfunction montarMalhaCriaturaOC(pecas){\n  const todos = []; pecas.forEach(function(pc){\n    const tris = _ocPecaTris(pc); let cx = 0, cy = 0, cz = 0, n = 0; tris.forEach(function(t){ t.forEach(function(v){ cx += v[0]; cy += v[1]; cz += v[2]; n++; }); }); cx /= n; cy /= n; cz /= n;\n    const r = ((pc.cor >> 16) & 255) / 255, g = ((pc.cor >> 8) & 255) / 255, b = (pc.cor & 255) / 255;\n    tris.forEach(function(t){\n      let a = t[0], bb = t[1], c = t[2];\n      const ux = bb[0] - a[0], uy = bb[1] - a[1], uz = bb[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];\n      let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const L = Math.hypot(nx, ny, nz); if(L < 1e-9) return;   // triângulo degenerado\n      const mx = (a[0] + bb[0] + c[0]) / 3 - cx, my = (a[1] + bb[1] + c[1]) / 3 - cy, mz = (a[2] + bb[2] + c[2]) / 3 - cz;\n      if(nx * mx + ny * my + nz * mz < 0){ const tmp = bb; bb = c; c = tmp; nx = -nx; ny = -ny; nz = -nz; }\n      todos.push({ v: [a, bb, c], n: [nx / L, ny / L, nz / L], c: [r, g, b] });\n    });\n  });\n  const pos = new Float32Array(todos.length * 9), nor = new Float32Array(todos.length * 9), cor = new Float32Array(todos.length * 9);\n  todos.forEach(function(q, i){ for(let k = 0; k < 3; k++){ const o = i * 9 + k * 3; pos[o] = q.v[k][0]; pos[o + 1] = q.v[k][1]; pos[o + 2] = q.v[k][2]; nor[o] = q.n[0]; nor[o + 1] = q.n[1]; nor[o + 2] = q.n[2]; cor[o] = q.c[0]; cor[o + 1] = q.c[1]; cor[o + 2] = q.c[2]; } });\n  return { pos: pos, nor: nor, cor: cor, tris: todos.length };\n}\n",
+     "apos": "function criarCriaturasOceanoOC(s){\n  const lista = escolherCriaturasOC(s.dna, s",
+     "nomes": [
+      "OC_CRIATURA_RAPIDO",
+      "OC_CRIATURA_PECAS",
+      "OC_CRIATURA_TRANSP",
+      "_ocPecaTris",
+      "montarMalhaCriaturaOC"
+     ],
+     "bytes": 7313
+    },
+    {
+     "ini": "const OC_MB_ESC_VISUAL = Object.freeze({ serpente_das_correntes: 1.8, colosso_coralino: 1.5 });   //",
+     "fim": "rdaOxigenio: 0, golpes: 0, tentativas: 0, motivos: {}, vitoria: false, fases: 0 }; return B.luta; }\n",
+     "apos": "function aplicarDanoChefeOC(s, n, m, ev, B){   // ev = evento 'ataque' do núcleo",
+     "nomes": [
+      "OC_MB_ESC_VISUAL",
+      "OC_MB_CORES_SC",
+      "pecasSerpenteOC",
+      "OC_MB_CORES_CC",
+      "pecasColossoOC",
+      "OC_MB_CORES_GA",
+      "pecasAbissalOC",
+      "OC_MB_GOLPE_DANO",
+      "OC_MB_EMPURRAO",
+      "lutaMinibossAtivaOC",
+      "_ocMbContadores"
+     ],
+     "bytes": 20555
+    },
+    {
+     "ini": "function _pmFormaExtraE6(){\n  try{ const q = new URLSearchParams(location.search); if(q.get('bolhaE6",
+     "fim": "ase: 0, segAnterior: null, avisou: false, ultimo: false, adiado: 0, usos: 0, ultimaForma: null }; }\n",
+     "apos": "function iniciarTransformacaoMarinha(E, id, opts){   // PURA. → { ok, motivo? }.",
+     "nomes": [
+      "_pmFormaExtraE6",
+      "PM_CFG",
+      "PM_IDS",
+      "duracaoFormaMarinha",
+      "validarConfigPoderesMarinhos",
+      "criarEstadoPoderesMarinhos"
+     ],
+     "bytes": 7506
+    },
+    {
+     "ini": "const PM3_CFG = Object.freeze({\n  avatarSomeEm: 0.45, avatarVoltaEm: 0.5,   /* fracao da cinematica ",
+     "fim": "resets: 0, erro: false };\nconst PM_PROTECOES = [function(c){ return !!(c && c.oceano && c.toca); }];",
+     "apos": "   /* protecoes contextuais do fim: devolvem true se o fim AGORA deixaria o joga",
+     "nomes": [
+      "PM3_CFG",
+      "PM3_PECAS",
+      "PM3",
+      "PM_PROTECOES"
+     ],
+     "bytes": 6942
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-03",
+   "bytes": 107614,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const PM4_CFG = Object.freeze({\n  garantidas: Object.freeze(['caranguejo', 'lagosta']),\n  raioAcao: ",
+     "fim": "ull, tipo: null, t: 0, dur: 0 };   /* acao em andamento (so uma) */\nconst PM4V = { lado: 0, t: 0 };\n",
+     "apos": "let _pm4ChipEl = null;\n// ---------- PURAS ----------\nfunction pm4FatorCorrente(",
+     "nomes": [
+      "PM4_CFG",
+      "PM4_PECAS",
+      "PM4",
+      "PM4A",
+      "PM4V"
+     ],
+     "bytes": 4258
+    },
+    {
+     "ini": "const PM6_CFG = Object.freeze({\n  garantidas: Object.freeze(['caranguejo', 'lagosta', 'tubarao', 'go",
+     "fim": ": jato) */\nconst PM6V = { t: 0, pulso: 0, inv: 0, sq: 0, dentro: false, ultimoToast: -99, seq: 0 };\n",
+     "apos": "let _pm6ChipEl = null;\n// ---------- PURAS ----------\nfunction pm6RaioNuvem(nv, ",
+     "nomes": [
+      "PM6_CFG",
+      "PM6_MAXPUFFS",
+      "PM6_PECAS",
+      "PM6",
+      "PM6S",
+      "PM6V"
+     ],
+     "bytes": 3339
+    },
+    {
+     "ini": "const PM7_CFG = Object.freeze({\n  nucleo: Object.freeze(['caranguejo', 'lagosta', 'tubarao', 'golfin",
+     "fim": " recolher em andamento (so uma) */\nconst PM7V = { t: 0, slow: 0, dentro: false, ultimoToast: -99 };\n",
+     "apos": "let _pm7ChipEl = null;\n// ---------- PURAS ----------\nfunction pm7ListaGarantida",
+     "nomes": [
+      "PM7_CFG",
+      "PM7_PECAS",
+      "PM7",
+      "PM7S",
+      "PM7A",
+      "PM7V"
+     ],
+     "bytes": 5288
+    },
+    {
+     "ini": "const PM8_CFG = Object.freeze({\n  nucleo: Object.freeze(['caranguejo', 'lagosta', 'tubarao', 'golfin",
+     "fim": "tempo restante do pulso */\nconst PM8V = { t: 0, k: 0, raio: 0, alterado: false, ultimoToast: -99 };\n",
+     "apos": "let _pm8ChipEl = null;\n// ---------- PURAS ----------\nfunction pm8ListaGarantida",
+     "nomes": [
+      "PM8_CFG",
+      "PM8_PECAS",
+      "PM8",
+      "PM8S",
+      "PM8V"
+     ],
+     "bytes": 4574
+    },
+    {
+     "ini": "function corCopaRedonda(){\n  const r = Math.random();\n  if(r < 0.32) return new THREE.Color().setHSL",
+     "fim": "tura: 0.55 },\n  inverno:   { copa: new THREE.Color(0x93a39c), tronco: 0x6a4a2a, mistura: 0.55 },\n};\n",
+     "apos": "let estacaoAplicadaAoMundo = null;\n// NOVO (Fase 19 — Teste Manual de Estações, ",
+     "nomes": [
+      "corCopaRedonda",
+      "POSICOES_COLISAO_ARVORES",
+      "dummy",
+      "ESTACOES_DO_ANO",
+      "DIAS_POR_ESTACAO",
+      "NOMES_ESTACAO",
+      "PALETA_ESTACAO_ARVORES"
+     ],
+     "bytes": 3416
+    },
+    {
+     "ini": "const MODOS_JACARE = {\n  quad:   { B:1.35, Hp:-1.10, off:-0.55, speed:1.6,  legAmp:0.50, armAmp:0.50",
+     "fim": "; // chave do chunk -> `ent` do jacaré daquele chunk (no máx. 1 por chunk)\nconst JACARE_HP_MAX = 14;",
+     "apos": " // comparável a um maligno comum (6-24, ver CATALOGO_GALERIA) — mata em poucos ",
+     "nomes": [
+      "MODOS_JACARE",
+      "WALK_JACARE",
+      "DIALOGO_JACARE",
+      "calcularTempoVisivelBalao",
+      "jacares",
+      "MAX_JACARES",
+      "CHANCE_JACARE_POR_LAGO",
+      "PROB_JACARE_PANTANO_POR_CHUNK",
+      "PROB_JACARE_PRAIA_POR_CHUNK",
+      "MAX_JACARES_DINAMICOS",
+      "jacaresPorChunk",
+      "JACARE_HP_MAX"
+     ],
+     "bytes": 6559
+    },
+    {
+     "ini": "function sortearNovoAlvoAndarJacare(j){\n  const ang = Math.random()*Math.PI*2;\n  const r = Math.sqrt",
+     "fim": "rue, opacity:0.6 });\nconst POOL_PARTICULAS_AGUA_JACARE = [];\nconst MAX_PARTICULAS_AGUA_JACARE = 40;\n",
+     "apos": "function obterParticulaAguaJacareDoPool(){\n  for(const p of POOL_PARTICULAS_AGUA",
+     "nomes": [
+      "sortearNovoAlvoAndarJacare",
+      "lerpAnguloJacare",
+      "MERGULHO_JACARE",
+      "geoParticulaAguaJacare",
+      "matParticulaSplashJacare",
+      "matParticulaBolhaJacare",
+      "POOL_PARTICULAS_AGUA_JACARE",
+      "MAX_PARTICULAS_AGUA_JACARE"
+     ],
+     "bytes": 3038
+    },
+    {
+     "ini": "const CORES_FLOR = [0xff6f9e, 0xffd23f, 0xa06cf5, 0xff8c42, 0xffffff, 0xff4d6d];\nconst dummyRecurso ",
+     "fim": "eturn POSICOES_CASAS_VILA.some(c => Math.hypot(x-c.x, z-c.z) < RAIO_EXCLUSAO_RECURSO_PERTO_CASA);\n}\n",
+     "apos": "// Função geradora única e parametrizada: espalha `quantidade` instâncias\n// de ",
+     "nomes": [
+      "CORES_FLOR",
+      "dummyRecurso",
+      "FATOR_ESPACAMENTO_CASAS_VILA",
+      "POSICOES_CASAS_VILA_ORIGINAL",
+      "POSICOES_CASAS_VILA",
+      "HUB_LOJA_K",
+      "HUB_LOJA_CFG",
+      "HUB_LOJA_EST",
+      "RAIO_EXCLUSAO_RECURSO_PERTO_CASA",
+      "pertoDemaisDeCasa"
+     ],
+     "bytes": 8952
+    },
+    {
+     "ini": "const texturaAura = (function(){\n  const tam = 128;\n  const cv = document.createElement('canvas');\n ",
+     "fim": "RE = { fruta_pomar: 1, fruta_rara: 2, fruta_lendaria: 3 };\nconst LIMIAR_CONFIANCA_JACARE_AMIGO = 3;\n",
+     "apos": "// NOVO (pedido do usuário): tudo que é interface de voo (o botão de toque\n// \"V",
+     "nomes": [
+      "texturaAura",
+      "texturaGradienteAuraElemental",
+      "ITENS_CONSUMIVEIS",
+      "GANHO_CONSUMIVEL_BOM",
+      "GANHO_CURA_CONSUMIVEL_BOM",
+      "GANHO_CONFIANCA_JACARE",
+      "LIMIAR_CONFIANCA_JACARE_AMIGO"
+     ],
+     "bytes": 14490
+    },
+    {
+     "ini": "function createShellFurMaterial(baseTex, furColor, layer, totalLayers=16){\n  const h = layer / total",
+     "fim": "modeloOmega=true;\n  obj.userData._escalaBaseOmega=obj.userData._escalaBaseOmega||1;\n  return obj;\n}\n",
+     "apos": "function instalarMetodosLoboOmega(obj){\n  if(!obj) return obj;\n  const m={\n    s",
+     "nomes": [
+      "createShellFurMaterial",
+      "makeBaseTexture",
+      "VARIANTES_LOBO",
+      "construirModeloLobo",
+      "adaptarModeloLoboOmegaParaHub"
+     ],
+     "bytes": 13919
+    },
+    {
+     "ini": "const FLAG_ECOLOGIA_LOBOS_L4 = true;\nconst DURACAO_MIN_ESTADO_ECOLOGIA_LOBOS = 120; // segundos míni",
+     "fim": "[], // grupos/meshes de decalque de pegada ativos agora no mundo (só existem durante o estado A)\n};\n",
+     "apos": "// Remove de vez os lobos de uma matilha administrada pelo ciclo (nunca\n// chama",
+     "nomes": [
+      "FLAG_ECOLOGIA_LOBOS_L4",
+      "DURACAO_MIN_ESTADO_ECOLOGIA_LOBOS",
+      "DURACAO_VAR_ESTADO_ECOLOGIA_LOBOS",
+      "RAIO_SEGURO_TRANSICAO_ECOLOGIA_LOBOS",
+      "ESTADOS_LOBO_INSEGUROS_PARA_TRANSICAO_L4",
+      "FLAG_SINAIS_ECOLOGICOS_LOBOS_L7",
+      "INTERVALO_SINAL_ECOLOGICO_LOBOS_MIN",
+      "INTERVALO_SINAL_ECOLOGICO_LOBOS_MAX",
+      "RAIO_OUVIR_UIVO_DISTANTE_L7",
+      "RAIO_PEGADAS_DISTANTE_L7",
+      "MAX_PEGADAS_ATIVAS_L7",
+      "ecologiaLobos"
+     ],
+     "bytes": 3090
+    },
+    {
+     "ini": "function criarModeloPlantaCarnivora(){\n  const mat = (color, roughness=.72, emissive=0x000000, inten",
+     "fim": "nk, mesmo espírito de manadasElefantePorChunk)\nconst PROB_SEMENTE_PLANTA_CARNIVORA_POR_CHUNK = 0.06;",
+     "apos": " // ~6% dos chunks elegíveis fora do mapa fixo\nconst RAIO_ALEM_MONTANHAS_PLANTA_",
+     "nomes": [
+      "criarModeloPlantaCarnivora",
+      "plantasCarnivoras",
+      "sementesPlantaCarnivoraAtivas",
+      "sementePlantaCarnivoraPorChunk",
+      "PROB_SEMENTE_PLANTA_CARNIVORA_POR_CHUNK"
+     ],
+     "bytes": 9895
+    },
+    {
+     "ini": "const MAX_SEMENTES_PLANTA_CARNIVORA_DINAMICAS = 20; // teto de segurança, mesmo espírito de MAX_MANA",
+     "fim": "não exigir ficar exatamente em cima da moita\nconst INTERVALO_BUSCA_FLOR_GELO_PLANTA_CARNIVORA = 0.2;",
+     "apos": " // s — throttling da busca de \"qual planta está ao alcance\", mesmo espírito de ",
+     "nomes": [
+      "MAX_SEMENTES_PLANTA_CARNIVORA_DINAMICAS",
+      "ALTURA_QUEDA_SEMENTE_PLANTA_CARNIVORA",
+      "VELOCIDADE_QUEDA_SEMENTE_PLANTA_CARNIVORA",
+      "ESCALA_INICIAL_PLANTA_CARNIVORA",
+      "ESCALA_ADULTA_PLANTA_CARNIVORA",
+      "FATOR_TEMPO_ATAQUE_PLANTA_CARNIVORA",
+      "MULT_RAIO_DETECCAO_INDIO_PLANTA_CARNIVORA",
+      "PESO_PREFERENCIA_INDIO_PLANTA_CARNIVORA",
+      "MULT_DANO_INDIO_PLANTA_CARNIVORA",
+      "CONFIG_PLANTA_CARNIVORA",
+      "DURACAO_CRESCIMENTO_PLANTA_CARNIVORA",
+      "DURACAO_ALERTA_ANTES_ATAQUE_PLANTA_CARNIVORA",
+      "DURACAO_LUNGE_ATAQUE_PLANTA_CARNIVORA",
+      "DURACAO_CAPTURA_PLANTA_CARNIVORA",
+      "DURACAO_RETORNO_PLANTA_CARNIVORA",
+      "DIST_LUNGE_ATAQUE_PLANTA_CARNIVORA",
+      "RAIO_PERSEGUICAO_PLANTA_CARNIVORA",
+      "VELOCIDADE_PERSEGUICAO_PLANTA_CARNIVORA",
+      "RAIO_OFERECER_FLOR_GELO_PLANTA_CARNIVORA",
+      "INTERVALO_BUSCA_FLOR_GELO_PLANTA_CARNIVORA"
+     ],
+     "bytes": 5942
+    },
+    {
+     "ini": "const VELOCIDADE_PROJETIL_FOGO_PLANTA_CARNIVORA = 20;   // un./s — mesmo valor de VELOCIDADE_PROJETI",
+     "fim": "3.5;         // oca de aldeia: raio + folga\nconst DIST_MIN_CONSTRUCAO_JOGADOR_PLANTA_CARNIVORA = 8;\n",
+     "apos": "function medirProfundidadeDepressaoPlantaCarnivora(x, z){\n  const yCentro = altu",
+     "nomes": [
+      "VELOCIDADE_PROJETIL_FOGO_PLANTA_CARNIVORA",
+      "DURACAO_MAX_PROJETIL_FOGO_PLANTA_CARNIVORA",
+      "RAIO_IMPACTO_PROJETIL_FOGO_PLANTA_CARNIVORA",
+      "DURACAO_COLAPSO_PLANTA_CARNIVORA",
+      "DURACAO_TRANSFORMACAO_FLOR_MAGICA_PLANTA_CARNIVORA",
+      "INTERVALO_PRODUCAO_ESTRELA_FLOR_MAGICA",
+      "DURACAO_NASCIMENTO_ESTRELA_FLOR_MAGICA",
+      "criarModeloSementePlantaCarnivora",
+      "NUM_CANDIDATOS_POSICAO_PLANTA_CARNIVORA",
+      "PROFUNDIDADE_DEPRESSAO_MAX_PLANTA_CARNIVORA",
+      "MULT_PROB_TERRENO_PLANO_PLANTA_CARNIVORA",
+      "MULT_PROB_DEPRESSAO_MAX_PLANTA_CARNIVORA",
+      "FOLGA_OBSTACULO_PLANTA_CARNIVORA",
+      "FOLGA_OCA_PLANTA_CARNIVORA",
+      "DIST_MIN_CONSTRUCAO_JOGADOR_PLANTA_CARNIVORA"
+     ],
+     "bytes": 3674
+    },
+    {
+     "ini": "function iniciarTransformacaoFlorMagica(planta){\n  planta.modelo.grupo.traverse(obj=>{\n    if(obj.is",
+     "fim": " (seção 10.2), sem precisar remover meshes da cena.\n  modelo.head.scale.setScalar(1 - prog*0.42);\n}\n",
+     "apos": "// [ATUALIZADO — Etapa A6/10] Seção 11: \"a flor passa a produzir pequenas\n// est",
+     "nomes": [
+      "iniciarTransformacaoFlorMagica",
+      "COR_ALVO_PETALA_FLOR_MAGICA",
+      "COR_ALVO_MIOLO_FLOR_MAGICA",
+      "COR_ALVO_EMISSIVO_FLOR_MAGICA",
+      "aplicarAparenciaFlorMagica"
+     ],
+     "bytes": 3112
+    },
+    {
+     "ini": "function aplicarCorOlhosLobo(lobo, cor, intensidade){\n  const partes = lobo.obj.userData.partes;\n  i",
+     "fim": " checagens — população não precisa ser exata frame a frame\nconst RAIO_NASCIMENTO_FILHOTE_FAUNA = 4;\n",
+     "apos": "let timerReproducaoFauna = TEMPO_CICLO_REPRODUCAO_FAUNA * 0.5; // 1ª checagem ma",
+     "nomes": [
+      "aplicarCorOlhosLobo",
+      "RAIO_CONFIANCA_LOBO",
+      "GANHO_CONFIANCA_LOBO_POR_SEGUNDO",
+      "LIMIAR_CONFIANCA_LOBO_DOMESTICADO",
+      "FOME_LOBO_MAX",
+      "GANHO_FOME_LOBO_POR_SEGUNDO",
+      "LIMIAR_FOME_LOBO_CACA",
+      "RAIO_DETECCAO_CACA_LOBO",
+      "RAIO_CAPTURA_CACA_LOBO",
+      "VELOCIDADE_CACA_LOBO",
+      "ESPECIES_CACAVEIS_LOBO",
+      "CURA_MATILHA_POR_CACA",
+      "RAIO_BANQUETE_MATILHA",
+      "FAUNA_REPRODUZIVEL",
+      "TEMPO_CICLO_REPRODUCAO_FAUNA",
+      "RAIO_NASCIMENTO_FILHOTE_FAUNA"
+     ],
+     "bytes": 4260
+    },
+    {
+     "ini": "const FREQ_CICLO_PASSADA_LOBO = 2.6; // passos/seg por unidade de velocidade — calibrar em teste rea",
+     "fim": "avigator.vibrate === 'function'){\n      navigator.vibrate(duracaoOuPadraoMs);\n    }\n  }catch(e){}\n}\n",
+     "apos": "function tocarSomRosnadoLobo(lobo){\n  if(lobo && lobo._cooldownRosnado > 0) retu",
+     "nomes": [
+      "FREQ_CICLO_PASSADA_LOBO",
+      "AMPLITUDE_COXA_PASSADA_LOBO",
+      "AMPLITUDE_CANELA_PASSADA_LOBO",
+      "LIMIAR_VELOCIDADE_PATAS_LOBO_PARADO",
+      "AMPLITUDE_BOB_PESCOCO_LOBO",
+      "FREQ_RESPIRACAO_LOBO_PARADO",
+      "AMPLITUDE_RESPIRACAO_LOBO_PARADO",
+      "animarPatasLobo",
+      "TEMPO_COOLDOWN_ROSNADO_LOBO",
+      "vibrarCelular"
+     ],
+     "bytes": 6291
+    },
+    {
+     "ini": "const AUDIO_DATAURL_UIVO_LOBO = \"/static/jogo/audio/uivo-lobo.mp3\";\n// `node --check` OK. Diff 100% ",
+     "fim": "ção fixa, decisão de valor\n// ASSUMIDA, fácil de ajustar.\nconst DURACAO_RUGIDO_VINGANCA_LOBO = 1.6;\n",
+     "apos": "// Reaproveita a MESMA fórmula do estado 'enfurecido' comum (velocidade e\n// dan",
+     "nomes": [
+      "AUDIO_DATAURL_UIVO_LOBO",
+      "AUDIO_DATAURL_ROSNADO_LOBO",
+      "DIST_CONFRONTO_VINGANCA_LOBO",
+      "DURACAO_RUGIDO_VINGANCA_LOBO"
+     ],
+     "bytes": 3517
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-04",
+   "bytes": 107979,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const DURACAO_INVULNERAVEL_POS_DANO_INIMIGO_MS = 120;\n// [NOVO — Fase 6, Etapa 6.2: Sistema de Dano ",
+     "fim": "IAR_HP_DEFESA_FLOR_NPC = 0.5;   // só reage com HP <= 50% do máximo\nconst DANO_FLOR_DEFESA_NPC = 14;",
+     "apos": "         // dano único de retaliação no agressor\nfunction reagirComFlorDeDefesa(",
+     "nomes": [
+      "DURACAO_INVULNERAVEL_POS_DANO_INIMIGO_MS",
+      "aplicarDanoIaComSprite",
+      "CHANCE_NPC_TEM_FLOR_DEFESA",
+      "LIMIAR_HP_DEFESA_FLOR_NPC",
+      "DANO_FLOR_DEFESA_NPC"
+     ],
+     "bytes": 3800
+    },
+    {
+     "ini": "const TEMPO_MEMORIA_AMEACA_LOBO_ALIADO = 6; // segundos que o lobo continua defendendo depois do últ",
+     "fim": " = novoHpMax;\n  lobo.ia.hp = Math.min(novoHpMax, (lobo.ia.hp || novoHpMax) + Math.max(0, delta));\n}\n",
+     "apos": "// Sobe o nível do aliado enquanto `xpAliado` acumulado for suficiente\n// (pode ",
+     "nomes": [
+      "TEMPO_MEMORIA_AMEACA_LOBO_ALIADO",
+      "DISTANCIA_ABANDONO_DEFESA_LOBO_ALIADO",
+      "DANO_CONTRA_LOBO_ALIADO",
+      "NIVEL_MAX_ALIADO",
+      "XP_BASE_NIVEL_ALIADO",
+      "EXPOENTE_CURVA_NIVEL_ALIADO",
+      "BONUS_POR_NIVEL_ALIADO",
+      "XP_COMBATE_ALIADO_POR_TIPO",
+      "XP_CONVIVIO_ALIADO_POR_MINUTO",
+      "xpNecessariaProximoNivelAliado",
+      "multiplicadorNivelAliado",
+      "recalcularStatsCombateAliado"
+     ],
+     "bytes": 3760
+    },
+    {
+     "ini": "const LIMIAR_AGRESSIVIDADE_MATILHA_PERIGOSA = 0.65;\nconst FATOR_RAIO_ALERTA_MATILHA_INDIO = 1.4; // ",
+     "fim": "const INTERVALO_TIRO_CERCO_ELEFANTE_INDIO_MIN = 1.6, INTERVALO_TIRO_CERCO_ELEFANTE_INDIO_MAX = 2.6;\n",
+     "apos": "function criarIndioCacador(){\n  const variante = VARIANTES_INDIO_CACADOR[Math.fl",
+     "nomes": [
+      "LIMIAR_AGRESSIVIDADE_MATILHA_PERIGOSA",
+      "FATOR_RAIO_ALERTA_MATILHA_INDIO",
+      "FATOR_RAIO_SAIDA_MATILHA_INDIO",
+      "RAIO_VINCULO_TRIBO_INDIO_CACADOR",
+      "TEMPO_LUTO_NASCIMENTO_TRIBO_MIN",
+      "TEMPO_LUTO_NASCIMENTO_TRIBO_MAX",
+      "RAIO_DETECCAO_FOGUEIRA_DANCA",
+      "RAIO_ORBITA_DANCA",
+      "VEL_ANGULAR_DANCA",
+      "MIN_INDIOS_PARA_CACAR_ELEFANTE",
+      "RAIO_DETECCAO_ELEFANTE_ALDEIA",
+      "LIMIAR_FOME_ALDEIA_CACA_ELEFANTE",
+      "GANHO_FOME_ALDEIA_POR_SEGUNDO",
+      "REDUCAO_FOME_ALDEIA_POR_CACA_ELEFANTE",
+      "TEMPO_COOLDOWN_CACA_ELEFANTE_ALDEIA",
+      "TEMPO_CERCO_ELEFANTE_INDIO_MIN",
+      "TEMPO_CERCO_ELEFANTE_INDIO_MAX",
+      "RAIO_CERCO_ELEFANTE_INDIO",
+      "VELOCIDADE_GIRO_CERCO_ELEFANTE_INDIO",
+      "VELOCIDADE_CERCO_ELEFANTE_INDIO",
+      "DANO_FLECHA_INDIO_ELEFANTE",
+      "INTERVALO_TIRO_CERCO_ELEFANTE_INDIO_MIN",
+      "INTERVALO_TIRO_CERCO_ELEFANTE_INDIO_MAX"
+     ],
+     "bytes": 4715
+    },
+    {
+     "ini": "const HUB_SOM_LAB = (function(){\nfunction hubPlay(ctx,dest,P){\n  const R=Math.random,C=ctx._h||(ctx.",
+     "fim": " u: acima disto o som de entidade é inaudível (não toca)\nconst somLabUltimo = {}, somLabVozes = [];\n",
+     "apos": "let somLabConfig = {};                  // ajustes do Lab importados (.json expo",
+     "nomes": [
+      "HUB_SOM_LAB",
+      "SOM_LAB_MAX_VOZES",
+      "SOM_LAB_REPETICAO_MIN",
+      "SOM_LAB_DIST_MAX",
+      "somLabUltimo",
+      "somLabVozes"
+     ],
+     "bytes": 20745
+    },
+    {
+     "ini": "const CHANCE_PIADA_LUMI = 0.25; // 25% das falas periódicas viram piada\nconst FRASE_AVISO_INDIO_LUMI",
+     "fim": "longe do perigo um pouco pra regenerar, ou bebe uma Poção de Cura — não precisa ser orgulhoso!',\n];\n",
+     "apos": "let _lumiUltimaFraseVidaBaixaIndex = -1;\nlet _lumiVidaBaixaAntes = false;\nlet _l",
+     "nomes": [
+      "CHANCE_PIADA_LUMI",
+      "FRASE_AVISO_INDIO_LUMI",
+      "RAIO_AVISO_LOBO_LUMI",
+      "FRASE_AVISO_LOBO_LUMI",
+      "FRASE_AVISO_PORTAL_LUMI",
+      "FRASE_AVISO_AREIA_VERME_LUMI",
+      "FRASE_DICA_IMOBILIDADE_VERME_LUMI",
+      "FRASE_AVISO_ATAQUE_VERME_LUMI",
+      "LIMIAR_VIDA_BAIXA_LUMI",
+      "FRASES_VIDA_BAIXA_LUMI"
+     ],
+     "bytes": 3793
+    },
+    {
+     "ini": "const TUTORIAL_JAULA_TAMANHO = 3; // metros — jaula pequena, de propósito (pedido do usuário)\nconst ",
+     "fim": " cz+m], [cx+m, cz+m]); }\n  else { segs.push([cx-m,cz+m, cx+m,cz+m]); }\n  return { segs, postes };\n}\n",
+     "apos": "function empurrarForaDaJaulaTutorialE(x, y, z){\n  const g = (typeof grupoJaulaTu",
+     "nomes": [
+      "TUTORIAL_JAULA_TAMANHO",
+      "TUTORIAL_JAULA_OFFSET",
+      "TUTORIAL_JAULA_FIXA_E",
+      "TUTORIAL_SPAWN_CENTRO_E",
+      "TUTORIAL_ALCANCE_FORA_E",
+      "TUTORIAL_ALCANCE_PULO_E",
+      "TUTORIAL_PAREDE_FOLGA_E",
+      "tutorialEAtivaV375",
+      "jaulaEmpurrarPuraE",
+      "jaulaColisoresE"
+     ],
+     "bytes": 3324
+    },
+    {
+     "ini": "const DESLOCAMENTO_FRENTE_PRIMEIRA = 0.30; // (2) era 0.12 (só evitava clipping); agora também afast",
+     "fim": "  // segura o olhar na mão direita\n  { ini:0.80, fim:1.00, de:-1, para: 0 },  // volta ao centro\n];\n",
+     "apos": "function curvaReconhecimentoMaos(p){\n  for(const s of SEGMENTOS_RECONHECIMENTO_M",
+     "nomes": [
+      "DESLOCAMENTO_FRENTE_PRIMEIRA",
+      "VIES_OLHAR_BAIXO_PRIMEIRA",
+      "MULTIPLICADOR_OLHAR_BAIXO_PRIMEIRA",
+      "reconhecimentoPrimeiraPessoa",
+      "OFFSET_YAW_RECONHECIMENTO_MAO",
+      "OFFSET_PITCH_RECONHECIMENTO_MAO",
+      "OFFSET_YAW_SOCO_PRIMEIRA",
+      "OFFSET_PITCH_SOCO_PRIMEIRA",
+      "SEGMENTOS_RECONHECIMENTO_MAOS"
+     ],
+     "bytes": 3307
+    },
+    {
+     "ini": "const OFICINA_FERREIRO_POS = new THREE.Vector3(0, 0, 280);\nconst RAIO_SEGURANCA_OFICINA_FERREIRO_VID",
+     "fim": "m folga extra de ~34 pra área de trânsito.\nconst RAIO_SEGURANCA_VILA_PROFISSOES_VIDA_SELVAGEM = 70;\n",
+     "apos": "const DEFINICAO_ZONAS_TEMATICAS = [\n  { id:'zona_vulcao', nome:'Terras do Vulcão",
+     "nomes": [
+      "OFICINA_FERREIRO_POS",
+      "RAIO_SEGURANCA_OFICINA_FERREIRO_VIDA_SELVAGEM",
+      "CENTRO_DISTRITO_CIVICO",
+      "RAIO_SEGURANCA_DISTRITO_CIVICO_VIDA_SELVAGEM",
+      "RAIO_CLUSTER_VILA_PROFISSOES",
+      "ANGULO_CLUSTER_VILA_PROFISSOES_A",
+      "ANGULO_CLUSTER_VILA_PROFISSOES_B",
+      "CENTRO_VILA_PROFISSOES_A",
+      "CENTRO_VILA_PROFISSOES_B",
+      "CENTROS_VILA_PROFISSOES",
+      "RAIO_SEGURANCA_VILA_PROFISSOES_VIDA_SELVAGEM"
+     ],
+     "bytes": 7123
+    },
+    {
+     "ini": "const matPedraCastelo = new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 0.85 });\nconst ",
+     "fim": "h({ malha: malhaChama, interior: !!interior, pos: null, fase: fontesLuzCastelo11.length * 1.7 });\n}\n",
+     "apos": "function criarPoolLuzesCastelo11(){\n  const slots = [];\n  for(let i = 0; i < LUZ",
+     "nomes": [
+      "matPedraCastelo",
+      "matPedraEscuraCastelo",
+      "matTelhadoCastelo",
+      "matBandeiraCastelo",
+      "matChamaCastelo",
+      "LUZES_CASTELO_MAX_11",
+      "INTERVALO_ESCOLHA_LUZ_CASTELO_11",
+      "HISTERESE_LUZ_CASTELO_11",
+      "FADE_IN_LUZ_CASTELO_11",
+      "FADE_OUT_LUZ_CASTELO_11",
+      "EMISSIVO_CHAMA_CASTELO_DIA_11",
+      "EMISSIVO_CHAMA_CASTELO_NOITE_11",
+      "COR_LUZ_CASTELO_11",
+      "PERFIL_LUZ_CASTELO_11",
+      "fontesLuzCastelo11",
+      "estadoLuzCastelo11",
+      "registrarFonteLuzCastelo11"
+     ],
+     "bytes": 3877
+    },
+    {
+     "ini": "const HUB_ILHAS_CFG = Object.freeze({\n  raioAncora: Object.freeze([142, 152, 162, 172]),          //",
+     "fim": "ice); }\n  return { posicoes: new Float32Array(pos), cores: new Float32Array(col), indices: idx };\n}\n",
+     "apos": "function hubIlhasPosicionar(legadas, hMar){   // PURA: lista determinística de i",
+     "nomes": [
+      "HUB_ILHAS_CFG",
+      "_hubIlhasHash",
+      "_hubIlhasCor",
+      "hubIlhasGerarModulo"
+     ],
+     "bytes": 3994
+    },
+    {
+     "ini": "const HUB_FLORES_CFG = Object.freeze({\n  regiao: 'vale-das-flores', centro: Object.freeze([95, 45]),",
+     "fim": "], plantasPosicoes: [], plantas: [], malha: null, sv: null, acumulador: 0, concluidasNaSessao: 0 };\n",
+     "apos": "function hubFloresSv(){   // estado persistido (cria/migra sem apagar nada)\n  if",
+     "nomes": [
+      "HUB_FLORES_CFG",
+      "hubFloresPontos",
+      "hubFloresPlantasPosicoes",
+      "hubMicroEstadoInicial",
+      "hubMicroEvento",
+      "HUB_FLORES"
+     ],
+     "bytes": 3028
+    },
+    {
+     "ini": "const HUB_RAIZES_CFG = Object.freeze({\n  regiao: 'floresta-das-raizes', centro: Object.freeze([-45, ",
+     "fim": " plantas: [], malha: null, sv: null, acumulador: 0, concluidasNaSessao: 0, avisouExplorar: false };\n",
+     "apos": "function hubRaizesSv(){   // estado persistido: cria/completa só as chaves das r",
+     "nomes": [
+      "HUB_RAIZES_CFG",
+      "hubRaizesPontos",
+      "hubRaizesPlantasPosicoes",
+      "hubRaizesEstadoInicial",
+      "hubRaizesEvento",
+      "HUB_RAIZES"
+     ],
+     "bytes": 3407
+    },
+    {
+     "ini": "const HUB_CHEFE_VEL_JOGADOR_REF = 4.5, HUB_CHEFE_ACORDA = 1.1, HUB_CHEFE_DESISTE = 2.0, HUB_CHEFE_AL",
+     "fim": " += HUB_CHEFE_CURA * dt; const teto = Math.floor(m.hpMax * (4 - m.fase) / 3); if(m.curaAcc >= 1){ const n = Math.floor(m.curaAcc); m.hp = Math.min(Math.max(m.hp, teto), m.hp + n); m.curaAcc -= n; } }\n",
+     "apos": "// Passo do chefe. ctx = { jogador:{x,y,z,vivo}, alturaEm?(x,z) }. → eventos [{t",
+     "nomes": [
+      "HUB_CHEFE_VEL_JOGADOR_REF",
+      "HUB_CHEFE_ACORDA",
+      "HUB_CHEFE_DESISTE",
+      "HUB_CHEFE_ALERTA",
+      "HUB_CHEFE_INVUL",
+      "HUB_CHEFE_ALCANCE_GOLPE",
+      "HUB_CHEFE_CURA",
+      "HUB_CHEFE_CFG_PADRAO",
+      "hubChefeFase3",
+      "hubChefePRNG",
+      "_hubChefeNum",
+      "_hubChefeTrio",
+      "hubChefeCfg",
+      "hubChefeValidarCfg",
+      "hubChefeArenaMedir",
+      "hubChefeCriar",
+      "_hubChefeEscolherAtaque",
+      "_hubChefeMover",
+      "_hubChefeCurar"
+     ],
+     "bytes": 5825
+    },
+    {
+     "ini": "const HUB_FLORIDO_POSES = Object.freeze(['dormindo', 'normal', 'agressivo', 'telegrafando', 'atacand",
+     "fim": " 0.25], [0.04, 0.7, 0.04], C.branco, [Math.PI / 2, 0, 0]);   // rastros de velocidade\n  return P;\n}\n",
+     "apos": "function _hubChefeTrisPeca(pc){   // PURA → triângulos [[a,b,c],…] da peça, com ",
+     "nomes": [
+      "HUB_FLORIDO_POSES",
+      "HUB_FLORIDO_CORES",
+      "hubChefePoseVisual",
+      "hubChefePecasFlorido"
+     ],
+     "bytes": 6534
+    },
+    {
+     "ini": "const HUB_GVENTOS_POSES = Object.freeze(['dormindo', 'normal', 'agressivo', 'telegrafando', 'atacand",
+     "fim": "ion(p, i){ B(p, [0.3, 0.3, 0.3], C.estrela, [0.4 + i, 0.6, 0.3]); });   // 3 estrelas\n  return P;\n}\n",
+     "apos": "function hubChefeGeometriasGVentos(){ const o = {}; HUB_GVENTOS_POSES.forEach(fu",
+     "nomes": [
+      "HUB_GVENTOS_POSES",
+      "HUB_GVENTOS_CORES",
+      "hubChefePecasGVentos"
+     ],
+     "bytes": 8587
+    },
+    {
+     "ini": "const HUB_GRAIZES_POSES = Object.freeze(['dormindo', 'normal', 'agressivo', 'telegrafando', 'atacand",
+     "fim": ".3 + i * 0.1], [0.34, 0.34, 0.12], C.estrela, [0, 0, 0.4 + i]); }); }   // 3 estrelas\n  return P;\n}\n",
+     "apos": "function hubChefeGeometriasGRaizes(){ const o = {}; HUB_GRAIZES_POSES.forEach(fu",
+     "nomes": [
+      "HUB_GRAIZES_POSES",
+      "HUB_GRAIZES_CORES",
+      "hubGRaizesMatEuler",
+      "hubGRaizesMatMul",
+      "hubGRaizesEulerDeMat",
+      "hubChefePecasGRaizes"
+     ],
+     "bytes": 9014
+    },
+    {
+     "ini": "const HUB_CASA_COG_CFG = Object.freeze({\n  seed: 7311, anelCasa: 6.2, angulosCasa: Object.freeze([20",
+     "fim": "add(b); }\n  anima.push({ obj: g, phase: rng() * Math.PI * 2, amp: 0.014, speed: 0.9 }); return g;\n}\n",
+     "apos": "function hubCcCasa(rng, anima){   // CASA em referencial próprio (origem no chão",
+     "nomes": [
+      "HUB_CASA_COG_CFG",
+      "HUB_CASA_COG_EST",
+      "hubCcRng",
+      "hubCcTextura",
+      "hubCcArco",
+      "hubCcMat",
+      "hubCcChapeu",
+      "hubCcCogumeloAlto",
+      "hubCcFlor",
+      "hubCcArbusto"
+     ],
+     "bytes": 6732
+    },
+    {
+     "ini": "const HUB_TRIBO_CONF_CFG = Object.freeze({\n  raioFalar: 3.4, raioPerto: 9, passivoGanho: 0.5, passiv",
+     "fim": "t L = HUB_TRIBO_FALAS[id]; if(!L) return null; return L[Math.max(1, Math.min(4, nivel | 0)) - 1]; }\n",
+     "apos": "function hubTriboSv(){   // estado persistido; cria/completa sem apagar nada\n  i",
+     "nomes": [
+      "HUB_TRIBO_CONF_CFG",
+      "HUB_TRIBO_FALAS",
+      "HUB_TRIBO_FALA_ARMADO",
+      "HUB_TRIBO_CONF_EST",
+      "hubTriboNivel",
+      "hubTriboConfPasso",
+      "hubTriboConversaGanho",
+      "hubTriboFalaPara"
+     ],
+     "bytes": 3286
+    },
+    {
+     "ini": "const HUB_TRIBO_REA_CFG = Object.freeze({ regiao: 'vale-dos-cogumelos-azuis', intervalo: 1, falaCool",
+     "fim": "ll;\n  est.rodizio[idPerto] = n + 1; est.ultimaFala = agora; return { id: idPerto, texto: texto };\n}\n",
+     "apos": "function hubTriboReaSv(){   // só a flag da comemoração (cria/completa sem apaga",
+     "nomes": [
+      "HUB_TRIBO_REA_CFG",
+      "HUB_TRIBO_REA_FALAS",
+      "HUB_TRIBO_REA_EST",
+      "hubTriboReaEstado",
+      "hubTriboReaFalaPara",
+      "hubTriboReaEscolher"
+     ],
+     "bytes": 3128
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-05",
+   "bytes": 73937,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const HUB_TRIBO_GES_CFG = Object.freeze({ distMax: 60, duracaoFestaS: 14, tempoMisturaS: 0.5, medo: ",
+     "fim": "pm + df.oeRx * pf; P.bracoE.ombro.rotation.z = b.oeRz + dm.oeRz * pm + df.oeRz * pf; return true;\n}\n",
+     "apos": "function hubTriboGesRestaurar(){   // volta tudo ao base e zera pesos (kill-swit",
+     "nomes": [
+      "HUB_TRIBO_GES_CFG",
+      "HUB_TRIBO_GES_EST",
+      "hubTriboGesPose",
+      "hubTriboGesMistura",
+      "hubTriboGesBase",
+      "hubTriboGesAplicar"
+     ],
+     "bytes": 3439
+    },
+    {
+     "ini": "const HUB_SERP_CFG = Object.freeze({\n  candidatos: Object.freeze([[-18, -12], [0, -20], [-22, 2], [1",
+     "fim": ")); G.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); G.setIndex(idx); return G;\n}\n",
+     "apos": "function hubSerpCriar(p){   // THREE: monta o grupo (corpo, cabeça, língua, manc",
+     "nomes": [
+      "HUB_SERP_CFG",
+      "HUB_SERP_FIXOS",
+      "HUB_SERP_ALTO",
+      "HUB_SERP_EST",
+      "_hsSub",
+      "_hsDot",
+      "_hsCruz",
+      "_hsNorm",
+      "_hsEase",
+      "_hsCR",
+      "hubSerpCurva",
+      "hubSerpQuadros",
+      "hubSerpRaio",
+      "hubSerpMontar",
+      "hubSerpPontos",
+      "hubSerpYaw",
+      "hubSerpPosicao",
+      "hubSerpFundir"
+     ],
+     "bytes": 8665
+    },
+    {
+     "ini": "const HUB_SERP4_CFG = Object.freeze({ passo: .45, raioMax: .5, raioMin: .22, folga: 1.1, alcance: 2.",
+     "fim": "ontos(vidaMax, C){ return Math.max(1, Math.round((+vidaMax > 0 ? +vidaMax : 100) * C.fracaoVida)); }",
+     "apos": "   // PURA: 1 coração = vidaMax/10 (mín. 1 HP)\nfunction hubSerpCirculosAtuais(){",
+     "nomes": [
+      "HUB_SERP4_CFG",
+      "HUB_SERP4_EST",
+      "hubSerpMundo",
+      "hubSerpCirculos",
+      "hubSerpEmpurrar",
+      "hubSerpDistSeg",
+      "hubSerpAcertou",
+      "hubSerpDanoPontos"
+     ],
+     "bytes": 3902
+    },
+    {
+     "ini": "const NARRATIVA_FRAGMENTOS = [\n  { id:'logica', npcId:'professor_marcos', nome:'Fragmento da Lógica'",
+     "fim": "gitais (${prog}/${meta}).`,\n    fraseEntrega:'Muito corajoso! Receba o Fragmento da Coragem.' },\n];\n",
+     "apos": "function todosFragmentosColetados(){\n  return NARRATIVA_FRAGMENTOS.every(f => es",
+     "nomes": [
+      "NARRATIVA_FRAGMENTOS"
+     ],
+     "bytes": 3595
+    },
+    {
+     "ini": "function criarTransportePostalWebRTC(){\n  let pc = null;            // RTCPeerConnection ativa (null",
+     "fim": "(this.impl) this.impl.aoMudarStatus(cb); },\n  encerrar(){ if(this.impl) this.impl.encerrar(); },\n};\n",
+     "apos": "// =====================================================================\n// Pedido do Rogério, 23-9-26: \"qrcode na tela ",
+     "nomes": [
+      "criarTransportePostalWebRTC",
+      "transportePostalSuportado",
+      "TransportePostal"
+     ],
+     "bytes": 5532
+    },
+    {
+     "ini": "function criarConexaoMundoCompartilhado(){\n  let pc = null, canal = null;\n  let cbStatus = null, cbP",
+     "fim": " enviarPosicao, enviarInstancia, aoReceberPosicao, aoReceberInstancia, aoMudarStatus, encerrar };\n}\n",
+     "apos": "const MundoCompartilhado = transportePostalSuportado ? criarConexaoMundoComparti",
+     "nomes": [
+      "criarConexaoMundoCompartilhado"
+     ],
+     "bytes": 4824
+    },
+    {
+     "ini": "const COR_RASTRO_MISSAO = 0xc9a6ff; // mesma cor decidida em R3.1, lida como uniform do shader\nconst",
+     "fim": "caminho.length - 1) / denom);\n    resultado[i] = caminho[indiceOriginal];\n  }\n  return resultado;\n}\n",
+     "apos": "// NOVA (R7.2): restringe o INTERVALO DE DESENHO (não a contagem de\n// partícula",
+     "nomes": [
+      "COR_RASTRO_MISSAO",
+      "TAMANHO_MIN_RASTRO_MISSAO",
+      "TAMANHO_MAX_RASTRO_MISSAO",
+      "BRILHO_MIN_RASTRO_MISSAO",
+      "BRILHO_MAX_RASTRO_MISSAO",
+      "OPACIDADE_GERAL_RASTRO_MISSAO",
+      "FATOR_MINIMO_PULSACAO_RASTRO_MISSAO",
+      "VELOCIDADE_MIN_PULSACAO_RASTRO_MISSAO",
+      "VELOCIDADE_MAX_PULSACAO_RASTRO_MISSAO",
+      "VELOCIDADE_ONDA_RASTRO_MISSAO",
+      "LARGURA_ONDA_RASTRO_MISSAO",
+      "FORCA_ONDA_RASTRO_MISSAO",
+      "ALCANCE_FRENTE_RASTRO_MISSAO",
+      "ALCANCE_TRAS_RASTRO_MISSAO",
+      "MAX_PARTICULAS_RASTRO_MISSAO",
+      "obterCaminhoDecimadoParaRastro"
+     ],
+     "bytes": 9544
+    },
+    {
+     "ini": "const CATALOGO_RECEITAS = [\n  {\n    id: 'pocao_cura_menor', nome: 'Poção de Cura Menor', icone: '🧪'",
+     "fim": ").',\n    ingredientes: [ { id:'madeira', qtd:2 }, { id:'pedra', qtd:1 } ],\n    rendimento: 2\n  }\n];\n",
+     "apos": "// Efeitos dos itens fabricados, plugados em ITENS_CONSUMIVEIS (dicionário\n// já",
+     "nomes": [
+      "CATALOGO_RECEITAS"
+     ],
+     "bytes": 5855
+    },
+    {
+     "ini": "const TUTORIAL_PAGINAS_DESKTOP = [\n  { icone:'🎮', titulo:'Bem-vindo(a) ao Hub!', texto:'Use WASD pa",
+     "fim": "texto:'Reabra este guia quando quiser tocando no ícone 📖 no canto direito da tela. Bom jogo!' }\n];\n",
+     "apos": "// Escolha automática por dispositivo — ver ehDispositivoTouch, já\n// declarado ",
+     "nomes": [
+      "TUTORIAL_PAGINAS_DESKTOP",
+      "TUTORIAL_PAGINAS_MOBILE"
+     ],
+     "bytes": 4908
+    },
+    {
+     "ini": "const DEFINICAO_MISSOES = [\n  { id:'logica_visitar', zonaId:'logica', tipo:'visitar', meta:1, titulo",
+     "fim": "'Derrote um Enxame Spam-bot com uma arma de área.', recompensa:{ moeda:'diamante', valor:250 } }\n];\n",
+     "apos": "function garantirMissoesInicializadas(){\n  if(!estadoJogador.missoes) estadoJoga",
+     "nomes": [
+      "DEFINICAO_MISSOES"
+     ],
+     "bytes": 3716
+    },
+    {
+     "ini": "function getDefaultConfigAvatarDynamics(){\n  return {\n    schemaVersion: 1,\n    ativo: true,\n    uni",
+     "fim": "arObjetoProfundo(vP, vC);\n    } else {\n      resultado[chave] = vC;\n    }\n  }\n  return resultado;\n}\n",
+     "apos": "// [NOVO — Etapa 9.3/10, Persistência avançada, 10-9-26] Histórico de\n// undo/re",
+     "nomes": [
+      "getDefaultConfigAvatarDynamics",
+      "normalizarConfigAvatarDynamics",
+      "mesclarObjetoProfundo"
+     ],
+     "bytes": 19957
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-06",
+   "bytes": 107666,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const CATALOGO_GALERIA = [\n  { id:'roupa_padrao',   tipo:'roupa', nome:'Ciano Padrão', valor:'#2fd1c",
+     "fim": "lassificação\n  // acima em CATALOGO_GALERIA).\n  { id:'classicos',      titulo:'🗂️ Clássicos' },\n];\n",
+     "apos": "window.LOJA_EXPANSIVEL = (window.LOJA_EXPANSIVEL !== false);\nif(window.LOJA_EXPA",
+     "nomes": [
+      "CATALOGO_GALERIA",
+      "CAMPO_ESTADO_POR_TIPO",
+      "CATEGORIAS_EQUIP",
+      "TIPOS_EQUIPAVEIS",
+      "CATEGORIAS_GALERIA"
+     ],
+     "bytes": 55125
+    },
+    {
+     "ini": "const CATEGORIAS_ACESSORIOS_PREMIUM = ['chapeus','oculos','mascaras','brincos','colares','mochilas',",
+     "fim": "      g.add(asa);\n    });\n  }\n  g.traverse(o=>{ if(o.isMesh) o.castShadow = true; });\n  return g;\n}\n",
+     "apos": "// =====================================================================\n// [ETA",
+     "nomes": [
+      "CATEGORIAS_ACESSORIOS_PREMIUM",
+      "PREMIUM_ACESSORIOS_EDITOR_AVATAR",
+      "ANCORA_ACESSORIO_PREMIUM",
+      "construirAcessorioPremium"
+     ],
+     "bytes": 10285
+    },
+    {
+     "ini": "const LJX_PODER_GRUPOS = Object.freeze({ poder: '⚡ Poder temporário', equip: '🪽 Equipamento especia",
+     "fim": "es.length) s += ' (' + p.destaques.join(', ') + ')';\n  return s + (p.dica ? ' — ' + p.dica : '');\n}\n",
+     "apos": "function ljxPoderDefDe(id){ try{ return (typeof ITENS_CONSUMIVEIS !== 'undefined",
+     "nomes": [
+      "LJX_PODER_GRUPOS",
+      "LJX_PODER_ALVO",
+      "LJX_PODER_EXTRA",
+      "LJX_EQUIP_CURADO",
+      "ljxPoderNum",
+      "ljxPoderFmt",
+      "ljxPoderDestaques",
+      "ljxPoderDe",
+      "ljxPoderLinha"
+     ],
+     "bytes": 3002
+    },
+    {
+     "ini": "const HUB_TD = { ligado: !/[?&]ilhaTenda=off/.test(location.search || ''), leo: !/[?&]leoIA=off/.tes",
+     "fim": "), -0.13, 0.15, 0, 6));\n  p.userData.partes = { roda: roda, gal: gal, moeda: moeda };\n  return p;\n}\n",
+     "apos": "// ---- modelo do Léo (origem nos pés, +z = frente) ----\nfunction hubLeoModelo()",
+     "nomes": [
+      "HUB_TD",
+      "HUB_TD_PALETAS",
+      "hubTdHash",
+      "hubTdMat",
+      "hubTdBox",
+      "hubTdCil",
+      "hubTdEsf",
+      "hubTendaConstruir",
+      "hubTendaPatio"
+     ],
+     "bytes": 9674
+    },
+    {
+     "ini": "const HUB_MQ_REGIOES = Object.freeze({   // texto infantil por região (nomes iguais aos de HUB_REGIO",
+     "fim": " instrucao: T.instrucao, progresso: prog, destino: dest, guia: nenhumDominada ? 'lumi' : null });\n}\n",
+     "apos": "function hubMqSave(){ try{ return (typeof estadoJogador === 'object' && estadoJo",
+     "nomes": [
+      "HUB_MQ_REGIOES",
+      "HUB_MQ_TEXTOS",
+      "hubMqNum",
+      "hubMqEhChefe",
+      "hubMqRegiaoDoId",
+      "hubMqDistancia",
+      "hubMqEscolherRegiao",
+      "hubMqEscolher"
+     ],
+     "bytes": 7072
+    },
+    {
+     "ini": "const HUB_MQ6_LUMI = Object.freeze({\n  dominada: 'Isso! Mais uma região restaurada! 🎉',\n  explorado",
+     "fim": "IZONTE RESTAURADO!', l: 'Regiões dominadas, guardiões vencidos e Correntes despertas!', s: rec };\n}\n",
+     "apos": "function hubMq6LerEstado(){   // lê sem gravar/normalizar → { dominadas, explora",
+     "nomes": [
+      "HUB_MQ6_LUMI",
+      "hubMq6TipoDoToast",
+      "hubMq6ExtrairRec",
+      "hubMq6Novos",
+      "hubMq6Casar",
+      "hubMq6Proximo",
+      "hubMq6Textos"
+     ],
+     "bytes": 3568
+    },
+    {
+     "ini": "const RAIO_PRE_CHECAGEM_CASA_EXOCRAFT = 40;\nfunction criarSpriteTexto(texto){\n  const cv = document.",
+     "fim": "ame entre o hp zerar e\n  // a remoção de fato acontecer.\n  alvo._barraVida.visible = hpAtual > 0;\n}\n",
+     "apos": "// [ATUALIZADO — pedido do usuário: \"substitui todos os npcs da galeria\n// pelos",
+     "nomes": [
+      "RAIO_PRE_CHECAGEM_CASA_EXOCRAFT",
+      "criarSpriteTexto",
+      "criarBarraVidaFlutuante",
+      "sincronizarBarraVidaEntidade"
+     ],
+     "bytes": 5465
+    },
+    {
+     "ini": "function criarJanelaCabana(matVidro, matMoldura, largura, altura){\n  const grupo = new THREE.Group()",
+     "fim": "ath.min(1, Math.max(0, cor.g));\n  cor.b = Math.min(1, Math.max(0, cor.b));\n  return cor.getHex();\n}\n",
+     "apos": "// cfg: { largura, altura, profundidade, espessura, portaLargura,\n//   portaAltu",
+     "nomes": [
+      "criarJanelaCabana",
+      "VARIANTES_TOM_FACHADA_CASA",
+      "hashStringSimplesCasa",
+      "obterVarianteTomFachadaCasa",
+      "aplicarVarianteTomFachadaCasa"
+     ],
+     "bytes": 4691
+    },
+    {
+     "ini": "const CATALOGO_ESTABELECIMENTOS_TRABALHO = {\n  medica:            { nome:'Clínica',              ico",
+     "fim": "rito já\n// tomada nas Etapas 2-3 (elefante/lobo), revisável se pedido.\nconst FATOR_ESCALA_CASA = 2;\n",
+     "apos": "// NOVO (Etapa 6/9): segundo parâmetro opcional `uidParaVariante` — uid\n// estáv",
+     "nomes": [
+      "CATALOGO_ESTABELECIMENTOS_TRABALHO",
+      "FATOR_ESCALA_CASA"
+     ],
+     "bytes": 4015
+    },
+    {
+     "ini": "function construirEscadaEMezanino(grupo, cfg, lado){\n  const matConcreto = new THREE.MeshStandardMat",
+     "fim": "iorSobDemandaE8.geometrias += geos.size; estatisticasInteriorSobDemandaE8.materiais += mats.size;\n}\n",
+     "apos": "function resumirInteriorSobDemandaE8(){\n  const mem = (typeof renderer !== 'unde",
+     "nomes": [
+      "construirEscadaEMezanino",
+      "FLAG_INTERIOR_SOB_DEMANDA_E8",
+      "estatisticasInteriorSobDemandaE8",
+      "descartarObjetoCenaE8"
+     ],
+     "bytes": 4769
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-07",
+   "bytes": 95123,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "function criarGeradorSeedCaverna(seed){\n  let s = (seed >>> 0) || 1;\n  return function(){\n    s ^= s",
+     "fim": " false });\nconst _matNucleoTochaCav = new THREE.MeshBasicMaterial({ color: 0xffe08a, fog: false });\n",
+     "apos": "let _matHaloTochaCav = null;\nfunction criarTochaParedeCaverna(comLuz){\n  if(!_ma",
+     "nomes": [
+      "criarGeradorSeedCaverna",
+      "abrirJuncoesCavernaProcedural",
+      "_geoHasteTochaCav",
+      "_geoSuporteTochaCav",
+      "_geoChamaTochaCav",
+      "_geoNucleoTochaCav",
+      "_matHasteTochaCav",
+      "_matSuporteTochaCav",
+      "_matChamaTochaCav",
+      "_matNucleoTochaCav"
+     ],
+     "bytes": 5488
+    },
+    {
+     "ini": "const NPCS = [\n  // NOVO (v79): campo `profissao` — alimenta o gerador de falas sociais\n  // context",
+     "fim": "drinho, a Aninha, o Lucas ou a Sofia de manhã? Estão todos na sala — volte depois do meio-dia!',\n];\n",
+     "apos": "// [NOVO — Fase 16.5, \"Professor do dia\"] Decisão do usuário: alternar\n// Marcos",
+     "nomes": [
+      "NPCS",
+      "FALAS_SOCIAIS_NPC",
+      "DIALOGO_SR_RUFINO_DIRETOR"
+     ],
+     "bytes": 5045
+    },
+    {
+     "ini": "const DIST_MIN_CHAMAR_ATENCAO_NPC = 4.3;\n// ========================================================",
+     "fim": ";\n  if(valor <= -4) return 'rival';\n  if(valor <= -1) return 'desafeto';\n  return 'desconhecido';\n}\n",
+     "apos": "// =====================================================================\n// IA E",
+     "nomes": [
+      "DIST_MIN_CHAMAR_ATENCAO_NPC",
+      "TOPICOS_PARES_PROFISSAO",
+      "TOPICOS_POR_PROFISSAO",
+      "COMENTARIOS_CLIMA",
+      "COMENTARIOS_HORA",
+      "SAUDACOES_PRIMEIRA_VEZ",
+      "SAUDACOES_RETORNO",
+      "SAUDACOES_AMIGO",
+      "SAUDACOES_MELHOR_AMIGO",
+      "DIAS_PARA_COMENTARIO_AUSENCIA_NPC",
+      "VEZES_MELHOR_AMIGO_NPC",
+      "FALAS_AUSENCIA_NPC",
+      "FALAS_PERCEBEU_EVOLUCAO_NPC",
+      "ajustarRelacaoNPCs",
+      "obterValorRelacao",
+      "descreverRelacao"
+     ],
+     "bytes": 12310
+    },
+    {
+     "ini": "function descreverHumor(valor){\n  if(valor >= 3) return 'otimo';\n  if(valor >= 1) return 'contente';",
+     "fim": "ntes de poder ficar curioso de novo, pra não oscilar sem parar.\nconst RAIO_CURIOSIDADE_PORTAL = 16;\n",
+     "apos": "let barulhosMundo = [];\nfunction registrarBarulho(x, z, raio, duracaoSeg, tempoA",
+     "nomes": [
+      "descreverHumor",
+      "decairHumor",
+      "_corBlushFeliz",
+      "_corBlushTriste",
+      "_corBlushNeutro",
+      "atualizarCorEmocao",
+      "RAIO_CURIOSIDADE_PORTAL"
+     ],
+     "bytes": 5256
+    },
+    {
+     "ini": "const SistemaLua = (function(){\n  'use strict';\n  // ---- Helpers de orientação/direção (idênticos à",
+     "fim": "rpo, camada, montarRostoDetalhado, geoCrescente, montarFaceCresc,\n    criarLua, R_PADRAO\n  };\n})();\n",
+     "apos": "// ════════════════════════════════════════════════════════════════════\n// subst",
+     "nomes": [
+      "SistemaLua"
+     ],
+     "bytes": 14048
+    },
+    {
+     "ini": "function aplicarVisualRegionalNPC(npc, perfil){\n  if(!npc || !npc.raiz || !perfil || typeof THREE ==",
+     "fim": "Regional = perfil.abrigo;\n  ia.timerSocial = Math.max(1, ia.timerSocial / perfil.fatorAtividade);\n}\n",
+     "apos": "function criarNPC(npcData, posX, posZ, presetForcado) {\n  const presetsFabricaNp",
+     "nomes": [
+      "aplicarVisualRegionalNPC",
+      "adaptarComportamentoRegionalNPC"
+     ],
+     "bytes": 3158
+    },
+    {
+     "ini": "const NPCS_PROFISSOES = [\n  { id:'prof_pescador',    nome:'Zeca, o Pescador',      profissao:'pescad",
+     "fim": " os melhores caminhos da região!','Conheço cada trilha ao redor da vila como a palma da mão.'] }\n];\n",
+     "apos": "// Presets de aparência (FabricaYora.PRESETS) na MESMA ordem de NPCS_PROFISSOES.",
+     "nomes": [
+      "NPCS_PROFISSOES"
+     ],
+     "bytes": 3977
+    },
+    {
+     "ini": "function definirNpcAldeiaObjetivoMissao(npcEnt, valor){\n  if(npcEnt && npcEnt.item) npcEnt.item.prot",
+     "fim": "entender se existem juros, para evitar dívidas.', recompensa: { tipo: 'diamante', valor: 50 } },\n];\n",
+     "apos": "// --- Criação do Robô Quiz ---\n// [BUGFIX v373.138b] quizAberto foi movida pro ",
+     "nomes": [
+      "definirNpcAldeiaObjetivoMissao",
+      "BANCO_PERGUNTAS_QUIZ"
+     ],
+     "bytes": 18465
+    },
+    {
+     "ini": "const ITEM_CASA_VILA = {\n  id: 'casa_vila_npc', tipo: 'construcao', subtipo: 'casa_vila',\n  nome: 'C",
+     "fim": "ree.js, mesmo usado em luzes pontuais já existentes no jogo.\nconst POOL_POINTLIGHT_POSTES_397 = [];\n",
+     "apos": "for(let _iPoolLuzPoste397 = 0; _iPoolLuzPoste397 < MAX_POSTES_POINTLIGHT_397; _i",
+     "nomes": [
+      "ITEM_CASA_VILA",
+      "OBJETOS_DECORATIVOS_VILA_PARA_LOD_384",
+      "matPosteIluminacaoHaste397",
+      "matPosteIluminacaoLampada397",
+      "LUZ_POSTE_ILUMINACAO_ACESA_397",
+      "TODOS_POSTES_ILUMINACAO_397",
+      "LIMITE_POSTES_POINTLIGHT_POR_PERFIL_397",
+      "MAX_POSTES_POINTLIGHT_397",
+      "POOL_POINTLIGHT_POSTES_397"
+     ],
+     "bytes": 5437
+    },
+    {
+     "ini": "function obterAlturaRua397(x, z, incluirCalcada){ // [P5] 3º parâmetro opcional: inclui calçadas (só",
+     "fim": "Calcada = new THREE.MeshStandardMaterial(Object.assign({ map: E.texCalcada }, base));\n  return E;\n}\n",
+     "apos": "function _ruaP5AlturaBase(x, z){   // terreno CRU (+ chão artificial das casas);",
+     "nomes": [
+      "obterAlturaRua397",
+      "estaSobreRua397",
+      "arvorePodeOcuparPosicao397",
+      "_ruaP5Estado",
+      "_ruaP5Rng",
+      "_ruaP5Materiais"
+     ],
+     "bytes": 4936
+    },
+    {
+     "ini": "const OFFSET_JOGADOR_GARRAS_DRAGAO = new THREE.Vector3(0, -3.4, 1.2); // abaixo e um pouco à frente ",
+     "fim": "// s\nconst ATRASO_PRIMEIRO_DANO_CAPTURA_DRAGAO = 1.0; // s\nconst CAPTURA_DRAGAO_PODE_MATAR = false;\n",
+     "apos": "let apertoGarrasCapturaDragao = 0; // 0..1 — decai sozinho; lido por aplicarPose",
+     "nomes": [
+      "OFFSET_JOGADOR_GARRAS_DRAGAO",
+      "ANCORA_OMBROS_CAPTURA_DRAGAO",
+      "PONTOS_FIXACAO_GARRAS_CAPTURA_DRAGAO",
+      "ELEVACAO_MAO_ACIMA_OMBRO_CAPTURA_DRAGAO",
+      "DURACAO_AGARRE_GARRAS_DRAGAO",
+      "POSE_CAPTURA_BRACOS_PARA_CIMA_LEGADA",
+      "DANO_TICK_CAPTURA_DRAGAO",
+      "INTERVALO_DANO_CAPTURA_DRAGAO",
+      "ATRASO_PRIMEIRO_DANO_CAPTURA_DRAGAO",
+      "CAPTURA_DRAGAO_PODE_MATAR"
+     ],
+     "bytes": 3620
+    },
+    {
+     "ini": "function resolverCaminhoAudio(caminhoLocal, caminhoDjango){\n  const emDjango = typeof window !== 'un",
+     "fim": "us: 'pending' };\n    registroAudioSeres.set(entrada.id, registrada);\n    return registrada;\n  });\n}\n",
+     "apos": "// [NOVO — Etapa 12.3, Regra #27] Levantamento retroativo: registro dos\n// seres",
+     "nomes": [
+      "resolverCaminhoAudio",
+      "gerarSlugSer",
+      "COMPORTAMENTOS_AUDIO_SER_PADRAO",
+      "gerarIdentificadoresAudioSer",
+      "registroAudioSeres",
+      "registrarAudioSer"
+     ],
+     "bytes": 3086
+    },
+    {
+     "ini": "function dispararFlashCombo(){\n  const el = document.getElementById('flash-combo');\n  if(!el) return",
+     "fim": "l },\n  craft:     { corFlash: null,                      corParticula: 0x8fe1ff, tremor: null },\n};\n",
+     "apos": "function dispararFeedbackVisual(tipo, opcoes={}){\n  const receita = RECEITAS_FEE",
+     "nomes": [
+      "dispararFlashCombo",
+      "dispararFlashFinalizador",
+      "dispararFlashPerigoDragao",
+      "RECEITAS_FEEDBACK_VISUAL"
+     ],
+     "bytes": 3056
+    },
+    {
+     "ini": "const SUBTIPOS_MALIGNOS = ['sussurrador', 'verme', 'sombra', 'enxame', 'virus', 'trojano', 'ransomwa",
+     "fim": "são mais recente de sistemas e programas — é a principal defesa contra exploits conhecidos.'\n  }\n};\n",
+     "apos": "// Registra a primeira descoberta de um subtipo (chamado por removerMaligno)\n// ",
+     "nomes": [
+      "SUBTIPOS_MALIGNOS",
+      "DADOS_ENCICLOPEDIA"
+     ],
+     "bytes": 7241
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-08",
+   "bytes": 105701,
+   "usaTHREE": true,
+   "pecas": [
+    {
+     "ini": "const _albMalFreq = (dif) => 'Cada maligno sorteia 1 entre 12 tipos (até 30 no mundo de dia e 60 à n",
+     "fim": " obterDefinicaoPersonagem(id){\n  return PERSONAGENS_COLECIONAVEIS.find(p => p.id === id) || null;\n}\n",
+     "apos": "function contarDescobertosAlbum(){\n  let n = 0;\n  const dados = estadoJogador.al",
+     "nomes": [
+      "_albMalFreq",
+      "PERSONAGENS_COLECIONAVEIS",
+      "ALBUM_NPCS_VILA_IDS",
+      "ALBUM_ORDEM_RARIDADE",
+      "albumListaOrdenada",
+      "RARIDADE_ALBUM_INFO",
+      "TOTAL_ESTRELAS_RARIDADE_ALBUM",
+      "FILA_CARTOES_ALBUM_PENDENTES",
+      "obterDefinicaoPersonagem"
+     ],
+     "bytes": 25000
+    },
+    {
+     "ini": "const MAX_MALIGNOS_DIA = 30;\nconst RAIO_SPAWN_MALIGNO = 30;\nconst RAIO_FOGUEIRA = 12;\n// Fonte única",
+     "fim": "go:      { alerta:20, hostil:8, perseguicao:0.78, alertaMov:0.40, preparo:0.65, cooldown:2.70 }\n});\n",
+     "apos": "// Guarda somente o último UID que recebeu a vez dentro da coordenação\n// local.",
+     "nomes": [
+      "MAX_MALIGNOS_DIA",
+      "RAIO_SPAWN_MALIGNO",
+      "RAIO_FOGUEIRA",
+      "PERFIS_COMBATE_MALIGNOS"
+     ],
+     "bytes": 3170
+    },
+    {
+     "ini": "function calcularZonaPressaoMaligno(ent, aliadosHostis, distAvatar){\n  const qtd = Math.min(3, aliad",
+     "fim": "or') return 1 + reserva * 0.35;\n  if (papel === 'suporte') return 1 - reserva * 0.25;\n  return 1;\n}\n",
+     "apos": "// Evita que aliados atravessem o corredor do atacante já escolhido.\n// Reutiliz",
+     "nomes": [
+      "calcularZonaPressaoMaligno",
+      "calcularDescongestionamentoFormacao",
+      "aplicarCorredorFormacaoMaligno",
+      "calcularReservaEspacialFormacao"
+     ],
+     "bytes": 3483
+    },
+    {
+     "ini": "const NUM_ERRANTES_BASE = 6;\nconst NUM_ERRANTES_POR_NIVEL = 0.5; // teto sobe com a progressão do jo",
+     "fim": "PTOR_NPC = 14; // bem acima do DANO_ERRANTE_NPC padrão (8)\nconst DANO_ERRANTE_CORRUPTOR_JOGADOR = 2;",
+     "apos": " // caso não haja nenhum NPC exposto por perto\nfunction tetoErrantesAtual(){\n  c",
+     "nomes": [
+      "NUM_ERRANTES_BASE",
+      "NUM_ERRANTES_POR_NIVEL",
+      "MAX_ERRANTES_TETO",
+      "RAIO_PERCEPCAO_ERRANTE",
+      "RAIO_SAIR_PERSEGUICAO_ERRANTE",
+      "RAIO_ATAQUE_ERRANTE",
+      "DANO_ERRANTE_ALIENADO",
+      "FRASES_ERRANTE",
+      "VARIANTES_ERRANTES_EXTRAS",
+      "PESO_SPAWN_ALIENADO",
+      "DANO_ERRANTE_CONSPIRACIONISTA",
+      "RAIO_BUFF_CONSPIRACIONISTA",
+      "FATOR_BUFF_VELOCIDADE_CONSPIRACIONISTA",
+      "DURACAO_BUFF_VELOCIDADE_CONSPIRACIONISTA",
+      "INTERVALO_PULSO_BUFF_CONSPIRACIONISTA",
+      "DANO_ERRANTE_TOXICO_CONTATO",
+      "RAIO_ATAQUE_TOXICO",
+      "COOLDOWN_CUSPE_TOXICO",
+      "RAIO_POCA_TOXICA",
+      "DANO_POCA_TOXICA_POR_SEG",
+      "DURACAO_POCA_TOXICA",
+      "HP_BLOB",
+      "VELOCIDADE_BLOB_MIN",
+      "VELOCIDADE_BLOB_MAX",
+      "DANO_ERRANTE_BLOB",
+      "NUM_MINIBLOBS_AO_MORRER",
+      "HP_MINIBLOB",
+      "FATOR_ESCALA_MINIBLOB",
+      "OPACIDADE_FANTASMA",
+      "DANO_ERRANTE_FANTASMA",
+      "DANO_CORRUPTOR_NPC",
+      "DANO_ERRANTE_CORRUPTOR_JOGADOR"
+     ],
+     "bytes": 3468
+    },
+    {
+     "ini": "function _csE4CriarGrade(dados, passo){\n  const h = passo || 2, R = 0, idx = new Map(), X = [], Y = ",
+     "fim": "s[k]) c++; r['acima_' + k] = nAgua ? +(100 * (c + inalc) / nAgua).toFixed(2) : 0; });\n  return r;\n}\n",
+     "apos": "window.medirAlcanceArCS = function(dados, opts){\n  const o = opts || {}, nado = ",
+     "nomes": [
+      "_csE4CriarGrade",
+      "_csE4Campo",
+      "_csE4Estat"
+     ],
+     "bytes": 3559
+    },
+    {
+     "ini": "const FLAG_ARENA_CHEFES_V375 = !/[?&]arenaChefes=off/.test(location.search);\nconst ARENA_CHEFES_CFG ",
+     "fim": "o: null, entradas: 0, saidas: 0, ultimoMotivo: null, chefeId: null, versao: 'arena.03', etapa: 3 };\n",
+     "apos": "window.ARENA_CHEFES = ARENA_CHEFES; window.ARENA_CHEFES_REGISTRO = ARENA_CHEFES_",
+     "nomes": [
+      "FLAG_ARENA_CHEFES_V375",
+      "ARENA_CHEFES_CFG",
+      "ARENA_CHEFES_REGISTRO",
+      "ARENA_CHEFES"
+     ],
+     "bytes": 3014
+    },
+    {
+     "ini": "const FLAG_COMBATE_V375 = (function(){ try{ return new URLSearchParams(location.search).get('combate",
+     "fim": "if(C.historico.length > 40) C.historico.shift();\n  C.estado = novo; C.tEstado = 0;\n  return true;\n}\n",
+     "apos": "/* Estado DERIVADO (só leitura) para quem quiser uma visão única, inclusive das ",
+     "nomes": [
+      "FLAG_COMBATE_V375",
+      "_flagArmaV375",
+      "CV375_ESTADOS",
+      "CV375_TRANS",
+      "CONFIG_ARMAS_V375",
+      "_cv375ConfigValida",
+      "COMBATE_V375",
+      "configArmaV375",
+      "registrarArmaV375",
+      "transicionarCombateV375"
+     ],
+     "bytes": 4260
+    },
+    {
+     "ini": "const _M1_FUNCOES = ['solicitarPulo','atualizarFisicaPulo','atualizarAvatar','atualizarVoo','atualiz",
+     "fim": "fig: hoje o controle aéreo vem só do momentum de velocidadeChaoAtual (confirmar em teste real).'\n];\n",
+     "apos": "function diagnosticarMovimentoM1(){\n  const base = _m1LinhaDeBase();\n  const exi",
+     "nomes": [
+      "_M1_FUNCOES",
+      "_m1Existe",
+      "_M1_MAPA",
+      "_M1_CONFLITOS"
+     ],
+     "bytes": 3459
+    },
+    {
+     "ini": "const ECOS_CFG_V375 = Object.freeze({ versao:1, vinculoMin:0, vinculoMax:100, niveis:Object.freeze([",
+     "fim": "f(s.recompensas.length > ECOS_CFG_V375.maxRecompensas) s.recompensas.shift(); return { ok:true };\n}\n",
+     "apos": "/* Camada do jogo real: lê saneado SEM escrever; escreve só quando a chave geral",
+     "nomes": [
+      "ECOS_CFG_V375",
+      "ECOS_NIVEIS_NOME_V375",
+      "ECOS_ESTADOS_V375",
+      "ECOS_PERSISTENTES_V375",
+      "ECOS_LIBERTADOS_V375",
+      "ECOS_TRANS_V375",
+      "_ecosR",
+      "ECOS_REGISTRO_V375",
+      "ECOS_IDS_V375",
+      "ecosObterV375",
+      "ecosAtivoV375",
+      "ecosNivelV375",
+      "_ecosLista",
+      "_ECOS_RX_EV",
+      "_ECOS_RX_EP",
+      "_ECOS_RX_RC",
+      "ecosSanearV375",
+      "ecosTransicaoV375",
+      "ecosVinculoV375",
+      "ecosRecompensaV375"
+     ],
+     "bytes": 9968
+    },
+    {
+     "ini": "const ECOS_MISSOES_V375 = Object.freeze({\n  solu:Object.freeze({ centro:Object.freeze([88, 52]), rai",
+     "fim": "indexOf(i) >= 0) continue; const p = ecosMissaoPosV375(id, i); if(Math.hypot(ax - p[0], az - p[1]) <= C.raioFragmento) r.coletar.push(i); } if(coletados.length >= 3) r.liberar = true; }\n  return r;\n}\n",
+     "apos": "/* PURA: qualquer entrada → { solu:{f:[...]} } só com ids da tabela. */\nfunction",
+     "nomes": [
+      "ECOS_MISSOES_V375",
+      "_ECOS_MIS",
+      "_ecosMisEst",
+      "ecosMissaoPosV375",
+      "ecosMissaoDecidirV375"
+     ],
+     "bytes": 7639
+    },
+    {
+     "ini": "const SANTUARIO_TERRENO_PADRAO_V375 = Object.freeze({ passoMax:0.55, quedaMax:1.0, margem:0.02 });\nf",
+     "fim": " nz); if(r) return { x:r.x, z:r.z, bloqueado:true };\n  return { x:de.x, z:de.z, bloqueado:true };\n}\n",
+     "apos": "/* PURA (com estado explícito em est) → y absoluto do avatar. est:{ chaoY, lancY",
+     "nomes": [
+      "SANTUARIO_TERRENO_PADRAO_V375",
+      "santuarioTerrenoCriarV375",
+      "_santuarioYSuperficieV375",
+      "santuarioAlturaEmV375",
+      "santuarioEmpurrarObstaculosV375",
+      "santuarioResolverMovimentoV375"
+     ],
+     "bytes": 4494
+    },
+    {
+     "ini": "const SANTUARIO_ESPECIES_V375 = Object.freeze({\n  cascolume:Object.freeze({ nome:'CASCOLUME', papel:",
+     "fim": ".3], [0.07, 0.26, 0.07], 0xb8574a], ['cil', [-0.8, 0.12, -0.3], [0.07, 0.26, 0.07], 0xb8574a] ]\n});\n",
+     "apos": "function santuarioCriaturasAtivasV375(busca){ try{ const b = busca !== undefined",
+     "nomes": [
+      "SANTUARIO_ESPECIES_V375",
+      "SANTUARIO_CRIATURAS_CFG_V375",
+      "_SC_PARTES"
+     ],
+     "bytes": 7110
+    },
+    {
+     "ini": "const SANTUARIO_MISSOES_CFG_V375 = Object.freeze({ versao:1, maxRecompensas:64, maxEstrelas:200, max",
+     "fim": "0) return 0;\n  const l = m.avaliacao.limites; return valor <= l[0] ? 3 : (valor <= l[1] ? 2 : 1);\n}\n",
+     "apos": "/* PURA sobre s (já saneado): conclui a missão. Recompensas por chave única (pri",
+     "nomes": [
+      "SANTUARIO_MISSOES_CFG_V375",
+      "SANTUARIO_MISSOES_REGIOES_V375",
+      "_SM_RX_ID",
+      "_SM_RX_OBJ",
+      "_SM_RX_RC",
+      "_SM_RX_EMB",
+      "_smCongelar",
+      "SANTUARIO_MISSOES_V375",
+      "santuarioMissoesValidarV375",
+      "santuarioMissoesSanearV375",
+      "santuarioMissaoEstadoV375",
+      "santuarioMissaoPodeIniciarV375",
+      "santuarioMissaoAvaliarV375"
+     ],
+     "bytes": 13853
+    },
+    {
+     "ini": "const SANTUARIO_COOP_CFG_V375 = Object.freeze({\n  protocolo:1, maxJogadores:2, maxBytes:512, segurar",
+     "fim": "h(err){ e('exceção: ' + (err && err.message)); }\n  return { ok:erros.length === 0, erros:erros };\n}\n",
+     "apos": "window.SANTUARIO_COOP_CFG_V375 = SANTUARIO_COOP_CFG_V375; window.SANTUARIO_COOP_",
+     "nomes": [
+      "SANTUARIO_COOP_CFG_V375",
+      "_SCOOP_RX_ID",
+      "_SCOOP_CAMPOS",
+      "_scoopClone",
+      "santuarioCoopMensagemValidarV375",
+      "santuarioCoopEstadoInicialV375",
+      "santuarioCoopEstadoValidarV375",
+      "santuarioCoopReduzirV375",
+      "santuarioCoopAplicarEstadoV375",
+      "santuarioCoopModoV375",
+      "santuarioCoopDisponivelV375",
+      "SANTUARIO_COOP_CONTRATOS_V375",
+      "santuarioCoopContratosValidarV375"
+     ],
+     "bytes": 13224
+    }
+   ]
+  },
+  {
+   "nome": "lote-folha-09",
+   "bytes": 4670,
+   "usaTHREE": false,
+   "pecas": [
+    {
+     "ini": "function _refugioChip(id, texto, fn){\n  const b = document.createElement('button'); b.id = id; b.typ",
+     "fim": ".map.dispose(); o.material.dispose(); } }); if(raiz.parent) raiz.parent.remove(raiz); }catch(e){} }\n",
+     "apos": "function _refugioDesCriarAlvos(D, pontos){\n  const s = REFUGIO.sessao, grupo = n",
+     "nomes": [
+      "_refugioChip",
+      "REFUGIO_DESAFIOS_V375",
+      "REFUGIO_MEDALHAS_V375",
+      "_refugioDesTem",
+      "refugioAlvosLayoutV375",
+      "refugioMedalhaV375",
+      "refugioSustoAcertaV375",
+      "refugioDesafioPodeIniciarV375",
+      "_REF_DES",
+      "_refugioDesLiberar"
+     ],
+     "bytes": 4670
+    }
+   ]
+  }
+ ]
+}

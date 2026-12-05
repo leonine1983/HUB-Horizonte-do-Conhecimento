@@ -1,0 +1,639 @@
+/* ===================== RESPONSIVIDADE ===================== */
+  @media (max-width: 768px) {
+    #galeria-container { width: 96vw; max-height: 92vh; }
+    #galeria-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+    #preview-caixa { width: 96vw; }
+    #controles-info { display: none; }
+    /* [REMOVIDO v265 — ver comentário completo perto de #hud-bottom] As
+       regras de #btn-abrir-tutorial/#btn-abrir-acessibilidade/
+       #btn-abrir-galeria-lumi que existiam aqui (largura/altura/posição
+       menores em telas pequenas) foram removidas: os 3 botões agora são
+       .botao-dock dentro de #dock-direita, cujo tamanho já responde a
+       --tam-botao-dock/--gap-dock (ver @media orientation:landscape mais
+       abaixo) — manter regras por ID aqui as sobreporia (especificidade
+       de ID > classe), quebrando o tamanho padrão do dock. */
+  }
+  @media (max-width: 420px) {
+    #painel-perfil .nome { max-width: 70px; overflow: hidden; text-overflow: ellipsis; }
+    #galeria-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+    .miniatura-item { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  /* ===================== FASE 2 — LAYOUT DEDICADO LANDSCAPE =====================
+     Pedido do usuário (documento de responsividade, mesmo lote da Fase 1):
+     "layout landscape com tudo sobreposto". Causa raiz: em paisagem (tela
+     baixa e larga) o layout de retrato só era encolhido, nunca redesenhado
+     — a coluna vertical de botões de ação (Interagir > Pular > Atacar/
+     Cavar/Cortar > Correr/Agachar > Voo, ~490px de altura somada) não cabe
+     numa tela de ~320-430px de altura útil, sobrepondo a hotbar/
+     indicadores de baixo. Esta seção redesenha as 4 zonas do HUD SÓ em
+     paisagem (`orientation: landscape`) — nenhuma regra abaixo tem efeito
+     em retrato:
+       1) Joystick: mesmo canto (inferior-esquerdo), levemente menor pra
+          sobrar altura;
+       2) Botões de ação: saem da coluna vertical ancorada em `top`
+          (que crescia pra baixo a partir de --topo-acoes-toque) e passam
+          a formar uma grade compacta de 3 colunas x 2 linhas ancorada em
+          `bottom`, no canto inferior-direito — aproveitando que paisagem
+          tem largura de sobra, só a altura é escassa;
+       3) Docks superiores (#dock-esquerda/#dock-direita): ficam mais
+          compactos (--tam-botao-dock/--gap-dock menores) e cada um
+          reserva no seu `max-height` o espaço do canto inferior
+          correspondente (joystick à esquerda, grade de ação à direita),
+          pra nunca mais crescer por baixo deles;
+       4) Barra inferior central (#hud-bottom: indicadores + hotbar):
+          ganha respiro nas laterais do tamanho exato do joystick e da
+          grade de ação, pra nunca ficar por baixo deles.
+     IMPORTANTE sobre `top: auto` nas regras da zona 2: os botões têm
+     `height` explícito (ex.: 64px) e, em retrato, só `top` definido. Ao
+     adicionar `bottom` aqui SEM zerar `top`, a especificação CSS considera
+     o posicionamento sobre-restringido e IGNORA `bottom`, mantendo `top`
+     — ou seja, sem `top: auto` esta seção inteira não teria efeito nenhum
+     nos botões de ação. */
+  @media (orientation: landscape) {
+    :root {
+      --tam-botao-dock: 38px;
+      --gap-dock: 6px;
+    }
+    /* [NOVO v373 - 4b] Em paisagem o Modo Simples ainda aumenta o botão
+       em relação ao padrão de paisagem (38px), só que menos que em
+       retrato (62px) — tela baixa não tem altura sobrando. Mesma
+       especificidade de `body.hud-simples` (0,1,1) do `:root` acima
+       (0,1,0), então já venceria por especificidade mesmo fora da media
+       query; declarada aqui de novo só pra ficar explícito e fácil de
+       achar junto do resto do ajuste de paisagem. */
+    body.hud-simples {
+      --tam-botao-dock: 50px;
+    }
+    /* --- Zona 1: joystick (inferior-esquerdo) --- */
+    #joystick-base {
+      left: calc(14px + var(--inset-esquerda));
+      bottom: calc(12px + var(--inset-base));
+      width: 96px; height: 96px;
+    }
+    #joystick-manche { width: 42px; height: 42px; }
+    /* --- Zona 2: grade de ação 3x2 (inferior-direito), ancorada em
+         `bottom`. Linha de baixo (mais perto do polegar): Atacar/Cavar/
+         Cortar/Demolir/Acender, Agachar, Correr. Linha de cima: Pular,
+         Interagir, Voo livre (contextual, só visível montado em criatura
+         voadora). Demolir/Acender adicionados na Fase 4 parte 2, mesma
+         posição dos 3 originais (mutuamente exclusivos entre si).
+         [v218 — prints do usuário: "os botões que estão na tarja, no
+         modo paisagem, deveriam se agrupar e posicionar um pouco mais
+         pra esquerda uns 50px" + "o botão pular deveria ir mais um
+         pouco pra esquerda"] Toda a grade deslocou 50px pra direita em
+         `right` (ou seja, visualmente 50px mais pra ESQUERDA na tela,
+         mais longe da borda direita): colunas 16→66 / 96→146 / 176→226,
+         mantendo o mesmo espaçamento de 80px entre colunas.
+         [NOVO v351 — pedido do usuário, print da grade Correr/Pular/
+         Agachar/Bola de Gelo: "eleve em 20px a altura desse botão no
+         modo retrato e paisagem"] Os 4 (Ação/Agachar/Correr/Pular) subiram
+         +20px cada em `bottom` (12→32 / 88→108).
+         [NOVO v352 — pedido do usuário: "o botão de interagir (entrar)
+         deve elevar em 20px"] Interagir também subiu +20px (88→108, ou
+         seja mesma quantidade e mesmo raciocínio dos outros 4 — Voar
+         continua sem ser tocado, não foi pedido). */
+    #botao-acao-toque {
+      top: auto; right: 66px; bottom: calc(32px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-agachar-toque {
+      top: auto; right: 146px; bottom: calc(32px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-correr-toque {
+      top: auto; right: 226px; bottom: calc(32px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-pular-toque {
+      top: auto; right: 66px; bottom: calc(108px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-interagir-toque {
+      /* [NOVO v354 — pedido do usuário: "Eleve o botão de interagir mas
+         30 px"] 108→138. Agora fica ACIMA do Pular (que ficou parado em
+         108) — não mais alinhado na mesma linha.
+         [NOVO v360 — pedido do usuário: "levantar o botão entrar em
+         20px"] 138→158. */
+      top: auto; right: 146px; bottom: calc(158px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-voar-toque {
+      top: auto; right: 226px; bottom: calc(88px + var(--inset-base));
+      width: 56px; height: 56px;
+    }
+    /* --- Zona 3: docks superiores reservam o canto correspondente ---
+         Reserva = altura da zona (joystick ~120px / grade ~180px) +
+         ~20px de respiro extra, subtraída do mesmo cálculo de
+         max-height já usado na Fase 1 (baseado em --vh-segura). Não
+         muda na v218: o deslocamento da Zona 2 foi só horizontal
+         (`right`), a altura ocupada pela grade continua a mesma. */
+    #dock-esquerda {
+      max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px - 130px);
+    }
+    /* [NOVO v372.76] Mesma reserva de espaço do joystick que #dock-esquerda
+       já faz na linha acima, agora também pro atalho mobile equivalente
+       (#mw-atalho-canto-esquerdo — o que fica de fato visível com a barra
+       unificada ativa; #dock-esquerda some nesse modo, ver
+       body.mw-barra-ativa). Mesmo valor -130px (joystick de paisagem é
+       menor, ~96px + bottom:12px+inset, ver Zona 1 acima) — sem isto, a
+       coluna de atalhos (agora com 6 ícones desde que "Primeira Pessoa"
+       foi adicionado abaixo do VR) podia crescer por cima do joystick em
+       telas curtas de paisagem. */
+    #mw-atalho-canto-esquerdo {
+      max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px - 130px);
+    }
+    /* [AJUSTADO v351] 190→210: a grade de ação subiu 20px (ver Zona 2
+       acima), então a reserva do dock precisa crescer o mesmo tanto,
+       senão o dock poderia esticar 20px a mais na área que os botões
+       agora ocupam.
+       [AJUSTADO v354] 210→240: o Interagir subiu +30px sozinho (Pular
+       ficou parado em 108) e virou o novo topo da grade em paisagem
+       (era 108+64=172, agora 138+64=202) — reserva cresce mais 30px.
+       [AJUSTADO v360] 240→260: Interagir subiu mais 20px (138→158, ver
+       regra acima), novo topo real da grade = 158+64=222px do fundo
+       (era 202px) — reserva cresce mais 20px pra cobrir. */
+    #dock-direita {
+      max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px - 260px);
+    }
+    /* --- Zona 4: hotbar centralizada no fundo — [v220, REDESIGN DE HUD:
+         documento anexado de UX/UI pediu explicitamente "slots rápidos
+         na parte inferior central, alcançáveis pelo polegar direito"]
+         A v218 tinha movido #hud-bottom pro TOPO da tela porque, na
+         época, ele continha TANTO os indicadores de clima QUANTO a
+         hotbar, e brigavam por espaço com o joystick/grade de ação por
+         baixo. Nesta sessão os indicadores de clima saíram de
+         #hud-bottom (foram pro novo #painel-ambiente-hud, acima do
+         joystick) — sobrou só a hotbar, que o novo documento de UX
+         pede explicitamente que fique embaixo, centralizada. Por isso
+         a regra volta a ancorar em baixo (supera a decisão da v218
+         especificamente para este elemento, motivo já não se aplica:
+         não tem mais indicador de clima aqui pra brigar com o
+         joystick/grade de ação — só ~5 slots, que cabem centralizados
+         entre os dois com folga na maioria dos aparelhos). */
+    #hud-bottom {
+      position: fixed;
+      bottom: calc(12px + var(--inset-base)); top: auto;
+      left: 50%; right: auto; transform: translateX(-50%);
+    }
+    /* --- [NOVO v370.80 — bug real reportado com screenshot em
+         paisagem] Barra de ações unificada (#barra-acoes-unificada,
+         Etapa 6.1a) sobrepondo a grade de ação (Correr/Agachar/Pular,
+         Zona 2 acima). Causa raiz: a barra nasceu pensada só pro
+         retrato — `left:50%; transform:translateX(-50%)` mais
+         `max-width:calc(100vw - 16px)` a deixa livre pra crescer até
+         quase a largura TOTAL da tela. Em paisagem sobra muita largura
+         (é o próprio motivo da Zona 2 usar uma grade 3×2 no canto
+         direito em vez de coluna vertical), então a barra super larga
+         acaba passando por baixo/por cima da grade de ação, que fica
+         no canto inferior-direito (colunas até `right:226px + 64px de
+         botão` = ~290px reservados, ver comentário da Zona 3/dock-
+         direita acima). Corrigido restringindo a barra a um "corredor"
+         central em paisagem — nem embaixo do joystick (~130px à
+         esquerda, mesma reserva da Zona 1/dock-esquerda) nem embaixo
+         da grade de ação (~320px à direita, reserva um pouco maior que
+         os ~290px da grade pra sobrar respiro) — usando `left` + `right`
+         simultâneos (com `transform:none`, senão os dois brigam com o
+         `translateX` herdado da regra base e o navegador ignora um
+         deles, mesma armadilha do `top`/`bottom` já documentada na
+         Zona 2 acima) em vez de centralizar na tela inteira. Dentro
+         desse corredor mais estreito, `--mw-botao-tam` é recalculado
+         só pra paisagem, descontando os ~460px reservados nas laterais
+         (em vez de 100vw inteiro), pra os 8 botões caberem sem
+         precisar do `overflow-x:auto` de segurança na maioria dos
+         aparelhos testados historicamente; se um aparelho for estreito
+         demais mesmo em paisagem, a rolagem horizontal já existente
+         continua como rede de segurança. */
+    #barra-acoes-unificada {
+      /* [ATUALIZADO v370.83 — usuário testou a v370.82 (corredor
+         115px/295px, +50px de largura) em dispositivo real e reportou
+         "foi muito pouco": pediu widening pra 150px de ganho total
+         (em vez dos 50px anteriores) MAIS um deslocamento de 50px pra
+         esquerda na posição.
+         Matemática: partindo do corredor ORIGINAL da v370.80 (140px
+         reservados à esquerda / 320px à direita, largura =
+         100vw-460px) — não do intermediário v370.82 — os dois pedidos
+         se combinam assim: largura final = 100vw-460px+150px =
+         100vw-310px (ou seja, a soma esquerda+direita cai pra 310px);
+         deslocar 50px pra esquerda desloca as DUAS bordas 50px pra
+         esquerda ao mesmo tempo (reserva da esquerda cai 50px, reserva
+         da direita SOBE 50px, já que "reserva da direita" conta a
+         partir da borda direita da TELA, então direita subir = a
+         borda direita da barra andar pra esquerda). Resolvendo:
+         esquerda = 140-50 = 90px; direita = 320-50 = 270px; depois
+         aplicando os +150px de largura tirados inteiramente da direita
+         (é o lado que tem mais reserva sobrando, perto da grade de
+         ação) → direita final = 270-150 = 120px.
+         ATENÇÃO — isso deixa a reserva da direita (120px) BEM abaixo
+         da área real ocupada pela grade de ação (~290px, ver Zona 2 /
+         comentário da v370.80 acima): pela conta analítica isso
+         entraria uns 170px dentro da área de Correr/Agachar/Minerar.
+         Aplicado mesmo assim por pedido explícito do usuário DEPOIS de
+         testar a v370.82 no aparelho real dele (a margem teórica de
+         290px pode estar superestimada pro dispositivo real dele —
+         só o teste real confirma). `overflow-x:auto` (herdado da regra
+         base) continua como rede de segurança. SE no próximo teste
+         real a barra ainda cobrir Correr/Agachar/Minerar, o ajuste
+         provavelmente precisa vir de MOVER a própria grade de ação
+         (Zona 2), não de espremer mais este corredor — reportar com
+         print pra decidir. */
+      /* [ATUALIZADO v370.84 — pedido do usuário depois de testar a
+         v370.83 em dispositivo real: "desloque mais 50px pra esquerda
+         e bottom 50px"] Esquerda 90→40, direita 120→170 (mesma lógica
+         de deslocamento da v370.83: as duas reservas se movem juntas
+         50px pra esquerda, largura do corredor não muda). Bottom
+         69→119 (sobe mais 50px, mais respiro acima da hotbar).
+         Reserva da esquerda em 40px já fica ABAIXO da área real do
+         joystick (~110px, ver Zona 1) — risco analítico de sobrepor o
+         joystick agora, simétrico ao risco já sinalizado do lado
+         direito na v370.83. Aplicado mesmo assim por pedido explícito
+         após teste real; reportar com print se cobrir o joystick. */
+      /* [NOVO v370.85 — pedido do usuário, print em paisagem: a barra de
+         8 slots ainda cobria a grade de ação (Correr/Agachar/Pular/
+         Socar, canto inferior-direito) tanto na vertical (bottom:119
+         caía dentro da faixa 32-222px que a grade ocupa, ver Zona 2)
+         quanto na horizontal (right:170 é menor que os 290px reais que
+         a grade ocupa, right:66 a right:290 — ver comentário da v370.80/
+         83/84 acima). Dois ajustes: (1) bottom 119→230, acima do topo
+         real da grade (222px) com ~8px de folga — a barra "sobe" e para
+         de tampar os botões redondos; (2) right 170→300, além dos 290px
+         reais da grade — a barra "recua pra esquerda", saindo de cima
+         dos botões também no eixo horizontal. --mw-botao-tam ajustado
+         no mesmo tanto (+130px, igual ao aumento de `right`) pra manter
+         a mesma lógica de cálculo do corredor disponível. */
+      /* [NOVO v370.97 — pedido do usuário, print em paisagem: a barra de
+         8 botões aparecia disputando espaço com a hotbar/docks embaixo,
+         sem mostrar os 8 botões completos.
+         Duas mudanças, deliberadamente SEM tocar em `left`/`right`
+         (40px/300px, testados e confirmados sem overlap com a grade de
+         ação na v370.85 — mexer nesses valores de novo reabriria um
+         problema já resolvido, ver histórico dos comentários acima):
+         (1) `bottom` 230→260px — mais respiro acima da hotbar/docks;
+         (2) piso do clamp de `--mw-botao-tam` 30px→22px — o corredor
+         disponível (100vw - 340px de margens fixas) varia por
+         aparelho, e o piso de 30px podia não deixar os 8 botões +
+         gaps caberem em corredores mais estreitos, empurrando o
+         `overflow-x:auto` de segurança a entrar em ação (aparência de
+         "cortado"/"competindo espaço"). Com piso 22px, os 8 cabem sem
+         precisar de scroll a partir de ~100vw ≈ 578px (8×22 + 7×4gaps
+         + 14padding + 4borda = 222px de conteúdo + 340px de margens
+         fixas = 562px, folga de ~16px) — cobre praticamente qualquer
+         celular real em paisagem. */
+      /* [NOVO v370.98/99/371.00 — confusão temporária na v371.01 (achei
+         que este elemento ficava oculto por padrão e revertive pra
+         260px, movendo o ajuste pro #hotbar por engano). Usuário
+         confirmou na v371.02: #barra-acoes-unificada É o elemento
+         certo (fica visível por padrão — `mwInicializarBarraUnificada()`
+         ativa a classe `mw-barra-ativa` já na inicialização, que
+         mostra esta barra e esconde os docks antigos) e o valor que
+         resolve, testado em aparelho real, é `bottom:50px` — de volta
+         ao valor já confirmado na v370.98. `left`/`right` continuam
+         intocados (40px/300px). */
+      /* [NOVO v371.03 — pedido do usuário: elevar mais 100px. 50→150px.
+         `left`/`right` continuam intocados (40px/300px). Histórico
+         preservado — este valor fixo de 150px NÃO é mais o usado em
+         runtime a partir da v371.04, ver comentário logo abaixo. */
+      /* [NOVO v371.04 — pedido do usuário: trocar o bottom fixo (150px,
+         chutado às cegas ao longo de ~8 rodadas de teste real) por um
+         cálculo responsivo baseado na altura REAL do #hotbar (que em
+         paisagem não tem override de `bottom` — herda 12px+inset-base da
+         regra base). Mesma fórmula usada no retrato (regra base, fora
+         deste media query): 12px + inset-base + altura-hotbar + 16px de
+         respiro. `left`/`right` continuam intocados (40px/300px, já
+         confirmados sem overlap com a grade de ação). */
+      /* [AJUSTADO v371.06 — pedido do usuário, print em retrato: "tamanho
+         dos ícones um pouco reduzido para não atrapalhar a jogabilidade"]
+         Teto 56px→48px (mesmo ajuste espelhado na regra :root abaixo,
+         usada no retrato). Piso e fórmula responsiva intocados — só o
+         tamanho MÁXIMO em telas grandes diminuiu. */
+      --mw-botao-tam: clamp(22px, calc((100vw - 540px - 62px) / 8), 48px);
+      left: calc(40px + var(--inset-esquerda));
+      right: calc(300px + var(--inset-direita));
+      transform: none;
+      max-width: none;
+      justify-content: center;
+      /* [NOVO v372.09 — pedido do usuário: atualizar posição em paisagem]
+         Respiro acima da hotbar 24px→4px (barra desce, mais perto da
+         hotbar). `left`/`right` do corredor (40px/300px, já confirmados
+         sem overlap com a grade de ação) continuam intocados. */
+      bottom: calc(12px + var(--inset-base) + var(--altura-hotbar, 44px) + 4px);
+    }
+    /* [NOVO — Etapa 6.1b] Grupo contextual Minerar/Colocar acompanha o
+       MESMO corredor da barra unificada em paisagem (left:40px,
+       right:300px), só empilhado acima dela (mesma lógica da regra
+       base, ver #mw-grupo-ferramenta-voxel fora de qualquer media
+       query) — assim continua alinhado mesmo se o corredor da barra
+       mudar de novo no futuro (reteste real pendente). */
+    #mw-grupo-ferramenta-voxel {
+      left: calc(40px + var(--inset-esquerda));
+      right: calc(300px + var(--inset-direita));
+      transform: none;
+      justify-content: center;
+      /* [NOVO v371.04] mesmo motivo do #barra-acoes-unificada logo acima:
+         empilha sobre a própria barra (agora dinâmica), então herda a
+         mesma fórmula de base + 1 botão de altura + 14px de respiro.
+         [NOVO v372.09] respiro da barra-base 24px→4px (ver comentário
+         acima) — atualizado aqui também pra continuar empilhado sem
+         gap/overlap, já que este valor não é lido de uma variável, é
+         copiado manualmente da fórmula da barra. */
+      bottom: calc(12px + var(--inset-base) + var(--altura-hotbar, 44px) + 4px + var(--mw-botao-tam) + 14px);
+    }
+    /* --- #painel-ambiente-hud em paisagem: joystick aqui é menor e mais
+         baixo (`left:14px, bottom:12px, 96x96` → topo em 108px), então
+         a posição base (pensada pro joystick de retrato) precisa de
+         override. */
+    #painel-ambiente-hud {
+      left: calc(14px + var(--inset-esquerda));
+      bottom: calc(120px + var(--inset-base));
+    }
+    /* [v220] #controles-info (dica de teclado "WASD·ESPAÇO·MOUSE...")
+       só devia aparecer em telas grandes/desktop — a regra original
+       (`@media max-width:768px`) não cobre celulares em paisagem com
+       largura útil >768px (comuns hoje em dia), causando o texto
+       aparecer por cima do HUD em paisagem, como no print do usuário.
+       Escondida também por orientação, independente da largura. */
+    #controles-info { display: none !important; }
+    /* --- Zona 4b: indicadores de evento (Invasão/Proteção/Montaria/
+         Exocraft/Caverna) — [v219, novos prints do usuário: banner
+         "⚠️ Invasão! 65s" aparecendo sobreposto ao avatar, no meio da
+         tela] #indicadores-eventos-hud (regra base, fora de qualquer
+         media query) fica ancorado em `bottom: calc(88px +
+         var(--inset-base))`, pensado pra retrato. Em paisagem (tela
+         baixa), a Zona 4 acima já tirou #hud-bottom do fundo e o levou
+         pro topo — mas #indicadores-eventos-hud é um contêiner
+         SEPARADO (mesma raiz do problema da v173, ver comentário
+         acima dele no <style>) que continuou ancorado no fundo, e
+         88px acima da base de uma tela curta cai bem no meio da tela,
+         onde o avatar sempre fica (câmera 3ª pessoa). Em vez de tentar
+         adivinhar um valor de `bottom` que nunca coincida com a altura
+         do avatar em qualquer aparelho, ele sobe pro TOPO também,
+         logo abaixo de #hud-bottom (que agora mora ali) — mesmo
+         raciocínio da Zona 4: sai de perto do avatar e do
+         joystick/grade de ação de uma vez. */
+    #indicadores-eventos-hud {
+      top: calc(112px + var(--inset-topo)); bottom: auto;
+      left: 50%; transform: translateX(-50%);
+    }
+    /* --- [NOVO v370.81 — bug real reportado com screenshot em
+         paisagem, mesma família do bug já corrigido na v370.80 pra
+         #barra-acoes-unificada] #hotbar (slots de Machado/Marreta/
+         Picareta etc.) tem o MESMO padrão `left:50%;
+         transform:translateX(-50%)` centralizado na tela INTEIRA (ver
+         regra base, fora de qualquer media query) — em paisagem,
+         onde a grade de ação (Correr/Agachar/Minerar) mora no canto
+         inferior-direito, a hotbar passava por baixo/por cima dela
+         (visível no print: os slots de item ficavam atrás dos botões
+         redondos). Mesma correção da v370.80: restringir a um
+         corredor central em vez de centralizar na largura toda,
+         reservando o mesmo espaço da Zona 1 (joystick) e da Zona 2
+         (grade de ação) já usado por #barra-acoes-unificada logo
+         acima. Como #hotbar pode ter de 1 a 9 slots (não é sempre 8
+         como a barra unificada), não recalculamos o tamanho do slot
+         aqui — `.hotbar-slot` já usa `clamp(28px,8vw,40px)`, então só
+         precisamos garantir que o CONTÊINER não force a sobreposição;
+         se a soma dos slots não couber no corredor, o próprio
+         `flex-wrap`/overflow do navegador aplica (ver regra abaixo). */
+    /* [NOVO v371.01 — REVERTIDO na v371.02: essa tentativa (adicionar
+       `bottom:200px` aqui) partiu de uma leitura errada de qual
+       elemento fica ativo por padrão. Usuário confirmou que #hotbar
+       deve PERMANECER na parte inferior da tela (comportamento
+       original, sem override de `bottom` em paisagem — herda os
+       `12px` da regra base). O elemento que precisa subir é
+       #barra-acoes-unificada (ver correção nela, acima), que — ao
+       contrário do que eu tinha assumido — FICA VISÍVEL por padrão:
+       `mwInicializarBarraUnificada()` adiciona a classe
+       `mw-barra-ativa` ao `<body>` já na inicialização, o que ativa
+       essa barra E esconde os docks antigos (#dock-esquerda/
+       #dock-direita) via `display:none!important`. #hotbar não tem
+       relação com esse toggle — sempre fica visível, então não
+       precisa (e não deve) de ajuste aqui. */
+    #hotbar {
+      left: calc(140px + var(--inset-esquerda));
+      right: calc(320px + var(--inset-direita));
+      transform: none;
+      max-width: none;
+      /* [AJUSTADO v371.06 — pedido do usuário, print em paisagem marcando
+         o corredor inteiro entre joystick e grade de ação: "deve ocupar
+         todo esse espaço"] Com poucos slots (ex.: 4), `center` deixava
+         tudo agrupado no meio do corredor, sobrando vão vazio nas duas
+         pontas. `space-evenly` espalha os slots existentes pelo corredor
+         inteiro; com muitos slots (até 9) o comportamento visual não
+         muda — space-evenly com pouco vão sobrando se aproxima de center. */
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      overflow-x: auto;
+    }
+    /* --- Zona 5: botão de Modo Editar (🛠️, topo direito) — [v218,
+         print do usuário: "o botão configuração que está no topo
+         deveria descer uns 20px para não sobrepor o outro botão"/
+         "o botão ferramenta/configuração deve descer um pouco mais"]
+         Desce de `top:12px` (padrão, igual em qualquer orientação) para
+         `top:36px` só em paisagem. */
+    #botao-modo-editar {
+      top: calc(36px + var(--inset-topo));
+    }
+  }
+  /* ===================== FASE 3 — LAYOUT DEDICADO PORTRAIT =====================
+     Pedido do usuário (mesmo documento das Fases 1/2): "layout portrait
+     igual ao landscape". Ao revisar as contas de `--topo-acoes-toque`
+     antes de codar esta fase, apareceu um problema REAL, não só de
+     nomenclatura: a coluna vertical de 6 botões (Interagir > Pular >
+     Atacar/Cavar/Cortar > Correr/Agachar > Voo) soma 462px de altura A
+     PARTIR de --topo-acoes-toque — e --topo-acoes-toque, em telas de
+     retrato mais baixas (celulares menores/mais antigos, ~600px de
+     altura útil), já fica em torno de 420px (o dock direito, com 6
+     botões, empurra esse valor pra baixo). 420 + 462 = 882px de borda
+     inferior — MAIOR que a própria altura da tela nesses aparelhos. Ou
+     seja: mesmo em retrato (não só em paisagem), a coluna de ação corria
+     risco real de terminar fora da área visível em telas menores — o
+     mesmo tipo de bug da Fase 1 (elemento fisicamente fora do
+     viewport), só que na coluna de ação, que ainda não tinha nenhuma
+     rede de segurança (os docks já tinham `max-height`+`overflow-y:auto`
+     desde a Fase 1; a coluna de ação, não).
+     Correção: mesma técnica da Fase 2 (ancorar em `bottom`, independente
+     de --topo-acoes-toque/altura do dock), só que numa grade 2 colunas x
+     3 linhas (não 3x2) — retrato tem LARGURA escassa e SOBRA de altura
+     em relação à paisagem, mas ainda assim melhor não depender de
+     `--topo-acoes-toque` nunca mais nesta coluna, eliminando de vez a
+     categoria de bug (independente de quantos botões o dock tiver no
+     futuro). Resultado: a coluna de ação passa a ocupar só ~228px fixos
+     a partir do fundo da tela, sempre visível, em qualquer altura de
+     tela retrato. Mesmo aviso da Fase 2 sobre `top: auto` se aplica
+     aqui. */
+  @media (orientation: portrait) {
+    /* --- Grade 2x3 (inferior-direito), ancorada em `bottom`.
+         Linha de baixo: Atacar/Cavar/Cortar/Demolir/Acender, Agachar.
+         Linha do meio: Pular, Correr.
+         Linha de cima: Interagir, Voo livre (contextual). Demolir/Acender
+         adicionados na Fase 4 parte 2, mesma posição dos 3 originais.
+         [v218 — print do usuário: "esses controles na posição retrato
+         devem subir um pouco pois estão sobrepondo os slots"] As 3
+         linhas subiram 16px cada (12→28 / 88→104 / 164→180) para abrir
+         respiro vertical entre a linha de baixo (Atacar/Agachar) e a
+         hotbar, que vive na mesma faixa perto do fundo dentro de
+         #hud-bottom logo abaixo.
+         [NOVO v321 — pedido do usuário, print da grade 2x2 Correr/Pular/
+         Agachar/Minerar: "eleve esses quatro botões em 50px" em retrato]
+         As duas linhas de baixo (Atacar/Cavar-Minerar/Cortar/Demolir/
+         Acender/Cajado + Agachar na linha de baixo; Pular + Correr na
+         linha do meio) subiram +50px cada (28→78 / 104→154). A linha de
+         cima (Interagir/Voo) NÃO foi tocada — não apareceu no print do
+         usuário e não fazia parte do pedido.
+         [NOVO v351 — pedido do usuário, print da grade Correr/Pular/
+         Agachar/Bola de Gelo: "eleve em 20px a altura desse botão no
+         modo retrato e paisagem"] As mesmas 2 linhas (Ação/Agachar +
+         Pular/Correr) subiram mais +20px cada (78→98 / 154→174).
+         Interagir/Voar NÃO foram tocados nesta versão.
+         [NOVO v352 — pedido do usuário: "o botão de interagir (entrar)
+         deve elevar em 20px"] Interagir subiu +20px também (180→200) —
+         Voar continua sem ser tocado, não foi pedido.
+         [NOVO v372.09 — pedido do usuário: atualizar posição em retrato]
+         As duas linhas de baixo (Ação/Agachar + Pular/Correr) subiram
+         mais: 98→130 / 174→200. `right` (16/96) e tamanho (64×64)
+         continuam intocados. */
+    #botao-acao-toque {
+      top: auto; right: 16px; bottom: calc(130px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-agachar-toque {
+      top: auto; right: 96px; bottom: calc(130px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-pular-toque {
+      top: auto; right: 16px; bottom: calc(200px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-correr-toque {
+      top: auto; right: 96px; bottom: calc(200px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-interagir-toque {
+      /* [NOVO v354 — pedido do usuário: "Eleve o botão de interagir mas
+         30 px"] 200→230. Vira o novo topo da grade em retrato (era
+         200+64=264, agora 230+64=294), reserva do #dock-direita precisa
+         crescer mais 30px (ver bloco de reserva abaixo).
+         [NOVO v360 — pedido do usuário: "levantar o botão entrar em
+         20px"] 230→250.
+         [NOVO v372.11 — pedido do usuário: "suba o botão pegar no modo
+         retrato um pouco mais, cerca de 50px"] 250→300. */
+      top: auto; right: 16px; bottom: calc(300px + var(--inset-base));
+      width: 64px; height: 64px;
+    }
+    #botao-voar-toque {
+      top: auto; right: 96px; bottom: calc(180px + var(--inset-base));
+      width: 56px; height: 56px;
+    }
+    /* [NOVO v372.12 — pedido do usuário, ainda em retrato: "suba também
+       o target informativo do botão pegar"] #prompt-interacao é o
+       painel "Pressione E para interagir com X" / rótulo do alvo (ex.:
+       "Falar com...", "Pegar Cogumelo") que acompanha o botão Pegar
+       (#botao-interagir-toque, subiu 50px nesta mesma sessão, ver
+       regra acima). Na regra base (fora de media query) ele fica em
+       bottom:130px, sem override próprio de retrato até agora — subiu
+       os mesmos +50px (130→180) só aqui, pra continuar acompanhando o
+       botão sem sobrepor a grade de ação. Paisagem não tocada (regra
+       base continua valendo lá, 130px, como sempre foi). */
+    #prompt-interacao {
+      bottom: 180px;
+    }
+    /* --- Docks superiores reservam o canto correspondente (mesmo
+         princípio da Fase 2, valores diferentes porque em retrato o
+         joystick continua na posição original — bottom:110px, mais
+         longe do fundo que em paisagem). Joystick: 110+112=222px de
+         borda superior a partir do fundo, +20px de respiro = 242px.
+         Grade de ação: agora 28+232=260px de borda superior (subiu 16px
+         na v218, ver acima), +20px de respiro = 280px. */
+    #dock-esquerda {
+      max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px - 242px);
+    }
+    /* [AJUSTADO v351] 280→300: a grade de ação subiu mais 20px (ver
+       comentário da Zona 2 acima), então a reserva do dock precisa
+       crescer o mesmo tanto, senão o dock poderia esticar 20px a mais
+       na área que os botões agora ocupam.
+       [AJUSTADO v352] 300→320: só o Interagir subiu +20px desta vez
+       (Voar ficou parado em 180px), e isso tornou o Interagir o ponto
+       mais alto da grade agora (200+64=264px do fundo, contra 244px
+       antes) — reserva cresce mais 20px pra cobrir esse novo topo.
+       [AJUSTADO v354] 320→350: Interagir subiu mais 30px (200→230, ver
+       regra acima), novo topo real da grade = 230+64=294px do fundo
+       (era 264px) — reserva cresce mais 30px pra cobrir.
+       [AJUSTADO v360] 350→370: Interagir subiu mais 20px (230→250, ver
+       regra acima), novo topo real da grade = 250+64=314px do fundo
+       (era 294px) — reserva cresce mais 20px pra cobrir.
+       [AJUSTADO v372.11] 370→420: Interagir (botão "Pegar") subiu mais
+       50px (250→300, ver regra acima), novo topo real da grade =
+       300+64=364px do fundo (era 314px) — reserva cresce mais 50px pra
+       cobrir. */
+    #dock-direita {
+      max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px - 420px);
+    }
+    /* --- Hotbar centralizada no fundo — [v220, REDESIGN DE HUD] A v218
+         reservava respiro lateral (`left:150px`/`right:210px`) porque
+         #hud-bottom continha os indicadores de clima (que ficavam por
+         baixo do joystick) JUNTO com a hotbar. Nesta sessão os
+         indicadores de clima saíram pro novo #painel-ambiente-hud
+         (acima do joystick) — sobrou só a hotbar (~5 slots, ~160-220px
+         de largura), que cabe centralizada com folga entre o joystick
+         (termina em ~134px do canto esquerdo) e a grade de ação
+         (começa em ~96px do canto direito) na maioria dos aparelhos.
+         `max-width` como rede de segurança em telas muito estreitas. */
+    #hud-bottom {
+      max-width: calc(100vw - 220px);
+    }
+    /* NOVO v330 — #hotbar saiu de dentro de #hud-bottom (ver comentário
+       completo perto de #hotbar no <style>) e precisa da MESMA rede de
+       segurança que #hud-bottom já tinha aqui: em retrato, sem isso a
+       hotbar poderia se estender por baixo do joystick (esquerda) ou da
+       grade de ação (direita) em telas estreitas. Mesmo valor de sempre. */
+    #hotbar {
+      max-width: calc(100vw - 220px);
+    }
+    /* --- Indicadores de evento (Invasão/Proteção/Montaria/Exocraft/
+         Caverna) — [v219, novo print do usuário: banner "⚠️ Invasão!
+         1s" sobreposto ao painel Chuva/Primavera, dentro de
+         #hud-bottom logo abaixo] Mesma causa raiz da correção em
+         paisagem acima: #indicadores-eventos-hud é ancorado (regra
+         base) em `bottom: calc(88px + var(--inset-base))`, mas em
+         retrato #hud-bottom (onde vive o painel Dia/Sol/Estação)
+         também cresce a partir do fundo e, quando os indicadores de
+         clima quebram linha (`flex-wrap`), sua altura ultrapassa os
+         88px reservados — daí a sobreposição do print. Sobe de 88px
+         para 150px (mesmo valor já usado acima pro respiro do
+         joystick nesta sessão), dando folga extra pro painel de clima
+         mesmo quando ele ocupa 2 linhas. */
+    #indicadores-eventos-hud {
+      bottom: calc(150px + var(--inset-base));
+    }
+  }
+  /* --- [NOVO v370.4] Balão de fala da Fábrica "Yora" (.balaoNpc) ---
+       Nome prefixado de propósito (decisão já registrada no v370.3) pra
+       não colidir com nenhum estilo `.balao` que o jogo já tenha. Balão
+       DOM simples, projetado em tela via JS (dentro do namespace
+       FabricaYora) — abordagem da demo original, diferente do balão-
+       textura-3D que o jogo já usa em mostrarBalaoFala() (Lumi/Jacaré
+       etc.). Mantidos como dois sistemas paralelos por ora, sem unificar
+       (fora do escopo desta integração faseada). Ainda invisível na
+       prática: só nasce um balão de verdade quando existir algum NPC da
+       fábrica (Fase E, atrás da flag ?debugFabrica). */
+  .balaoNpc {
+    position: fixed;
+    transform: translate(-50%, -100%);
+    background: rgba(255,255,255,.95);
+    color: #222;
+    padding: 6px 12px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .15s ease;
+    z-index: 30;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  .balaoNpc.visivel {
+    opacity: 1;
+  }
+  

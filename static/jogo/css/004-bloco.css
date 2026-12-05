@@ -1,0 +1,1559 @@
+/* ===================== INTERIOR DE CASAS (moradia própria) ===================== */
+  #hud-interior-casa {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 22; display: none; align-items: center; gap: 8px;
+    background: var(--cor-fundo-hud); border: var(--borda-chunky) solid var(--cor-borda);
+    color: var(--cor-texto-hud); border-radius: 999px; padding: 8px 8px 8px 16px;
+    backdrop-filter: blur(6px); font-size: 13px; font-weight: 700;
+    box-shadow: var(--sombra-chunky);
+  }
+  #hud-interior-casa button {
+    background: var(--cor-destaque-primaria); color: #06231f; border: none;
+    border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: var(--transicao-padrao);
+    box-shadow: var(--sombra-chunky);
+  }
+  #hud-interior-casa button:hover { transform: translateY(var(--deslocamento-chunky-hover)); box-shadow: var(--sombra-chunky-hover); }
+  #hud-interior-casa button:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.95); box-shadow: var(--sombra-chunky-ativa); }
+  #hud-interior-casa button.secundario { background: rgba(255,255,255,0.12); color: var(--cor-texto-hud); border: var(--borda-chunky) solid var(--cor-borda); }
+  #painel-moveis {
+    position: fixed; left: 50%; bottom: 100px; transform: translateX(-50%);
+    z-index: 23; display: none; flex-direction: column; gap: 8px;
+    width: min(92vw, 420px); max-height: 46vh;
+    background: var(--cor-fundo-hud); border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky); padding: 12px; backdrop-filter: blur(8px);
+    color: var(--cor-texto-hud);
+    box-shadow: var(--sombra-chunky);
+  }
+  #painel-moveis.aberto { display: flex; }
+  #painel-moveis-cabecalho { display:flex; align-items:center; justify-content:space-between; font-size:14px; font-weight:700; }
+  #painel-moveis-cabecalho button { background:none; border:none; color:var(--cor-texto-hud); font-size:16px; cursor:pointer; }
+  #painel-moveis-grade { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; }
+  #painel-moveis-grade button {
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    background: rgba(255,255,255,0.06); border: var(--borda-chunky) solid var(--cor-borda);
+    color: var(--cor-texto-hud); border-radius: var(--raio-chunky-pequeno); padding:8px 4px; font-size:11px; cursor:pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  #painel-moveis-grade button span.icone-movel { font-size:20px; }
+  #painel-moveis-grade button:hover { transform: translateY(var(--deslocamento-chunky-hover)); box-shadow: var(--sombra-chunky-hover); }
+  #painel-moveis-grade button:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.95); box-shadow: var(--sombra-chunky-ativa); }
+  #painel-moveis-lista { display:flex; flex-direction:column; gap:6px; max-height:16vh; overflow-y:auto; overscroll-behavior: contain; touch-action: pan-y; }
+  #painel-moveis-lista .item-movel-colocado {
+    display:flex; align-items:center; justify-content:space-between;
+    background: rgba(255,255,255,0.05); border-radius: var(--raio-chunky-pequeno); padding:6px 10px; font-size:12px;
+  }
+  #painel-moveis-lista .item-movel-colocado button {
+    background: #c0453f; color:#fff; border: var(--borda-chunky) solid #8a2f2a; border-radius: var(--raio-chunky-pequeno);
+    padding:4px 9px; font-size:11px; cursor:pointer;
+    box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao);
+  }
+  #painel-moveis-lista .item-movel-colocado button:hover { transform: translateY(var(--deslocamento-chunky-hover)); box-shadow: var(--sombra-chunky-hover); }
+  #painel-moveis-lista .item-movel-colocado button:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #painel-moveis-vazio { font-size:12px; opacity:0.65; text-align:center; padding:6px 0; }
+  /* ===================== GALERIA (modal) ===================== */
+  #galeria-completa {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    animation: fadeInScale 0.3s ease;
+  }
+  @keyframes fadeInScale { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes slideUp { 0% { transform: translateY(20px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  #galeria-container {
+    background: #fff;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    width: min(90vw, 900px);
+    max-height: 85vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    border: 2px solid #E1BEE7;
+    animation: slideUp 0.3s ease;
+  }
+  body.tema-escuro #galeria-container { background: #2a2a3e; border-color: #5a5a7a; }
+  #galeria-cabecalho {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #E8EAF6, #F3E5F5);
+    border-bottom: 2px solid #E1BEE7;
+  }
+  body.tema-escuro #galeria-cabecalho { background: linear-gradient(135deg, #1a1a2e, #2a2a4e); }
+  #galeria-cabecalho h2 { font-size: 22px; font-weight: 800; color: #7C4DFF; display: flex; align-items: center; gap: 8px; }
+  #galeria-cabecalho h2::before { content: '📚'; font-size: 24px; }
+  #galeria-moedas { display: flex; gap: 12px; font-size: 14px; font-weight: 700; margin-left: auto; }
+  #galeria-moedas span { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); border: var(--borda-chunky) solid rgba(0,0,0,0.06); box-shadow: var(--sombra-chunky); }
+  #galeria-moedas .qtd-diamante { color: #1E88E5; }
+  #galeria-moedas .qtd-moeda { color: #F9A825; }
+  #galeria-busca {
+    flex: 1; min-width: 160px; max-width: 300px;
+    background: #fff; border: var(--borda-chunky) solid #E1BEE7; border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 16px; font-size: 13px; outline: none;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+    color: #37474F;
+  }
+  #galeria-busca:focus { border-color: #7C4DFF; box-shadow: var(--sombra-chunky-hover), 0 0 0 4px rgba(124,77,255,0.1); }
+  #galeria-busca::placeholder { color: #78909C; }
+  #botao-fechar-galeria {
+    background: #EF5350; border: none; color: #fff; border-radius: var(--raio-chunky-pequeno);
+    padding: 8px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+    display: flex; align-items: center; gap: 6px;
+  }
+  #botao-fechar-galeria:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover), 0 4px 12px rgba(239,83,80,0.3); }
+  #botao-fechar-galeria:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #botao-fechar-galeria::before { content: '✕'; font-size: 16px; }
+  #galeria-barra-filtros {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.5);
+    border-bottom: 1px solid #E1BEE7;
+  }
+  body.tema-escuro #galeria-barra-filtros { background: rgba(40,40,60,0.5); }
+  #galeria-categorias { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-categoria {
+    background: rgba(255,255,255,0.6); border: var(--borda-chunky) solid transparent; border-radius: 999px;
+    padding: 6px 16px; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: var(--transicao-padrao);
+    color: #37474F;
+  }
+  .tab-categoria:hover { border-color: #42A5F5; transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); }
+  .tab-categoria.ativa { background: #7C4DFF; color: #fff; border-color: #7C4DFF; box-shadow: var(--sombra-chunky), 0 4px 12px rgba(124,77,255,0.3); }
+  #galeria-filtros-extra { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; align-items: center; }
+  .chip-filtro {
+    background: rgba(255,255,255,0.6); border: var(--borda-chunky) solid transparent; border-radius: 999px;
+    padding: 6px 14px; font-size: 11px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+    transition: var(--transicao-padrao);
+    color: #37474F;
+  }
+  .chip-filtro:hover { border-color: #42A5F5; transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); }
+  .chip-filtro.ativa { background: #FFD54F; border-color: #FFD54F; box-shadow: var(--sombra-chunky), 0 4px 12px rgba(255,213,79,0.3); }
+  #galeria-ordenar {
+    background: #fff; border: 2px solid #E1BEE7; border-radius: 12px;
+    padding: 6px 12px; font-size: 11px; font-weight: 600;
+    cursor: pointer; color: #37474F; outline: none;
+    transition: var(--transicao-padrao);
+  }
+  #galeria-ordenar:focus { border-color: #7C4DFF; }
+  #galeria-corpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 20px; background: #fff; }
+  body.tema-escuro #galeria-corpo { background: #2a2a3e; }
+  #galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .cartao-item {
+    background: #fff; border: var(--borda-chunky) solid #E1BEE7; border-radius: var(--raio-chunky);
+    padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    position: relative; transition: var(--transicao-padrao);
+    cursor: pointer; box-shadow: var(--sombra-chunky);
+  }
+  body.tema-escuro .cartao-item { background: #2a2a3e; }
+  .cartao-item:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--sombra-chunky-hover), 0 8px 24px rgba(124,77,255,0.15); border-color: #7C4DFF; }
+  .cartao-item.bloqueado .miniatura-item { filter: grayscale(0.6) brightness(0.7); }
+  .selo-raridade {
+    position: absolute; top: 8px; left: 8px;
+    font-size: 8px; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 999px;
+    font-weight: 700; text-transform: uppercase;
+    background: rgba(0,0,0,0.5); color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.5);
+    box-shadow: var(--sombra-chunky);
+  }
+  .selo-raridade.comum { background: #B0BEC5; }
+  .selo-raridade.raro { background: #42A5F5; }
+  .selo-raridade.epico { background: #7C4DFF; }
+  .selo-raridade.lendario { background: #FFB300; }
+  .botao-favorito {
+    position: absolute; top: 6px; right: 6px;
+    background: rgba(255,255,255,0.7); border: 1.5px solid #E1BEE7;
+    border-radius: var(--raio-chunky-pequeno);
+    font-size: 18px; cursor: pointer;
+    opacity: 0.6; padding: 4px;
+    transition: var(--transicao-padrao);
+    color: #37474F;
+  }
+  .botao-favorito.ativo { opacity: 1; color: #FFD54F; border-color: #FFD54F; }
+  .botao-favorito:hover { transform: scale(1.2); box-shadow: var(--sombra-chunky); }
+  .miniatura-item {
+    width: 100%; aspect-ratio: 1/1;
+    border-radius: var(--raio-chunky-pequeno);
+    background: rgba(124,77,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px;
+    border: var(--borda-chunky) solid #E1BEE7;
+    margin-top: 4px;
+    transition: var(--transicao-padrao);
+  }
+  .cartao-item:hover .miniatura-item { border-color: #7C4DFF; }
+  .nome-item-galeria { font-size: 13px; font-weight: 700; color: #7C4DFF; line-height: 1.25; min-height: 30px; text-align: center; }
+  .desc-item-galeria { font-size: 10px; opacity: 0.7; line-height: 1.3; min-height: 26px; text-align: center; color: #78909C; }
+  .preco-item-galeria {
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    gap: 4px; padding: 4px 12px; border-radius: 999px;
+    background: rgba(0,0,0,0.04);
+    border: 1.5px solid rgba(0,0,0,0.08);
+  }
+  .preco-item-galeria.diamante { color: #1E88E5; }
+  .preco-item-galeria.moeda { color: #F9A825; }
+  .preco-item-galeria.possuido { color: #66BB6A; }
+  #galeria-vazio { opacity: 0.7; font-size: 16px; text-align: center; margin-top: 40px; color: #78909C; }
+  #galeria-vazio::before { content: '🔍 '; font-size: 32px; display: block; margin-bottom: 8px; }
+  /* ===================== EDITOR DE AVATAR ===================== */
+  /* [ETAPA 1/8 — v372.105, 28-8-26, plano "Editor de Avatar Premium
+     Verde Metálico"] Troca de design system: era roxo (#7C4DFF sobre
+     branco/lilás), agora verde sage metálico + dourado premium, igual
+     ao protótipo enviado pelo usuário. Variáveis próprias do editor
+     (prefixo --ea-) para não colidir com --raio-chunky/--sombra-chunky
+     globais, que continuam usadas por Galeria/outros painéis. Só
+     tokens visuais nesta etapa — nenhum id, seletor de JS ou struct
+     de HTML foi tocado; todas as classes/ids abaixo são as mesmas de
+     antes (.swatch-editor-avatar, .icone-editor-avatar, etc.). */
+  #editor-avatar {
+    --ea-fundo: #f6fbf7;
+    --ea-sage: #7fb59e;
+    --ea-sage-claro: #a8d5ba;
+    --ea-verde-escuro: #2d4a3e;
+    --ea-verde-claro: #e8f5e9;
+    --ea-dourado-1: #c9b896;
+    --ea-dourado-2: #a68b5b;
+    --ea-borda: rgba(127,181,158,0.18);
+    --ea-titulo: #1a2e26;
+    --ea-label: #6b8a7d;
+    position: fixed; inset: 0; z-index: 62; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(26,46,38,0.35);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    animation: fadeInScale 0.3s ease;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+  #editor-avatar-container {
+    background: radial-gradient(circle at 50% 0%, #ffffff, var(--ea-fundo));
+    border-radius: 22px;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 8px 24px rgba(127,181,158,0.12), 0 1px 3px rgba(0,0,0,0.04);
+    width: min(94vw, 760px);
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--ea-borda);
+    animation: slideUp 0.3s ease;
+  }
+  body.tema-escuro #editor-avatar-container { background: #1e2b26; border-color: rgba(127,181,158,0.3); }
+  #editor-avatar-cabecalho {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #ffffff 0%, var(--ea-verde-claro) 100%);
+    border-bottom: 1px solid var(--ea-borda);
+  }
+  body.tema-escuro #editor-avatar-cabecalho { background: linear-gradient(135deg, #16211c, #1e2b26); }
+  #editor-avatar-cabecalho h2 { font-size: 16px; font-weight: 600; color: var(--ea-titulo); display: flex; align-items: center; gap: 8px; margin-right: auto; }
+  body.tema-escuro #editor-avatar-cabecalho h2 { color: #eaf5ef; }
+  /* Selo PREMIUM dourado metálico, ao lado do título (Etapa 2 aplica no HTML) */
+  .editor-avatar-selo-premium {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 999px; color: #fff;
+    background: linear-gradient(135deg, var(--ea-dourado-1), var(--ea-dourado-2));
+    box-shadow: 0 2px 6px rgba(166,139,91,0.35);
+  }
+  .editor-avatar-saldo-estrelas {
+    font-size: 13px; font-weight: 600; color: var(--ea-verde-escuro);
+    background: var(--ea-verde-claro); border: 1px solid var(--ea-borda);
+    border-radius: 999px; padding: 4px 12px;
+  }
+  /* Escondido por padrão (desktop) — o `@media (max-width: 768px)` perto
+     de #editor-avatar-tabs-principais liga `display:inline-flex` só em
+     tela de celular. */
+  #botao-alternar-abas-editor-avatar { display: none; }
+  #editor-avatar-corpo {
+    flex: 1; overflow-y: auto; padding: 16px 20px;
+    background: transparent;
+    display: flex; flex-wrap: wrap; gap: 20px;
+    /* CORREÇÃO (v372.104, bug relatado: "ao tentar desbloquear a cor da
+       pele no editor de avatar, o jogo é reiniciado"). Causa raiz mais
+       provável (mesma família de bug já documentada nesta base de código,
+       ver comentário grande da Etapa 14 perto de mostrarDialogoProblema()):
+       o overlay #editor-avatar (acima) já tinha overscroll-behavior/
+       touch-action, mas esta é a div que REALMENTE rola
+       (overflow-y:auto) — sem a proteção aqui, arrastar o dedo sobre os
+       swatches de cor de pele mais abaixo na lista podia disparar o gesto
+       nativo "puxar para atualizar" do navegador, recarregando a página
+       de verdade (o jogador via isso como "o jogo reiniciou"). Mantido
+       intocado nesta Etapa 1 (só CSS de cor foi trocado ao redor). */
+    overscroll-behavior: contain; touch-action: pan-y;
+  }
+  body.tema-escuro #editor-avatar-corpo { background: transparent; }
+  #editor-avatar-preview-coluna {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    flex: 0 0 260px;
+  }
+  /* [NOVO — Etapa 11.7/6, plano "Editor de Dinâmica/Física/Rig"] Controles
+     de toque do mundo de teste (D-pad + botões Correr/Pular/Voar) — o
+     mundo de teste (11.2-11.4) só lia teclado (WASD/Espaço/V); em
+     dispositivo real sem teclado físico não havia como testar nada disso.
+     Compacto, sob a "dica" de arrastar, dentro da mesma coluna de prévia. */
+  #editor-avatar-controles-toque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  #editor-avatar-dpad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  #editor-avatar-dpad-linha-meio {
+    display: flex;
+    gap: 2px;
+  }
+  .editor-avatar-toque-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,.2);
+    background: rgba(255,255,255,.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+    user-select: none;
+    touch-action: none;
+    cursor: pointer;
+  }
+  #editor-avatar-acoes-toque {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .editor-avatar-toque-btn-acao {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,.2);
+    background: rgba(255,255,255,.65);
+    font-size: 12px;
+    user-select: none;
+    touch-action: none;
+    cursor: pointer;
+  }
+  .editor-avatar-toque-btn.ativo,
+  .editor-avatar-toque-btn-acao.ativo {
+    background: #8fd18f;
+    border-color: #4f9c4f;
+  }
+  body.tema-escuro .editor-avatar-toque-btn,
+  body.tema-escuro .editor-avatar-toque-btn-acao {
+    background: rgba(255,255,255,.12);
+    border-color: rgba(255,255,255,.25);
+    color: #eee;
+  }
+  body.tema-escuro .editor-avatar-toque-btn.ativo,
+  body.tema-escuro .editor-avatar-toque-btn-acao.ativo {
+    background: #3f7d3f;
+    border-color: #6fbf6f;
+  }
+  #editor-avatar-canvas {
+    /* [CORREÇÃO — Item 5, v373.046] 220x220 -> 260 largura / min-height
+       550px (pedido explícito), formato retrato pra caber o corpo inteiro
+       (cabeça aos pés) sem cortar — a câmera (ver
+       ajustarCameraEditorAvatarParaCorpoInteiro() no JS) recalcula a
+       distância a cada troca de roupa/acessório via bounding box real do
+       modelo, então este tamanho de canvas é só o "quadro"; quem garante
+       cabeça+pés visíveis com 15% de margem é o JS. */
+    width: 260px; height: 550px; min-height: 550px; border-radius: 22px;
+    background: radial-gradient(circle at 50% 30%, var(--ea-verde-claro), #ffffff);
+    touch-action: none; cursor: grab; border: 1px solid var(--ea-borda);
+    box-shadow: 0 20px 40px rgba(45,74,62,0.15);
+  }
+  body.tema-escuro #editor-avatar-canvas { background: radial-gradient(circle at 50% 30%, #16211c, #0e1512); }
+  #editor-avatar-canvas:active { cursor: grabbing; }
+  #editor-avatar-dica { font-size: 10px; opacity: 0.6; color: var(--ea-label); text-align: center; }
+  #editor-avatar-opcoes { flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px; min-width: 260px; }
+  .editor-avatar-secao-titulo { font-size: 13px; font-weight: 700; color: var(--ea-label); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .editor-avatar-grade { display: flex; flex-wrap: wrap; gap: 10px; }
+  .swatch-editor-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid transparent; cursor: pointer; position: relative;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 2px 8px rgba(127,181,158,0.3);
+  }
+  .swatch-editor-avatar:hover { transform: translateY(-2px) scale(1.1); box-shadow: 0 4px 14px rgba(127,181,158,0.4); }
+  .swatch-editor-avatar.selecionado { border-color: var(--ea-sage); box-shadow: 0 2px 8px rgba(127,181,158,0.3), 0 0 0 3px rgba(127,181,158,0.2); }
+  .swatch-editor-avatar.bloqueado::after {
+    content: '🔒'; position: absolute; inset: 0; display: flex;
+    align-items: center; justify-content: center; font-size: 14px;
+    background: rgba(26,46,38,0.4); border-radius: 50%;
+  }
+  .icone-editor-avatar {
+    width: 52px; height: 52px; border-radius: 16px;
+    border: 1px solid var(--ea-borda); cursor: pointer; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; background: linear-gradient(135deg, #ffffff, #f8fdf9);
+    box-shadow: 0 2px 8px rgba(127,181,158,0.15);
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .icone-editor-avatar:hover { border-color: var(--ea-sage); transform: translateY(-2px) scale(1.06); box-shadow: 0 4px 14px rgba(127,181,158,0.25); }
+  .icone-editor-avatar.selecionado { border-color: var(--ea-sage); background: var(--ea-verde-claro); box-shadow: 0 2px 8px rgba(127,181,158,0.2), 0 0 0 3px rgba(127,181,158,0.15); }
+  .icone-editor-avatar.bloqueado { opacity: 0.55; }
+  /* Item PREMIUM: borda dourada metálica (Etapa 6 aplica a classe no HTML) */
+  .icone-editor-avatar.premium { border-color: var(--ea-dourado-1); background: linear-gradient(135deg, #fffdf7, #fbf6ea); }
+  .icone-editor-avatar.desbloqueado-premium { border-color: var(--ea-sage); box-shadow: 0 2px 8px rgba(127,181,158,0.2), 0 0 0 3px rgba(127,181,158,0.15); }
+  /* [NOVO — Etapa 3/10, 24-8-26] Linhas do color picker contínuo
+     (Pele/Camisa/Calça), mesmo espaçamento das outras seções do Editor
+     de Avatar (agora tom verde sage em vez de roxo), sem reaproveitar
+     `.swatch-editor-avatar` (aqui é um <input type="color"> nativo,
+     não um botão de preset). */
+  #editor-avatar-cores-tempo-real { display: flex; flex-direction: column; gap: 10px; }
+  .editor-avatar-cor-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 500; color: var(--ea-titulo); }
+  .editor-avatar-cor-linha input[type="color"] {
+    width: 44px; height: 32px; border-radius: 10px;
+    border: 1px solid var(--ea-borda); cursor: pointer; padding: 2px;
+    background: transparent; box-shadow: 0 2px 8px rgba(127,181,158,0.15);
+  }
+  body.tema-escuro .editor-avatar-cor-linha { color: #dcece3; }
+  /* [NOVO — Etapa 4/10, 24-8-26] Linhas dos sliders de proporção do
+     corpo — mesmo espírito visual de `.editor-avatar-cor-linha` logo
+     acima (rótulo à esquerda, controle à direita), agora com o pill
+     verde sage do design system premium. */
+  #editor-avatar-proporcoes-corpo { display: flex; flex-direction: column; gap: 10px; }
+  #editor-avatar-cabeca-rosto { display: flex; flex-direction: column; gap: 10px; }
+  #editor-avatar-bracos-maos { display: flex; flex-direction: column; gap: 10px; }
+  .editor-avatar-slider-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 500; color: var(--ea-titulo); }
+  .editor-avatar-slider-linha input[type="range"] {
+    flex: 1 1 140px; max-width: 150px; accent-color: var(--ea-sage);
+    height: 5px; border-radius: 999px; background: #eef4ef;
+    box-shadow: inset 0 1px 2px rgba(45,74,62,0.08);
+  }
+  body.tema-escuro .editor-avatar-slider-linha { color: #dcece3; }
+  #editor-avatar-restaurar-proporcoes { align-self: flex-start; margin-top: 2px; }
+  /* [NOVO — Etapa 7.3/10, plano "Editor de Dinâmica/Física/Rig"] Linha de
+     select do painel "🌀 Curvas" — mesmo espírito visual de
+     `.editor-avatar-slider-linha` (rótulo à esquerda, controle à direita),
+     só que com um `<select>` no lugar do `<input type="range">` (não há
+     pill numérico pra mostrar aqui, o valor selecionado já aparece dentro
+     do próprio controle). */
+  .editor-avatar-select-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 500; color: var(--ea-titulo); }
+  .editor-avatar-select-linha select {
+    flex: 1 1 140px; max-width: 160px; padding: 5px 8px; border-radius: 8px;
+    border: 1px solid var(--ea-borda); background: #eef4ef; color: var(--ea-titulo);
+    font-size: 12px; font-weight: 500; box-shadow: inset 0 1px 2px rgba(45,74,62,0.08);
+  }
+  body.tema-escuro .editor-avatar-select-linha { color: #dcece3; }
+  body.tema-escuro .editor-avatar-select-linha select { background: #21332c; color: #dcece3; border-color: var(--ea-borda); }
+  /* [NOVO — Etapa 6.3/10, plano "Editor de Dinâmica/Física/Rig"]
+     Timeline visual SÓ-LEITURA das 3 fases do soco (recuo/avanço/
+     retorno), em proporção real de duração — reflete os 3 sliders de
+     fase da Etapa 6.2, não edita nada. Mesmo espírito visual do resto
+     do painel (pill verde sage), 3 cores distintas por fase. */
+  .editor-avatar-timeline-soco-legenda { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 500; color: var(--ea-titulo); margin-top: 4px; }
+  body.tema-escuro .editor-avatar-timeline-soco-legenda { color: #dcece3; }
+  #editor-avatar-timeline-soco { display: flex; width: 100%; height: 22px; border-radius: 8px; overflow: hidden; margin-top: 6px; background: #eef4ef; box-shadow: inset 0 1px 2px rgba(45,74,62,0.08); }
+  .editor-avatar-timeline-segmento { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; transition: flex-basis 0.1s linear; }
+  .editor-avatar-timeline-segmento.seg-recuo { background: linear-gradient(135deg,#7fb59e,#5f9c82); }
+  .editor-avatar-timeline-segmento.seg-avanco { background: linear-gradient(135deg,#e2a83f,#c98f2a); }
+  .editor-avatar-timeline-segmento.seg-retorno { background: linear-gradient(135deg,#4a90c9,#3672a6); }
+  .icone-editor-avatar .preco-editor-avatar {
+    position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--ea-dourado-1), var(--ea-dourado-2)); color: #fff; white-space: nowrap;
+  }
+  /* Pill de porcentagem dos sliders de corpo/rosto (Etapa 4 referencia
+     id="pill-k" no HTML/JS); estado "exagerado" (>100) em âmbar, igual
+     ao protótipo (.exag). */
+  .editor-avatar-slider-linha .pill-valor {
+    font-size: 11px; font-weight: 700; color: var(--ea-verde-escuro);
+    background: var(--ea-verde-claro); border-radius: 999px; padding: 2px 8px; min-width: 34px; text-align: center;
+  }
+  .editor-avatar-slider-linha .pill-valor.exag { background: #fef3c7; color: #92700e; }
+  /* [NOVO — Etapa 2/8, v372.106] Tabs principais (Aparência/Corpo/
+     Rosto/Acessórios/Poses) + conteúdo por aba + sub-abas e filtros de
+     Acessórios. Reaproveita as variáveis --ea-* da Etapa 1/8. */
+  #editor-avatar-tabs-principais {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 10px 20px; background: #ffffff;
+    border-bottom: 1px solid var(--ea-borda);
+  }
+  body.tema-escuro #editor-avatar-tabs-principais { background: #1e2b26; }
+  .editor-avatar-tab-principal {
+    font-family: inherit; font-size: 13px; font-weight: 500; color: var(--ea-label);
+    background: transparent; border: 1px solid transparent; border-radius: 999px;
+    padding: 7px 14px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .editor-avatar-tab-principal:hover { background: var(--ea-verde-claro); color: var(--ea-verde-escuro); }
+  .editor-avatar-tab-principal.ativa {
+    background: linear-gradient(135deg, var(--ea-sage), var(--ea-sage-claro));
+    color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(127,181,158,0.35);
+  }
+  /* Conteúdo de cada aba: escondido por padrão, JS liga/desliga `.ativa` */
+  .editor-avatar-conteudo-aba { display: none; flex-direction: column; gap: 16px; width: 100%; }
+  .editor-avatar-conteudo-aba.ativa { display: flex; }
+  /* [NOVO — Etapa 7/8, v372.113] Botão de ação genérico da aba Estúdio
+     (Salvar Versão / Export), reaproveitando as variáveis --ea-* já
+     existentes desde a Etapa 1/8. */
+  .editor-avatar-botao-acao {
+    background: var(--ea-sage); color: #fff; border: none; border-radius: 10px;
+    padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+    align-self: flex-start;
+  }
+  .editor-avatar-botao-acao:hover { background: var(--ea-verde-escuro); }
+  .editor-avatar-lista-versoes { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; max-height: 160px; overflow-y: auto; }
+  /* [NOVO — Item "UI mobile do Editor de Avatar"] Três pedidos do
+     usuário, só pra modo celular (mesmo breakpoint 768px já usado no
+     resto do arquivo, ver "===== RESPONSIVIDADE ====="):
+       1) O editor ocupa a tela toda (antes era um cartão flutuante
+          `min(94vw,760px)` com cantos arredondados, sobrando fundo
+          escurecido em volta em telas pequenas onde esse espaço faz
+          falta).
+       2) A barra de abas some por padrão e só aparece ao tocar no botão
+          novo (#botao-alternar-abas-editor-avatar, escondido em telas
+          maiores) — classe `.aberta-mobile` (JS alterna) controla a
+          exibição só dentro deste media query, então em desktop a
+          classe nunca é criada/lida e as abas continuam sempre visíveis
+          como já eram.
+       3) O canvas de prévia (Three.js) encolhe — o loop de render em
+          `inicializarEditorAvatarThree()` já lê `canvas.clientWidth/
+          clientHeight` a cada frame e re-chama `renderer.setSize()`
+          sozinho (ver comentário da Etapa 11.1), então só mudar a
+          medida CSS aqui já é suficiente — nenhuma mudança de JS foi
+          necessária pra isso.
+     Nada aqui muda o comportamento em telas ≥769px. */
+  @media (max-width: 768px) {
+    #editor-avatar { padding: 0; }
+    #editor-avatar-container {
+      width: 100vw; max-width: 100vw;
+      height: 100dvh; max-height: 100dvh;
+      border-radius: 0; border: none;
+    }
+    #botao-alternar-abas-editor-avatar {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px; font-size: 16px;
+      border: 1px solid var(--ea-borda); background: var(--ea-verde-claro);
+      cursor: pointer;
+    }
+    body.tema-escuro #botao-alternar-abas-editor-avatar { background: rgba(255,255,255,0.08); color: #eaf5ef; }
+    /* Abas escondidas por padrão nesta largura; `.aberta-mobile` (JS) as
+       revela. Em telas ≥769px esta regra não existe, então a classe é
+       inofensiva mesmo se, por algum motivo, sobrar aplicada. */
+    #editor-avatar-tabs-principais { display: none; }
+    #editor-avatar-tabs-principais.aberta-mobile { display: flex; }
+    /* [ATUALIZADO] Pedido do usuário: preview ocupando a LARGURA toda da
+       tela (não mais uma coluna estreita de 260px de base fixa) e com
+       ALTURA reduzida (menos "retrato alto", mais "faixa larga e baixa"
+       no topo da tela). `flex-basis` da coluna vira 100% pra ela deixar
+       de competir por espaço na mesma linha que #editor-avatar-opcoes —
+       como #editor-avatar-corpo já é flex-wrap, isso empurra as opções
+       pra própria linha de baixo, sem precisar mudar flex-direction. */
+    #editor-avatar-preview-coluna { flex: 1 1 100%; width: 100%; }
+    #editor-avatar-canvas {
+      width: 100%; height: 200px; min-height: 200px;
+    }
+  }
+  .editor-avatar-item-versao { display: flex; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--ea-borda); border-radius: 8px; font-size: 13px; color: var(--ea-titulo); }
+  .editor-avatar-item-versao-vazio { font-size: 13px; color: var(--ea-label); padding: 8px 2px; }
+  .editor-avatar-estudio-em-breve { opacity: 0.7; font-size: 13px; color: var(--ea-label); border: 1px dashed var(--ea-borda); border-radius: 10px; padding: 12px; line-height: 1.5; }
+  .editor-avatar-placeholder-etapa {
+    font-size: 12px; color: var(--ea-label); background: var(--ea-verde-claro);
+    border: 1px dashed var(--ea-borda); border-radius: 12px; padding: 12px 14px;
+  }
+  /* [NOVO — Etapa 5/8, v372.109] Grade de Poses — mesmo padrão visual de
+     `.icone-editor-avatar` (borda/hover/selecionado), mas mais larga pra
+     caber um rótulo de texto embaixo do emoji (as poses não têm swatch
+     de cor nem preço, só nome). */
+  .editor-avatar-grade-poses { gap: 10px; }
+  .botao-pose-editor-avatar {
+    width: 78px; min-height: 64px; border-radius: 16px;
+    border: 1px solid var(--ea-borda); cursor: pointer; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; background: linear-gradient(135deg, #ffffff, #f8fdf9);
+    box-shadow: 0 2px 8px rgba(127,181,158,0.15); padding: 8px 4px;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .botao-pose-editor-avatar:hover { border-color: var(--ea-sage); transform: translateY(-2px) scale(1.04); box-shadow: 0 4px 14px rgba(127,181,158,0.25); }
+  .botao-pose-editor-avatar.selecionado { border-color: var(--ea-sage); background: var(--ea-verde-claro); box-shadow: 0 2px 8px rgba(127,181,158,0.2), 0 0 0 3px rgba(127,181,158,0.15); }
+  .botao-pose-editor-avatar .icone-pose-editor-avatar { font-size: 22px; }
+  .botao-pose-editor-avatar .rotulo-pose-editor-avatar { font-size: 10.5px; font-weight: 600; color: var(--ea-titulo); text-align: center; line-height: 1.2; }
+  body.tema-escuro .botao-pose-editor-avatar { background: linear-gradient(135deg, #223229, #1c2a23); }
+  body.tema-escuro .botao-pose-editor-avatar .rotulo-pose-editor-avatar { color: #dcece3; }
+  #editor-avatar-subtabs-acessorios, #editor-avatar-filtros-acessorios,
+  #editor-avatar-toggle-estilo-camisa, #editor-avatar-toggle-estilo-calca,
+  #editor-avatar-toggle-material-roupa, #editor-avatar-toggle-modelo-mochila {
+    /* [NOVO — Item 7, v373.047] Os 4 novos containers de toggle da aba
+       Vestuário reaproveitam 100% o mesmo layout flex-wrap desta regra
+       (nenhuma CSS de layout nova precisou ser escrita pra eles). */
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  }
+  .editor-avatar-subtab {
+    font-family: inherit; font-size: 12px; font-weight: 500; color: var(--ea-titulo);
+    background: #ffffff; border: 1px solid var(--ea-borda); border-radius: 10px;
+    padding: 6px 10px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .editor-avatar-subtab.ativa { border-color: var(--ea-sage); background: var(--ea-verde-claro); color: var(--ea-verde-escuro); }
+  .editor-avatar-filtro {
+    font-family: inherit; font-size: 11px; font-weight: 600; color: var(--ea-label);
+    text-transform: uppercase; letter-spacing: 0.04em;
+    background: transparent; border: 1px solid var(--ea-borda); border-radius: 999px;
+    padding: 4px 10px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .editor-avatar-filtro.ativa { background: var(--ea-verde-escuro); color: #fff; border-color: var(--ea-verde-escuro); }
+  /* [NOVO — Item 7, v373.047] Mesmo visual de `.editor-avatar-filtro`
+     acima, classe PRÓPRIA de propósito: `.editor-avatar-filtro` já tem um
+     addEventListener GLOBAL (document.querySelectorAll, sem escopo por
+     container — ver perto de abrirEditorAvatar() no JS) ligado ao filtro
+     Todos/Premium/Desbloqueados/Bloqueados da aba Acessórios. Reaproveitar
+     a MESMA classe nos toggles novos da aba Vestuário faria esse handler
+     global disparar nos meus cliques também, e o `.ativa` (que ali é
+     "só 1 no documento inteiro") brigaria entre os 4 grupos de toggle
+     diferentes desta aba — confirmado por busca no arquivo ANTES de
+     implementar (mesmo hábito já registrado em várias etapas anteriores).
+     `.editor-avatar-toggle-opcao` copia a aparência mas nunca é
+     alcançada por aquele seletor global. */
+  .editor-avatar-toggle-opcao {
+    font-family: inherit; font-size: 11px; font-weight: 600; color: var(--ea-label);
+    text-transform: uppercase; letter-spacing: 0.04em;
+    background: transparent; border: 1px solid var(--ea-borda); border-radius: 999px;
+    padding: 4px 10px; cursor: pointer; transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .editor-avatar-toggle-opcao.ativa { background: var(--ea-verde-escuro); color: #fff; border-color: var(--ea-verde-escuro); }
+  /* Toast global do editor (Etapa 3 injeta o elemento via JS) */
+  .editor-avatar-toast {
+    position: fixed; bottom: 16px; right: 16px; z-index: 70;
+    background: var(--ea-verde-escuro); color: #fff; font-size: 13px; font-weight: 500;
+    padding: 12px 16px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    animation: slideUp 0.25s ease;
+  }
+  /* [NOVO — Etapa 3 do plano "Evolução do Avatar", v372.55] Seção
+     exclusiva do Modo Deus dentro do Editor de Avatar (ver comentário
+     completo no HTML, perto de #editor-avatar-secao-modo-deus). Escondida
+     por padrão (`display:none`); JS adiciona a classe `.visivel` só
+     quando `modoDeusAtivo === true`. Borda tracejada separa visualmente
+     do resto das seções normais (Roupa/Pele/Acessório). [ATUALIZADO —
+     Etapa 1/8, v372.105] Cor de acento trocada de roxo (#7C4DFF) pro
+     verde sage (--ea-sage) do novo design system premium do editor;
+     nenhuma outra mudança estrutural nesta seção. */
+  #editor-avatar-secao-modo-deus {
+    display: none;
+    border-top: 1.5px dashed rgba(127,181,158,0.4);
+    padding-top: 14px;
+    margin-top: 4px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  #editor-avatar-secao-modo-deus.visivel { display: flex; }
+  .editor-avatar-subtitulo-modo-deus { font-size: 11px; opacity: 0.75; margin-top: 4px; margin-bottom: 0; color: var(--ea-label); }
+  #editor-avatar-modo-deus-oculos-linha {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  #editor-avatar-modo-deus-oculos-rotulo { font-size: 13px; font-weight: 700; color: var(--ea-verde-escuro); }
+  .botao-toggle-modo-deus {
+    padding: 6px 14px; border-radius: 10px;
+    border: 1px solid var(--ea-sage); background: transparent;
+    color: inherit; font-weight: 700; font-size: 12px; cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .botao-toggle-modo-deus:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(127,181,158,0.25); }
+  .botao-toggle-modo-deus.ativo { background: var(--ea-sage); color: #fff; }
+  /* [NOVO — Etapa 9.4/7, plano "Dinâmica/Física/Rig"] Barra de undo/redo
+     no topo da aba Dinâmica — reaproveita .botao-toggle-modo-deus (já
+     usada pelos 8 botões "Restaurar padrão" da mesma aba) só com um
+     wrapper flex-row pra ficar lado a lado em vez de empilhado, e o
+     estado :disabled (mesma opacidade/cursor do padrão chunky já usado
+     em #botao-desfazer-refazer, o undo/redo de objetos do mundo). */
+  #editor-avatar-undo-redo-dinamica {
+    display: flex; flex-direction: row; gap: 8px; margin-bottom: 10px;
+  }
+  #editor-avatar-undo-redo-dinamica .botao-toggle-modo-deus:disabled {
+    opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none;
+  }
+  /* [NOVO — Etapa 6.4/10, plano "Editor de Dinâmica/Física/Rig"]
+     Botão dedicado "Testar impacto" (sandbox do soco) — pedido do
+     usuário: "botão dedicado pois sempre tem que pensar no mobile".
+     Largura total + min-height 44px (tap target mobile), visualmente
+     distinto de `.botao-toggle-modo-deus` (ação primária/ativa, não
+     um toggle) reaproveitando o mesmo tom âmbar da fase "Avanço" da
+     timeline (6.3) pra reforçar a ligação visual entre os dois. Estado
+     `:disabled` durante a animação evita clique repetido (mesmo
+     espírito do guard em JS via `estadoAnimSoco.ativo`). */
+  .botao-testar-impacto-soco {
+    display: block; width: 100%; min-height: 44px; margin-top: 10px;
+    padding: 10px 14px; border-radius: 12px; border: 1px solid #c98f2a;
+    background: linear-gradient(135deg,#f5b942,#e2a83f); color: #3d2b06;
+    font-weight: 800; font-size: 14px; cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .botao-testar-impacto-soco:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(226,168,63,0.35); }
+  .botao-testar-impacto-soco:disabled { opacity: 0.55; cursor: default; transform: none; box-shadow: none; }
+  /* [NOVO — Etapa 2/10, sub-passo 2b] Casca do "Painel de Ações": mesma
+     receita visual do #editor-avatar logo acima (overlay + container
+     centralizado, cantos/bordas/sombras chunky do design system), só
+     trocando a cor de acento (grafite #546E7A em vez do roxo do editor
+     de avatar) pra ficar visualmente distinto — é um painel "guarda-
+     -chuva" que vai reunir várias categorias, não um editor específico.
+     Ainda SEM nenhuma ação real dentro das categorias (isso é o
+     sub-passo 2c) — só a casca: cabeçalho, abas das 8 categorias do
+     plano e corpo com rolagem interna, todas vazias. z-index:63, logo
+     acima do #editor-avatar (62), já que os dois nunca ficam abertos
+     ao mesmo tempo (mesma barra de atalhos do canto direito). */
+  #modal-painel-acoes {
+    position: fixed; inset: 0; z-index: 63; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    animation: fadeInScale 0.3s ease;
+  }
+  #modal-painel-acoes-container {
+    background: #fff;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    width: min(94vw, 760px);
+    max-height: 90vh;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    border: var(--borda-chunky) solid #CFD8DC;
+    animation: slideUp 0.3s ease;
+  }
+  body.tema-escuro #modal-painel-acoes-container { background: #2a2a3e; border-color: #5a5a7a; }
+  #modal-painel-acoes-cabecalho {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #ECEFF1, #CFD8DC);
+    border-bottom: var(--borda-chunky) solid #CFD8DC;
+  }
+  body.tema-escuro #modal-painel-acoes-cabecalho { background: linear-gradient(135deg, #1a1a2e, #2a2a4e); }
+  #modal-painel-acoes-cabecalho h2 { font-size: 22px; font-weight: 800; color: #546E7A; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+  #modal-painel-acoes-abas {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    padding: 10px 20px;
+    background: #F5F7F8;
+    border-bottom: 1.5px solid #E0E4E6;
+  }
+  body.tema-escuro #modal-painel-acoes-abas { background: #23233a; border-color: #444460; }
+  .aba-painel-acoes {
+    padding: 7px 12px; border-radius: var(--raio-chunky-pequeno);
+    border: var(--borda-chunky) solid transparent; background: transparent;
+    color: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
+    transition: var(--transicao-padrao); opacity: 0.65;
+  }
+  .aba-painel-acoes:hover { opacity: 1; transform: translateY(var(--deslocamento-chunky-hover)); }
+  .aba-painel-acoes.ativa { border-color: #546E7A; background: rgba(84,110,122,0.12); color: #546E7A; opacity: 1; }
+  #modal-painel-acoes-corpo {
+    flex: 1; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 20px;
+    background: #fff;
+  }
+  body.tema-escuro #modal-painel-acoes-corpo { background: #2a2a3e; }
+  .secao-painel-acoes { display: none; flex-direction: column; gap: 10px; }
+  .secao-painel-acoes.ativa { display: flex; }
+  .secao-painel-acoes-vazia {
+    font-size: 13px; opacity: 0.55; text-align: center; padding: 30px 10px;
+  }
+  /* [NOVO — Etapa 2/10, sub-passo 2c] Grade de ações reais migradas pra
+     dentro do modal (só na 9ª aba "🎮 Jogo" por enquanto — as 8 abas do
+     plano original do editor de avatar seguem vazias, pendentes das
+     etapas 3-10). Mesmo padrão visual do #mw-submenu-painel/.mw-submenu-item
+     (cards com ícone+rótulo em grade), só trocando o acento pra grafite
+     (mesma cor do resto deste modal) em vez do azul/roxo da barra
+     unificada — reaproveita a lógica, não duplica o token de cor. */
+  .grade-painel-acoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 10px;
+  }
+  .botao-item-painel-acoes {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    background: #F5F7F8; border: var(--borda-chunky) solid transparent;
+    border-radius: var(--raio-chunky-pequeno);
+    padding: 12px 6px; cursor: pointer; color: inherit;
+    font-family: var(--fonte-corpo);
+    transition: var(--transicao-padrao);
+  }
+  body.tema-escuro .botao-item-painel-acoes { background: #23233a; }
+  .botao-item-painel-acoes:hover { border-color: #546E7A; transform: translateY(var(--deslocamento-chunky-hover)); }
+  .botao-item-painel-acoes:active { transform: scale(0.94); }
+  .botao-item-painel-acoes .icone-item-painel-acoes { font-size: 24px; }
+  .botao-item-painel-acoes .rotulo-item-painel-acoes { font-size: 11px; font-weight: 700; text-align: center; }
+  /* ===================== PRÉVIA 3D ===================== */
+  #galeria-preview {
+    position: fixed; inset: 0; z-index: 65; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    animation: fadeInScale 0.3s ease;
+  }
+  #preview-caixa {
+    background: #fff; border: var(--borda-chunky) solid #E1BEE7; border-radius: var(--raio-chunky);
+    padding: 20px; display: flex; flex-direction: column; align-items: center;
+    gap: 12px; width: min(94vw, 520px); max-height: 90vh;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    animation: slideUp 0.3s ease;
+  }
+  body.tema-escuro #preview-caixa { background: #2a2a3e; }
+  #preview-caixa h3 { font-size: 20px; font-weight: 800; color: #7C4DFF; }
+  #preview-canvas {
+    width: 100%; aspect-ratio: 1/1; border-radius: var(--raio-chunky);
+    background: radial-gradient(circle at 50% 30%, #E3F2FD, #F3E5F5);
+    touch-action: none; cursor: grab; border: var(--borda-chunky) solid #E1BEE7;
+  }
+  body.tema-escuro #preview-canvas { background: radial-gradient(circle at 50% 30%, #1a1a3e, #0a0a1e); }
+  #preview-canvas:active { cursor: grabbing; }
+  #preview-desc { font-size: 13px; opacity: 0.8; text-align: center; line-height: 1.4; color: #37474F; }
+  #preview-dica { font-size: 10px; opacity: 0.5; color: #78909C; }
+  #preview-botoes { display: flex; gap: 8px; width: 100%; flex-wrap: wrap; justify-content: center; }
+  #preview-botoes .btn-item {
+    padding: 10px 20px; font-size: 13px; font-weight: 700;
+    border-radius: var(--raio-chunky-pequeno); border: none; cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+    flex: 1; min-width: 80px;
+  }
+  #preview-botoes .btn-item:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); }
+  #preview-botoes .btn-item:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #btn-preview-comprar { background: #66BB6A; color: #fff; }
+  #btn-preview-comprar:hover { box-shadow: var(--sombra-chunky-hover), 0 4px 12px rgba(102,187,106,0.4); }
+  #btn-preview-adicionar { background: #42A5F5; color: #fff; }
+  #btn-preview-adicionar:hover { box-shadow: var(--sombra-chunky-hover), 0 4px 12px rgba(66,165,245,0.4); }
+  #btn-preview-fechar { background: #EF5350; color: #fff; }
+  #btn-preview-fechar:hover { box-shadow: var(--sombra-chunky-hover), 0 4px 12px rgba(239,83,80,0.4); }
+  /* ===================== MODO CONSTRUÇÃO ===================== */
+  #construcao-toolbar {
+    position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+    z-index: 40; display: none;
+    gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 96vw;
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    padding: 10px;
+    backdrop-filter: blur(6px);
+    box-shadow: var(--sombra-chunky);
+  }
+  #construcao-toolbar button {
+    background: rgba(255,255,255,0.8);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky-pequeno);
+    padding: 8px 12px; font-size: 16px;
+    cursor: pointer; line-height: 1;
+    transition: var(--transicao-padrao);
+    color: var(--cor-texto-hud);
+    box-shadow: var(--sombra-chunky);
+  }
+  #construcao-toolbar button:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.1); border-color: var(--cor-destaque-primaria); box-shadow: var(--sombra-chunky-hover); }
+  #construcao-toolbar button:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(1.1); box-shadow: var(--sombra-chunky-ativa); }
+  #construcao-toolbar button.destaque { background: #66BB6A; border-color: #66BB6A; color: #fff; }
+  #construcao-toolbar button.perigo { background: #EF5350; border-color: #EF5350; color: #fff; }
+  #construcao-toolbar button.ligado { background: #FFD54F; border-color: #FFD54F; }
+  #construcao-aviso {
+    position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%);
+    z-index: 40; display: none;
+    background: #FFCDD2; color: #B71C1C;
+    padding: 8px 16px; border-radius: var(--raio-chunky-pequeno);
+    font-size: 12px; font-weight: 700;
+    border: var(--borda-chunky) solid #EF9A9A;
+    box-shadow: var(--sombra-chunky);
+  }
+  /* ===================== AÇÕES DE OBJETO ===================== */
+  #objeto-acoes {
+    position: fixed; z-index: 41; display: none; gap: 5px;
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky);
+    padding: 8px;
+    backdrop-filter: blur(6px);
+    transform: translate(-50%, -120%);
+    box-shadow: var(--sombra-chunky);
+  }
+  #objeto-acoes button {
+    background: rgba(255,255,255,0.8);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    border-radius: var(--raio-chunky-pequeno);
+    padding: 6px 10px; font-size: 14px;
+    cursor: pointer; transition: var(--transicao-padrao);
+    color: var(--cor-texto-hud);
+    box-shadow: var(--sombra-chunky);
+  }
+  #objeto-acoes button:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.1); border-color: var(--cor-destaque-primaria); box-shadow: var(--sombra-chunky-hover); }
+  #objeto-acoes button:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(1.1); box-shadow: var(--sombra-chunky-ativa); }
+  /* ===================== MAPA ===================== */
+  #mapa-completo {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    animation: fadeInScale 0.3s ease;
+  }
+  #mapa-completo h2 { font-size: 24px; font-weight: 800; color: #7C4DFF; letter-spacing: 2px; }
+  /* NOVO (Etapa 4.1b — nomes ao clicar no mapa): tamanho responsivo que
+     antes era do #mapa-canvas foi movido pra este wrapper (ver comentário
+     no HTML), pra servir de referência de posicionamento (position:relative)
+     pro marcador/tooltip de alvo, que usam % de left/top sobre ele. */
+  #mapa-canvas-wrap {
+    position: relative;
+    width: min(86vw, 86vh); height: min(86vw, 86vh);
+  }
+  #mapa-canvas {
+    width: 100%; height: 100%; display: block;
+    border-radius: var(--raio-chunky); border: var(--borda-chunky) solid #E1BEE7;
+    box-shadow: var(--sombra-chunky);
+    cursor: pointer;
+  }
+  /* NOVO (Etapa 4.1b — nomes ao clicar no mapa): marcador tipo "target" que
+     aparece sobre o ponto clicado (ver mostrarAlvoMapa()). Círculo com
+     cantos em cruz, puramente decorativo (pointer-events:none pra não
+     atrapalhar o próximo clique no canvas por baixo). Posicionado via
+     left/top em % (setados via JS) + transform pra centralizar exatamente
+     no ponto clicado, independente do tamanho responsivo do mapa. */
+  #mapa-alvo-marcador {
+    position: absolute; display: none; pointer-events: none;
+    width: 34px; height: 34px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #ff5252; border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.85);
+    animation: pulsoAlvoMapa 1s ease-out infinite;
+  }
+  #mapa-alvo-marcador::before, #mapa-alvo-marcador::after {
+    content: ''; position: absolute; background: #ff5252;
+  }
+  #mapa-alvo-marcador::before { left: 50%; top: -7px; width: 2px; height: 8px; transform: translateX(-50%); }
+  #mapa-alvo-marcador::after { top: 50%; left: -7px; width: 8px; height: 2px; transform: translateY(-50%); }
+  @keyframes pulsoAlvoMapa {
+    0% { box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 0 rgba(255,82,82,0.5); }
+    100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 9px rgba(255,82,82,0); }
+  }
+  /* NOVO (Etapa 4.1b): balão com o nome do ponto clicado, ancorado acima do
+     marcador (translate -50%,-100% + margem). left/top em % setados via JS
+     (mesmo ponto do marcador), com clamp no JS pra não cortar nas bordas do
+     mapa. pointer-events:none pelo mesmo motivo do marcador acima. */
+  #mapa-alvo-tooltip {
+    position: absolute; display: none; pointer-events: none;
+    transform: translate(-50%, calc(-100% - 14px));
+    background: rgba(20,20,26,0.92); color: #fff;
+    padding: 6px 12px; border-radius: var(--raio-chunky-pequeno);
+    border: 2px solid #ff5252;
+    font-size: 13px; font-weight: 700; text-align: center;
+    white-space: nowrap; max-width: 60vw; text-overflow: ellipsis; overflow: hidden;
+    box-shadow: var(--sombra-chunky);
+  }
+  #mapa-alvo-tooltip span.subtitulo-alvo-mapa {
+    display: block; font-size: 11px; font-weight: 500; opacity: 0.75; margin-top: 2px;
+  }
+  #legenda-mapa { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: center; max-width: 86vw; font-size: 12px; color: #37474F; }
+  #legenda-mapa .item-legenda { display: flex; align-items: center; gap: 6px; }
+  #legenda-mapa .ponto-legenda { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  #botao-fechar-mapa, #botao-viagem-rapida-mapa {
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-borda);
+    color: var(--cor-texto-hud);
+    border-radius: var(--raio-chunky-pequeno); padding: 8px 20px;
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  #botao-fechar-mapa:hover, #botao-viagem-rapida-mapa:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  #botao-fechar-mapa:active, #botao-viagem-rapida-mapa:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  /* NOVO (Etapa 4.1, v370.69): acento roxo pro botão de Viagem Rápida
+     dentro do mapa, pra diferenciar visualmente do "Fechar" sem precisar
+     de outra cor de destaque nova (mesmo roxo do <h2> do mapa acima). */
+  #botao-viagem-rapida-mapa { border-color: #7C4DFF; }
+  /* ===================== MISSÕES ===================== */
+  #painel-missoes-completo {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    animation: fadeInScale 0.3s ease;
+  }
+  #missoes-cartao {
+    width: min(560px, 92vw); max-height: 82vh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255,255,255,0.35), transparent 40%),
+      radial-gradient(circle at 85% 95%, rgba(0,0,0,0.06), transparent 45%),
+      linear-gradient(135deg, var(--cor-pergaminho), var(--cor-pergaminho-escuro));
+    border: 3px solid var(--cor-dourado);
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25), 0 0 24px rgba(255,201,74,0.35), inset 0 0 30px rgba(120,80,20,0.15);
+    overflow: hidden; animation: slideUp 0.3s ease;
+  }
+  body.tema-escuro #missoes-cartao { background: linear-gradient(135deg, #4a3d24, #372c19); border-color: var(--cor-dourado); }
+  #missoes-cabecalho {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(255,201,74,0.35), rgba(216,189,138,0.35));
+    border-bottom: 2px solid var(--cor-dourado);
+  }
+  body.tema-escuro #missoes-cabecalho { background: linear-gradient(135deg, rgba(255,201,74,0.18), rgba(0,0,0,0.15)); }
+  #missoes-cabecalho h2 { font-size: 20px; font-weight: 800; color: #7a5a1e; letter-spacing: 1px; }
+  body.tema-escuro #missoes-cabecalho h2 { color: var(--cor-dourado-claro); }
+  #botao-fechar-missoes {
+    background: rgba(255,255,255,0.4); border: var(--borda-chunky) solid var(--cor-dourado);
+    color: #7a5a1e; border-radius: var(--raio-chunky-pequeno); padding: 6px 16px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  #botao-fechar-missoes:hover { border-color: var(--cor-esmeralda); transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  #botao-fechar-missoes:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #missoes-corpo { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+  .missao-zona-titulo { font-size: 12px; font-weight: 700; letter-spacing: 1px; opacity: 0.7; display: flex; align-items: center; gap: 8px; color: #5a4326; }
+  .missao-zona-titulo .ponto-zona { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .missao-item {
+    background: rgba(255,255,255,0.35); border: var(--borda-chunky) solid var(--cor-pergaminho-escuro); border-radius: var(--raio-chunky-pequeno);
+    padding: 10px 14px; margin-top: 6px;
+    box-shadow: var(--sombra-chunky);
+  }
+  .missao-item.concluida { border-color: #66BB6A; }
+  .missao-linha-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .missao-titulo { font-size: 14px; font-weight: 700; color: #37474F; }
+  .missao-recompensa { font-size: 12px; font-weight: 700; color: #FFD54F; }
+  .missao-descricao { font-size: 11px; opacity: 0.7; margin-top: 2px; color: #78909C; }
+  .missao-barra-fundo { background: rgba(0,0,0,0.06); border-radius: 999px; height: 6px; margin-top: 8px; overflow: hidden; }
+  .missao-barra-preenchida { background: #42A5F5; height: 100%; border-radius: 999px; transition: width .3s ease; }
+  .missao-barra-preenchida.completa { background: #66BB6A; }
+  .missao-rodape { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+  .missao-progresso-texto { font-size: 10px; opacity: 0.6; color: #78909C; }
+  .missao-botao-coletar { background: #66BB6A; color: #fff; border: none; border-radius: var(--raio-chunky-pequeno); padding: 4px 14px; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao); }
+  .missao-botao-coletar:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  .missao-botao-coletar:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  .missao-selo-coletada { font-size: 10px; opacity: 0.5; color: #78909C; }
+  /* ===================== ENCICLOPÉDIA DA SEGURANÇA DIGITAL =====================
+     Mesma família "chunky" do resto do HUD, mas com paleta ciano/verde-digital
+     para diferenciar visualmente do dourado (Missões) e do azul noturno (Lua),
+     reforçando a identidade "cyber" do sistema Sombras Digitais. */
+  #painel-enciclopedia-completo {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    animation: fadeInScale 0.3s ease;
+  }
+  #enciclopedia-cartao {
+    width: min(560px, 92vw); max-height: 82vh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(47,209,198,0.18), transparent 40%),
+      linear-gradient(135deg, #0d2733, #081920);
+    border: 3px solid #2fd1c6;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 24px rgba(47,209,198,0.3), inset 0 0 30px rgba(0,0,0,0.2);
+    overflow: hidden; animation: slideUp 0.3s ease; color: #d8f6f2;
+  }
+  #enciclopedia-cabecalho {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(47,209,198,0.25), rgba(13,39,51,0.4));
+    border-bottom: 2px solid #2fd1c6;
+  }
+  #enciclopedia-cabecalho h2 { font-size: 18px; font-weight: 800; color: #7ff2e6; letter-spacing: 0.5px; }
+  #botao-fechar-enciclopedia {
+    background: rgba(255,255,255,0.08); border: var(--borda-chunky) solid #2fd1c6;
+    color: #d8f6f2; border-radius: var(--raio-chunky-pequeno); padding: 6px 16px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao);
+  }
+  #botao-fechar-enciclopedia:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  #botao-fechar-enciclopedia:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #enciclopedia-destaque-novo {
+    display: none; margin: 12px 20px 0; padding: 10px 14px;
+    background: rgba(47,209,198,0.15); border: 1.5px solid #2fd1c6; border-radius: var(--raio-chunky-pequeno);
+    font-size: 12px; font-weight: 700; color: #7ff2e6;
+  }
+  #enciclopedia-corpo { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+  /* ===================== PROGRESSÃO (Nível/Atributos/Talentos) — ETAPA 2 v162 =====================
+     Paleta roxo/dourado para diferenciar dos demais painéis (ciano=enciclopédia,
+     dourado puro=missões, azul=lua/mapa). */
+  #painel-progressao-completo {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    animation: fadeInScale 0.3s ease;
+  }
+  #progressao-cartao {
+    width: min(620px, 92vw); max-height: 82vh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(168,85,247,0.18), transparent 40%),
+      linear-gradient(135deg, #241633, #150d1f);
+    border: 3px solid #a855f7;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 24px rgba(168,85,247,0.3), inset 0 0 30px rgba(0,0,0,0.2);
+    overflow: hidden; animation: slideUp 0.3s ease; color: #f0e6fb;
+  }
+  #progressao-cabecalho {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(21,13,31,0.4));
+    border-bottom: 2px solid #a855f7;
+  }
+  #progressao-cabecalho h2 { font-size: 18px; font-weight: 800; color: #d9b3ff; letter-spacing: 0.5px; }
+  #botao-fechar-progressao {
+    background: rgba(255,255,255,0.08); border: var(--borda-chunky) solid #a855f7;
+    color: #f0e6fb; border-radius: var(--raio-chunky-pequeno); padding: 6px 16px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao);
+  }
+  #botao-fechar-progressao:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  #botao-fechar-progressao:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #progressao-cabecalho-info {
+    margin: 12px 20px 0; padding: 10px 14px; font-size: 12px; font-weight: 700;
+    background: rgba(168,85,247,0.15); border: 1.5px solid #a855f7; border-radius: var(--raio-chunky-pequeno);
+    color: #d9b3ff;
+  }
+  #progressao-abas { display: flex; gap: 8px; margin: 12px 20px 0; }
+  .progressao-aba {
+    flex: 1; text-align: center; padding: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    border: 1.5px solid rgba(168,85,247,0.35); border-radius: var(--raio-chunky-pequeno);
+    background: rgba(255,255,255,0.04); color: #d9b3ff; transition: var(--transicao-padrao);
+  }
+  .progressao-aba.ativa { background: rgba(168,85,247,0.3); border-color: #a855f7; }
+  #progressao-corpo { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .progressao-linha-atributo {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(255,255,255,0.04); border: 1.5px solid rgba(168,85,247,0.35);
+    border-radius: var(--raio-chunky-pequeno); padding: 10px 14px;
+  }
+  .progressao-atributo-desc { font-size: 11px; opacity: 0.75; font-weight: 400; margin-top: 2px; }
+  .progressao-botao-mais {
+    background: #a855f7; border: none; color: #fff; border-radius: var(--raio-chunky-pequeno);
+    padding: 6px 14px; font-size: 13px; font-weight: 800; cursor: pointer; transition: var(--transicao-padrao);
+  }
+  .progressao-botao-mais:hover:not(:disabled) { transform: translateY(-2px); }
+  .progressao-botao-mais:disabled { opacity: 0.35; cursor: default; }
+  #progressao-corpo:has(.progressao-coluna-talento) { flex-direction: row; align-items: flex-start; flex-wrap: wrap; }
+  .progressao-coluna-talento { flex: 1; min-width: 160px; display: flex; flex-direction: column; gap: 8px; }
+  .progressao-titulo-ramo { font-size: 12px; font-weight: 800; color: #d9b3ff; text-align: center; margin-bottom: 2px; }
+  .progressao-talento-item {
+    background: rgba(255,255,255,0.04); border: 1.5px solid rgba(168,85,247,0.35);
+    border-radius: var(--raio-chunky-pequeno); padding: 10px 12px; transition: var(--transicao-padrao);
+  }
+  .progressao-talento-nome { font-size: 12px; font-weight: 700; }
+  .progressao-talento-desc { font-size: 11px; opacity: 0.8; margin-top: 3px; }
+  .progressao-talento-item.desbloqueado { border-color: #3DDC97; background: rgba(61,220,151,0.1); }
+  .progressao-talento-item.disponivel { border-color: #a855f7; cursor: pointer; }
+  .progressao-talento-item.disponivel:hover { background: rgba(168,85,247,0.15); }
+  .progressao-talento-item.bloqueado { opacity: 0.5; }
+  #barra-xp-container { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+  /* [NOVO v373 - Item 5/roadmap 100/100, sub-etapa 5a] Cartas da tela de
+     Level Up (#painel-levelup) — mesma linguagem visual das cartas de
+     talento acima (borda arredondada, fundo translúcido), cor roxa por
+     afinidade com o resto do sistema de Progressão. SEM estado
+     "disponivel"/"bloqueado"/clique ainda: nesta sub-etapa são só prévia
+     visual, a lógica de escolha real é a 5b (ver decisão registrada no
+     CHECKPOINT-v373_012). */
+  .levelup-carta {
+    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(168,85,247,0.4);
+    border-radius: var(--raio-chunky-pequeno); padding: 14px 10px; width: 110px;
+    text-align: center; font-size: 11px; font-weight: 700; line-height: 1.5;
+  }
+  .levelup-carta-icone { font-size: 26px; display: block; margin-bottom: 4px; }
+  .enciclopedia-item {
+    background: rgba(255,255,255,0.04); border: 1.5px solid rgba(47,209,198,0.35);
+    border-radius: var(--raio-chunky-pequeno); padding: 12px 14px;
+    cursor: pointer; transition: var(--transicao-padrao);
+  }
+  .enciclopedia-item:hover { border-color: #2fd1c6; background: rgba(47,209,198,0.08); }
+  .enciclopedia-item.bloqueada { opacity: 0.55; cursor: default; }
+  .enciclopedia-item.bloqueada:hover { border-color: rgba(47,209,198,0.35); background: rgba(255,255,255,0.04); }
+  .enciclopedia-item-titulo { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #7ff2e6; }
+  .enciclopedia-item.bloqueada .enciclopedia-item-titulo { color: #9fb8b5; }
+  .enciclopedia-item-detalhe { display: none; margin-top: 10px; font-size: 12px; line-height: 1.55; color: #c3ece6; }
+  .enciclopedia-item-detalhe.aberto { display: block; }
+  .enciclopedia-item-detalhe b { color: #7ff2e6; }
+  .enciclopedia-item-detalhe p { margin: 6px 0; }
+  /* ===================== ÁLBUM DE FIGURINHAS / ENCICLOPÉDIA DE
+     PERSONAGENS RAROS =====================
+     NOVO: mesma família "chunky" dos outros painéis (modal fixed+inset,
+     fadeInScale no overlay, slideUp no cartão — reaproveita os 2
+     @keyframes já existentes, ver acima). Paleta dourada (#D4A017) pra
+     diferenciar de Enciclopédia (ciano), Progressão (roxo), Missões
+     (dourado mais claro) — remete a "álbum de figurinhas físico". Grid
+     de figurinhas reaproveita a mesma estrutura de #galeria-grid
+     (auto-fill/minmax) só com classes próprias, pra não colidir com o
+     CSS da Galeria de Objetos (sistemas diferentes, IDs/classes
+     diferentes de propósito). */
+  #painel-album {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: none; touch-action: none;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(4px);
+    animation: fadeInScale 0.3s ease;
+    padding: 20px;
+    /* [CORREÇÃO v373.439 — bug reportado "reinicia o jogo ao confirmar
+       figurinha do álbum"]: mesma causa raiz já investigada e corrigida no
+       v350 pro #album-tela-descoberta e no v372.33 pro
+       #modal-desafio-fragmento-overlay. Este overlay cobre a tela inteira
+       (inset:0) igual aos outros dois, mas nunca tinha recebido o mesmo
+       reforço — só tinha overscroll-behavior:contain/touch-action:pan-y
+       (proteção mais fraca, pensada pra painéis roláveis comuns, não pra
+       overlays plenos que aparecem no meio de um gesto de arrastar). O
+       jogador rola #album-corpo (grade do álbum, ver abaixo) pra achar a
+       figurinha, e o navegador podia interpretar a continuação desse
+       arrasto como pull-to-refresh assim que soltava o dedo em cima do
+       card — daí o "reboot". overscroll-behavior:none + touch-action:none
+       no próprio elemento que recebe o toque (não só em html/body) é a
+       mesma segurança de baixo risco já usada nos outros 2 casos. O corpo
+       rolável interno (#album-corpo, logo abaixo) mantém
+       overscroll-behavior:contain/touch-action:pan-y sem alteração — ele
+       PRECISA rolar normalmente; só o CONTAINER externo (que não rola,
+       só recebe o toque de abrir/fechar) ganhou a trava total. */
+  }
+  #album-cartao {
+    width: min(720px, 94vw); max-height: 88vh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(212,160,23,0.18), transparent 40%),
+      linear-gradient(135deg, #2b2311, #1a1508);
+    border: 3px solid #D4A017;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 24px rgba(212,160,23,0.3), inset 0 0 30px rgba(0,0,0,0.2);
+    overflow: hidden; animation: slideUp 0.3s ease; color: #fbeecb;
+  }
+  #album-cabecalho {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(212,160,23,0.25), rgba(26,21,8,0.4));
+    border-bottom: 2px solid #D4A017;
+  }
+  #album-cabecalho h2 { font-size: 18px; font-weight: 800; color: #f4d382; letter-spacing: 0.5px; }
+  #botao-fechar-album {
+    background: rgba(255,255,255,0.08); border: var(--borda-chunky) solid #D4A017;
+    color: #fbeecb; border-radius: var(--raio-chunky-pequeno); padding: 6px 16px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao);
+    min-height: 36px;
+  }
+  #botao-fechar-album:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  #botao-fechar-album:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #album-progresso-container { padding: 12px 20px 0; display: flex; flex-direction: column; gap: 6px; }
+  #album-progresso-texto { font-size: 12px; font-weight: 700; color: #f4d382; }
+  #album-barra-progresso-fundo {
+    width: 100%; height: 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.1); border: 1.5px solid rgba(212,160,23,0.4);
+    overflow: hidden;
+  }
+  #album-barra-progresso-preenchida {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #D4A017, #f4d382);
+    transition: width 0.4s ease;
+  }
+  #album-filtros {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    padding: 12px 20px;
+  }
+  .chip-filtro-album {
+    background: rgba(255,255,255,0.06); border: var(--borda-chunky) solid rgba(212,160,23,0.35);
+    border-radius: 999px; padding: 6px 14px; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; color: #f4d382;
+    transition: var(--transicao-padrao); min-height: 32px;
+  }
+  .chip-filtro-album:hover { border-color: #D4A017; transform: translateY(var(--deslocamento-chunky-hover)); }
+  .chip-filtro-album.ativa { background: #D4A017; color: #241c08; border-color: #D4A017; box-shadow: var(--sombra-chunky); }
+  #album-corpo { flex: 1; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 8px 20px 20px; }
+  #album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 14px;
+  }
+  .figurinha-album {
+    background: rgba(255,255,255,0.05); border: var(--borda-chunky) solid rgba(212,160,23,0.35);
+    border-radius: var(--raio-chunky); padding: 12px; display: flex; flex-direction: column;
+    align-items: center; gap: 6px; text-align: center; position: relative;
+    cursor: pointer; transition: var(--transicao-padrao); box-shadow: var(--sombra-chunky);
+    min-height: 44px;
+  }
+  .figurinha-album:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--sombra-chunky-hover), 0 8px 20px rgba(212,160,23,0.25); border-color: #D4A017; }
+  .figurinha-album:focus-visible { outline: 3px solid #f4d382; outline-offset: 2px; }
+  .figurinha-album.bloqueada { opacity: 0.6; cursor: default; }
+  .figurinha-album.bloqueada:hover { transform: none; box-shadow: var(--sombra-chunky); border-color: rgba(212,160,23,0.35); }
+  .figurinha-album-icone { font-size: 40px; line-height: 1; filter: none; }
+  .figurinha-album.bloqueada .figurinha-album-icone { filter: brightness(0) invert(1); opacity: 0.35; }
+  .figurinha-album-nome { font-size: 12px; font-weight: 800; color: #f4d382; }
+  .figurinha-album.bloqueada .figurinha-album-nome { color: #a99a6f; }
+  .selo-raridade-album {
+    font-size: 9px; letter-spacing: 0.5px; padding: 2px 9px; border-radius: 999px;
+    font-weight: 800; text-transform: uppercase; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.5);
+  }
+  .selo-raridade-album.comum { background: #90A4AE; }
+  .selo-raridade-album.incomum { background: #3DDC97; color: #0d2b1c; }
+  .selo-raridade-album.raro { background: #42A5F5; }
+  .selo-raridade-album.epico { background: #a855f7; }
+  .selo-raridade-album.lendario { background: #FFB300; color: #2b2000; }
+  .selo-raridade-album.mitico { background: linear-gradient(90deg,#ff5f6d,#ffc371); color: #2b0a0a; }
+  /* [NOVO v373.431 — Fase 27] 4º e último nível do Álbum (Muito Rara). As classes
+     epico/lendario/mitico acima ficam sem uso, mantidas só por segurança. */
+  .selo-raridade-album.muito_raro { background: linear-gradient(90deg,#a855f7,#ec4899); color: #fff; }
+  .figurinha-album-encontros { font-size: 10px; opacity: 0.75; }
+  /* --- Detalhe da figurinha (segundo modal, por cima do álbum) --- */
+  #album-detalhe-overlay {
+    position: fixed; inset: 0; z-index: 65; overscroll-behavior: none; touch-action: none;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(3px);
+    animation: fadeInScale 0.25s ease;
+    padding: 20px;
+    /* [CORREÇÃO v373.439] MESMO problema/mesma causa do #painel-album logo
+       acima (ver comentário completo lá) — este é o overlay que abre bem
+       na hora em que o jogador acabou de tocar num card da grade (gesto de
+       arrastar pra rolar + toque final no card), exatamente o cenário de
+       risco de pull-to-refresh já documentado desde o v350. É provavelmente
+       O overlay do bug reportado ("...e sempre que vou confirmar, dá
+       reboot"): "confirmar" aqui = tocar na figurinha descoberta pra ver o
+       detalhe. #album-detalhe-cartao (o cartão interno, com scroll próprio
+       se o conteúdo for longo) mantém overscroll-behavior:contain/
+       touch-action:pan-y sem alteração — só o overlay externo (que não
+       rola) ganhou a trava total. */
+  }
+  #album-detalhe-cartao {
+    width: min(380px, 90vw); max-height: 85vh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    background: linear-gradient(135deg, #2b2311, #1a1508);
+    border: 3px solid #D4A017; border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 30px rgba(212,160,23,0.35);
+    padding: 22px; text-align: center; color: #fbeecb;
+    animation: slideUp 0.25s ease;
+  }
+  #album-detalhe-icone { font-size: 64px; margin-bottom: 6px; }
+  #album-detalhe-nome { font-size: 18px; font-weight: 800; color: #f4d382; margin-bottom: 4px; }
+  #album-detalhe-estrelas { font-size: 15px; letter-spacing: 2px; margin-bottom: 4px; }
+  #album-detalhe-descricao { font-size: 12px; line-height: 1.55; opacity: 0.9; margin: 10px 0; }
+  #album-detalhe-meta { font-size: 11px; opacity: 0.85; text-align: left; display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
+  #album-detalhe-fechar {
+    margin-top: 16px; background: #D4A017; border: none; color: #241c08;
+    border-radius: var(--raio-chunky-pequeno); padding: 10px 22px; font-size: 13px; font-weight: 800;
+    cursor: pointer; box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao);
+    min-height: 40px;
+  }
+  #album-detalhe-fechar:hover { transform: translateY(var(--deslocamento-chunky-hover)); }
+  /* --- Animação cinematográfica de nova descoberta --- */
+  #album-tela-descoberta {
+    position: fixed; inset: 0; z-index: 70; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.6);
+    animation: fadeInScale 0.35s ease;
+    padding: 20px;
+    /* [NOVO v350 — investigação "reinicia o jogo ao pegar figurinha"]
+       html/body já tem overscroll-behavior:none (linha ~134), mas este
+       overlay cobre a tela inteira (inset:0) por cima de tudo bem no
+       instante em que o jogador tende a repetir o gesto de arrastar
+       pra cima/baixo que acabou de fazer pra se aproximar do Jacaré —
+       reforçar aqui, no próprio elemento que recebe o toque, é uma
+       segurança de baixo risco contra o navegador interpretar isso como
+       gesto de pull-to-refresh (alguns engines mobile só respeitam
+       overscroll-behavior de forma confiável quando ele está também no
+       elemento que efetivamente recebeu o touchstart, não só em
+       html/body). touch-action:none complementa: impede o navegador de
+       tratar qualquer arrasto dentro do overlay como scroll/refresh
+       nativo, já que nada aqui precisa ser arrastável (só os 2 botões e
+       o cartão, que não rolam). */
+    overscroll-behavior: none;
+    touch-action: none;
+  }
+  #album-descoberta-cartao {
+    width: min(340px, 88vw);
+    background: linear-gradient(160deg, #33280f, #1a1508 70%);
+    border: 3px solid #D4A017;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 0 50px rgba(212,160,23,0.5), 0 10px 40px rgba(0,0,0,0.5);
+    padding: 26px 22px; text-align: center; color: #fbeecb;
+    position: relative; overflow: hidden;
+    animation: descobertaEntrada 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  @keyframes descobertaEntrada {
+    0% { transform: scale(0.4) rotate(-8deg); opacity: 0; }
+    60% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  #album-descoberta-titulo { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: #f4d382; margin-bottom: 14px; }
+  #album-descoberta-icone { font-size: 68px; animation: descobertaFlutuar 1.8s ease-in-out infinite; }
+  @keyframes descobertaFlutuar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  #album-descoberta-nome { font-size: 19px; font-weight: 800; margin: 10px 0 4px; color: #fff; }
+  #album-descoberta-raridade { font-size: 13px; font-weight: 800; letter-spacing: 1px; margin-bottom: 10px; }
+  #album-descoberta-descricao { font-size: 12px; opacity: 0.9; line-height: 1.5; margin-bottom: 18px; }
+  #album-descoberta-botoes { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  #album-descoberta-botoes button {
+    border: none; border-radius: var(--raio-chunky-pequeno); padding: 10px 18px;
+    font-size: 12px; font-weight: 800; cursor: pointer; transition: var(--transicao-padrao);
+    box-shadow: var(--sombra-chunky); min-height: 40px;
+  }
+  #album-descoberta-ver-album { background: #D4A017; color: #241c08; }
+  #album-descoberta-ver-album:hover { transform: translateY(var(--deslocamento-chunky-hover)); }
+  #album-descoberta-continuar { background: rgba(255,255,255,0.12); color: #fbeecb; border: 1.5px solid rgba(255,255,255,0.3) !important; }
+  #album-descoberta-continuar:hover { transform: translateY(var(--deslocamento-chunky-hover)); }
+  /* Confete discreto: pequenos quadrados caindo, gerados via JS (poucos
+     elementos, removidos ao fechar — ver mostrarDescobertaPersonagem) —
+     leve o bastante pra não afetar FPS (nenhum elemento por frame, só na
+     descoberta, que é um evento raro). */
+  .confete-descoberta {
+    position: absolute; top: -10px; width: 7px; height: 7px; opacity: 0.9;
+    animation: confeteCair linear forwards;
+    pointer-events: none;
+  }
+  @keyframes confeteCair {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(240px) rotate(360deg); opacity: 0; }
+  }
+  #painel-album.bloqueada, .figurinha-album.bloqueada:focus-visible { outline: 3px solid #f4d382; outline-offset: 2px; }
+  @media (max-width: 768px) {
+    #album-cartao { width: 96vw; max-height: 92vh; }
+    #album-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  }
+  @media (max-width: 420px) {
+    #album-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+    .figurinha-album-icone { font-size: 32px; }
+  }
+  /* ===================== BIBLIOTECA DE CONHECIMENTO =====================
+     NOVO (sessão #21): pergaminhos/livros coletáveis pelo terreno, com
+     conteúdo educativo (Arduino, temas transversais de computação e
+     atualidade) + quiz de recompensa. Mesma família "chunky" das outras
+     janelas, com paleta violeta (--cor-destaque-primaria) para diferenciar
+     de Missões (dourado) e Enciclopédia (ciano). */
+  #painel-biblioteca-completo {
+    position: fixed; inset: 0; z-index: 60; overscroll-behavior: contain; touch-action: pan-y;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(4px);
+    animation: fadeInScale 0.3s ease;
+  }
+  #biblioteca-cartao {
+    width: min(560px, 92vw); max-height: 82vh;
+    display: flex; flex-direction: column;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(124,77,255,0.18), transparent 40%),
+      linear-gradient(135deg, #2a2140, #1a1530);
+    border: 3px solid #7C4DFF;
+    border-radius: var(--raio-chunky);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.35), 0 0 24px rgba(124,77,255,0.3), inset 0 0 30px rgba(0,0,0,0.2);
+    overflow: hidden; animation: slideUp 0.3s ease; color: #e8e0ff;
+  }
+  #biblioteca-cabecalho {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(124,77,255,0.3), rgba(26,21,48,0.4));
+    border-bottom: 2px solid #7C4DFF;
+  }
+  #biblioteca-cabecalho h2 { font-size: 18px; font-weight: 800; color: #c9b3ff; letter-spacing: 0.5px; }
+  #botao-fechar-biblioteca {
+    background: rgba(255,255,255,0.08); border: var(--borda-chunky) solid #7C4DFF;
+    color: #e8e0ff; border-radius: var(--raio-chunky-pequeno); padding: 6px 16px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao);
+  }
+  #botao-fechar-biblioteca:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  #botao-fechar-biblioteca:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #biblioteca-corpo { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
+  #biblioteca-vazio { font-size: 13px; opacity: 0.7; text-align: center; padding: 20px 0; }
+  .livro-item {
+    background: rgba(255,255,255,0.04); border: 1.5px solid rgba(124,77,255,0.35);
+    border-radius: var(--raio-chunky-pequeno); padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .livro-item-titulo { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #c9b3ff; }
+  .livro-botao-ler {
+    background: #7C4DFF; color: #fff; border: none; border-radius: var(--raio-chunky-pequeno);
+    padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+    box-shadow: var(--sombra-chunky); transition: var(--transicao-padrao); flex: none;
+  }
+  .livro-botao-ler:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.05); box-shadow: var(--sombra-chunky-hover); }
+  .livro-botao-ler:active { transform: translateY(var(--deslocamento-chunky-ativa)); box-shadow: var(--sombra-chunky-ativa); }
+  #quiz-livro-overlay {
+    position: fixed; inset: 0; z-index: 82; overscroll-behavior: contain; touch-action: pan-y; display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+  }
+  #quiz-livro-card {
+    background: linear-gradient(135deg, #2a2140, #1a1530); border-radius: 20px; padding: 26px 24px;
+    max-width: 600px; width: 92vw; max-height: 84vh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4); border: 2px solid #7C4DFF; color: #e8e0ff;
+  }
+  #quiz-livro-titulo { font-size: 18px; font-weight: 800; color: #c9b3ff; margin-bottom: 10px; }
+  #quiz-livro-texto { font-size: 13px; line-height: 1.6; margin-bottom: 16px; color: #d8ceff; }
+  #quiz-livro-pergunta { font-size: 15px; font-weight: 700; margin-bottom: 14px; }
+  #quiz-livro-alternativas { display: flex; flex-direction: column; gap: 10px; }
+  #quiz-livro-feedback { margin-top: 14px; padding: 12px; border-radius: 12px; display: none; font-size: 13px; line-height: 1.5; }
+  #quiz-livro-fechar {
+    background: #EF5350; border: none; color: #fff; border-radius: 12px; padding: 6px 16px;
+    font-weight: 700; cursor: pointer; float: right;
+  }
+  /* ===================== TOAST ===================== */
+  /* [CORRIGIDO v173 — pedido do usuário: "botões estão atrapalhando
+     outros, ficando por cima, e não dando pra usar"] Antes o toast ficava
+     em top:18px com z-index:70, ou seja, ACIMA (em camada) da faixa
+     #hud-moedas-compacto (top:12px, z-index:20), cobrindo por completo o
+     Nível/Vida/barra de XP/Moedas/Créditos sempre que uma notificação
+     aparecia (ex.: print do usuário mostrando "O dragão devorou um(a)
+     coelho!" tapando a faixa). Empurrado para abaixo da faixa compacta:
+     ela tem ~12px de topo + padding + borda ≈ 40-44px de altura real,
+     então 58px dá folga sem custar posição em telas com notch (soma
+     --inset-topo). Mudança puramente de posição, texto/estilo/z-index/
+     comportamento do toast inalterados. */
+  /* [ATUALIZADO v371.05 — o balão de objetivo (#hud-objetivo-atual) subiu
+     pro topo real da tela (colado embaixo de #hud-moedas-compacto/barra
+     de HP do chefe, ver JS em atualizarObjetivoAtualHUD), então É ELE
+     agora quem ocupa a faixa que o toast usava (58px). Em vez de
+     escolher mais um valor fixo às cegas, o toast lê
+     --topo-toast-notificacao, escrita em tempo real pelo mesmo JS logo
+     depois de posicionar o balão de objetivo — o toast nasce sempre
+     colado embaixo dele, com o mesmo respiro de 10px, não importa quanto
+     texto o balão tenha. Fallback (58px+inset) mantido só pro instante
+     antes do 1º cálculo do JS rodar. */
+  #toast-notificacao {
+    position: fixed; left: 50%; top: var(--topo-toast-notificacao, calc(58px + var(--inset-topo)));
+    transform: translateX(-50%) translateY(-14px);
+    background: var(--cor-fundo-hud);
+    border: var(--borda-chunky) solid var(--cor-destaque-primaria);
+    color: var(--cor-texto-hud);
+    padding: 10px 24px; border-radius: var(--raio-chunky);
+    font-size: 14px; font-weight: 600;
+    z-index: 70;
+    box-shadow: var(--sombra-chunky);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    white-space: nowrap; max-width: 90vw;
+  }
+  #toast-notificacao.ativo { opacity: 1; transform: translateX(-50%) translateY(0); }
+  /* NOVO (Etapa 8 — "mensagem animada combine as flores"): variante
+     pulsante do mesmo #toast-notificacao, usada quando o aviso precisa
+     chamar mais atenção que um toast comum (ex.: "você já pode combinar
+     flores!"). Reaproveita 100% o elemento/posicionamento acima — só
+     adiciona uma animação de pulso na borda/escala enquanto a classe
+     'pulsar' estiver presente junto de 'ativo' (ver mostrarToastAnimado). */
+  #toast-notificacao.pulsar { animation: pulsarToastCombinarFlor 0.55s ease-in-out 3; }
+  @keyframes pulsarToastCombinarFlor {
+    0%, 100% { transform: translateX(-50%) translateY(0) scale(1); }
+    50% { transform: translateX(-50%) translateY(0) scale(1.06); border-color: var(--cor-texto-hud); }
+  }
+  /* NOVO (Etapa 6.6 — Notificações visuais híbridas, D4 já decidido:
+     ícone pros casos simples, toast de texto mantido pros casos que
+     precisam de explicação). #notificacao-icone-simples é um badge
+     compacto separado do toast — deliberadamente fora da coluna central
+     (onde já moram #hud-moedas-compacto, #hud-objetivo-atual e o próprio
+     #toast-notificacao, coluna que já andou disputando espaço nesta
+     sessão), ancorado embaixo do botão de tema, no mesmo right calculado
+     de #hud-topo-direita (v370.93) — corredor vertical direito que hoje
+     está livre. Some rápido (1.3s, ver JS) porque é feedback rápido
+     ("+1 🪙", "-8 HP"), não uma frase pra ler com calma como o toast
+     (3.2s). Mesmo padrão de token --mw-* já usado por #hud-moedas-compacto
+     (Etapa 6.5), pra ficar visualmente da mesma família. */
+  #notificacao-icone-simples {
+    position: fixed; top: calc(58px + var(--inset-topo));
+    right: calc(12px + var(--inset-direita)); z-index: 25;
+    background: var(--mw-claro); color: var(--mw-escuro);
+    border-radius: var(--mw-raio-botao); padding: 5px 12px;
+    font-size: 13px; font-weight: 700; font-family: var(--fonte-mw-destaque);
+    box-shadow: var(--mw-sombra-suave); pointer-events: none; white-space: nowrap;
+    opacity: 0; transform: translateY(-6px) scale(0.92);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  #notificacao-icone-simples.ativo { opacity: 1; transform: translateY(0) scale(1); }
+  

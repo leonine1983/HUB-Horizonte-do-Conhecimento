@@ -1,0 +1,30 @@
+
+/* Só PINTURA dos botões de toque. Nenhuma posição/tamanho (top/right/width/height) é alterada aqui: a geometria
+   continua nas regras e @media já existentes. Desligar: BOTOES_P1.ativo(false) no console (remove a classe p1-botoes). */
+html.p1-botoes #botao-pular-toque, html.p1-botoes #botao-acao-toque, html.p1-botoes #botao-interagir-toque {
+  animation: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+  border: 3px solid rgba(255,255,255,0.92);
+  box-shadow: 0 5px 0 rgba(8,22,34,0.38), 0 8px 16px rgba(0,0,0,0.30), inset 0 2px 3px rgba(255,255,255,0.45), inset 0 -3px 5px rgba(0,0,0,0.18);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.55), 0 0 6px rgba(0,0,0,0.25);
+  letter-spacing: 0.2px; line-height: 1.05; overflow: hidden;
+}
+html.p1-botoes #botao-pular-toque .texto-pulo, html.p1-botoes #botao-interagir-toque .rotulo-interagir-toque { font-size: 12px; font-weight: 800; max-width: 100%; white-space: nowrap; }
+html.p1-botoes #botao-pular-toque:active, html.p1-botoes #botao-acao-toque:active, html.p1-botoes #botao-interagir-toque:active {
+  transform: translateY(3px) scale(0.95);
+  box-shadow: 0 2px 0 rgba(8,22,34,0.38), 0 3px 8px rgba(0,0,0,0.28), inset 0 2px 3px rgba(0,0,0,0.12);
+}
+html.p1-botoes #botao-pular-toque:focus-visible, html.p1-botoes #botao-acao-toque:focus-visible, html.p1-botoes #botao-interagir-toque:focus-visible { outline: 3px solid #FFE36B; outline-offset: 3px; }
+html.p1-botoes #botao-interagir-toque { --p1-c1: #6EC6FF; --p1-c2: #2F86D8; background: radial-gradient(circle at 32% 26%, var(--p1-c1), var(--p1-c2) 72%); }
+html.p1-botoes #botao-interagir-toque[data-p1-ctx="sair"]     { --p1-c1: #FFC27A; --p1-c2: #E5762B; }
+html.p1-botoes #botao-interagir-toque[data-p1-ctx="falar"]    { --p1-c1: #7DE8D0; --p1-c2: #1FA38C; }
+html.p1-botoes #botao-interagir-toque[data-p1-ctx="coletar"]  { --p1-c1: #9BE87A; --p1-c2: #3E9F2E; }
+html.p1-botoes #botao-interagir-toque[data-p1-ctx="examinar"] { --p1-c1: #C9A8FF; --p1-c2: #7A4FD6; }
+html.p1-botoes #botao-interagir-toque[data-p1-ctx="porta"]    { --p1-c1: #FFE08A; --p1-c2: #D99A1E; }
+html.p1-botoes #botao-interagir-toque[data-p1-ctx="perigo"]   { --p1-c1: #FF9C9C; --p1-c2: #D43C3C; }
+html.p1-botoes #botao-pular-toque.no-ar { opacity: 0.55; box-shadow: none; }
+@keyframes p1Surgir { 0% { transform: scale(0.82); } 60% { transform: scale(1.07); } 100% { transform: scale(1); } }
+html.p1-botoes #botao-interagir-toque.ativo[data-p1-anim="1"] { animation: p1Surgir 0.26s ease-out 1; }
+@media (prefers-reduced-motion: reduce) {
+  html.p1-botoes #botao-interagir-toque.ativo[data-p1-anim="1"] { animation: none; }
+  html.p1-botoes #botao-pular-toque:active, html.p1-botoes #botao-acao-toque:active, html.p1-botoes #botao-interagir-toque:active { transform: none; }
+}

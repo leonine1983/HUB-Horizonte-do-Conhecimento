@@ -1,0 +1,21 @@
+
+/* [HUD-LIMPO.3] Reposicionamento por "doca": chips secundários numa única fileira sob as moedas (👣 🏅 🌿 ⭐), pílulas menores, painel Dia/Sol só com o ciclo,
+   rótulos 3D de portal sem a 2ª linha, botões de ação um pouco menores. Só CSS, só paisagem <= 420 px de altura; ?hudLimpo=off desliga. */
+@media (orientation:landscape) and (max-height:420px){
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #trilhas-chip, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #btn-expedicao-e11, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #ecologia-atalho-v375, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-progressao-estrelas-4f.compacto { position: fixed !important; top: calc(50px + var(--inset-topo, 0px)) !important; bottom: auto !important; left: auto !important; margin: 0 !important; scale: .83; transform-origin: top right; transform: none !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-progressao-estrelas-4f.compacto { right: calc(12px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #ecologia-atalho-v375 { right: calc(56px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #btn-expedicao-e11 { right: calc(100px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #trilhas-chip { right: calc(144px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #pae8-botao { scale: .85; transform-origin: top left; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-ambiente-hud { top: calc(122px + var(--inset-topo, 0px)) !important; scale: .8; bottom: auto !important; height: auto !important; min-height: 0 !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-ambiente-hud #indicador-clima, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-ambiente-hud #indicador-estacao { display: none !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-objetivo-atual { font-size: 13px !important; line-height: 1.25 !important; padding: 4px 10px !important; max-width: min(400px, 46vw) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #mq-caminho { min-height: 28px !important; padding: 3px 10px !important; font-size: 12px !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-objetivo-atual.hl-apagado, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #mq-caminho.hl-apagado { opacity: .8 !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-mudo-sons, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-abrir-console-debug { scale: .8; opacity: .6; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-pular-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-acao-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-correr-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-agachar-toque { scale: .86; opacity: .9; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) .hl-apagado { opacity: .4 !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) .rotulo-portal span { display: none !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) .rotulo-portal { font-size: 11px !important; opacity: .8; }
+}

@@ -1,0 +1,30 @@
+
+/* [v375.246 · UI-E04.2] Perfil MOBILE PAISAGEM — alvos >= 48px, coluna esquerda em grade 2x3 (antes 46x26 espremida), fim das sobreposições do diagnóstico 04.1.
+   Só CSS, só com html[data-hub-perfil=paisagem]; desliga com ?hudNovo=off ou removendo este <style>. Não mexe em IDs, filhos nem listeners. */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) { --hp-alvo: var(--hl-toque-min, 48px); }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) .mw-botao-atalho-canto { width: var(--hp-alvo) !important; height: var(--hp-alvo) !important; min-width: var(--hp-alvo); min-height: var(--hp-alvo); flex-shrink: 0; }
+/* coluna esquerda: 2 colunas x 3 linhas (3*48+2*10 = 164 px, cabe sem rolagem em 390 px de altura) */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #mw-atalho-canto-esquerdo { display: grid !important; grid-template-columns: repeat(2, var(--hp-alvo)); grid-auto-rows: var(--hp-alvo); gap: 10px; max-height: none !important; overflow: visible !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-tema { width: var(--hp-alvo) !important; height: var(--hp-alvo) !important; top: calc(44px + var(--inset-topo, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #hud-progressao-estrelas-4f.compacto { min-width: var(--hp-alvo) !important; min-height: var(--hp-alvo) !important; }
+/* som desce para o canto inferior direito e o debug para ao lado do joystick, fora da grade de ação */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-mudo-sons { width: var(--hp-alvo) !important; height: var(--hp-alvo) !important; bottom: calc(12px + var(--inset-base, 0px)) !important; right: calc(14px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-abrir-console-debug { width: var(--hp-alvo) !important; height: var(--hp-alvo) !important; bottom: calc(12px + var(--inset-base, 0px)) !important; right: auto !important; left: calc(118px + var(--inset-esquerda, 0px)) !important; }
+/* ecologia sai de cima da coluna direita */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #ecologia-atalho-v375 { width: var(--hp-alvo) !important; height: var(--hp-alvo) !important; margin: -4px 0 0 -120px !important; }
+/* painel Dia/Sol, PAE e expedição ao lado da grade esquerda (12 + 106 + folga) */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #painel-ambiente-hud { left: calc(132px + var(--inset-esquerda, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #pae8-botao { left: calc(132px + var(--inset-esquerda, 0px)) !important; top: calc(70px + var(--inset-topo, 0px)) !important; min-height: var(--hp-alvo) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #btn-expedicao-e11 { width: var(--hp-alvo) !important; height: var(--hp-alvo) !important; left: calc(211px + var(--inset-esquerda, 0px)) !important; top: calc(70px + var(--inset-topo, 0px)) !important; transform: none !important; }
+/* intro e modais */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #intro-pular, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #album-descoberta-ver-album, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #album-descoberta-continuar, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #btn-tutorial-anterior, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #btn-tutorial-proximo, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #btn-tutorial-fechar { min-height: var(--hp-alvo) !important; }
+/* [v375.247 · UI-E04.3] safe-area lateral e telas baixas.
+   1) A grade de ação (Ação/Pular/Agachar/Correr/Interagir/Voar) ancora em `right` fixo (66/146/226 px) e ignora o recorte lateral; a coluna direita de atalhos soma --inset-direita e passava por cima. `translate` (propriedade própria, não conflita com `transform` do :active) afasta a grade pelo mesmo valor. */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-acao-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-pular-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-agachar-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-correr-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-interagir-toque, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-voar-toque { translate: calc(var(--inset-direita, 0px) * -1) 0; }
+/* 2) o atalho 🌿 acompanha a coluna do selo de estrelas (que também soma o inset); [v375.249] -96 px a mais para não ficar sob o botão de interagir (pílula 76 px de largura) */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #ecologia-atalho-v375 { margin-left: calc(-216px - var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #hud-moedas-compacto { left: 6px !important; top: calc(6px + var(--inset-topo, 0px)) !important; } html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #hud-topo-centro { left: 6px !important; top: calc(40px + var(--inset-topo, 0px)) !important; } html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #joystick-base { left: 14px !important; } html[data-hub-perfil="paisagem"][data-hub-perfil]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-mudo-sons, html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-abrir-console-debug { left: 118px !important; } /* nível/corações no canto: em paisagem a câmera fica no meio da lateral, o canto está livre */
+/* 3) telas baixas (<=399 px, ex.: 740x360, 844x390 com inset inferior de 21 px): a coluna direita (5 atalhos) chega a y=318 e o 🔊 (bottom 12) a sobrepunha; 🔊 passa para o rodapé, ao lado do 🛠️ */
+@media (max-height: 399px) {
+  html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]) #botao-mudo-sons { right: auto !important; left: calc(118px + var(--hp-alvo) + 8px + var(--inset-esquerda, 0px)) !important; }
+}

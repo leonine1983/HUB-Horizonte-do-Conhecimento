@@ -1,0 +1,174 @@
+{% extends "base_imersivo.html" %}
+{% load static %}
+{% block titulo %}Sobre o projeto e contato | Horizonte do Conhecimento{% endblock %}
+{% block descricao %}Conheça o projeto Horizonte do Conhecimento: quem criou, a missão, a visão, a proposta pedagógica, a tecnologia por trás do jogo e como falar com a equipe.{% endblock %}
+{% block og_titulo %}Sobre o projeto e contato | Horizonte do Conhecimento{% endblock %}
+{% block og_descricao %}Quem criou, a missão, a visão, a proposta pedagógica e como falar com a equipe do Horizonte do Conhecimento.{% endblock %}
+{% block conteudo %}
+<section class="sobre-topo" aria-labelledby="titulo-sobre">
+  <div class="contorno">
+    <p class="secao__rotulo">Sobre o projeto</p>
+    <h1 id="titulo-sobre">{{ sobre.titulo }}</h1>
+    <p class="secao__lead">{{ sobre.lead }}</p>
+    <p class="sobre-topo__acoes">
+      <a class="botao botao--grande" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a>
+      <a class="botao botao--sec botao--grande" href="#contato">Falar com a equipe</a>
+    </p>
+    <nav class="sobre-indice" aria-label="Nesta página">
+      <ul>
+        <li><a href="#projeto">O projeto</a></li>
+        <li><a href="#missao-visao">Missão e visão</a></li>
+        <li><a href="#proposta">Proposta pedagógica</a></li>
+        <li><a href="#tecnologia">Tecnologia</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<section class="secao secao--azul" id="projeto" aria-labelledby="titulo-projeto">
+  <div class="contorno sobre-duas">
+    <div>
+      <p class="secao__rotulo">O projeto</p>
+      <h2 id="titulo-projeto">Uma aventura para aprender explorando.</h2>
+      {% for p in sobre.projeto %}<p class="secao__lead">{{ p }}</p>{% endfor %}
+    </div>
+    <aside class="ficha-autor" aria-labelledby="titulo-autor">
+      <h3 id="titulo-autor">{{ autor.papel }}</h3>
+      <p class="ficha-autor__nome">{{ autor.nome }}</p>
+      <dl class="ficha-autor__lista">
+        {% for rot, val in autor.linhas %}<div><dt>{{ rot }}</dt><dd>{{ val }}</dd></div>{% endfor %}
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="secao secao--sol" id="missao-visao" aria-labelledby="titulo-missao">
+  <div class="contorno">
+    <p class="secao__rotulo">Missão e visão</p>
+    <h2 id="titulo-missao">Para onde o Horizonte caminha.</h2>
+    <div class="extras">
+      <article class="extra" style="--cor:#ff8a5c"><h3>Missão</h3><p>{{ sobre.missao }}</p></article>
+      <article class="extra" style="--cor:#27b5cc"><h3>Visão</h3><p>{{ sobre.visao }}</p></article>
+    </div>
+    <p class="secao__lead" style="margin-top:2rem">Para quem é: {% for p in publico %}{{ p.nome|lower }}{% if forloop.revcounter == 2 %} e {% elif not forloop.last %}, {% else %}.{% endif %}{% endfor %}</p>
+  </div>
+</section>
+
+<section class="secao" id="proposta" aria-labelledby="titulo-proposta">
+  <div class="contorno">
+    <p class="secao__rotulo">Proposta pedagógica</p>
+    <h2 id="titulo-proposta">Aprender fazendo, conversando e descobrindo.</h2>
+    <p class="secao__lead">{{ sobre.proposta_intro }}</p>
+    <div class="pedagogia">
+      {% for p in pedagogia %}
+      <article class="pedag" style="--cor:{{ p.cor }}"><h3>{{ p.autor }}</h3><p>{{ p.foco }}</p></article>
+      {% endfor %}
+    </div>
+    <p class="nota-pequena">{{ bncc_nota }}</p>
+    <p><a class="botao botao--sec" href="{% url 'site_publico:inicio' %}#aprendizagem">Ver exemplos na aventura</a></p>
+  </div>
+</section>
+
+<section class="secao secao--azul" id="tecnologia" aria-labelledby="titulo-tecnologia">
+  <div class="contorno">
+    <p class="secao__rotulo">Tecnologia</p>
+    <h2 id="titulo-tecnologia">O que faz o mundo funcionar.</h2>
+    <p class="secao__lead">Em poucas palavras, sem complicação.</p>
+    <div class="publico">
+      {% for t in sobre.tecnologia %}
+      <article class="publ" style="--cor:var(--turquesa)">
+        <div class="publ__icone" aria-hidden="true">{{ t.icone }}</div>
+        <h3>{{ t.titulo }}</h3>
+        <p>{{ t.texto }}</p>
+        {% if t.link == "instalar" %}<p><a href="{% url 'instalar' %}">Criar atalho do jogo</a></p>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="secao secao--sol" id="contato" aria-labelledby="titulo-contato">
+  <div class="contorno contato-grade">
+    <div>
+      <p class="secao__rotulo">Contato</p>
+      <h2 id="titulo-contato">Fale com a equipe.</h2>
+      <p class="secao__lead">Escolas, professores, famílias e instituições: conte o que você procura e responderemos por e-mail.</p>
+      {% if contato.tem_canal %}
+      <ul class="canais">
+        {% if contato.email %}<li><span>E-mail</span> <a href="mailto:{{ contato.email }}">{{ contato.email }}</a></li>{% endif %}
+        {% if contato.telefone %}<li><span>Telefone</span> <a href="tel:{{ contato.telefone_href }}">{{ contato.telefone }}</a></li>{% endif %}
+        {% for r in contato.redes %}<li><span>Rede</span> <a href="{{ r.url }}" rel="noopener noreferrer me">{{ r.nome }}</a></li>{% endfor %}
+      </ul>
+      {% else %}
+      <p class="nota-pequena">Os canais oficiais de contato serão divulgados neste espaço.</p>
+      {% endif %}
+    </div>
+
+    <div class="contato-cartao">
+      {% if estado == "enviado" %}
+      <div class="aviso aviso--ok" role="status" id="contato-estado" tabindex="-1">
+        <h3>Mensagem enviada!</h3>
+        <p>Obrigado por escrever. Responderemos por e-mail assim que possível.</p>
+      </div>
+      <p><a class="botao botao--sec" href="{% url 'site_publico:sobre' %}#contato">Enviar outra mensagem</a></p>
+      {% elif not form_ativo %}
+      <div class="aviso" role="status"><h3>Formulário indisponível</h3><p>O envio de mensagens por este formulário ainda não está disponível.</p></div>
+      {% else %}
+      {% if estado == "erro" or estado == "limite" or estado == "falha" %}
+      <div class="aviso aviso--erro" role="alert" id="contato-estado" tabindex="-1">
+        <h3>{% if estado == "falha" %}Não foi possível enviar{% elif estado == "limite" %}Aguarde um pouco{% else %}Confira o formulário{% endif %}</h3>
+        {% if erro_geral %}<p>{{ erro_geral }}</p>{% endif %}
+        {% if form.errors %}<ul>{% for campo in form %}{% for e in campo.errors %}<li><a href="#id_{{ campo.name }}">{{ e }}</a></li>{% endfor %}{% endfor %}</ul>{% endif %}
+      </div>
+      {% endif %}
+      <form class="formulario" method="post" action="{% url 'site_publico:sobre' %}#contato" aria-labelledby="titulo-contato">
+        {% csrf_token %}
+        <input type="hidden" name="t" value="{{ token }}">
+        <div class="ninho" aria-hidden="true">
+          <label for="id_empresa_site">Deixe este campo em branco</label>
+          <input type="text" id="id_empresa_site" name="empresa_site" tabindex="-1" autocomplete="off" value="">
+        </div>
+
+        <div class="campo{% if form.nome.errors %} campo--erro{% endif %}">
+          <label for="id_nome">Seu nome</label>
+          <input type="text" id="id_nome" name="nome" value="{{ form.nome.value|default:'' }}" required minlength="2" maxlength="80" autocomplete="name"{% if form.nome.errors %} aria-invalid="true" aria-describedby="erro-nome"{% endif %}>
+          {% for e in form.nome.errors %}<p class="campo__erro" id="erro-nome">{{ e }}</p>{% endfor %}
+        </div>
+
+        <div class="campo{% if form.email.errors %} campo--erro{% endif %}">
+          <label for="id_email">Seu e-mail</label>
+          <input type="email" id="id_email" name="email" value="{{ form.email.value|default:'' }}" required maxlength="254" autocomplete="email" inputmode="email"{% if form.email.errors %} aria-invalid="true" aria-describedby="erro-email"{% endif %}>
+          {% for e in form.email.errors %}<p class="campo__erro" id="erro-email">{{ e }}</p>{% endfor %}
+        </div>
+
+        <div class="campo{% if form.assunto.errors %} campo--erro{% endif %}">
+          <label for="id_assunto">Assunto</label>
+          <select id="id_assunto" name="assunto" required{% if form.assunto.errors %} aria-invalid="true" aria-describedby="erro-assunto"{% endif %}>
+            {% for valor, rotulo in form.fields.assunto.choices %}<option value="{{ valor }}"{% if valor == form.assunto.value %} selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+          </select>
+          {% for e in form.assunto.errors %}<p class="campo__erro" id="erro-assunto">{{ e }}</p>{% endfor %}
+        </div>
+
+        <div class="campo{% if form.mensagem.errors %} campo--erro{% endif %}">
+          <label for="id_mensagem">Mensagem</label>
+          <textarea id="id_mensagem" name="mensagem" rows="6" required minlength="10" maxlength="2000" aria-describedby="dica-mensagem{% if form.mensagem.errors %} erro-mensagem{% endif %}"{% if form.mensagem.errors %} aria-invalid="true"{% endif %}>{{ form.mensagem.value|default:'' }}</textarea>
+          <p class="campo__dica" id="dica-mensagem">Entre 10 e 2000 caracteres. <span data-contador></span></p>
+          {% for e in form.mensagem.errors %}<p class="campo__erro" id="erro-mensagem">{{ e }}</p>{% endfor %}
+        </div>
+
+        <div class="campo campo--check{% if form.consentimento.errors %} campo--erro{% endif %}">
+          <input type="checkbox" id="id_consentimento" name="consentimento" value="on" required{% if form.consentimento.value %} checked{% endif %}{% if form.consentimento.errors %} aria-invalid="true" aria-describedby="erro-consentimento"{% endif %}>
+          <label for="id_consentimento">{{ form.fields.consentimento.label }}</label>
+          {% for e in form.consentimento.errors %}<p class="campo__erro" id="erro-consentimento">{{ e }}</p>{% endfor %}
+        </div>
+
+        <p class="nota-pequena">A mensagem é entregue por e-mail à equipe e não fica guardada neste site.</p>
+        <button type="submit" class="botao botao--grande" data-enviar>Enviar mensagem</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'portal/js/imersivo/sobre.js' %}" defer></script>{% endblock %}

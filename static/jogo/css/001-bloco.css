@@ -1,0 +1,546 @@
+
+  /* ============================================================
+     TEMA CLARO – interface educativa com suporte a ciclo dia/noite
+     ============================================================ */
+  :root {
+    /* ---- Fase 1+2 (nova sessão): repaginação "Roblox-style" ----
+       Decisão: manter os tokens --cor-esmeralda/--cor-dourado/--cor-ceu
+       (usados em dezenas de seletores) para não quebrar nada, mas
+       redirecionar os tokens de UI genéricos (--cor-fundo-hud, --cor-borda,
+       --cor-destaque-primaria) para uma paleta branca/azul mais próxima do
+       Roblox: painéis brancos quase opacos (não mais vidro escuro),
+       borda azul-clara suave, azul como cor de ação primária. Verde e
+       dourado continuam reservados para natureza/moedas (já tinham esse
+       papel) e cinza-claro entra como neutro de fundo secundário. */
+    --cor-fundo-hud: rgba(255,255,255,0.94);
+    --cor-borda: rgba(66,165,245,0.35);
+    --cor-texto-hud: #1a2733;
+    --cor-destaque-primaria: #2E86FF;
+    --cor-destaque-secundaria: #42A5F5;
+    --cor-destaque-terciaria: #FFC94A;
+    --cor-destaque-quaternaria: #4CAF50;
+    --cor-alerta: #e0483f;
+    --cor-cinza-claro: #EEF2F6;
+    --cor-cinza-medio: #B8C4CF;
+    --fonte-display: 'Nunito', 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+    --transicao-padrao: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Paleta mágica (mantida para elementos temáticos: portais, cristais,
+       painéis de missão em pergaminho etc. — não fazem parte do HUD
+       genérico de jogo então continuam com identidade própria) */
+    --cor-esmeralda: #1FA98E;
+    --cor-esmeralda-clara: #3DDC97;
+    --cor-dourado: #FFC94A;
+    --cor-dourado-claro: #FFE29A;
+    --cor-ceu: #6EC6FF;
+    --cor-pergaminho: #f3e4c1;
+    --cor-pergaminho-escuro: #d8bd8a;
+    --sombra-magica: 0 0 18px rgba(255,201,74,0.55);
+    /* ---- Fase 2: Design System "Roblox-style" ----
+       Botões e painéis "chunky": raio maior, borda grossa e sombra
+       sólida offset (efeito 3D/pressão) em vez de glow difuso puro.
+       Decisão desta sessão: --raio-borda foi removido e unificado em
+       --raio-chunky (usado agora em #galeria-container, #editor-avatar-
+       -container, #preview-caixa e #missoes-cartao) — sem custo de
+       performance real em qualquer um dos dois valores, mas um token a
+       menos deixa a folha de estilo mais enxuta e os 4 modais grandes
+       visualmente coesos entre si. */
+    --raio-chunky: 18px;
+    --raio-chunky-pequeno: 12px;
+    --borda-chunky: 2.5px;
+    --sombra-chunky: 0 4px 0 rgba(13,39,51,0.18), 0 6px 14px rgba(0,0,0,0.12);
+    --sombra-chunky-hover: 0 6px 0 rgba(13,39,51,0.18), 0 8px 18px rgba(0,0,0,0.16);
+    --sombra-chunky-ativa: 0 1px 0 rgba(13,39,51,0.18), 0 2px 6px rgba(0,0,0,0.14);
+    --deslocamento-chunky-hover: -2px;
+    --deslocamento-chunky-ativa: 2px;
+    /* ---- Fase 3 (nova sessão): Docks de ação modernos ----
+       Pedido do usuário: melhorar visual de controles/botões/galeria com
+       foco em celular. A antiga coluna de botões (texto + emoji, cada um
+       com top/right fixos calculados manualmente) foi substituída por
+       dois "docks" flex (esquerda/direita) de botões circulares só-ícone
+       — mais compactos, alvo de toque maior e sem os bugs de sobreposição
+       documentados no histórico (pós-teste v14 etc.), já que agora o
+       empilhamento é automático via `gap`, não pixels fixos por item.
+       Tokens novos ficam isolados aqui para não colidir com os já usados
+       em dezenas de outros componentes. */
+    --tam-botao-dock: 46px;
+    --gap-dock: 10px;
+    --vidro-dock: rgba(255,255,255,0.82);
+    --vidro-dock-borda: rgba(255,255,255,0.9);
+    --inset-topo: env(safe-area-inset-top, 0px);
+    --inset-base: env(safe-area-inset-bottom, 0px);
+    --inset-esquerda: env(safe-area-inset-left, 0px);
+    --inset-direita: env(safe-area-inset-right, 0px);
+    /* NOVO (Fase 1 — correção definitiva do "controles somem no celular",
+       pedido do usuário): causa raiz nº1 do bug. `vh` no mobile é
+       calculado em cima da altura da JANELA (inclui a área atrás da
+       barra de endereço do navegador, que aparece/some ao arrastar a
+       tela — inclusive ao arrastar pra girar a câmera, que é
+       exatamente quando o usuário reportou o sumiço). Isso faz `30vh`
+       (usado em --topo-acoes-toque abaixo) MUDAR de valor real na tela
+       enquanto o jogador só está olhando ao redor, sem nenhum resize de
+       verdade — empurrando ou escondendo botões calculados a partir
+       dele. `100dvh` (dynamic viewport height, suportado nos navegadores
+       mobile modernos) resolve isso na origem: reflete a altura
+       VISÍVEL de verdade a cada instante. --vh-segura cai pra `100vh`
+       só em navegadores muito antigos sem suporte a dvh (Firefox <101,
+       Safari <15.4 — fallback, não o caminho principal). */
+    --vh-segura: 100vh;
+    /* ---- Fase 6 (Redesign Visual, estilo Mario Wonder) — Etapa 6.7 ----
+       Tokens NOVOS, isolados com o próprio nome de escopo
+       (--mw-*, "Mario Wonder"), pra não colidir nem sobrescrever nenhum
+       token existente (--cor-destaque-*, --cor-esmeralda, --cor-dourado
+       etc. continuam intocados e em uso nos componentes atuais). Esta
+       etapa só ESTABELECE a paleta/tipografia nova — nenhum componente
+       existente foi migrado pra ela ainda (isso acontece nas etapas
+       6.1/6.5 em diante, quando a barra única e o HUD forem
+       reconstruídos). Valores vêm literalmente do prompt de design
+       aprovado pelo usuário (paleta "Primárias"/"Secundárias"/"Neutras"). */
+    --mw-laranja: #FF6B35;
+    --mw-amarelo: #FFD93D;
+    --mw-verde: #6BCB77;
+    --mw-azul: #4D96FF;
+    --mw-vermelho: #FF6B6B;
+    --mw-roxo: #A66CFF;
+    --mw-pessego: #FF8A5C;
+    --mw-escuro: #2D3436;
+    --mw-claro: #DFE6E9;
+    /* Cores semânticas por tipo de feedback (usadas a partir da Etapa
+       6.2 — sistema de feedback visual padrão), já derivadas da paleta
+       acima pra não precisar reinventar depois. */
+    --mw-feedback-positivo-1: var(--mw-verde);
+    --mw-feedback-positivo-2: var(--mw-amarelo);
+    --mw-feedback-neutro-1: var(--mw-azul);
+    --mw-feedback-neutro-2: #FFFFFF;
+    --mw-feedback-negativo-1: var(--mw-vermelho);
+    --mw-feedback-negativo-2: var(--mw-laranja);
+    --mw-feedback-especial-1: var(--mw-roxo);
+    --mw-feedback-especial-2: #C0C0C0;
+    /* Tipografia nova. --fonte-display já existia (Nunito/Quicksand) e
+       continua a mesma — só passa a carregar de verdade agora que o
+       <link> do Google Fonts foi adicionado. --fonte-corpo é um alias
+       dedicado (Quicksand primeiro, mais legível em texto corrido) e
+       --fonte-mw-destaque é a nova fonte "divertida" (Fredoka One) para
+       títulos/números grandes do HUD novo. */
+    --fonte-corpo: 'Quicksand', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    --fonte-mw-destaque: 'Fredoka One', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    /* Componentes "Mario Wonder" — botões/cards/barras arredondados,
+       consistentes com o resto do design system --raio-chunky/
+       --sombra-chunky já existente (reaproveitados aqui, não
+       duplicados) mais um raio levemente maior pro estilo mais
+       "fofo" pedido no prompt. */
+    --mw-raio-botao: 16px;
+    --mw-sombra-suave: 0 3px 10px rgba(45,52,54,0.18);
+  }
+  @supports (height: 100dvh) {
+    :root { --vh-segura: 100dvh; }
+  }
+  :root {
+    /* NOVO (v171 — correção de sobreposição, pedido do usuário: "botões
+       somem" / "outros estão por cima do outro"): a coluna de botões de
+       ação por toque (Entrar/Pular/Atacar/Cavar/Cortar, ver mais abaixo)
+       usava `30vh` como topo fixo. Em telas mais baixas (a maioria dos
+       celulares reais), 30vh cai DENTRO da faixa vertical ocupada pelo
+       #dock-direita (que empilha de cima pra baixo a partir de
+       `70px + inset-topo`), fazendo os dois grupos de botões colidirem/
+       sobrepor visualmente — exatamente o bug reportado nas imagens.
+       Este token calcula a borda inferior real do #dock-direita (6
+       botões após a remoção do botão "Salvar Local", ver comentário
+       perto do botão removido) + 24px de respiro, e usa `max()` com o
+       antigo `30vh`: em telas altas continua exatamente como antes
+       (30vh vence), em telas baixas a coluna de ação desce o suficiente
+       pra nunca mais encostar no dock. Mudança puramente de
+       posicionamento — nenhum botão de ação foi removido ou teve
+       comportamento alterado. */
+    /* [CORRIGIDO v368 — bug relatado: "uma div está impedindo pressionar
+       o botão bola de fogo"] Este cálculo assumia SEMPRE 6 botões no
+       #dock-direita (comentário original: "6 botões após a remoção do
+       botão Salvar Local"). O dock cresceu pra 11 botões ao longo de
+       várias versões (v220 Tutorial/Acessibilidade/Joaninhas, v267
+       Conquistas, Álbum) e ninguém atualizou esta conta — a fórmula
+       ficou reservando ~330px A MENOS do que a altura real do dock.
+       Resultado: a borda inferior real do #dock-direita (z-index:20)
+       invadia a faixa onde fica a coluna de ação por toque
+       (#botao-acao-toque etc., dentro de #controle-toque, preso no
+       z-index:15 por causa do stacking context — ver comentário de
+       #hotbar acima para essa causa-raiz), e como o dock tem z-index
+       maior, ele capturava o toque antes de chegar no botão de
+       Bola de Fogo/Gelo/Atacar.
+       Valor de fallback aqui (mantido em 6 botões) só é usado até o JS
+       rodar (evita flash de layout errado); logo depois,
+       ajustarTopoAcoesTequePorAlturaRealDoDock() (ver
+       '<!-- CONTROLES DE TOQUE -->' mais abaixo) SOBRESCREVE esta
+       variável com a altura REAL medida via getBoundingClientRect() do
+       #dock-direita — assim, se o dock ganhar/perder botões de novo no
+       futuro, o espaçamento se ajusta sozinho, sem precisar editar este
+       número à mão de novo. */
+    --topo-acoes-toque: max(calc(0.3 * var(--vh-segura)), calc(70px + var(--inset-topo) + (6 * var(--tam-botao-dock)) + (5 * var(--gap-dock)) + 24px));
+  }
+  body.tema-escuro {
+    --cor-fundo-hud: rgba(8,14,20,0.78);
+    --cor-texto-hud: #eafcff;
+    --cor-borda: rgba(47,209,198,0.35);
+    --sombra-chunky: 0 4px 0 rgba(0,0,0,0.45), 0 6px 14px rgba(0,0,0,0.35);
+    --sombra-chunky-hover: 0 6px 0 rgba(0,0,0,0.45), 0 8px 18px rgba(0,0,0,0.4);
+    --sombra-chunky-ativa: 0 1px 0 rgba(0,0,0,0.45), 0 2px 6px rgba(0,0,0,0.35);
+    --vidro-dock: rgba(24,28,38,0.82);
+    --vidro-dock-borda: rgba(255,255,255,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: #000; font-family: var(--fonte-display); }
+  canvas { display: block; }
+  /* [NOVO v322 — pedido do usuário: "impedir seleção de textos da
+     interface", print mostrando a picareta selecionável no HUD] Regra
+     GLOBAL em vez de listar cada painel/botão/toast individualmente —
+     `user-select` é herdado por padrão, então bloquear em html/body já
+     cobre TODA a interface (HUD, hotbar, mochila, botões, painéis,
+     missões, indicadores, textos flutuantes, toasts, menus) de uma vez,
+     incluindo qualquer painel construído dinamicamente via innerHTML (que
+     uma lista de seletores fixos nunca cobriria). O <canvas> do jogo e os
+     controles de toque (joystick, botões, D-pad) não têm texto
+     selecionável de qualquer forma, então não são afetados por esta regra
+     — cliques/toques continuam funcionando normalmente, só a SELEÇÃO de
+     texto (arraste do dedo/mouse sobre uma palavra) é que é bloqueada.
+     Os <input>/<textarea>/[contenteditable] (campo de nome da aldeia,
+     pergunta ao NPC, busca da galeria, valores do banco, nome do portal)
+     são explicitamente reabilitados logo abaixo — o usuário precisa
+     digitar e selecionar texto neles normalmente. */
+  html, body {
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    -webkit-touch-callout: none;
+  }
+  input, textarea, [contenteditable="true"], [contenteditable=""] {
+    -webkit-user-select: text; -moz-user-select: text; -ms-user-select: text; user-select: text;
+    -webkit-touch-callout: default;
+  }
+  /* Botão tema */
+  /* [NOVO — pedido do usuário 21-8-26] Descido um pouco (12px -> 30px)
+     pra dar mais respiro visual no canto superior direito. */
+  /* [NOVO v372.57 — pedido do usuário 23-8-26] Descido mais um pouco
+     (30px -> 50px) junto com #mw-atalho-canto-direito (álbum/joaninha/
+     avatar, ver bloco correspondente mais abaixo), abrindo espaço vertical
+     no topo pra #hud-topo-direita (contador de ⭐/💎) poder se mover mais
+     pra direita sem risco de sobrepor este botão (ver comentário em
+     #hud-topo-direita). */
+  #botao-tema {
+    position: fixed; top: calc(50px + var(--inset-topo)); right: calc(12px + var(--inset-direita)); z-index: 30;
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--vidro-dock); backdrop-filter: blur(10px) saturate(1.4);
+    border: 2px solid var(--cor-borda);
+    color: var(--cor-texto-hud); font-size: 17px; cursor: pointer;
+    box-shadow: var(--sombra-chunky);
+    transition: var(--transicao-padrao);
+  }
+  #botao-tema:hover { transform: translateY(var(--deslocamento-chunky-hover)) scale(1.06); box-shadow: var(--sombra-chunky-hover); }
+  #botao-tema:active { transform: translateY(var(--deslocamento-chunky-ativa)) scale(0.98); box-shadow: var(--sombra-chunky-ativa); }
+  /* NOVO (pedido do usuário, sessão pós-v141): badge compacto de
+     moedas/diamantes, SEMPRE visível, independente do painel completo
+     de perfil (#hud-top), que agora fica oculto por padrão. Sem isso o
+     jogador perdia de vista o saldo o tempo todo, só pra ver um número.
+     Fica no espaço livre acima do dock esquerdo (que só começa em
+     top:70px). */
+  /* [ATUALIZADO v172 — pedido do usuário: reorganizar HUD do topo em 3
+     zonas fixas] Antes era uma única faixa com os 4 valores em sequência
+     num bloco só, difícil de escanear rápido numa tela pequena. Agora é
+     um contêiner full-width com 3 grupos fixos: esquerda (nível + vida),
+     centro (barra de XP, agora sempre visível — antes só existia dentro
+     do painel de perfil completo #hud-top, oculto por padrão), direita
+     (moedas + créditos). Mantém o mesmo id (#hud-moedas-compacto) pra não
+     quebrar nada que dependa dele — só o conteúdo interno passou de "flex
+     de spans soltos" pra "flex de 3 zonas" (ver .hud-topo-zona abaixo). */
+  /* [CORRIGIDO v173 — mesmo pedido acima] #botao-tema (sol/lua) fica fixo
+     em right:12px, z-index:30, 42px de largura. #hud-moedas-compacto
+     antes ia até o MESMO right:12px, então sua zona direita (🪙 Moedas /
+     💎 Créditos) ficava embaixo do botão de tema (perdia a sobreposição
+     por ter z-index menor) — exatamente o "botão por cima do outro" do
+     print. Reservando 54px (42px do botão + 12px de respiro) no lado
+     direito, a zona de moedas/créditos agora termina ANTES do botão de
+     tema, sem precisar mudar z-index nem o botão em si. */
+  #hud-moedas-compacto {
+    position: fixed; top: 12px; left: calc(12px + var(--inset-esquerda));
+    right: calc(12px + 54px + var(--inset-direita)); z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    pointer-events: none;
+  }
+  /* NOVO (Etapa 6.5 — Redesign do HUD, estilo Mario Wonder): migra as 3
+     zonas do topo (nível+corações / XP / estrela) dos tokens
+     --cor-fundo-hud/--borda-chunky/--sombra-chunky pros novos --mw-*
+     estabelecidos na 6.7. Card mais "fofo" (raio maior, sem borda dura,
+     sombra suave). Escopado só em #hud-moedas-compacto — o resto do
+     app que ainda usa .painel/--cor-fundo-hud (ex.: #painel-squad)
+     continua intocado. */
+  #hud-moedas-compacto .hud-topo-zona {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--mw-claro); backdrop-filter: blur(4px);
+    border: none; border-radius: var(--mw-raio-botao);
+    padding: 5px 12px; font-size: 12px; font-weight: 700;
+    color: var(--mw-escuro);
+    box-shadow: var(--mw-sombra-suave);
+    white-space: nowrap;
+  }
+  /* Números de destaque do HUD novo (nível, moedas) na fonte "divertida"
+     Fredoka One — decisão confirmada com o usuário via preview A/B antes
+     de implementar. */
+  #hud-moedas-compacto .hud-topo-zona span:not(.fileira-coracoes) {
+    font-family: var(--fonte-mw-destaque);
+  }
+  #hud-topo-centro {
+    flex: 1 1 auto; min-width: 60px; max-width: 220px; justify-content: center;
+    /* [NOVO v371.06 — pedido do usuário, print em paisagem e retrato: a
+       barra de XP no topo "deve aparecer apenas quando estiver em combate
+       com os chefões"] Oculta por padrão; a classe `mw-chefe-ativo` no
+       <body> é ligada/desligada junto com #barra-hp-chefe-verme (mesmo
+       sinal de "combate de chefe" já existente no projeto — ver
+       mostrarBarraHpVermeGigante()/ocultarBarraHpVermeGigante() no JS).
+       Cobre o chefe que já tem HUD dedicada (Verme da Areia Gigante); os
+       outros chefões (Dragão Ancião, Obscuron) ainda usam o balão
+       flutuante 3D em vez desta barra — se o usuário quiser a mesma regra
+       pra eles, precisam ganhar o mesmo sinal de "combate ativo" primeiro. */
+    display: none;
+  }
+  body.mw-chefe-ativo #hud-topo-centro {
+    display: flex;
+  }
+  #hud-topo-centro .barra {
+    width: 100%; height: 8px; background: rgba(0,0,0,0.18);
+    border-radius: 4px; overflow: hidden;
+  }
+  #hud-topo-centro .preenchida { height: 100%; transition: width 0.3s ease; }
+  /* CORRIGIDO (bug reportado pelo usuário com screenshot, sessão 18-8-26,
+     2ª rodada): o número de ⭐ (#hud-topo-direita) aparecia parcialmente
+     escondido atrás de #botao-tema (a lua). Causa raiz: #hud-topo-direita
+     era só um item flex dentro de #hud-moedas-compacto (justify-content:
+     space-between), sem largura própria garantida — em telas estreitas, a
+     soma das larguras mínimas de #hud-topo-esquerda (nível + até 5
+     corações, ficou mais largo desde a Etapa 6.3) + #hud-topo-centro
+     (min-width:60px) + #hud-topo-direita já passava da largura disponível
+     do contêiner (que termina em right:66px, ANTES do botão de lua). Como
+     o texto usa white-space:nowrap, ele não pode encolher abaixo do
+     próprio conteúdo — o conjunto todo então transbordava pra DIREITA do
+     contêiner, ou seja, por baixo do botão de tema (z-index maior, fundo
+     opaco), cobrindo os últimos dígitos do saldo.
+     Correção: tirado #hud-topo-direita do fluxo flex e ancorado direto no
+     viewport (mesmo padrão de #botao-tema), sempre no MESMO right:66px já
+     calculado — agora sua posição nunca depende de #hud-topo-esquerda/
+     #hud-topo-centro terem espaço sobrando ou não. Se sobrar pouco espaço
+     à esquerda, quem encolhe/estoura é a barra de XP (#hud-topo-centro,
+     cosmético) ou o grupo de corações (#hud-topo-esquerda) — nunca mais o
+     saldo de ⭐, que é a informação mais importante de não perder. */
+  /* [NOVO v372.57 — pedido do usuário 23-8-26: "ponha mais pra direita o
+     target que contabiliza as estrelinhas e os diamantes, para que fique
+     no canto"] Os 66px reservados acima existiam só pra não ficar embaixo
+     de #botao-tema, que dividia a MESMA faixa horizontal (right:12..54px)
+     na MESMA altura (top:12..~54px de então). Agora que #botao-tema desceu
+     pra top:50px (ver bloco dele acima), as duas faixas verticais não se
+     cruzam mais (#hud-topo-direita fica em ~12..40px; #botao-tema em
+     50..92px) — então dá pra tirar a reserva de espaço e encostar de vez
+     no canto direito, como pedido. */
+  #hud-topo-direita {
+    position: fixed; top: calc(12px + var(--inset-topo));
+    right: calc(12px + var(--inset-direita)); z-index: 21;
+  }
+  /* NOVO (Etapa 1 — Revolução do Combate): barra de vida (HP) do jogador,
+     dentro do painel de perfil. Reaproveita a classe .barra/.preenchida
+     já usada por #barra-ciclo (dia/noite) — só a cor muda (vermelho). */
+  #barra-vida-container { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+  #barra-vida-container .barra { width: 100%; }
+  #barra-vida { transition: width 0.25s ease; }
+  /* NOVO (Etapa 1): flash vermelho de feedback ao levar dano. Fica
+     transparente por padrão; a classe .ativo dispara a animação de fade
+     (ver aplicarFlashDanoTela em JS). pointer-events:none para nunca
+     bloquear cliques/toques do jogo por baixo. */
+  #flash-dano-jogador {
+    position: fixed; inset: 0; z-index: 90; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255,0,0,0) 40%, rgba(255,0,0,0.35) 100%);
+    opacity: 0; transition: opacity 0.08s ease-out;
+  }
+  #flash-dano-jogador.ativo { opacity: 1; transition: opacity 0.03s ease-out; }
+  /* NOVO (v277, pedido do usuário: "quando ele tomar dano, o coração deve
+     piscar sinalizando que perdeu vida"): classe aplicada por
+     dispararPiscadaCoracaoVida() (ver aplicarDanoJogador) em ambos os
+     ícones ❤️ do HUD (compacto e do painel de perfil). Pisca 3x rápido e
+     para sozinha. */
+  .coracao-hud { display:inline-block; }
+  .coracao-hud.piscando { animation: piscarCoracaoVida 0.5s ease-in-out 3; }
+  @keyframes piscarCoracaoVida {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.15; transform: scale(1.25); }
+  }
+  /* NOVO (Etapa 6.3 — vida em 10 corações): fileira de 10 corações que
+     substitui visualmente o texto "vida/vidaMax" + barra. Cada coração é
+     dois glifos empilhados (fundo apagado + preenchido vermelho recortado
+     por width em %), o que permite meio-coração (decisão do usuário) sem
+     depender de um emoji de "meio coração" (suporte inconsistente entre
+     dispositivos). O dado interno (estadoJogador.vida/vidaMax) não muda —
+     ver calcularEstadosCoracoes()/renderizarFileiraCoracoes() em JS. */
+  .fileira-coracoes { display:inline-flex; gap:1px; vertical-align:middle; }
+  .fileira-coracoes-compacta { font-size:11px; }
+  .coracao-unidade { position:relative; display:inline-block; width:1em; height:1em; line-height:1; }
+  .coracao-fundo { display:block; opacity:.35; filter:grayscale(1); }
+  .coracao-preenchido { position:absolute; left:0; top:0; overflow:hidden; white-space:nowrap; width:0%; transition:width .25s ease; }
+  /* NOVO (v277, pedido do usuário: "visão ficando turva à medida que a
+     vida se esvai"): vinheta com desfoque (backdrop-filter) cuja
+     intensidade é atualizada em atualizarEfeitoVidaBaixa() (chamada por
+     atualizarBarraVida()), proporcional à vida perdida abaixo de 50%.
+     Zero custo quando a vida está acima da metade (opacity:0 e blur:0px).
+     ATENÇÃO (ver checkpoint): backdrop-filter é uma operação de GPU
+     relativamente pesada — como o projeto já reportou FPS baixo (~21fps)
+     em testes recentes, se isso piorar a performance perceptivelmente,
+     considerar trocar por um efeito só de escurecimento/dessaturação
+     (sem blur de verdade) via CSS filter na cena, ou reduzir o blur máximo
+     abaixo de 4px. */
+  #vinheta-vida-baixa {
+    /* [CORREÇÃO v280 — pedido do usuário: "quando a visão ficar turva, os
+       controles não devem ficar [turvos]"] Era z-index:42, ACIMA de #hud
+       (z-index:10) e de #controle-toque (z-index:15) — como estes formam
+       seus próprios contextos de empilhamento, a vinheta inteira (e seu
+       backdrop-filter/blur) ficava por cima de TODO o HUD/joystick/dock,
+       borrando também os controles. z-index:1 já é suficiente pra ficar
+       acima do <canvas> do Three.js (que é position:static, sempre no
+       fundo da pilha), mas abaixo de qualquer elemento de controle/HUD
+       real (todos usam z-index >= 10 no arquivo) — assim só o MUNDO 3D
+       por trás da vinheta é borrado, nunca a interface. */
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(120,10,10,0) 35%, rgba(90,5,5,0.55) 100%);
+    opacity: 0; backdrop-filter: blur(0px); -webkit-backdrop-filter: blur(0px);
+    transition: opacity 0.4s ease, backdrop-filter 0.4s ease;
+  }
+  /* NOVO (v280 — pedido do usuário: "se o avatar perder toda a vida, ele
+     perde todo o progresso"): tela cheia mostrada quando a vida chega a
+     zero de verdade. z-index:99 fica acima de TUDO (inclusive
+     #intro-cinematica-overlay, z-index:96, e os flashes de combate,
+     z-index:91) — é o único overlay que precisa cobrir literalmente
+     qualquer outra coisa na tela. pointer-events fica em `none` por
+     padrão e só vira `auto` junto com a classe .ativa, pra nunca bloquear
+     cliques por engano enquanto o jogador está vivo. */
+  #tela-morte-permanente {
+    position: fixed; inset: 0; z-index: 99; pointer-events: none;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at center, rgba(60,0,0,0.75) 0%, rgba(8,0,0,0.96) 100%);
+    opacity: 0; transition: opacity 1.1s ease;
+  }
+  #tela-morte-permanente.ativa { opacity: 1; pointer-events: auto; }
+  #tela-morte-permanente .conteudo-morte { max-width: min(420px, 86vw); color: #fdf6e3; padding: 28px 24px; }
+  #tela-morte-permanente h2 { font-size: 26px; margin: 0 0 12px; }
+  #tela-morte-permanente p { font-size: 14px; opacity: 0.9; line-height: 1.5; margin: 0 0 22px; }
+  /* [NOVO v373.007 — Roadmap 100/100, Item 2b: Remover morte permanente]
+     Tela de "desmaio" — NOVO comportamento padrão (modoHardcore=false):
+     bem mais leve que #tela-morte-permanente (sem botão, sem bloquear
+     input por muito tempo, some sozinha) porque aqui o jogador NÃO
+     perdeu o progresso, só foi teleportado pra fogueira mais próxima.
+     Mesma convenção visual (radial-gradient escuro, z-index alto) só
+     que em tom neutro (cinza-azulado) em vez do vermelho de morte, pra
+     não assustar o jogador achando que perdeu tudo. z-index:98 (logo
+     abaixo de #tela-morte-permanente=99 — nunca podem aparecer juntas
+     na prática, mas por segurança a permanente sempre vence se algum
+     dia coincidirem). */
+  #tela-desmaio {
+    position: fixed; inset: 0; z-index: 98; pointer-events: none;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(ellipse at center, rgba(20,30,45,0.55) 0%, rgba(4,6,10,0.85) 100%);
+    opacity: 0; transition: opacity 0.5s ease;
+  }
+  #tela-desmaio.ativa { opacity: 1; }
+  #tela-desmaio .conteudo-desmaio { max-width: min(380px, 86vw); color: #fdf6e3; padding: 24px; }
+  #tela-desmaio h2 { font-size: 24px; margin: 0 0 8px; }
+  #tela-desmaio p { font-size: 13px; opacity: 0.85; line-height: 1.4; margin: 0; }
+  /* [NOVO — Fase 10] Botão contextual "Atacar Dragão", visível só durante
+     a captura (jogadorCapturadoPorDragao). Posição fixa, alvo de toque
+     grande (mobile-first, mesmo espírito de outros botões de ação do
+     jogo). Escondido por padrão (opacity 0 + pointer-events none), a
+     classe .visivel (alternada via atualizarBotaoAtacarDragaoCaptura) é
+     quem mostra e habilita o clique/toque. */
+  #botao-atacar-dragao-captura {
+    /* [ALTERADO — v373.521] Antes ficava em `bottom: 14vh` e cobria os
+       botões Correr/Pular/Agachar/Socar e o joystick durante a captura
+       (relato do Rogério, com foto). Agora fica no alto da tela, centrado,
+       acima da faixa dos botões de ação (top em vez de bottom). */
+    position: fixed; left: 50%; top: 22vh; bottom: auto; transform: translateX(-50%);
+    z-index: 60; pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+    background: rgba(140,20,20,0.85); color: #fdf6e3; border: 2px solid #ffb84d;
+    border-radius: 14px; padding: 14px 22px; font-size: 17px; font-weight: bold;
+    text-align: center; box-shadow: 0 0 14px rgba(255,80,0,0.55); user-select: none;
+  }
+  #botao-atacar-dragao-captura.visivel { opacity: 1; pointer-events: auto; }
+  #botao-atacar-dragao-captura #contador-ataque-dragao { display: block; font-size: 22px; }
+  /* [v374.039] Botão redondo "Atacar" na área dos botões de ação, só durante a captura pelo dragão (o aviso do alto continua, e também é tocável). */
+  #botao-atacar-captura-toque {
+    position: fixed; z-index: 61; right: 16px; bottom: calc(290px + var(--inset-base, 0px)); width: 84px; height: 84px; border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    background: radial-gradient(circle at 35% 30%, #ff6a4d, #b01212 70%); color: #fff; border: 3px solid rgba(255,255,255,0.9);
+    box-shadow: 0 0 16px rgba(255,80,0,0.7), 0 4px 0 rgba(0,0,0,0.35); font-weight: 800; font-size: 13px; user-select: none; -webkit-user-select: none; touch-action: manipulation;
+    opacity: 0; pointer-events: none; transform: scale(0.8); transition: opacity 0.15s ease, transform 0.15s ease; cursor: pointer;
+  }
+  #botao-atacar-captura-toque.visivel { opacity: 1; pointer-events: auto; transform: scale(1); animation: pulsarBrilhoBotao 0.9s ease-in-out infinite; }
+  #botao-atacar-captura-toque:active { transform: scale(0.9); }
+  #botao-atacar-captura-toque .icone-atacar-captura { font-size: 26px; line-height: 1; }
+  #botao-atacar-captura-toque .contador-atacar-captura { font-size: 15px; line-height: 1; }
+  #botao-recomecar-morte {
+    pointer-events: auto; background: rgba(255,255,255,0.12); color: #fdf6e3;
+    border: var(--borda-chunky) solid #ff5555; border-radius: var(--raio-chunky);
+    padding: 12px 22px; font-size: 14px; font-weight: 700; cursor: pointer; letter-spacing: 0.5px;
+  }
+  #botao-recomecar-morte:hover { background: rgba(255,255,255,0.22); }
+  /* NOVO (Etapa 1, parte B): flash dourado de feedback ao acertar o bônus
+     de combo (4º acerto seguido no mesmo alvo). Usa animação (não
+     transição) porque o próprio JS re-dispara a classe .ativo via reflow
+     forçado (ver dispararFlashCombo), permitindo repetir o flash mesmo em
+     combos consecutivos rápidos. */
+  #flash-combo {
+    position: fixed; inset: 0; z-index: 91; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255,210,0,0) 45%, rgba(255,210,0,0.4) 100%);
+    opacity: 0;
+  }
+  #flash-combo.ativo { animation: flashComboPulso 0.45s ease-out; }
+  @keyframes flashComboPulso {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  /* NOVO v373.314 — Fase 4.N: feedback visual do Golpe Final.
+     Reaproveita a mesma infraestrutura leve de overlay do combo, sem
+     criar HUD, câmera ou sistema de combate paralelo. */
+  #flash-finalizador {
+    position: fixed; inset: 0; z-index: 92; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255,255,255,0) 35%, rgba(255,235,120,0.48) 100%);
+    opacity: 0;
+  }
+  #flash-finalizador.ativo { animation: flashFinalizadorPulso 0.52s ease-out; }
+  @keyframes flashFinalizadorPulso {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    42% { opacity: 0.55; }
+    100% { opacity: 0; }
+  }
+  /* NOVO (item 8 — Alerta de Perigo, pós v186): vinheta laranja/vermelha
+     pulsando na borda da tela quando um dragão se aproxima do jogador.
+     Mesmo padrão de reflow forçado do flash-combo (ver
+     dispararFlashPerigoDragao), pra poder repetir a animação em avisos
+     consecutivos. */
+  #flash-perigo-dragao {
+    position: fixed; inset: 0; z-index: 91; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255,90,0,0) 55%, rgba(255,40,0,0.45) 100%);
+    opacity: 0;
+  }
+  #flash-perigo-dragao.ativo { animation: flashPerigoDragaoPulso 1.1s ease-out; }
+  @keyframes flashPerigoDragaoPulso {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    30% { opacity: 0.25; }
+    45% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  /* NOVO (Etapa 6.2 — Sistema de feedback visual padrão): mesmo esqueleto
+     exato do #flash-combo/#flash-perigo-dragao acima (z-index/pulso), mas
+     genérico — o `background` (cor) é definido em JS por evento, dentro de
+     dispararFlashFeedbackPadrao(), em vez de fixo aqui no CSS. */
+  #flash-feedback-padrao {
+    position: fixed; inset: 0; z-index: 91; pointer-events: none;
+    opacity: 0;
+  }
+  #flash-feedback-padrao.ativo { animation: flashFeedbackPadraoPulso 0.5s ease-out; }
+  @keyframes flashFeedbackPadraoPulso {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  

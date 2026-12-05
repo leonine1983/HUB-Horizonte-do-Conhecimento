@@ -1,0 +1,19 @@
+
+/* Barra por toque: reaproveita 100% a barra da P6 (mesmos 8 destinos de MW_MAPA_BARRA); só muda tamanho/efeitos para o dedo. */
+html.p7b-toque #p6-barra-liquida { gap: 8px; padding: 8px 12px; max-width: calc(100vw - 16px - var(--inset-esquerda, 0px) - var(--inset-direita, 0px));
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+html.p7b-toque .p6-botao, html.p7b-toque.p6-compacta .p6-botao { width: 48px; height: 48px; min-width: 48px; font-size: 22px; }
+html.p7b-toque.p6-barra.p6-compacta #p6-barra-liquida { gap: 8px; padding: 8px 12px; } /* no toque nunca encolhe abaixo de 44px: se não couber, a P6b esconde a barra (☰ continua) */
+html.p7b-toque .p6-badge { min-width: 20px; height: 20px; font-size: 12px; }
+html.p7b-toque .p6-botao:active { transform: scale(.92); }
+html.p7b-toque #dica-proxima-missao-simples { top: calc(84px + var(--inset-topo, 0px)); } /* a barra de 48px termina em ~76px; a dica (72px) ficaria encostada */
+@media (hover: none) { /* :hover "gruda" depois do toque: neutraliza ampliação, tooltip e gota de luz */
+  html.p7b-toque .p6-botao:hover { transform: none; box-shadow: 0 3px 8px rgba(45,52,54,.25), inset 0 1px 0 rgba(255,255,255,.8); }
+  html.p7b-toque .p6-botao:hover .p6-rotulo { opacity: 0; }
+  html.p7b-toque #p6-barra-liquida:hover::before { opacity: 0; }
+}
+/* Área segura (notch/barra de status): elementos fixos que somavam só 12px/18px, sem o inset. Sem notch (inset 0) nada muda. */
+html.p7b-seguro #hud-moedas-compacto { top: calc(12px + var(--inset-topo, 0px)); } /* a zona direita (#hud-topo-direita) já usava o inset; a esquerda não */
+html.p7b-seguro #hud-interior-casa { top: calc(12px + var(--inset-topo, 0px)); }
+html.p7b-seguro #hud-top { top: calc(12px + var(--inset-topo, 0px)); left: calc(12px + var(--inset-esquerda, 0px)); right: calc(12px + var(--inset-direita, 0px)); }
+html.p7b-seguro #construcao-toolbar { bottom: calc(18px + var(--inset-base, 0px)); }

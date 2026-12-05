@@ -1,0 +1,127 @@
+{% load static %}<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar o Horizonte do Conhecimento · Android, iPhone, Windows e Quest</title>
+<meta name="description" content="Como deixar o Horizonte do Conhecimento como atalho/app no Android, iPhone, Windows e Meta Quest.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1020">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horizonte">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="/manifest-horizonte.webmanifest">
+<link rel="icon" href="{% static 'portal/img/pwa/icon-192.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'portal/img/pwa/apple-touch-icon-180.png' %}">
+<style>
+:root{--bg:#0b1020;--card:#141b34;--txt:#f2f4ff;--mut:#b4bbd8;--acc:#ffd678;--bd:#2a3560}
+*{box-sizing:border-box}
+html{font-size:112.5%}
+body{margin:0;background:var(--bg);color:var(--txt);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
+h2{font-size:1.25rem;margin:0 0 .5rem}
+p{margin:.4rem 0}
+.mut{color:var(--mut)}
+.topo{display:flex;gap:1rem;align-items:center}
+.topo img{width:72px;height:72px;border-radius:16px}
+.grade{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.2rem}
+@media(min-width:48rem){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.grande{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:1rem;padding:1.1rem 1.2rem}
+.selo{display:inline-block;font-size:.8rem;font-weight:700;background:var(--acc);color:#1a1300;border-radius:99px;padding:.1rem .7rem;margin-bottom:.4rem}
+ol{margin:.4rem 0 0 1.2rem;padding:0}li{margin:.3rem 0}
+.qr{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.qr img{width:200px;height:200px;max-width:100%;border-radius:.6rem;background:#fff}
+.col{flex:1 1 14rem;min-width:0}
+.linha{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+input[type=text]{flex:1 1 10rem;min-width:0;font:inherit;padding:.6rem .8rem;border-radius:.6rem;border:1px solid var(--bd);background:#0b1020;color:var(--txt)}
+.btn{font:inherit;font-weight:700;padding:.65rem 1.2rem;border-radius:.7rem;border:0;background:var(--acc);color:#1a1300;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--bd)}
+.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ok{border-color:#4cc38a}
+code{background:#0b1020;border-radius:.3rem;padding:.05rem .35rem;font-size:.92em}
+a{color:var(--acc)}
+.destaque{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.aviso{margin:1rem 0 0}
+kbd{background:#0b1020;border:1px solid var(--bd);border-radius:.3rem;padding:.05rem .4rem;font-size:.9em}
+</style>
+</head>
+<body>
+<main>
+  <header class="topo">
+    <img src="{% static 'portal/img/pwa/icon-192.png' %}" alt="" width="72" height="72">
+    <div>
+      <h1>Instale o Horizonte do Conhecimento</h1>
+      <p class="mut">Um ícone na tela inicial ou na área de trabalho abre o jogo direto. Funciona no Android, iPhone, Windows e Meta Quest.</p>
+    </div>
+  </header>
+
+  <p id="aviso-plataforma" class="card aviso" hidden role="status"></p>
+  <p id="aviso-instalado" class="card ok aviso" hidden role="status">Atalho instalado. É só abrir pelo ícone.</p>
+
+  <div id="grade-plataformas" class="grade">
+    <section id="p-android" class="card" aria-labelledby="h-android">
+      <span class="selo">Android</span>
+      <h2 id="h-android">Celular ou tablet Android</h2>
+      <p><button id="btn-instalar" class="btn" type="button" hidden>Instalar atalho</button></p>
+      <ol>
+        <li>Abra esta página no <strong>Chrome</strong>.</li>
+        <li>Se o botão <strong>Instalar atalho</strong> aparecer, toque nele e confirme.</li>
+        <li>Se não aparecer: menu <strong>⋮</strong> → <strong>Instalar app</strong> (ou <strong>Adicionar à tela inicial</strong>) → confirme.</li>
+        <li>O ícone surge na tela inicial e o jogo abre sem a barra do navegador.</li>
+      </ol>
+      <p class="mut">Samsung Internet: menu ☰ → <strong>Adicionar página a</strong> → <strong>Tela inicial</strong>. Firefox: menu ⋮ → <strong>Instalar</strong>.</p>
+    </section>
+
+    <section id="p-iphone" class="card" aria-labelledby="h-iphone">
+      <span class="selo">iPhone / iPad</span>
+      <h2 id="h-iphone">iPhone e iPad</h2>
+      <p class="mut">O iPhone não mostra botão de instalar: o caminho é pelo menu Compartilhar.</p>
+      <ol>
+        <li>Abra esta página no <strong>Safari</strong> (não em navegador de dentro de outro app, como o do WhatsApp ou Instagram).</li>
+        <li>Toque em <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
+        <li>Role e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Deixe ligada a opção <strong>Abrir como app da Web</strong>, se ela aparecer, e toque em <strong>Adicionar</strong>.</li>
+      </ol>
+      <p class="mut">Ao abrir pelo ícone, o jogo carrega em tela cheia.</p>
+    </section>
+
+    <section id="p-windows" class="card" aria-labelledby="h-windows">
+      <span class="selo">Windows</span>
+      <h2 id="h-windows">Windows (e outros computadores)</h2>
+      <ol>
+        <li>Abra esta página no <strong>Edge</strong> ou no <strong>Chrome</strong>.</li>
+        <li>Clique no ícone de <strong>instalar</strong> no fim da barra de endereço (ou no botão <strong>Instalar atalho</strong> desta página, quando aparecer).</li>
+        <li>Sem o ícone: Edge, menu <strong>⋯</strong> → <strong>Aplicativos</strong> → <strong>Instalar este site como um aplicativo</strong>. Chrome, menu <strong>⋮</strong> → <strong>Transmitir, salvar e compartilhar</strong> → <strong>Instalar página como app</strong>.</li>
+        <li>O app entra no menu Iniciar; use <strong>Fixar na barra de tarefas</strong> para deixá-lo à mão.</li>
+      </ol>
+      <p class="mut">O Firefox para computador não instala sites como app. No Mac e no Linux, Chrome e Edge funcionam do mesmo jeito.</p>
+    </section>
+
+    <section id="p-quest" class="card" aria-labelledby="h-quest">
+      <span class="selo">Meta Quest</span>
+      <h2 id="h-quest">Meta Quest (realidade virtual)</h2>
+      <p>Favorito, instalação pelo Navegador do headset ou APK para escolas: veja a <a href="/quest/">página do Quest</a>.</p>
+    </section>
+
+    <section class="card grande" aria-labelledby="h-link">
+      <h2 id="h-link">Endereço desta página</h2>
+      <div class="qr">
+        <img src="{% static 'portal/img/pwa/qr-instalar.svg' %}" alt="QR Code para esta página" width="200" height="200">
+        <div class="col">
+          <p class="mut">Está no computador? Aponte a câmera do celular para o QR Code. Está no celular? Copie o link e envie a quem for instalar.</p>
+          <div class="linha">
+            <input id="link-instalar" type="text" readonly value="{{ url_pagina }}" aria-label="Endereço desta página">
+            <button id="btn-copiar" class="btn sec" type="button">Copiar link</button>
+          </div>
+          <p class="linha"><a id="abrir-jogo" class="btn" href="{{ url_jogo }}">Abrir o jogo agora</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="{% static 'portal/js/instalar.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+/* ================================================================
+     ETAPA 6.1 (Fase 6 — Redesign Visual, estilo Mario Wonder):
+     Barra de ações unificada — 8 botões grandes substituindo
+     visualmente os dois docks antigos (#dock-esquerda/#dock-direita)
+     como ÚNICA forma de navegação apresentada ao jogador. Os docks
+     antigos e o botão de Modo Editar continuam existindo no DOM e
+     funcionando (nenhum listener foi removido) — cada botão novo só
+     dispara clique nos elementos antigos por baixo (ver JS mais
+     abaixo), então nenhuma lógica de jogo foi duplicada ou reescrita.
+     Decisão desta etapa: os docks antigos ficam OCULTOS por padrão via
+     classe no <body> (não removidos do DOM), com uma função de
+     rollback exposta no console (`window.mwAlternarDockLegado()`) caso
+     algo precise ser revertido rápido num teste real de dispositivo —
+     mesmo espírito de cautela já usado em mudanças anteriores do
+     projeto (ex.: v370.66/v370.75). */
+  body.mw-barra-ativa #dock-esquerda,
+  body.mw-barra-ativa #dock-direita,
+  body.mw-barra-ativa #botao-modo-editar {
+    display: none !important;
+  }
+  :root {
+    /* ETAPA 6.1a-fix (v370.79): bug real de teste em dispositivo — os
+       8 botões a 56px fixos + gaps não cabiam na largura da tela
+       (retrato E paisagem), e por não haver quebra/rolagem, os 2
+       últimos botões (Álbum, Ajustes) vazavam pra fora da tela e
+       ficavam INACESSÍVEIS. Corrigido com --mw-botao-tam calculado
+       via clamp(): o tamanho do botão escala com a largura da tela
+       (100vw) de forma que os 8 botões + gaps + padding + borda
+       SEMPRE caibam com folga de 16px, do menor Android testado
+       historicamente neste projeto até tablets/desktop, onde trava
+       no teto de 56px (tamanho original, inalterado nas telas
+       grandes). Fórmula: b = (100vw - 62px) / 8, onde 62px é a soma
+       fixa de 7 gaps de 4px (28px) + padding horizontal 7px×2 (14px)
+       + borda 2px×2 (4px) + folga de 16px. overflow-x:auto some como
+       rede de segurança pra qualquer tela mais estreita que o piso do
+       clamp (30px), nunca deve disparar visualmente nos dispositivos
+       reais testados.
+       [MOVIDO p/ :root NA ETAPA 6.1a-fix2 (v370.80)]: antes esta
+       variável era declarada dentro de `#barra-acoes-unificada`, então
+       só existia (via herança CSS) dentro da própria barra e seus
+       filhos. O botão flutuante de mudo (#botao-mudo-sons, criado via
+       JS e anexado direto no <body>) é IRMÃO da barra, não filho dela
+       — precisava do mesmo tamanho de referência pra se posicionar
+       sempre acima da barra (ver correção em #botao-mudo-sons mais
+       abaixo), mas não conseguia enxergar a variável. Mover pra
+       `:root` resolve sem duplicar a fórmula: agora qualquer elemento
+       da página herda `--mw-botao-tam`, valor idêntico ao de antes. */
+    /* [AJUSTADO v371.06 — pedido do usuário, print em retrato: "tamanho
+       dos ícones um pouco reduzido para não atrapalhar a jogabilidade"]
+       Teto 56px→48px, piso 30px→26px — reduz um pouco em qualquer
+       tamanho de tela, mas sem voltar a arriscar a fuga de botão pra
+       fora da tela que motivou o clamp original (ver comentário acima). */
+    --mw-botao-tam: clamp(26px, calc((100vw - 62px) / 8), 48px);
+    /* [NOVO v371.04 — pedido do usuário: a ActionBar não pode depender de
+       valor fixo de "bottom" chutado por resolução (era bottom:150px,
+       ajustado às cegas em ~8 rodadas — v370.83/84/85/97/98/99/371.00-03,
+       ver histórico completo no comentário do bloco @media landscape
+       abaixo). Precisa ser CALCULADA a partir da altura REAL do #hotbar +
+       espaçamento + safe-area, pra continuar correta mesmo se o Hotbar
+       mudar de altura (1 a 9 slots, wrap, DPI, notch, barra de navegação
+       Android). --altura-hotbar é escrita em tempo real por
+       inicializarObservadorHotbar() (ResizeObserver + fallback de resize/
+       orientationchange, ver JS perto de atualizarObjetivoAtualHUD) — o
+       valor abaixo (44px) é só o FALLBACK estático usado no instante entre
+       o primeiro paint e o primeiro measurement do JS (evita um "pulo"
+       visual perceptível), nunca a fonte de verdade em runtime. */
+    --altura-hotbar: 44px;
+  }
+  #barra-acoes-unificada {
+    position: fixed;
+    left: 50%;
+    /* [NOVO v371.04] bottom = topo real do Hotbar (12px + inset-base +
+       altura real do Hotbar) + respiro — substitui o antigo
+       bottom:12px fixo, que deixava a barra EXATAMENTE na mesma posição
+       do Hotbar em retrato (mesmo bug relatado agora pelo usuário: a
+       barra "está posicionada muito próxima do Hotbar, causando
+       sobreposição"). Fórmula responsiva, sem número mágico de tela.
+       [AJUSTADO v371.06 — print em retrato, "descer um pouquinho para
+       não ficar sobrepondo o hotbar"] Respiro 16px→24px: mais folga
+       entre as duas barras. AINDA SEM TESTE REAL — se 24px não for
+       suficiente (ou for demais) no aparelho, é só este número que
+       precisa mudar; o resto da fórmula continua correto. */
+    bottom: calc(12px + var(--inset-base) + var(--altura-hotbar, 44px) + 14px);
+    /* [AJUSTADO v372.11 — pedido do usuário, ainda em retrato: "desça um
+       pouco a barra de ações unificada, só um pouquinho"] Respiro
+       24px→14px: baixa a barra um pouco mais perto do Hotbar, sem
+       reverter pro bug antigo de sobreposição (v371.04/06) que motivou
+       os 24px originais — redução pequena e proposital. */
+    transform: translateX(-50%);
+    display: none;
+    gap: 4px;
+    padding: 5px 7px;
+    background: rgba(45,52,54,0.55);
+    backdrop-filter: blur(16px);
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.25);
+    z-index: 25;
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+    /* [NOVO v371.07 — pedido do usuário: "reduza a altura do dock para
+       100px"] A barra dos 8 ícones (#barra-acoes-unificada) já ficava
+       abaixo de 100px numa linha só (botão até 48px + padding 5px×2 +
+       borda 2px×2 ≈ 68px no máximo) — este max-height é um teto de
+       segurança explícito, não uma redução visível por si só. Se o
+       pedido era sobre outra medida (largura, ou os docks antigos
+       verticais #dock-esquerda/#dock-direita, hoje ocultos por padrão),
+       avisar que este ainda não é o efeito certo. */
+    max-height: 100px;
+    overflow-y: hidden;
+  }
+  body.mw-barra-ativa #barra-acoes-unificada {
+    display: flex;
+  }
+  /* [NOVO — fechamento da Etapa 2/10 do plano "Editor de Avatar Avançado +
+     Painel de Ações em Modal", pedido original do plano confirmado agora
+     pelo usuário: "barra-acoes-unificada some e vira oculta por padrão"
+     assim que o modal categorizado tiver ações reais dentro (sub-passo 2c,
+     v372.63, concluído). Classe SEPARADA de `mw-barra-ativa` de propósito:
+     `mw-barra-ativa` continua controlando os docks LEGADOS antigos
+     (#dock-esquerda/#dock-direita) e o rollback de emergência
+     `mwAlternarDockLegado()` continua revertendo pra eles exatamente como
+     antes (sem nenhuma mudança nessa função) — esta classe nova só
+     esconde a barra dos 8 ícones em cima disso, com `!important` pra
+     nunca perder pra `display:flex` da regra acima caso as duas
+     coexistam num estado intermediário. */
+  body.mw-barra-oculta-por-padrao #barra-acoes-unificada {
+    display: none !important;
+  }
+  .mw-botao-barra {
+    position: relative;
+    width: var(--mw-botao-tam);
+    height: var(--mw-botao-tam);
+    min-width: var(--mw-botao-tam);
+    border-radius: var(--mw-raio-botao);
+    border: none;
+    background: var(--mw-claro);
+    color: var(--mw-escuro);
+    font-size: calc(var(--mw-botao-tam) * 0.46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--mw-sombra-suave);
+    transition: transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mw-botao-barra:active {
+    transform: scale(0.92);
+  }
+  .mw-botao-barra[data-acento] {
+    background: var(--mw-botao-acento, var(--mw-claro));
+  }
+  .mw-botao-barra .mw-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--mw-vermelho);
+    color: #fff;
+    font-family: var(--fonte-mw-destaque);
+    font-size: 11px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .mw-botao-barra .mw-badge.visivel { display: flex; }
+  /* [NOVO v371.06 — pedido do usuário, print em retrato: "poderia ter a
+     funcionalidade de ocultar e abrir, caso o usuário deseje sempre
+     visível"] Botão extra fixo dentro da própria barra que recolhe/expande
+     os 8 botões, preservando só ele mesmo visível quando recolhida —
+     assim o jogador escolhe entre "sempre visível" (padrão, igual hoje) ou
+     recolhida a maior parte do tempo, sem perder o acesso rápido. Estado
+     lembrado entre sessões (mesmo padrão de localStorage já usado no resto
+     do projeto). */
+  #barra-acoes-unificada.mw-recolhida .mw-botao-barra {
+    display: none;
+  }
+  #mw-botao-recolher-barra {
+    width: calc(var(--mw-botao-tam) * 0.55);
+    height: calc(var(--mw-botao-tam) * 0.55);
+    min-width: calc(var(--mw-botao-tam) * 0.55);
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.35);
+    color: var(--mw-escuro, #1a2733);
+    font-size: calc(var(--mw-botao-tam) * 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* [NOVO — Etapa 6.1b] Grupo contextual Minerar/Colocar — ver
+     comentário completo no HTML, perto de #mw-grupo-ferramenta-voxel.
+     Posição base (retrato/padrão): mesmo eixo central de
+     #barra-acoes-unificada (`left:50%`), empilhado ACIMA dela
+     (bottom = bottom-da-barra + altura-do-botão + 14px de respiro). */
+  #mw-grupo-ferramenta-voxel {
+    position: fixed;
+    left: 50%;
+    /* [NOVO v371.04] empilha sobre #barra-acoes-unificada (agora dinâmica,
+       ver comentário dela acima) em vez de assumir bottom:12px fixo pra
+       barra — mesma fórmula + 1 botão de altura + 14px de respiro. */
+    bottom: calc(12px + var(--inset-base) + var(--altura-hotbar, 44px) + 14px + var(--mw-botao-tam) + 14px);
+    /* [AJUSTADO v372.11] respiro da barra caiu de 24px pra 14px (ver
+       #barra-acoes-unificada acima) — atualizado aqui também porque esta
+       fórmula é copiada manualmente (não lê de variável), senão o grupo
+       ficaria flutuando 10px acima de onde deveria. */
+    transform: translateX(-50%);
+    display: none;
+    gap: 8px;
+    z-index: 25;
+  }
+  #mw-grupo-ferramenta-voxel.visivel { display: flex; }
+  .mw-botao-ferramenta-voxel {
+    width: var(--mw-botao-tam);
+    height: var(--mw-botao-tam);
+    min-width: var(--mw-botao-tam);
+    border-radius: var(--mw-raio-botao);
+    border: none;
+    background: #ff6b6b;
+    color: #fff;
+    font-size: calc(var(--mw-botao-tam) * 0.46);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--mw-sombra-suave);
+    transition: transform .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mw-botao-ferramenta-voxel:active { transform: scale(0.92); }
+  /* [NOVO — Etapa 6.9, pedido do usuário: "colocar a loja e o ícone do
+     vr visível no canto esquerdo da tela"] Atalho permanente, fora da
+     barra unificada e fora da gaveta ⚙️ Ajustes — ver comentário
+     completo no HTML, perto de #mw-atalho-canto-esquerdo, sobre por
+     que a Loja e o VR estavam praticamente inacessíveis. Ancorado no
+     canto SUPERIOR esquerdo (zona livre em retrato e paisagem: fica
+     abaixo do HUD do topo — #hud-moedas-compacto termina por volta de
+     58-70px de altura — e bem acima de #painel-ambiente-hud/joystick,
+     que só começam perto de 200px+ contados de baixo pra cima). Botões
+     empilhados em coluna, mesmo raio/sombra "fofos" dos tokens --mw-*
+     já usados no resto do redesign da Fase 6; tamanho PRÓPRIO
+     (independente de --mw-botao-tam, que responde à LARGURA da tela
+     pensando na barra de 8 botões — aqui cabe um clamp simples). */
+  #mw-atalho-canto-esquerdo {
+    position: fixed;
+    top: calc(70px + var(--inset-topo));
+    left: calc(12px + var(--inset-esquerda));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 21;
+    /* [NOVO v372.76 — pedido do usuário: "empurre pra baixo o restante,
+       inclusive o joystick", ao adicionar o 6º ícone (Primeira Pessoa)
+       nesta coluna] Até aqui esta coluna crescia pra baixo sem NENHUM
+       limite (diferente de #dock-esquerda, que já reserva o espaço do
+       joystick no seu max-height, ver Zona 1/3 em @media orientation:
+       landscape mais abaixo) — o comentário original acima ("bem acima
+       de #painel-ambiente-hud/joystick, que só começam perto de 200px+")
+       valia com 5 botões, mas com 6 (+ gap) o topo do joystick fica mais
+       perto em telas curtas (celular com barra de endereço aberta,
+       telas pequenas, etc.). Em vez de mover o joystick (arriscaria
+       reabrir o conflito já corrigido com a barra de opções rápidas
+       logo abaixo dele, ver comentário em #joystick-base), a coluna
+       agora reserva o espaço do joystick de retrato (bottom:140px +
+       altura:112px + folga) no seu próprio max-height e rola
+       internamente (`overflow-y:auto`) se ainda faltar espaço — nunca
+       mais cresce por cima do joystick, mesmo em telas bem curtas. Ajuste
+       equivalente pra paisagem logo abaixo, em @media (orientation:
+       landscape), reservando o joystick MENOR de lá. AINDA SEM TESTE
+       REAL — se a coluna aparecer cortada/rolando num aparelho real,
+       reportar com print. */
+    max-height: calc(var(--vh-segura) - 70px - var(--inset-topo) - var(--inset-base) - 16px - 270px);
+    overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+    scrollbar-width: none;
+  }
+  #mw-atalho-canto-esquerdo::-webkit-scrollbar { display: none; }
+  .mw-botao-atalho-canto {
+    position: relative;
+    width: clamp(38px, 10vw, 46px);
+    height: clamp(38px, 10vw, 46px);
+    border-radius: var(--mw-raio-botao, 50%);
+    border: none;
+    background: var(--acento, #7C4DFF);
+    color: #fff;
+    font-size: clamp(18px, 5vw, 22px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--mw-sombra-suave, 0 3px 8px rgba(0,0,0,0.35));
+    transition: transform .12s ease;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .mw-botao-atalho-canto:active { transform: scale(0.92); }
+  /* [NOVO] #mw-atalho-vr começa escondido — só aparece quando
+     mwSincronizarAtalhosCantoEsquerdo() confirmar (via MutationObserver)
+     que o #botao-vr original está visível, ou seja, só depois que o
+     WebXR confirmar suporte real no aparelho (mesma condição de
+     sempre, nunca mudou — só ganhou um espelho visual novo aqui). */
+  #mw-atalho-vr { display: none; }
+  #mw-atalho-vr.visivel { display: flex; }
+  /* [NOVO v372.10 — correção: "a mochila não está aparecendo abaixo do
+     vr"] O v372.07 moveu #botao-mochila (original) pra dentro de
+     #dock-esquerda, DEPOIS do grupo do VR — mas #dock-esquerda inteiro
+     fica display:none!important assim que a barra unificada está ativa
+     (mesmo caso já documentado acima pro #botao-vr original). Por isso
+     nunca aparecia. Correção: mesmo padrão de #mw-atalho-vr — um espelho
+     próprio dentro de #mw-atalho-canto-esquerdo (#mw-atalho-mochila),
+     posicionado por ordem no HTML logo abaixo de #mw-atalho-vr (o
+     container é flex-direction:column). Diferença: a Mochila em si
+     nunca fica escondida (ao contrário do VR, que depende do WebXR),
+     então não precisa de MutationObserver de visibilidade — só o
+     forward-click e o espelho do contador (#contagem-mochila), ver JS. */
+  .mw-badge-canto {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--mw-vermelho, #e05263);
+    color: #fff;
+    font-family: var(--fonte-mw-destaque, inherit);
+    font-size: 10px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .mw-badge-canto.visivel { display: flex; }
+  /* [NOVO v372.52 — pedido do usuário: "remova o álbum de onde ele está
+     e coloca no lado direito da tela"] Mesmo padrão exato de
+     #mw-atalho-canto-esquerdo (ver bloco acima) só que espelhado pro
+     lado direito, ancorado na mesma altura (70px + inset-topo) — o
+     Álbum sai de dentro da gaveta "🎴 Coleção" da barra unificada
+     inferior e vira atalho fixo permanente, sem precisar abrir submenu.
+     Container próprio (não reaproveita o da esquerda) porque fica do
+     outro lado da tela; token/classe .mw-botao-atalho-canto e
+     .mw-badge-canto são os MESMOS já usados pela Mochila/VR/Loja/Viagem
+     Rápida — nenhum CSS novo de botão, só o container posicionador. */
+  /* [NOVO v372.57 — pedido do usuário 23-8-26] Descido um pouco
+     (70px -> 96px), acompanhando #botao-tema (que subiu de 30px pra
+     50px logo acima) — mantém a folga entre os dois (botão de tema
+     termina em 50+42=92px; esta coluna agora começa em 96px, 4px de
+     respiro) em vez do encaixe apertado de antes (terminava em 72px,
+     começava em 70px — quase encostando). */
+  #mw-atalho-canto-direito {
+    position: fixed;
+    top: calc(96px + var(--inset-topo));
+    right: calc(12px + var(--inset-direita));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 21;
+  }
+  /* [NOVO E13.1 — pedido do dono: "usar o recurso de ocultar e exibir para os botões da esquerda e da direita"]
+     Cada coluna de atalhos (#mw-atalho-canto-esquerdo / -direito) ganha um botão redondo fixo no topo (.mw-canto-alternar) que
+     recolhe/expande os botões da coluna; o botão em si nunca some. No lado direito o botão de tema (☀️/🌙) acompanha a coluna.
+     Estado lembrado por lado em localStorage; padrão = visível (igual a antes). Kill-switch: ?cantosAlternar=off. */
+  .mw-canto-alternar {
+    position: sticky; top: 0; z-index: 3; flex: 0 0 auto; align-self: center; justify-self: center;
+    width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; margin: 0;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,0.9);
+    background: rgba(20,30,48,0.82); color: #fff; font-size: 17px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45); touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    transition: transform .12s ease, opacity .2s ease;
+  }
+  .mw-canto-alternar:active { transform: scale(0.9); }
+  .mw-canto-recolhido > .mw-canto-alternar { opacity: 0.85; }
+  #mw-atalho-canto-esquerdo.mw-canto-recolhido > :not(.mw-canto-alternar),
+  #mw-atalho-canto-direito.mw-canto-recolhido > :not(.mw-canto-alternar) { display: none !important; }
+  body.mw-canto-dir-recolhido #botao-tema { display: none !important; }
+  @keyframes mwCantoEntraEsq { from { opacity: 0; transform: translateX(-28px) scale(0.7); } to { opacity: 1; transform: none; } }
+  @keyframes mwCantoEntraDir { from { opacity: 0; transform: translateX(28px) scale(0.7); } to { opacity: 1; transform: none; } }
+  #mw-atalho-canto-esquerdo.mw-canto-abrindo > :not(.mw-canto-alternar) { animation: mwCantoEntraEsq .26s ease-out backwards; }
+  #mw-atalho-canto-direito.mw-canto-abrindo > :not(.mw-canto-alternar) { animation: mwCantoEntraDir .26s ease-out backwards; }
+  .mw-canto-abrindo > :nth-child(3) { animation-delay: .03s !important; } .mw-canto-abrindo > :nth-child(4) { animation-delay: .06s !important; }
+  .mw-canto-abrindo > :nth-child(5) { animation-delay: .09s !important; } .mw-canto-abrindo > :nth-child(6) { animation-delay: .12s !important; }
+  .mw-canto-abrindo > :nth-child(7) { animation-delay: .15s !important; } .mw-canto-abrindo > :nth-child(8) { animation-delay: .18s !important; }
+  @media (prefers-reduced-motion: reduce) { .mw-canto-abrindo > * { animation: none !important; } }
+  #mw-submenu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,52,54,0.35);
+    z-index: 26;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  #mw-submenu-overlay.aberto { display: flex; }
+  #mw-submenu-painel {
+    width: 100%;
+    max-width: 420px;
+    background: var(--mw-claro);
+    border-radius: 22px 22px 0 0;
+    padding: 18px 16px calc(18px + var(--inset-base));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    box-shadow: 0 -6px 24px rgba(0,0,0,0.25);
+  }
+  .mw-submenu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: none;
+    border-radius: var(--mw-raio-botao);
+    padding: 12px 4px;
+    box-shadow: var(--mw-sombra-suave);
+    font-family: var(--fonte-corpo);
+    color: var(--mw-escuro);
+  }
+  .mw-submenu-item:active { transform: scale(0.94); }
+  .mw-submenu-item .mw-submenu-icone { font-size: 26px; }
+  .mw-submenu-item .mw-submenu-rotulo { font-size: 11px; font-weight: 700; text-align: center; }
+  #mw-submenu-titulo {
+    grid-column: 1 / -1;
+    font-family: var(--fonte-mw-destaque);
+    font-size: 15px;
+    color: var(--mw-escuro);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  

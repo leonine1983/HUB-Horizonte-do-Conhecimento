@@ -1,0 +1,20 @@
+{
+  "erros": [],
+  "csp": [],
+  "arquivos": [
+    "etapa-06-desktop-hero-1.png",
+    "etapa-06-desktop-hero-2.png",
+    "etapa-06-desktop-hero-3.png",
+    "etapa-06-desktop-hero-4.png",
+    "etapa-06-desktop-hero-5.png",
+    "etapa-06-desktop-pagina-completa.png",
+    "etapa-06-mobile-hero-1.png",
+    "etapa-06-mobile-hero-2.png",
+    "etapa-06-mobile-hero-3.png",
+    "etapa-06-mobile-hero-4.png",
+    "etapa-06-mobile-hero-5.png",
+    "etapa-06-mobile-pagina-completa.png"
+  ],
+  "cena_desktop": "pronta",
+  "cena_mobile": "pronta"
+}

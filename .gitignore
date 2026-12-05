@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+node_modules/
+.venv/
+# segredos e ambiente (nunca versionar)
+.env
+*.env
+/etc/horizonte.env
+# editores, sistema e pacotes de entrega
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.zip

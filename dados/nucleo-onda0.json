@@ -1,0 +1,134 @@
+{
+ "origem": "HUB_ECO_E33_leve.html (módulo principal)",
+ "analise": "acorn + resolução de escopo própria (tools/escopo_reatribuicoes.mjs)",
+ "unidades": [
+  {
+   "nome": "THREE",
+   "tipo": "let",
+   "reatribuicoes_reais": 3,
+   "primeiras_linhas": [
+    5,
+    9,
+    12
+   ]
+  },
+  {
+   "nome": "estadoJogador",
+   "tipo": "const",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "mostrarToast",
+   "tipo": "function",
+   "reatribuicoes_reais": 5,
+   "primeiras_linhas": [
+    62575,
+    62576,
+    63636,
+    82035,
+    82233
+   ]
+  },
+  {
+   "nome": "grupoAvatar",
+   "tipo": "const",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "cena",
+   "tipo": "const",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "salvarEstado",
+   "tipo": "function",
+   "reatribuicoes_reais": 45,
+   "primeiras_linhas": [
+    67539,
+    67567,
+    134464,
+    134482,
+    134600,
+    134639,
+    134767,
+    134801
+   ]
+  },
+  {
+   "nome": "mortePermanenteAtiva",
+   "tipo": "let",
+   "reatribuicoes_reais": 4,
+   "primeiras_linhas": [
+    752,
+    752,
+    57836,
+    75821
+   ]
+  },
+  {
+   "nome": "CHAVE_SAVE",
+   "tipo": "const",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "timeoutToast",
+   "tipo": "let",
+   "reatribuicoes_reais": 2,
+   "primeiras_linhas": [
+    71504,
+    71521
+   ]
+  },
+  {
+   "nome": "carregarEstado",
+   "tipo": "function",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "estadoPadrao",
+   "tipo": "function",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "TAXA_DIAMANTE_PARA_ESTRELA",
+   "tipo": "const",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "PERFIS_GRAFICOS_NOMES",
+   "tipo": "const",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "estadoCavernaPadrao",
+   "tipo": "function",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  },
+  {
+   "nome": "estadoSubmersaPadraoCS",
+   "tipo": "function",
+   "reatribuicoes_reais": 0,
+   "primeiras_linhas": []
+  }
+ ],
+ "comandos_de_topo": {
+  "total": 12327,
+  "sem_declaracao": 2750,
+  "atribuicoes": 1559,
+  "chamadas": 769,
+  "try": 226,
+  "iife": 103,
+  "if": 41,
+  "for": 34,
+  "outros": "block 7, while 5, chain 4"
+ }
+}

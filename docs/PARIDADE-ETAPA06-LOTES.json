@@ -1,0 +1,259 @@
+{
+ "original": {
+  "scripts": 82,
+  "modulos": 1,
+  "canvas": 7,
+  "three": "185",
+  "elementos": 1745,
+  "ids": 834,
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x<id>]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ],
+  "registro": null,
+  "n_globais": 1717
+ },
+ "modular": {
+  "scripts": 82,
+  "modulos": 1,
+  "canvas": 7,
+  "three": "185",
+  "elementos": 1745,
+  "ids": 834,
+  "titulo": "HUB: Horizonte do Conhecimento — v374.121",
+  "erros": [
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "warning: [.WebGL-0x<id>]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [Otimização Vila] BufferGeometryUtils indisponível (CDN) — mesclagem de geometria desativada, jogo segue normal sem essa otimização. TypeError: Failed to fetch "
+  ],
+  "registro": [
+   {
+    "nome": "carregador-three",
+    "estado": "ativo",
+    "ms": 197.7,
+    "depende": []
+   },
+   {
+    "nome": "log-diagnostico",
+    "estado": "ativo",
+    "ms": 50.6,
+    "depende": []
+   },
+   {
+    "nome": "estado-padrao",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-jogador",
+    "estado": "ativo",
+    "ms": 1.3,
+    "depende": [
+     "estado-padrao"
+    ]
+   },
+   {
+    "nome": "cena-base",
+    "estado": "ativo",
+    "ms": 1.5,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "toast",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-interior",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "avatar-grupo",
+    "estado": "ativo",
+    "ms": 0.1,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "mundo-dinamica-cena",
+    "estado": "ativo",
+    "ms": 7.9,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "entidades-mundo",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "flags-paineis",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-mundo-dinamica",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-construcao",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-poses-casa",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "estado-editor-avatar",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "camera-principal",
+    "estado": "ativo",
+    "ms": 0.1,
+    "depende": [
+     "carregador-three",
+     "cena-base"
+    ]
+   },
+   {
+    "nome": "lote-folha-01",
+    "estado": "ativo",
+    "ms": 33.9,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-02",
+    "estado": "ativo",
+    "ms": 0.3,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-03",
+    "estado": "ativo",
+    "ms": 1.7,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-04",
+    "estado": "ativo",
+    "ms": 0.9,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-05",
+    "estado": "ativo",
+    "ms": 0.2,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-06",
+    "estado": "ativo",
+    "ms": 0.2,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-07",
+    "estado": "ativo",
+    "ms": 0.8,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-08",
+    "estado": "ativo",
+    "ms": 0.4,
+    "depende": [
+     "carregador-three"
+    ]
+   },
+   {
+    "nome": "lote-folha-09",
+    "estado": "ativo",
+    "ms": 0,
+    "depende": []
+   },
+   {
+    "nome": "modulo-principal",
+    "estado": "ativo",
+    "ms": 5031.7,
+    "depende": [
+     "carregador-three",
+     "log-diagnostico",
+     "estado-padrao",
+     "estado-jogador",
+     "cena-base",
+     "toast",
+     "estado-interior",
+     "avatar-grupo",
+     "mundo-dinamica-cena",
+     "entidades-mundo",
+     "flags-paineis",
+     "estado-mundo-dinamica",
+     "estado-construcao",
+     "estado-poses-casa",
+     "estado-editor-avatar",
+     "camera-principal",
+     "lote-folha-01",
+     "lote-folha-02",
+     "lote-folha-03",
+     "lote-folha-04",
+     "lote-folha-05",
+     "lote-folha-06",
+     "lote-folha-07",
+     "lote-folha-08",
+     "lote-folha-09"
+    ]
+   }
+  ],
+  "n_globais": 1718
+ },
+ "so_original": [],
+ "so_modular": [
+  "HUB_MODULOS"
+ ],
+ "erros_iguais": true,
+ "paridade_ok": true,
+ "so_modular_inesperado": []
+}

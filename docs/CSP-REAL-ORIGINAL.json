@@ -1,0 +1,12 @@
+{
+ "url": "http://127.0.0.1:8795/jogo/",
+ "politicas": {
+  "cabecalho_real_do_servidor": null
+ },
+ "resultado": {
+  "cabecalho_real_do_servidor": {
+   "total": 0,
+   "por_diretiva": {}
+  }
+ }
+}

@@ -1,0 +1,25 @@
+
+/* [HUD-LIMPO.1] Paisagem baixa de celular (<=540 px de altura): o centro da tela é do jogo; informação vai para as bordas e encolhe.
+   Só CSS, só em html[data-hub-perfil=paisagem]; não mexe em IDs, filhos nem listeners. Desliga com ?hudLimpo=off (ou ?hudNovo=off) ou removendo este <style>. */
+@media (orientation:landscape) and (max-height:540px){
+/* 1) objetivo + "Mostrar caminho": faixa fina no topo (antes: cartão largo + botão grande de 190x44 no meio da visão) */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-objetivo-atual { max-width: min(300px, 38vw) !important; font-size: 11px !important; line-height: 1.2 !important; padding: 3px 8px !important; border-width: 2px !important; border-radius: 10px !important; opacity: .92; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #mq-caminho { min-height: 28px !important; padding: 3px 10px !important; font-size: 11px !important; border-width: 2px !important; border-radius: 14px !important; opacity: .9; box-shadow: none !important; }
+/* 2) toast: fica na faixa de cima, entre o Nv/corações e as moedas (meio do pill do HUD é vazio), compacto; não cobre objetivo nem botões */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #toast-notificacao { top: calc(10px + var(--inset-topo, 0px)) !important; bottom: auto !important; max-width: 54vw !important; font-size: 12px !important; line-height: 1.2 !important; padding: 4px 10px !important; }
+/* 3) pegadas (trilhas): saem de cima do avatar e ficam ao lado direito da faixa do objetivo (mesmo assunto: caminho) */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #trilhas-chip { left: calc(50% + 19vw + 8px) !important; transform: none !important; bottom: auto !important; top: calc(56px + var(--inset-topo, 0px)) !important; }
+/* 4) painel Dia/Sol/Estação: menor e translúcido (informação de fundo) */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #painel-ambiente-hud { scale: .75; transform-origin: top left; opacity: .82; margin-top: 6px; }
+/* 5) 🌿 e ⭐ saem do meio da visão e de cima do Pular: coluna própria à esquerda da coluna de atalhos da direita */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #ecologia-atalho-v375 { position: fixed !important; left: auto !important; margin: 0 !important; top: calc(44px + var(--inset-topo, 0px)) !important; right: calc(68px + var(--inset-direita, 0px)) !important; }
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #hud-progressao-estrelas-4f.compacto { top: calc(96px + var(--inset-topo, 0px)) !important; right: calc(68px + var(--inset-direita, 0px)) !important; }
+/* 6) "Pular introdução": do canto inferior direito (cobria Socar/Agachar) para o topo, à esquerda do 🌿 */
+html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #intro-pular { top: calc(44px + var(--inset-topo, 0px)) !important; bottom: auto !important; left: auto !important; right: calc(130px + var(--inset-direita, 0px)) !important; transform: none !important; }
+/* 8) telas muito baixas (<=360 px): a grade de atalhos da esquerda (164 px) batia no joystick; sobe 10 px e aperta a folga */
+@media (max-height: 360px) { html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #mw-atalho-canto-esquerdo { top: calc(60px + var(--inset-topo, 0px)) !important; gap: 6px !important; } }
+/* 9) 🔊 batia na barra de itens quando ela é larga: vai para cima do 🛠️ (ao lado do joystick) */
+@media (max-height: 399px) { html[data-hub-perfil="paisagem"]:not([data-hub-layout="off"]):not([data-hub-limpo="off"]) #botao-mudo-sons { left: calc(118px + var(--inset-esquerda, 0px)) !important; right: auto !important; bottom: calc(68px + var(--inset-base, 0px)) !important; } }
+/* 7) painel de login diário: cobria ~100% da altura; vira cartão menor (as informações continuam todas lá) */
+#painel-login-diario > div { scale: .78; max-height: 98vh; }
+}

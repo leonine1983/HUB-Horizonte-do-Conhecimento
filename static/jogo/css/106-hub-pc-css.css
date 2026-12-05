@@ -1,0 +1,10 @@
+
+/* [v375.248 · UI-E05.2] Perfil PC/DESKTOP — fim das sobreposições do diagnóstico 05.1 e alvos de 44 px nos botões flutuantes.
+   Só CSS, só com html[data-hub-perfil=pc]; desliga com ?hudNovo=off ou removendo este <style>. Não mexe em IDs, filhos nem listeners.
+   Sem escala global do HUD (decisão: muitos elementos são posicionados por JS). #mq-caminho não é tocado: o JS dele já o posiciona abaixo do objetivo. */
+html[data-hub-perfil="pc"]:not([data-hub-layout="off"]) { --hc-alvo: 44px; }
+/* PAE sai de cima da coluna esquerda de atalhos (12 + 46 + folga) */
+html[data-hub-perfil="pc"]:not([data-hub-layout="off"]) #pae8-botao { left: calc(72px + var(--inset-esquerda, 0px)) !important; min-height: var(--hc-alvo) !important; }
+html[data-hub-perfil="pc"]:not([data-hub-layout="off"]) #btn-expedicao-e11, html[data-hub-perfil="pc"]:not([data-hub-layout="off"]) #botao-mudo-sons, html[data-hub-perfil="pc"]:not([data-hub-layout="off"]) #botao-abrir-console-debug { width: var(--hc-alvo) !important; height: var(--hc-alvo) !important; }
+/* 🌿 é posicionado por JS (left/top): só cresce e ganha folga em relação à coluna direita */
+html[data-hub-perfil="pc"]:not([data-hub-layout="off"]) #ecologia-atalho-v375 { width: var(--hc-alvo) !important; height: var(--hc-alvo) !important; margin: 8px 0 0 -2px !important; }

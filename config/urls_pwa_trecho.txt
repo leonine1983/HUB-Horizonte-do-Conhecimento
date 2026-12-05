@@ -1,0 +1,11 @@
+# --- acrescentar em config/urls.py (ANTES do include de apps.site_publico.urls) ---
+from . import pwa
+
+urlpatterns = [
+    path("instalar/", pwa.pagina_instalar, name="instalar"),  # Android · iPhone · Windows · Quest
+    path("quest/", pwa.pagina_quest, name="quest"),            # só Quest (já existente)
+    path("manifest-horizonte.webmanifest", pwa.manifesto, name="pwa_manifesto"),
+    path("sw-horizonte.js", pwa.service_worker, name="pwa_sw"),
+    path(".well-known/assetlinks.json", pwa.assetlinks, name="pwa_assetlinks"),
+    # ... (as rotas existentes: jogo/, jogo-modular/, "")
+]

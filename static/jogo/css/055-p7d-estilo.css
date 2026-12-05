@@ -1,0 +1,31 @@
+
+/* Camada atrás dos botões: só existe com a barra por toque. Transitória: aparece ao tocar, some ~1s depois (nada fica permanente). */
+.p7d-camada { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .35s ease; }
+.p7d-camada.p7d-filtro { -webkit-filter: url(#p7d-goo); filter: url(#p7d-goo); } /* "gooey": desfoca e recorta o alfa -> blobs se fundem como líquido */
+.p7d-camada.p7d-vivo { opacity: 1; transition-duration: .15s; }
+html.p7d-fx.p7b-toque .p6-botao { z-index: 1; }
+html.p7d-fx.p7b-toque #p6-barra-liquida { touch-action: none; } /* arrastar o dedo na barra não vira gesto de rolagem (que cancelaria o toque e a gota) */
+.p7d-blob { position: absolute; left: 0; top: 50%; border-radius: 50%; transform: translate3d(var(--p7d-x, 0px), -50%, 0); will-change: transform; }
+.p7d-blob.p7d-parado { transition: none !important; }
+.p7d-principal { width: 64px; height: 56px; margin-left: -32px; background: linear-gradient(135deg, #2563eb 0%, #059669 100%); transition: transform .6s cubic-bezier(.68,-.45,.27,1.45); }
+.p7d-principal.p7d-estica { animation: p7d-estica .6s cubic-bezier(.68,-.45,.27,1.45); }
+.p7d-sat1 { width: 46px; height: 40px; margin-left: -23px; background: linear-gradient(135deg, #60a5fa, #34d399); opacity: .9; transition: transform .75s cubic-bezier(.34,1.56,.64,1); }
+.p7d-sat2 { width: 32px; height: 28px; margin-left: -16px; background: linear-gradient(135deg, #60a5fa, #34d399); opacity: .8; transition: transform .9s cubic-bezier(.34,1.56,.64,1); }
+.p7d-sat3 { width: 22px; height: 20px; margin-left: -11px; background: linear-gradient(135deg, #93c5fd, #6ee7b7); opacity: .7; transition: transform 1.05s cubic-bezier(.34,1.56,.64,1); }
+.p7d-nasce { animation: p7d-nasce .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes p7d-estica {
+  0% { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(1, 1); } 20% { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(1.36, .7); }
+  45% { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(1.12, .9); } 70% { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(.94, 1.1); }
+  100% { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(1, 1); } }
+@keyframes p7d-nasce { from { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(.2); } to { transform: translate3d(var(--p7d-x, 0px), -50%, 0) scale(1); } }
+/* gotículas que se soltam e voltam + bolhas que estouram (curtas) */
+.p7d-gotinha, .p7d-bolha { position: absolute; top: 50%; left: var(--p7d-gx, 50%); border-radius: 50%; opacity: 0; pointer-events: none; }
+.p7d-gotinha { width: 16px; height: 16px; margin: -8px 0 0 -8px; background: linear-gradient(135deg, #3b82f6, #10b981); }
+.p7d-bolha { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: linear-gradient(135deg, #93c5fd, #6ee7b7); box-shadow: 0 1px 5px rgba(37,99,235,.35); }
+.p7d-gotinha.p7d-solta { animation: p7d-solta .7s cubic-bezier(.34,1.56,.64,1) both; }
+.p7d-bolha.p7d-solta { animation: p7d-bolha .75s ease-out both; }
+@keyframes p7d-solta { 0% { opacity: 0; transform: translate(0, 0) scale(.4); } 35% { opacity: .85; transform: translate(var(--p7d-dx, 0px), -16px) scale(1); } 100% { opacity: 0; transform: translate(0, 4px) scale(.4); } }
+@keyframes p7d-bolha { 0% { opacity: 0; transform: translate(0, 8px) scale(0); } 30% { opacity: .8; transform: translate(0, -2px) scale(1); } 100% { opacity: 0; transform: translate(0, -20px) scale(1.9); } }
+/* perfil leve e movimento reduzido: nada disso */
+html.p8-leve .p7d-camada { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .p7d-camada { display: none !important; } }
