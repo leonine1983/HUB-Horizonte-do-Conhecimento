@@ -43,8 +43,10 @@ a{color:#0b6a8a}
 .menu a:not(.botao){display:block;padding:.55rem .8rem;border-radius:999px;text-decoration:none;color:var(--tinta);font-weight:700;font-size:.95rem;transition:background .15s}
 .menu a:not(.botao):hover,.menu a[aria-current="true"],.menu a[aria-current="page"]{background:rgba(39,181,204,.16)}
 .menu__jogar{margin-left:.4rem}
+.menu a{white-space:nowrap}
 .topo__alternar{display:none}
-@media (max-width:62rem){
+/* Etapa 9: menu desktop não cabe abaixo de ~1088px (itens quebravam em 2 linhas a 1024px) → hambúrguer até 68rem */
+@media (max-width:68rem){
   .topo__nav{width:100%}
   .topo__linha{flex-wrap:wrap}
   html:not(.js) .menu{flex-wrap:wrap;padding-bottom:.6rem}
@@ -268,7 +270,7 @@ a{color:#0b6a8a}
 .extra h3{font-size:1.2rem}.extra p{margin:0;font-weight:600;color:var(--tinta-2)}.extra ul{margin:0;padding-left:1.1rem;font-weight:600;color:var(--tinta-2)}
 
 /* ---------- Etapa 7 ---------- */
-@media (min-width:62rem) and (max-width:76rem){.menu a:not(.botao){padding:.5rem .55rem;font-size:.88rem}.marca__nome small{display:none}}
+@media (min-width:62rem) and (max-width:84rem){.menu a:not(.botao){padding:.5rem .55rem;font-size:.88rem}.marca__nome small{display:none}}
 .pedagogia,.eixos,.publico{display:grid;gap:1.1rem;margin-top:2rem}
 .pedagogia{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}.eixos{grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}.publico{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .pedag,.eixo,.publ{--cor:var(--turquesa);padding:1.3rem;background:#fff;border-radius:var(--raio);box-shadow:var(--sombra-sm);border-top:.45rem solid var(--cor)}
@@ -345,4 +347,4 @@ a{color:#0b6a8a}
 .aviso--erro{border-color:#b3261e;background:#fff2f0}.aviso--erro h3{color:#8c1d18}.aviso--erro a{color:#8c1d18}
 .aviso:focus{outline:3px solid #0b6a8a;outline-offset:3px}
 .botao[disabled]{opacity:.6;cursor:progress;transform:none}
-@media (min-width:62rem) and (max-width:76rem){.menu a:not(.botao){padding:.5rem .45rem;font-size:.84rem}}
+@media (min-width:62rem) and (max-width:84rem){.menu a:not(.botao){padding:.5rem .45rem;font-size:.84rem}}

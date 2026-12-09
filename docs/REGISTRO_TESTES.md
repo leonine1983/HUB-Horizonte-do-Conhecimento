@@ -44,3 +44,27 @@ Classificação: APROVADO POR EVIDÊNCIA COMPARTILHADA somente quando há arquiv
 
 ## 4. Bugs encontrados neste ciclo
 Nenhum bug de código. Achados documentais: contagem de testes desatualizada no checkpoint da Home (45 vs 144), `README.md` desatualizado, numeração de etapas divergente. Corrigidos/registrados nos documentos.
+
+## 5. Ciclo HOME-E9-FECHAMENTO (2026-12-08)
+Ambiente: Chromium 158.0.8127.0 (`@sparticuz/chromium` + `playwright-core`), WebGL2 por software (SwiftShader), Linux, servidor `runserver` com `DJANGO_CSP=enforce`, HTTP sem compressão. Scripts de apoio (fora do repo): `e9.mjs`, `m.mjs`. Evidências no repo: `previa/imersivo/etapa-09/` (PNGs + `resultado.json`). Versão do HTML original: `5caf5322…` (inalterada).
+
+| ID | Tipo | Objetivo | Resultado observado | Status |
+|---|---|---|---|---|
+| T-E9-01 | AUTOMATIZADO+VISUAL | Console e HTTP em `/` e `/sobre/` (1366×800 e 390×844 móvel) | 0 erros/avisos, 0 respostas ≥400; Home 5 canvas, Sobre 0 | APROVADO |
+| T-E9-02 | AUTOMATIZADO | Rolagem horizontal | `scrollWidth == clientWidth` nas 4 combinações | APROVADO |
+| T-E9-03 | AUTOMATIZADO | Estrutura SEO/semântica | 1 `h1`, 1 `main`, `lang=pt-br`, canonical e 1 JSON-LD presentes, 0 imagens sem `alt` | APROVADO |
+| T-E9-04 | AUTOMATIZADO+VISUAL | Menu em 900/992/1024/1088/1100/1280 | **Antes da correção:** 1024 e 1280 com itens quebrados. **Depois:** hambúrguer ≤1088; 1089–1920 sem quebra (16 medições, 2 páginas) | REPROVADO → corrigido → APROVADO |
+| T-E9-05 | AUTOMATIZADO | Foco por teclado (14 Tabs na Home, 1280 px) | 14/14 com contorno visível; 1º foco = "Pular para o conteúdo" | APROVADO |
+| T-E9-06 | AUTOMATIZADO | Menu móvel (390 px) | `aria-expanded` false→true ao clicar; →false com Escape | APROVADO |
+| T-E9-07 | DESEMPENHO (peso) | Bytes por `Content-Length` | Home ≈2.245 KB (JS ≈2.104 KB, imagens 40 KB, 12 req.); Móvel ≈2.241 KB; Sobre ≈39 KB (4 req.). Sem compressão | APROVADO (informativo) |
+| T-E9-08 | AUTOMATIZADO | `manage.py test apps.site_publico` após a correção de CSS | 45 testes OK em 0,4 s | APROVADO |
+| T-E9-09 | AUTOMATIZADO | Suíte completa após a correção | 144 testes, OK, 1 skipped, 284,7 s | APROVADO |
+
+Não executado/bloqueado: leitor de tela real (NVDA/VoiceOver/TalkBack); FPS e GPU reais; celular real; peso com gzip/brotli de produção; paridade original×modular e e2e do jogo (não relacionados à mudança, não reexecutados).
+
+### 5.1 Suíte completa
+Saída real: `Ran 144 tests in 284.692s — OK (skipped=1)`.
+
+## 6. Bugs encontrados neste ciclo
+- **BUG-E9-01 (corrigido):** menu desktop quebrava em 2 linhas em ~992–1088 px e em ~1217–1312 px (incl. 1280 px). Causa: hambúrguer só até 62 rem, compressão do menu só até 76 rem e logo com subtítulo a partir de 76 rem. Correção: `imersivo.css` (3 ajustes). Teste repetido: T-E9-04.
+- **ACHADO-E9-02 (aberto):** título em degradê sobre as ilhas 3D da Hero pode ter pouco contraste em alguns quadros.

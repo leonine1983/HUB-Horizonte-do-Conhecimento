@@ -30,3 +30,28 @@ Registro cumulativo de ganho e impacto por ciclo. Regra: só afirmar o que foi *
 
 **Ganhos esperados, ainda não validados**
 - Retomada em novo chat sem perda de contexto (validar usando o prompt de `CHECKPOINT.md` §14 num chat novo).
+
+---
+
+## Ciclo HOME-E9-FECHAMENTO — 2026-12-08
+
+**Estado anterior:** Etapa 9 parcial; nenhuma verificação em navegador desde a Etapa 7.
+
+**Mudança implementada**
+- `static/portal/css/imersivo.css`: (a) hambúrguer passa a valer até 68 rem (1088 px), antes 62 rem; (b) faixa de compressão dos itens do menu estendida de 76 rem para 84 rem; (c) `.menu a{white-space:nowrap}`.
+
+**Ganho real (observado em Chromium 158, CSP enforce)**
+- Antes: em 1024 px "Para Escolas" e "Entrar no jogo" quebravam em 2 linhas; em 1280 px também (logo com subtítulo fica mais largo). Depois: 0 itens quebrados em 1089–1920 px; hambúrguer em 992–1088 px; sem rolagem horizontal.
+- `/` e `/sobre/`: 0 erros/avisos de console, 0 respostas HTTP ≥400, 5 canvas na Home (Three.js renderizando), 0 na Sobre.
+- Foco por teclado: 14 paradas de Tab, todas com indicador (contorno de 3 px); primeiro foco é "Pular para o conteúdo". Menu móvel abre e fecha com Escape.
+- Peso real (sem compressão, servidor de desenvolvimento): Home ≈2,2 MB (≈2,1 MB de JS, dominado por `three.core.js` ≈1,4 MB; 40 KB de imagens); Sobre ≈39 KB.
+
+**Sistemas preservados:** jogo, `/jogo-modular/`, CSP, PWA, SEO, formulário de contato. Só CSS do portal mudou.
+
+**Impacto em UX/mobile:** melhora de legibilidade do menu em notebooks/tablets (992–1366 px). Em celular, sem mudança além da confirmação de que não há rolagem horizontal. **Desempenho:** nenhuma melhoria afirmada.
+
+**Achados não corrigidos**
+- O título em degradê da Hero passa sobre as ilhas 3D (legibilidade/contraste variável). Contraste calculado estaticamente não cobre fundo 3D. Sugestão: película translúcida atrás do texto ou reposicionar a câmera. Requer decisão de design.
+- Peso medido sem gzip/brotli; o valor de produção será menor e deve ser remedido no deploy.
+
+**Limitações:** renderização por software (SwiftShader): sem FPS, sem GPU, sem celular real; leitor de tela não testado.

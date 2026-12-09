@@ -1,0 +1,258 @@
+{
+ "chromium": "158.0.8127.0",
+ "csp": "enforce",
+ "paginas": {
+  "home-desktop": {
+   "canvas": 5,
+   "scrollW": 1366,
+   "clientW": 1366,
+   "h1": 1,
+   "semAlt": 0,
+   "main": 1,
+   "lang": "pt-br",
+   "title": "Horizonte do Conhecimento | Jogo Educativo 3D, Aventura e Aprendizagem",
+   "canon": true,
+   "jsonld": 1,
+   "erros_console": [],
+   "requisicoes": 12,
+   "falhas": [],
+   "bytes_content_length": 2245022,
+   "js_kb": 2104,
+   "img_kb": 40,
+   "sem_content_length": 0,
+   "sobrescroll_horizontal": false
+  },
+  "sobre-desktop": {
+   "canvas": 0,
+   "scrollW": 1366,
+   "clientW": 1366,
+   "h1": 1,
+   "semAlt": 0,
+   "main": 1,
+   "lang": "pt-br",
+   "title": "Sobre o projeto e contato | Horizonte do Conhecimento",
+   "canon": true,
+   "jsonld": 1,
+   "erros_console": [],
+   "requisicoes": 4,
+   "falhas": [],
+   "bytes_content_length": 39220,
+   "js_kb": 2,
+   "img_kb": 0,
+   "sem_content_length": 0,
+   "sobrescroll_horizontal": false
+  },
+  "home-mobile": {
+   "canvas": 5,
+   "scrollW": 390,
+   "clientW": 390,
+   "h1": 1,
+   "semAlt": 0,
+   "main": 1,
+   "lang": "pt-br",
+   "title": "Horizonte do Conhecimento | Jogo Educativo 3D, Aventura e Aprendizagem",
+   "canon": true,
+   "jsonld": 1,
+   "erros_console": [],
+   "requisicoes": 11,
+   "falhas": [],
+   "bytes_content_length": 2240563,
+   "js_kb": 2100,
+   "img_kb": 40,
+   "sem_content_length": 0,
+   "sobrescroll_horizontal": false
+  },
+  "sobre-mobile": {
+   "canvas": 0,
+   "scrollW": 390,
+   "clientW": 390,
+   "h1": 1,
+   "semAlt": 0,
+   "main": 1,
+   "lang": "pt-br",
+   "title": "Sobre o projeto e contato | Horizonte do Conhecimento",
+   "canon": true,
+   "jsonld": 1,
+   "erros_console": [],
+   "requisicoes": 4,
+   "falhas": [],
+   "bytes_content_length": 39211,
+   "js_kb": 2,
+   "img_kb": 0,
+   "sem_content_length": 0,
+   "sobrescroll_horizontal": false
+  }
+ },
+ "menu": {
+  "900": {
+   "botao_alternar_visivel": true,
+   "links_total": 10,
+   "links_visiveis": 0,
+   "linhas_do_menu": 0,
+   "links_fora_da_tela": 0,
+   "altura_topo": 68,
+   "scrollW": 900,
+   "innerW": 900
+  },
+  "992": {
+   "botao_alternar_visivel": true,
+   "links_total": 10,
+   "links_visiveis": 0,
+   "linhas_do_menu": 0,
+   "links_fora_da_tela": 0,
+   "altura_topo": 68,
+   "scrollW": 992,
+   "innerW": 992
+  },
+  "1024": {
+   "botao_alternar_visivel": true,
+   "links_total": 10,
+   "links_visiveis": 0,
+   "linhas_do_menu": 0,
+   "links_fora_da_tela": 0,
+   "altura_topo": 68,
+   "scrollW": 1024,
+   "innerW": 1024
+  },
+  "1088": {
+   "botao_alternar_visivel": true,
+   "links_total": 10,
+   "links_visiveis": 0,
+   "linhas_do_menu": 0,
+   "links_fora_da_tela": 0,
+   "altura_topo": 68,
+   "scrollW": 1088,
+   "innerW": 1088
+  },
+  "1100": {
+   "botao_alternar_visivel": false,
+   "links_total": 10,
+   "links_visiveis": 10,
+   "linhas_do_menu": 2,
+   "links_fora_da_tela": 0,
+   "altura_topo": 68,
+   "scrollW": 1100,
+   "innerW": 1100
+  },
+  "1280": {
+   "botao_alternar_visivel": false,
+   "links_total": 10,
+   "links_visiveis": 10,
+   "linhas_do_menu": 2,
+   "links_fora_da_tela": 0,
+   "altura_topo": 68,
+   "scrollW": 1280,
+   "innerW": 1280
+  }
+ },
+ "foco": {
+  "passos": [
+   {
+    "tag": "a",
+    "txt": "Pular para o conteúdo principa",
+    "outline": "solid 3px",
+    "sombra": true,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Horizonte do Conhecimento — pá",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Início",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "História",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Reinos",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Personagens",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Aventuras",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Avatar",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Aprendizagem",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Para Escolas",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Sobre",
+    "outline": "solid 3px",
+    "sombra": false,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Entrar no jogo",
+    "outline": "solid 3px",
+    "sombra": true,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Explorar o universo",
+    "outline": "solid 3px",
+    "sombra": true,
+    "visivel": true
+   },
+   {
+    "tag": "a",
+    "txt": "Conhecer a jornada",
+    "outline": "solid 3px",
+    "sombra": true,
+    "visivel": true
+   }
+  ],
+  "focaveis_sem_indicador": 0,
+  "primeiro_e_pular_para_conteudo": true
+ },
+ "peso": {},
+ "menu_movel": {
+  "antes": "false",
+  "aberto": "true",
+  "depois_de_Escape": "false"
+ }
+}

@@ -14,8 +14,8 @@ Status permitidos: PENDENTE · EM ANÁLISE · EM EXECUÇÃO · BLOQUEADA · CONC
 | M03 | Núcleo funcional | **PARCIAL** | Onda 0 e núcleo (E3, E5) concluídos; **modularização E6 em andamento** (cortes 1–15 + 5 passadas de lotes); portal Home/Sobre funcionais |
 | M04 | Interações e gameplay | **PENDENTE (sem escopo autorizado)** | Nenhuma mudança de gameplay no repositório; o jogo original é imutável. Depende de P-GAME |
 | M05 | Conteúdo, mundos e progressão | **PARCIAL** | Conteúdo do **portal** feito (Home E5–E7: reinos, personagens, chefes, aventuras, progressão). Conteúdo **do jogo**: nenhum trabalho novo |
-| M06 | Interface e experiência | **PARCIAL** | Home/Sobre (E3–E8) concluídas; acessibilidade/contraste/movimento reduzido auditados **estaticamente**; validação real (foco, leitor de tela, 992–1100 px) pendente (Home E9) |
-| M07 | Desempenho e compatibilidade | **PARCIAL** | Medição de rede do boot (v37); peso do HTML do portal medido; **sem** medição em GPU/celular reais |
+| M06 | Interface e experiência | **PARCIAL** | Home/Sobre (E3–E8) concluídas; contraste/movimento reduzido auditados **estaticamente**; **foco por teclado e menu 992–1920 px validados em Chromium (2026-12-08)**; leitor de tela real pendente |
+| M07 | Desempenho e compatibilidade | **PARCIAL** | Medição de rede do boot (v37); **peso real da Home medido em 2026-12-08** (≈2,2 MB, sem compressão; `/sobre/` ≈39 KB); **sem** medição em GPU/celular reais nem FPS |
 | M08 | Integração global e regressão | **PARCIAL** | Paridade original×modular verde em cada corte (Chromium, sessões anteriores); **não reexecutada em 2026-12-08** |
 | M09 | Testes e validação | **PARCIAL** | **144 testes Django OK em 2026-12-08**; e2e Playwright em sessões anteriores; dispositivos reais, GPU real e deploy real **não executados** |
 | M10 | Consolidação e continuidade | **EM EXECUÇÃO** | Este ciclo: documentos consolidados, histórico organizado. Falta commit/push confirmado (ver `CHECKPOINT.md` §9) |
@@ -54,7 +54,7 @@ Cópia fiel do estado, sem alteração:
 | 6 | Personagens, aventuras e mecânicas | CONCLUÍDA |
 | 7 | Aprendizagem, BNCC e Reino das Letras | CONCLUÍDA |
 | 8 | Página Sobre e contatos | CONCLUÍDA (sem PNGs; sem Chromium na ocasião) |
-| 9 | SEO, acessibilidade e otimização | **PARCIAL** — SEO pronto; faltam itens que exigem Chromium |
+| 9 | SEO, acessibilidade e otimização | **PARCIAL (avançada em 2026-12-08)** — Chromium obtido via npm; capturas, menu, foco e peso medidos; 1 defeito de menu corrigido. Faltam: leitor de tela real, peso com compressão de produção, contraste do título sobre o 3D, og:image PNG/JPG |
 | 10 | Testes, revisão e entrega | PENDENTE |
 
 ## D. Etapa atual (ficha)
@@ -69,3 +69,11 @@ Cópia fiel do estado, sem alteração:
 - **Reversão:** `git revert` do commit do ciclo.
 - **Status:** ver `REGISTRO_TESTES.md` (reexecução pós-movimentação) e `CHECKPOINT.md` §9 para commit/push.
 - **Próxima ação:** aguardar autorização do criador (B, P-DEPLOY ou C).
+
+## E. Ciclo seguinte — HOME-E9-FECHAMENTO (2026-12-08, opção B)
+- **Autorização:** "Continue" após a consolidação; interpretado como opção B (fechar Etapa 9 da Home).
+- **Obstáculo resolvido:** sem Chromium → `@sparticuz/chromium` 158 (pacote npm) + `playwright-core`; WebGL2 funcional (software). Aviso: render por software **não** representa GPU/FPS reais.
+- **Sistemas afetados:** apenas `static/portal/css/imersivo.css` (menu do portal). Jogo, CSP, Django e testes intocados.
+- **Critérios:** (1) 0 erros de console e 0 HTTP ≥400 em `/` e `/sobre/` (desktop e móvel); (2) menu sem quebra de linha em 1089–1920 px e hambúrguer ≤1088 px; (3) foco visível por teclado; (4) suíte Django verde.
+- **Status:** critérios 1–3 APROVADOS por medição; 4 ver `REGISTRO_TESTES.md`. Etapa 9 da Home permanece PARCIAL (itens não verificáveis aqui).
+- **Reversão:** `git revert` do commit do ciclo (só CSS + docs + PNGs).
