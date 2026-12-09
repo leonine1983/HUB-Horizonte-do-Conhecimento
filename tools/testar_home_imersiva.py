@@ -9,11 +9,13 @@ def carregar(c, n):
 pv = carregar("tools/previa_imersiva.py", "pv"); chk = carregar("apps/site_publico/tests/checagens.py", "chk")
 from playwright.sync_api import sync_playwright
 R = {}; ok = lambda nome, cond, det="": R.__setitem__(nome, {"ok": bool(cond), "detalhe": det})
-html = pv.renderizar()[0].decode()
+import os, urllib.request
+HUB_URL = os.environ.get("HUB_URL", "").rstrip("/")  # opcional: testar contra o Django real (ex.: http://127.0.0.1:8765), em vez do servidor-stub
+html = urllib.request.urlopen(HUB_URL + "/").read().decode() if HUB_URL else pv.renderizar()[0].decode()
 ok("estrutura_seo_a11y_regras", chk.checar_html(html) == [], chk.checar_html(html))
 ok("controle_negativo_detecta_termo_tecnico", chk.checar_html(html.replace("<main", "<main data-x", 1).replace("Pronto para explorar", "Pronto com Three.js para explorar")) != [])
-srv = pv.servir()
-URL = f"http://127.0.0.1:{pv.PORTA}/"
+srv = None if HUB_URL else pv.servir()
+URL = (HUB_URL + "/") if HUB_URL else f"http://127.0.0.1:{pv.PORTA}/"
 with sync_playwright() as p:
     # 1) desktop com WebGL + métricas
     b = p.chromium.launch(args=pv.ARGS); ctx = b.new_context(viewport={"width": 1440, "height": 900}); pg = ctx.new_page()
@@ -115,7 +117,7 @@ with sync_playwright() as p:
     pg.screenshot(path=str(RAIZ / "previa/imersivo/_mobile-menu.png"))
     alvos = pg.evaluate("[...document.querySelectorAll('a,button')].filter(e=>e.offsetParent && e.getBoundingClientRect().height>0 && !e.closest('.pe')).filter(e=>{const r=e.getBoundingClientRect();return r.height<40 && !e.classList.contains('carrossel__cta')}).map(e=>e.textContent.trim().slice(0,20)+'|'+Math.round(e.getBoundingClientRect().height))")
     ok("mobile_alvos_de_toque_>=40px", not alvos, alvos); ctx.close(); b.close()
-srv.shutdown()
+if srv: srv.shutdown()
 nome = sys.argv[1] if len(sys.argv) > 1 else "etapa"
 (RAIZ / f"previa/imersivo/testes-{nome}.json").write_text(json.dumps(R, ensure_ascii=False, indent=2))
 falhas = [k for k, v in R.items() if isinstance(v, dict) and "ok" in v and not v["ok"]]

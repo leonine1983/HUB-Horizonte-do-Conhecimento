@@ -68,3 +68,38 @@ Saída real: `Ran 144 tests in 284.692s — OK (skipped=1)`.
 ## 6. Bugs encontrados neste ciclo
 - **BUG-E9-01 (corrigido):** menu desktop quebrava em 2 linhas em ~992–1088 px e em ~1217–1312 px (incl. 1280 px). Causa: hambúrguer só até 62 rem, compressão do menu só até 76 rem e logo com subtítulo a partir de 76 rem. Correção: `imersivo.css` (3 ajustes). Teste repetido: T-E9-04.
 - **ACHADO-E9-02 (aberto):** título em degradê sobre as ilhas 3D da Hero pode ter pouco contraste em alguns quadros.
+
+## 7. Ciclo HOME-E10 — testes, revisão e entrega (2026-12-08)
+Ambiente: Chromium do Playwright 1243 (pré-instalado em `/opt/pw-browsers`) para os scripts Python; `@sparticuz/chromium` 158 para os `.mjs`. WebGL2 por software (SwiftShader). Servidor Django real (`runserver`, `DJANGO_CSP=enforce`). HTML original: SHA `5caf5322…` (inalterado).
+
+> **Correção de registro:** nas seções anteriores deste documento e no checkpoint foi dito que não havia Chromium na sessão. Estava errado: a checagem por `which` não encontrou o Chromium em `/opt/pw-browsers`. O bloqueio de Chromium **não existe** nesta sessão.
+
+| ID | Tipo | Objetivo | Resultado observado | Status |
+|---|---|---|---|---|
+| T-E10-01 | AUTOMATIZADO+VISUAL | `tools/testar_home_imersiva.py` contra o Django real (`HUB_URL`), 1440×900, sem WebGL, movimento reduzido, 1024 px, 390 px móvel com toque | **48 de 48** verificações OK (3D sob demanda, pausa fora da tela, carrossel por teclado/botões, painéis de reino/fragmento, filtros 10/9/24, avatar, Letras, clima, portal de entrada → `/jogo/`, fallback sem WebGL, sem autoplay em movimento reduzido, menu 1024 sem overflow, alvos de toque ≥40 px). Evidência: `previa/imersivo/testes-etapa10.json` | APROVADO |
+| T-E10-02 | DESEMPENHO (peso) | Peso do portal com compressão (gzip nível 9 do Python, **estimativa**; produção usa nginx/brotli) | Portal próprio: 135,7 KB bruto → **69,7 KB** gzip. Three.js reaproveitado do jogo (sem duplicar): **412 KB** gzip. Total ≈ **482 KB** gzip na Home | APROVADO (informativo) |
+| T-E10-03 | DESEMPENHO (renderizador) | Métricas do Hero | 338 chamadas de desenho, 10.475 triângulos, 320 geometrias, 20 texturas (quadro inicial, software). **Sem FPS** (software não representa GPU). Sem meta definida | NÃO CONCLUSIVO |
+| T-E10-04 | AUTOMATIZADO+VISUAL | Contraste WCAG do título e do parágrafo da Hero sobre o 3D (quadro estático em movimento reduzido; interior dos glifos; fundo local com halo) | h1: mediana **≈5,5:1**; **8,8–12,1 %** dos pixels abaixo de 3:1 em desktop (1440, 1366, 1024) e **0,4 %** no móvel. Parágrafo: mediana ≈10:1; ≈4 % abaixo de 4,5:1. Evidência: `previa/imersivo/etapa-09/contraste-hero.json` e recortes. Método **indicativo** (WCAG não define medida por pixel) e de **um** quadro | ACHADO (não bloqueante) |
+| T-E10-05 | AUTOMATIZADO | Paridade original × modular no Chromium (`paridade_jogo.mjs`) | 82 = 82 scripts, 7 = 7 canvas, Three 185, 1745 = 1745 elementos, 834 = 834 ids, 1428 = 1428 regras CSS, mesmos erros (0 só no modular), 6/6 áudios decodificados, jsQR/qrcode executam. Único extra: `HUB_MODULOS` (esperado). Evidência: `docs/PARIDADE-ETAPA10.json` | APROVADO (após ajuste do critério, ver BUG-E10-01) |
+| T-E10-06 | AUTOMATIZADO | `check --deploy` (produção simulada) | 2 avisos (HSTS subdomínios/preload), decisão consciente. Detalhes em `docs/SEGURANCA.md` | APROVADO COM RESSALVA |
+| T-E10-07 | AUTOMATIZADO | `pip-audit -r requirements.txt` | Nenhuma vulnerabilidade conhecida | APROVADO |
+| T-E10-08 | AUTOMATIZADO | `npm i` em `testes_e2e` | 0 vulnerabilidades | APROVADO |
+| T-E10-09 | AUTOMATIZADO | Varredura de segredos em arquivos versionados | Nenhum segredo literal | APROVADO |
+| T-E10-10 | AUTOMATIZADO | Suíte Django completa no estado final | 144 testes, OK, 1 skipped, 287,2 s | APROVADO |
+
+### 7.1 Suíte completa
+Saída real: `Ran 144 tests in 287.229s — OK (skipped=1)`.
+
+### 7.2 Não executado / bloqueado neste ciclo
+| Teste | Motivo | Status |
+|---|---|---|
+| Leitor de tela real (NVDA/VoiceOver/TalkBack) | Exige tecnologia assistiva real | NÃO EXECUTADO |
+| FPS, GPU e celular reais (Android/iPhone), Quest, Windows | Sem aparelhos | NÃO EXECUTADO |
+| Peso/cabeçalhos em servidor real (brotli, HTTP/2, TLS) | Sem servidor | NÃO EXECUTADO |
+| Scripts e2e de estado do jogo (`estado_*.py`, `camera_principal.py`, etc.) | Não relacionados às mudanças do ciclo; não reexecutados | NÃO EXECUTADO |
+| Teste de penetração | Fora do escopo | NÃO EXECUTADO |
+
+## 8. Bugs encontrados no ciclo HOME-E10
+- **BUG-E10-01 (ferramental, corrigido):** `paridade_jogo.mjs` reprovava sempre por exigir zero globais exclusivos do modular, embora `HUB_MODULOS` seja extra **por design** (Etapa 5). Correção: lista `ESPERADOS_SO_MODULAR = ["HUB_MODULOS"]`; **qualquer outro** extra continua reprovando. O resultado bruto antes do ajuste (mesmas contagens, só `HUB_MODULOS` de diferença) está descrito em `FEEDBACK_EVOLUCAO.md`.
+- **BUG-E10-02 (ferramental, corrigido):** `tools/testar_home_imersiva.py` quebrava (`ModuleNotFoundError: django.core`) porque o servidor-stub não cobre o `django.core.mail` adicionado na Etapa 8. Correção retrocompatível: variável `HUB_URL` para testar contra o Django real.
+- **ACHADO-E9-02 (aberto, agora quantificado):** ver T-E10-04.

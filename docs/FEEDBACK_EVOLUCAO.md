@@ -55,3 +55,31 @@ Registro cumulativo de ganho e impacto por ciclo. Regra: só afirmar o que foi *
 - Peso medido sem gzip/brotli; o valor de produção será menor e deve ser remedido no deploy.
 
 **Limitações:** renderização por software (SwiftShader): sem FPS, sem GPU, sem celular real; leitor de tela não testado.
+
+---
+
+## Ciclo HOME-E10 — testes, revisão e entrega — 2026-12-08
+
+**Estado anterior:** Etapa 9 parcial; Etapa 10 pendente; `docs/SEGURANCA.md` inexistente; scripts de teste da Home e da paridade com falhas de ferramental ocultas.
+
+**Mudança implementada** (nenhum código de jogo/portal em runtime foi alterado neste ciclo)
+- `tools/testar_home_imersiva.py`: aceita `HUB_URL` (testar contra o Django real). Retrocompatível.
+- `testes_e2e/paridade_jogo.mjs`: critério explícito `ESPERADOS_SO_MODULAR`.
+- Novos: `docs/SEGURANCA.md`, `docs/PARIDADE-ETAPA10.json`, `previa/imersivo/testes-etapa10.json`, `previa/imersivo/etapa-09/contraste-*`.
+
+**Ganho real (observado)**
+- 48/48 verificações da Home aprovadas no Django real com CSP enforce, inclusive fallback sem WebGL, movimento reduzido, 1024 px e toque móvel.
+- Peso da Home com compressão (estimativa): ≈482 KB gzip (portal 70 KB + Three.js do jogo 412 KB, sem duplicar).
+- Paridade do jogo original × modular reconfirmada com o Chromium desta sessão.
+- Segurança: `check --deploy` com 2 avisos conscientes; `pip-audit` e `npm i` sem vulnerabilidades; sem segredos versionados.
+- Dois defeitos de ferramental que impediam testes de dar veredito confiável foram corrigidos de forma transparente.
+
+**Transparência sobre o ajuste da paridade:** antes do ajuste o script imprimia "FALHOU". Os dados brutos já mostravam paridade total, salvo `HUB_MODULOS`. Não se alterou nada para "passar": o extra esperado ficou **explícito e nomeado**, e outro extra qualquer continua reprovando.
+
+**Sistemas preservados:** jogo original (hash), `/jogo-modular/`, portal, CSP, PWA. Zero mudanças em runtime.
+
+**Impacto em gameplay / UX / mobile / desempenho:** nenhum novo neste ciclo (verificação e documentação). Nenhuma melhoria de desempenho afirmada.
+
+**Achado aberto (decisão de design necessária):** em desktop, 8,8–12,1 % dos pixels do título da Hero ficam abaixo de 3:1 (a linha em degradê cruza props rosa/roxos); mediana ≈5,5:1. Opções: escurecer o fim do degradê, película translúcida atrás do texto, ou mover a câmera/ilhas. Não aplicado sem autorização.
+
+**Ganhos esperados, não validados:** retomada em chat novo usando o prompt do `CHECKPOINT.md`; desempenho em GPU/celular reais; compressão brotli real.

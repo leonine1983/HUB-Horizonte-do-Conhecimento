@@ -16,9 +16,9 @@ Status permitidos: PENDENTE · EM ANÁLISE · EM EXECUÇÃO · BLOQUEADA · CONC
 | M05 | Conteúdo, mundos e progressão | **PARCIAL** | Conteúdo do **portal** feito (Home E5–E7: reinos, personagens, chefes, aventuras, progressão). Conteúdo **do jogo**: nenhum trabalho novo |
 | M06 | Interface e experiência | **PARCIAL** | Home/Sobre (E3–E8) concluídas; contraste/movimento reduzido auditados **estaticamente**; **foco por teclado e menu 992–1920 px validados em Chromium (2026-12-08)**; leitor de tela real pendente |
 | M07 | Desempenho e compatibilidade | **PARCIAL** | Medição de rede do boot (v37); **peso real da Home medido em 2026-12-08** (≈2,2 MB, sem compressão; `/sobre/` ≈39 KB); **sem** medição em GPU/celular reais nem FPS |
-| M08 | Integração global e regressão | **PARCIAL** | Paridade original×modular verde em cada corte (Chromium, sessões anteriores); **não reexecutada em 2026-12-08** |
-| M09 | Testes e validação | **PARCIAL** | **144 testes Django OK em 2026-12-08**; e2e Playwright em sessões anteriores; dispositivos reais, GPU real e deploy real **não executados** |
-| M10 | Consolidação e continuidade | **EM EXECUÇÃO** | Este ciclo: documentos consolidados, histórico organizado. Falta commit/push confirmado (ver `CHECKPOINT.md` §9) |
+| M08 | Integração global e regressão | **PARCIAL** | Paridade original×modular **OK em 2026-12-08** (`docs/PARIDADE-ETAPA10.json`); 144 testes Django OK; e2e de estado do jogo não reexecutados |
+| M09 | Testes e validação | **PARCIAL** | **144 testes Django + 48/48 da Home + paridade + `check --deploy` + `pip-audit` em 2026-12-08**; leitor de tela, GPU/celular reais e servidor real **não executados** |
+| M10 | Consolidação e continuidade | **EM EXECUÇÃO** | Documentos consolidados; `docs/SEGURANCA.md` criado; commits locais; **push pendente** (ver `CHECKPOINT.md` §9) |
 
 ## B. Trilha 1 — Migração Django e modularização (14 etapas, `MIGRACAO-STATUS.md`)
 
@@ -55,7 +55,7 @@ Cópia fiel do estado, sem alteração:
 | 7 | Aprendizagem, BNCC e Reino das Letras | CONCLUÍDA |
 | 8 | Página Sobre e contatos | CONCLUÍDA (sem PNGs; sem Chromium na ocasião) |
 | 9 | SEO, acessibilidade e otimização | **PARCIAL (avançada em 2026-12-08)** — Chromium obtido via npm; capturas, menu, foco e peso medidos; 1 defeito de menu corrigido. Faltam: leitor de tela real, peso com compressão de produção, contraste do título sobre o 3D, og:image PNG/JPG |
-| 10 | Testes, revisão e entrega | PENDENTE |
+| 10 | Testes, revisão e entrega | **PARCIAL (HOME-E10, 2026-12-08)** — automatizado completo; faltam aparelhos/servidor/leitor de tela reais |
 
 ## D. Etapa atual (ficha)
 - **ID:** CONSOLIDAÇÃO-DOC-01 (M10, subetapa documental).
@@ -77,3 +77,10 @@ Cópia fiel do estado, sem alteração:
 - **Critérios:** (1) 0 erros de console e 0 HTTP ≥400 em `/` e `/sobre/` (desktop e móvel); (2) menu sem quebra de linha em 1089–1920 px e hambúrguer ≤1088 px; (3) foco visível por teclado; (4) suíte Django verde.
 - **Status:** critérios 1–3 APROVADOS por medição; 4 ver `REGISTRO_TESTES.md`. Etapa 9 da Home permanece PARCIAL (itens não verificáveis aqui).
 - **Reversão:** `git revert` do commit do ciclo (só CSS + docs + PNGs).
+
+## F. Ciclo HOME-E10 (2026-12-08, "Continue" após a E9)
+- **Objetivo:** executar a parte automatizável da Etapa 10 da Home: suíte completa, e2e da Home no Django real, paridade do jogo, revisão de segurança, peso comprimido e contraste da Hero.
+- **Sistemas afetados:** somente ferramental de teste (`tools/testar_home_imersiva.py`, `testes_e2e/paridade_jogo.mjs`) e documentação. **Nenhum código de runtime.**
+- **Critérios e resultado:** (1) 48/48 da Home → APROVADO; (2) paridade → APROVADO após BUG-E10-01; (3) `check --deploy` sem erros → APROVADO COM RESSALVA (2 avisos HSTS conscientes); (4) `pip-audit` limpo → APROVADO; (5) suíte Django completa → ver `REGISTRO_TESTES.md` §7.1; (6) contraste → ACHADO aberto.
+- **Status:** Etapa 10 da Home **PARCIAL**; Etapa 9 da Home **PARCIAL** (mesmos itens humanos/aparelho + decisão de design).
+- **Reversão:** `git revert` do commit do ciclo.

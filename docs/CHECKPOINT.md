@@ -1,7 +1,7 @@
 # CHECKPOINT — HUB · Horizonte do Conhecimento
 
 > Documento autossuficiente. Consolida as três trilhas do projeto (migração Django, modularização do jogo e Home imersiva).
-> Atualizado em **2026-12-08** · Base de código: commit `e8be030` + 2 commits locais (consolidação documental e fechamento parcial da Etapa 9 da Home) · Ciclos: **CONSOLIDAÇÃO-DOC-01 (A)** e **HOME-E9-FECHAMENTO (B)**.
+> Atualizado em **2026-12-08** · Base de código: commit `e8be030` + 3 commits locais (consolidação documental, fechamento parcial da Etapa 9 e Etapa 10 parcial da Home) · Ciclos: **CONSOLIDAÇÃO-DOC-01 (A)**, **HOME-E9-FECHAMENTO (B)** e **HOME-E10**.
 > Fontes: `MIGRACAO-STATUS.md`, `docs/imersivo/CONTROLE-ETAPAS.md` e `docs/historico/CHECKPOINT-*.md`. Em caso de conflito, **o código e os testes valem mais que qualquer checkpoint**.
 
 ## 1. Identidade
@@ -38,7 +38,7 @@ A skill pede um `HUB.html` estável. Neste repositório o jogo é:
 ### 4.2 Home imersiva (10 etapas — `docs/imersivo/CONTROLE-ETAPAS.md`)
 - Etapas 1–8 concluídas (auditoria, arquitetura, identidade clara, Hero 3D + carrossel, lenda e mapa dos reinos, personagens/aventuras/mecânicas, aprendizagem/BNCC/Reino das Letras, `/sobre/` + contato seguro).
 - **Etapa 9 parcial (avançada em 2026-12-08, Chromium 158 obtido via npm):** SEO pronto. Verificados em navegador: 0 erros de console/HTTP, sem rolagem horizontal, foco por teclado visível (14/14), menu móvel por teclado, peso real (Home ≈2,2 MB sem compressão; Sobre ≈39 KB). **Defeito corrigido** no menu (`imersivo.css`): quebra de linha em ~992–1088 px e em 1280 px. Evidências: `previa/imersivo/etapa-09/`. **Ainda faltam:** leitor de tela real, peso com gzip/brotli de produção, contraste do título sobre o 3D (ACHADO-E9-02), og:image PNG/JPG, FPS/GPU/celular reais.
-- Etapa 10 pendente (testes, revisão, entrega; dispositivos e GPU reais).
+- **Etapa 10 PARCIAL (HOME-E10, 2026-12-08):** parte automatizada feita — `tools/testar_home_imersiva.py` contra o Django real: **48/48 OK**; paridade original×modular **OK**; `check --deploy` (2 avisos conscientes), `pip-audit` limpo, sem segredos; suíte Django completa verde (ver `REGISTRO_TESTES.md` §7). **Falta o que exige pessoas/aparelhos:** leitor de tela real, FPS/GPU/celular reais, brotli e cabeçalhos em servidor real. **Achado aberto ACHADO-E9-02:** título da Hero com 8,8–12,1 % dos pixels < 3:1 em desktop (mediana ≈5,5:1); decisão de design pendente.
 
 ## 5. Roadmap global em 10 macroetapas (mapeamento feito neste ciclo)
 Ver `docs/CONTROLE_DE_ETAPAS.md`. Resumo honesto: M01–M02 concluídas; M03, M05, M06, M07, M08, M09 parciais; M04 sem escopo autorizado; **M10 em execução** (este ciclo).
@@ -47,11 +47,11 @@ Ver `docs/CONTROLE_DE_ETAPAS.md`. Resumo honesto: M01–M02 concluídas; M03, M0
 - `python manage.py check` → 0 problemas.
 - `python manage.py test` → **144 testes, OK (1 skipped)**, rodado 3 vezes em 2026-12-08 (237 s, 240 s, 285 s; última após a correção de CSS). Composição: `apps/hub` 99 (entrega 12, jogo 5, modular 70, pwa 6, pwa_instalar 6) + `apps/site_publico` 45 (home 7, seo 5, sobre 33).
 - Hash do HTML original conferido. Detalhes em `docs/REGISTRO_TESTES.md`.
-- **Chromium disponível (técnica):** `npm i @sparticuz/chromium playwright-core` (registro npm é permitido na rede do sandbox; downloads do Playwright/Puppeteer não). Usar `executablePath: await chromium.executablePath()` e `chromium.args`. WebGL2 por software: serve para erro/layout, **não** para FPS.
-- **Não executado:** paridade original×modular e e2e Playwright do jogo (não relacionados à mudança de CSS; Chromium agora disponível, ficam como próximo passo opcional), leitor de tela, dispositivos reais, GPU real, deploy.
+- **Chromium (CORREÇÃO):** há um Chromium do Playwright pré-instalado em `/opt/pw-browsers/chromium-1243` (usado pelos scripts Python) e o `@sparticuz/chromium` via `npm i` em `testes_e2e/` (scripts `.mjs`). Meu registro anterior de "sem Chromium" estava errado (usei `which`). WebGL2 por software: serve para erro/layout, **não** para FPS.
+- **Não executado:** leitor de tela real, FPS/GPU/celular reais, deploy/servidor real (brotli, HTTP/2, TLS), scripts e2e de estado do jogo (`estado_*.py`, `camera_principal.py`…), teste de penetração.
 
 ## 7. Segurança (estado conhecido)
-`.env` ignorado no Git; CSP em modo enforce validada localmente (`docs/CSP-M8.md`); formulário de contato com CSRF, honeypot, token de tempo e limites; contatos vazios por padrão. Não foi feita revisão nova de segurança neste ciclo (`manage.py check --deploy` **não executado**; ver pendência P-SEC). Não afirmar "seguro" como garantia.
+Detalhes e resultados em **`docs/SEGURANCA.md`**. Resumo: `check --deploy` com HTTPS ligado → 2 avisos conscientes (HSTS includeSubDomains/preload); `pip-audit` sem vulnerabilidades; sem segredos versionados; CSP enforce sem violações; formulário de contato com CSRF, honeypot, token de tempo e limite por IP; modelo de ambiente em `deploy/env.example`. Não existem models/login/progresso (sem superfície de autenticação). Não afirmar "seguro" como garantia.
 
 ## 8. Bugs e riscos conhecidos
 - R11: `BufferGeometryUtils` via CDN falha por especificador nu (também no original); mesclagem de geometria da Vila sempre desligada; mantido idêntico.
@@ -65,18 +65,18 @@ Ver `docs/CONTROLE_DE_ETAPAS.md`. Resumo honesto: M01–M02 concluídas; M03, M0
 
 ## 9. Estado Git
 - Branch `main`, alinhada com `origin/main` no início do ciclo; histórico: `b27f4df` (home imersiva, Sobre, SEO) → `e8be030` (scripts de publicação).
-- Ciclos de 2026-12-08: checkpoints antigos movidos com `git mv` para `docs/historico/`; criados `docs/CHECKPOINT.md`, `CONTROLE_DE_ETAPAS.md`, `REGISTRO_TESTES.md`, `FEEDBACK_EVOLUCAO.md`; `README.md` e nota no topo de `MIGRACAO-STATUS.md` atualizados. **2 commits locais** à frente de `origin/main` ("docs: consolida…" e "fix(portal): menu…"). **Push NÃO realizado** (não autorizado/sem credenciais nesta sessão): o GitHub ainda está em `e8be030`.
+- Ciclos de 2026-12-08: checkpoints antigos movidos com `git mv` para `docs/historico/`; criados `docs/CHECKPOINT.md`, `CONTROLE_DE_ETAPAS.md`, `REGISTRO_TESTES.md`, `FEEDBACK_EVOLUCAO.md`; `README.md` e nota no topo de `MIGRACAO-STATUS.md` atualizados. **3 commits locais** à frente de `origin/main` (consolidação documental; menu do portal; Etapa 10 parcial). **Push NÃO realizado** (não autorizado/sem credenciais nesta sessão): o GitHub ainda está em `e8be030`.
 - `subir-para-github.sh/.bat` fazem `git push -u origin main` (sem force).
 
 ## 10. Pendências priorizadas
 **Alta**
-- P-E9: terminar Etapa 9 da Home: leitor de tela real, peso com compressão de produção, decidir tratamento do título sobre o 3D (ACHADO-E9-02), og:image PNG/JPG 1200×630.
+- P-E9/E10: decidir o tratamento do título da Hero (ACHADO-E9-02); leitor de tela real; FPS/GPU/celular reais; brotli em servidor real; og:image PNG/JPG 1200×630.
 - P-DEPLOY: instalar em servidor real seguindo `docs/DEPLOY.md` (`DJANGO_DEBUG=0`, `collectstatic`, `/instalar/` em aparelhos).
 - P-NUM: criador decidir qual numeração das 14 etapas vale (divergência §4.1).
 - P-MISS: criador informar se existe backup das passadas 6–11.
 
 **Média**
-- P-SEC: rodar `python manage.py check --deploy` com variáveis de produção e registrar em `docs/SEGURANCA.md` (arquivo ainda não existe).
+- ~~P-SEC~~ **FEITO em 2026-12-08** (`docs/SEGURANCA.md`). Reexecutar após qualquer mudança de settings/dependências e quando houver models de jogador.
 - P-GAME: definir com o criador a política de evolução do gameplay (o original é imutável; alterações só via gerador/modular).
 - Etapa 6: próximo método = (a) `let` reatribuído com setters, (b) níveis do grafo (`docs/GRAFO-CHAMADAS.md`), (c) ciclos por último. Continuar a partir do corte 16 **somente com autorização**.
 - Privacidade e Termos; contatos reais; foto/missão/visão do criador; og:image em PNG/JPG 1200×630.
@@ -90,20 +90,22 @@ Tudo está em Git. Reverter este ciclo: `git revert <commit>` (só documentaçã
 
 ## 12. Próxima ação exata
 1. Se este ciclo foi apenas commitado localmente: executar `sh subir-para-github.sh` (ou `git push origin main`) numa máquina com credenciais.
-2. Escolher entre: **Etapa 10 da Home** (testes/revisão/entrega; Chromium agora obtenível), **reexecutar paridade e e2e do jogo** (opcional), **P-DEPLOY**, ou **C** (nova evolução, com diagnóstico prévio).
+2. Escolher entre: **corrigir o contraste do título da Hero** (pequena mudança de CSS/cena, a validar com `contraste-hero.json`), **P-DEPLOY** (servidor real: brotli, TLS, HSTS), **testes em aparelhos reais**, **reexecutar os e2e de estado do jogo**, ou **C** (nova evolução, com diagnóstico prévio).
 3. Não reiniciar etapas concluídas. Não alterar `/jogo/`. Não regenerar o modular sem rodar paridade + testes.
 
 ## 13. Como retomar (comandos)
 ```
 pip install -r requirements.txt
 python manage.py check
-python manage.py test            # ~4 min; rodar em segundo plano
+python manage.py test            # ~4-5 min; rodar em segundo plano
+# Home (Django real em outra porta):  HUB_URL=http://127.0.0.1:8765 python tools/testar_home_imersiva.py etapa
+# Paridade do jogo: ver README (precisa do servidor rodando)
 sh tools/verificar_arquivos_ausentes.sh
 # com Chromium: cd testes_e2e && npm i && node paridade_jogo.mjs ... (ver README)
 ```
 
 ## 14. Prompt de retomada
-> Continue o HUB — Horizonte do Conhecimento (Django 5.2, Three.js r185; repo `leonine1983/HUB-Horizonte-do-Conhecimento`). Leia `docs/CHECKPOINT.md`, `docs/CONTROLE_DE_ETAPAS.md`, `docs/REGISTRO_TESTES.md` e `docs/FEEDBACK_EVOLUCAO.md`; confira `git status` e rode `manage.py check` e `manage.py test` (esperado: 144 OK, 1 skipped) antes de mudar qualquer coisa. O jogo original (`jogo_original/HUB_ECO_E33_leve.html`) é imutável e protegido por SHA-256; `/jogo-modular/` é gerado. Estado: Home imersiva etapas 1–8 concluídas e 9 parcial (falta Chromium); modularização na Etapa 6 (parada após o corte 15 e 5 passadas de lotes); passadas 6–11 ausentes por decisão do criador. Chromium é obtenível via `npm i @sparticuz/chromium playwright-core` (WebGL2 por software). Etapa 9 da Home avançada (menu corrigido; faltam leitor de tela, peso com compressão, contraste do título sobre o 3D, og:image PNG/JPG). Próxima ação: a escolhida pelo criador entre Etapa 10 da Home, paridade/e2e do jogo, deploy real ou nova evolução com diagnóstico prévio. Não refaça etapas concluídas e não avance macroetapas sem autorização.
+> Continue o HUB — Horizonte do Conhecimento (Django 5.2, Three.js r185; repo `leonine1983/HUB-Horizonte-do-Conhecimento`). Leia `docs/CHECKPOINT.md`, `docs/CONTROLE_DE_ETAPAS.md`, `docs/REGISTRO_TESTES.md` e `docs/FEEDBACK_EVOLUCAO.md`; confira `git status` e rode `manage.py check` e `manage.py test` (esperado: 144 OK, 1 skipped) antes de mudar qualquer coisa. O jogo original (`jogo_original/HUB_ECO_E33_leve.html`) é imutável e protegido por SHA-256; `/jogo-modular/` é gerado. Estado: Home imersiva etapas 1–8 concluídas e 9 parcial (falta Chromium); modularização na Etapa 6 (parada após o corte 15 e 5 passadas de lotes); passadas 6–11 ausentes por decisão do criador. Há Chromium em `/opt/pw-browsers` (Playwright) e via `npm i @sparticuz/chromium` (WebGL2 por software). Etapas 9 e 10 da Home PARCIAIS: automatizado completo (144 testes, 48/48 da Home, paridade OK, segurança), faltam leitor de tela, GPU/celular reais, servidor real e decisão sobre o contraste do título da Hero (ACHADO-E9-02). Próxima ação: a escolhida pelo criador entre corrigir o contraste, deploy real, testes em aparelhos ou nova evolução com diagnóstico prévio. Não refaça etapas concluídas e não avance macroetapas sem autorização.
 
 ## 15. Memória de desenvolvimento (resumo)
 - Todo módulo novo precisa de `declarar(...)` no `bootstrap.js` (gerado) e de entrada no `depende` do principal, senão o jogo falha com "módulo não declarado".

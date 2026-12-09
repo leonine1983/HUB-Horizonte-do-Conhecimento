@@ -70,7 +70,9 @@ for (const v of manifesto.vendor.filter((x) => /jsQR|qrcode/.test(x.arquivo))) {
 }
 await browser.close();
 
-const dif = (x, y) => ({ soNoOriginal: x.filter((k) => !y.includes(k)), soNoModular: y.filter((k) => !x.includes(k)) });
+// Globais que existem só no modular POR DESIGN (registro de módulos da Etapa 5). Qualquer outro extra continua reprovando.
+const ESPERADOS_SO_MODULAR = ["HUB_MODULOS"];
+const dif = (x, y) => ({ soNoOriginal: x.filter((k) => !y.includes(k)), soNoModular: y.filter((k) => !x.includes(k) && !ESPERADOS_SO_MODULAR.includes(k)), esperadosSoNoModular: y.filter((k) => !x.includes(k) && ESPERADOS_SO_MODULAR.includes(k)) });
 const out = {
   original: { ...A, globais: A.globais.length, erros: A.erros },
   modular: { ...B, globais: B.globais.length, erros: B.erros },

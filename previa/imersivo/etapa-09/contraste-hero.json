@@ -1,0 +1,67 @@
+{
+ "1440x900": {
+  "h1 (texto grande: WCAG 3:1)": {
+   "px_texto": 23799,
+   "min": 1.22,
+   "p5": 1.97,
+   "mediana": 5.56,
+   "pct_abaixo_do_limiar": 8.8,
+   "limiar": 3.0
+  },
+  "parágrafo (WCAG 4:1,5)": {
+   "px_texto": 3016,
+   "min": 2.42,
+   "p5": 4.91,
+   "mediana": 9.99,
+   "pct_abaixo_do_limiar": 3.9,
+   "limiar": 4.5
+  }
+ },
+ "1366x768": {
+  "h1 (texto grande: WCAG 3:1)": {
+   "px_texto": 23866,
+   "min": 1.24,
+   "p5": 2.0,
+   "mediana": 5.55,
+   "pct_abaixo_do_limiar": 9.0,
+   "limiar": 3.0
+  },
+  "parágrafo (WCAG 4:1,5)": {
+   "px_texto": 3049,
+   "min": 2.02,
+   "p5": 4.8,
+   "mediana": 10.01,
+   "pct_abaixo_do_limiar": 4.4,
+   "limiar": 4.5
+  }
+ },
+ "1024x768": {
+  "h1 (texto grande: WCAG 3:1)": {
+   "px_texto": 13356,
+   "min": 1.41,
+   "p5": 2.28,
+   "mediana": 5.5,
+   "pct_abaixo_do_limiar": 12.1,
+   "limiar": 3.0
+  },
+  "parágrafo (WCAG 4:1,5)": {
+   "px_texto": 1525,
+   "min": 1.98,
+   "p5": 4.85,
+   "mediana": 9.7,
+   "pct_abaixo_do_limiar": 4.1,
+   "limiar": 4.5
+  }
+ },
+ "390x844": {
+  "h1 (texto grande: WCAG 3:1)": {
+   "px_texto": 3290,
+   "min": 1.69,
+   "p5": 4.12,
+   "mediana": 5.55,
+   "pct_abaixo_do_limiar": 0.4,
+   "limiar": 3.0
+  },
+  "parágrafo (WCAG 4:1,5)": "oculto visualmente nesta largura (lido por leitor de tela)"
+ }
+}
