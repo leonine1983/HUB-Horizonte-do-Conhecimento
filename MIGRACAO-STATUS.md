@@ -1,3 +1,5 @@
+> **NOTA (2026-12-08):** os `CHECKPOINT-*.md` e `RESULTADO-ETAPA-06-PARCIAL.md` citados abaixo foram movidos da raiz para `docs/historico/` (ver `docs/historico/INDEX.md`). O estado consolidado atual está em `docs/CHECKPOINT.md`. Este arquivo é histórico da trilha de migração; a tabela de 14 etapas diverge da numeração dos checkpoints v36/v37 (pendência P-NUM).
+
 # MIGRACAO-STATUS.md (HUB DO PROJETO)
 
 > **VERIFICAR NO INÍCIO DE CADA CHAT:** rodar `sh tools/verificar_arquivos_ausentes.sh`. Os arquivos das passadas 6–11 da Etapa 6 (`dados/lotes-onda1-6..11.json`, `lote-estado-01`, `lote-folha-22..27`, `docs/PARIDADE-ETAPA06-LOTES6..11.json`) estão AUSENTES desde o item 37. Se aparecerem (uploads ou backup), restaurar e validar (paridade + e2e); enquanto ausentes, NÃO refazer sem autorização do criador (decisão v36: pular para a Etapa 7).
