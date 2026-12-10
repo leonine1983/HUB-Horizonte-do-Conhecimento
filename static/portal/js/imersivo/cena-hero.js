@@ -28,11 +28,11 @@ const lamb = (THREE, cor, ex = {}) => new THREE.MeshLambertMaterial({ color: cor
 export function criarHero(THREE, { reinos, fragmentos, caps }) {
   const R = semente(2026);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xdff3ff, 40, 135);
+  scene.fog = new THREE.Fog(0x3d3563, 40, 135);
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 400);
   scene.add(camera);
-  scene.add(new THREE.HemisphereLight(0xe4f6ff, 0xfff0cc, 2.0));
-  const sol = new THREE.DirectionalLight(0xfff2d2, 2.4); sol.position.set(-10, 18, 14); scene.add(sol);
+  scene.add(new THREE.HemisphereLight(0x9aa6e8, 0x3a2742, 1.7));
+  const sol = new THREE.DirectionalLight(0xffb478, 2.3); sol.position.set(-10, 18, 14); scene.add(sol);
 
   const fundo = new THREE.Group(), meio = new THREE.Group(), frente = new THREE.Group();
   scene.add(fundo, meio, frente);
@@ -41,9 +41,9 @@ export function criarHero(THREE, { reinos, fragmentos, caps }) {
   const marcar = (obj, rotulo, acao) => { obj.userData.rotulo = rotulo; obj.userData.acao = acao; pickaveis.push(obj); };
 
   // ---- mar, montanhas ----
-  const mar = new THREE.Mesh(new THREE.CircleGeometry(190, 48), new THREE.MeshBasicMaterial({ color: 0x6fd9e8 }));
+  const mar = new THREE.Mesh(new THREE.CircleGeometry(190, 48), new THREE.MeshBasicMaterial({ color: 0x1f3562 }));
   mar.rotation.x = -Math.PI / 2; mar.position.y = -19; fundo.add(mar);
-  const corMont = [0xa9bff2, 0x93d6cf, 0xb9c8f7, 0x9fd3f0, 0xc6b7f2, 0x9fe0c2, 0xa9bff2];
+  const corMont = [0x555a96, 0x47617c, 0x63639c, 0x4c6690, 0x6c5a92, 0x4a6c76, 0x555a96];
   for (let i = 0; i < 9; i++) {
     const h = 15 + R() * 14, rr = 10 + R() * 9;
     const m = new THREE.Mesh(new THREE.ConeGeometry(rr, h, 6 + (i % 2), 1), lamb(THREE, corMont[i % corMont.length]));
@@ -176,7 +176,7 @@ export function criarHero(THREE, { reinos, fragmentos, caps }) {
   });
 
   // ---- nuvens ----
-  const matNuvem = (op) => new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: op });
+  const matNuvem = (op) => new THREE.MeshBasicMaterial({ color: 0x8d7fb0, transparent: true, opacity: op * 0.55 });
   const nuvem = (op) => { const g = new THREE.Group(); const m = matNuvem(op);
     for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.IcosahedronGeometry(1 + R() * 0.8, 1), m); s.position.set((i - 2) * 1.4, R() * 0.5, R() - 0.5); s.scale.y = 0.62; g.add(s); } return g; };
   const nNuv = caps.fraco ? 8 : 14;

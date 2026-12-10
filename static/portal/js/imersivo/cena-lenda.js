@@ -9,9 +9,9 @@ function brilho(THREE, cor, tam, op) {
 }
 
 export function criarLenda(THREE, { fragmentos, caps }) {
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xe4f6ff, 18, 40);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x2f2f5e, 18, 40);
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100); camera.position.set(0, 2.4, 14);
-  scene.add(new THREE.HemisphereLight(0xe4f6ff, 0xfff0cc, 2.2)); const sol = new THREE.DirectionalLight(0xfff2d2, 2); sol.position.set(-6, 10, 8); scene.add(sol);
+  scene.add(new THREE.HemisphereLight(0xe4f6ff, 0xfff0cc, 1.8)); const sol = new THREE.DirectionalLight(0xfff2d2, 2); sol.position.set(-6, 10, 8); scene.add(sol);
   const base = ilhaBase(THREE, { raio: 3.2, prof: 3.6, topo: '#8fe6a0', seed: 5 }); base.position.y = -3.4; scene.add(base);
   const luz = new THREE.Group(); scene.add(luz);
   const cristal = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), new THREE.MeshBasicMaterial({ color: 0xfff1a8 })); cristal.scale.y = 1.6; luz.add(cristal);

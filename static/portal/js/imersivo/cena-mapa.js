@@ -6,7 +6,7 @@ const lamb = (THREE, c) => new THREE.MeshLambertMaterial({ color: c, flatShading
 export const VISTA_GERAL = { pos: [0, 21, 25], alvo: [0, -0.5, 0.5] };
 
 export function criarMapa(THREE, { reinos, caps }) {
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xdff3ff, 45, 120);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x2f2f5e, 45, 120);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300); scene.add(new THREE.HemisphereLight(0xe4f6ff, 0xfff0cc, 2.1));
   const sol = new THREE.DirectionalLight(0xfff2d2, 2.3); sol.position.set(-12, 20, 14); scene.add(sol);
   const mar = new THREE.Mesh(new THREE.CircleGeometry(160, 40), new THREE.MeshBasicMaterial({ color: 0x74dbe9 })); mar.rotation.x = -Math.PI / 2; mar.position.y = -7; scene.add(mar);

@@ -351,3 +351,96 @@ html:not(.js) .chefe__figura canvas{display:none}
 .aviso:focus{outline:3px solid #0b6a8a;outline-offset:3px}
 .botao[disabled]{opacity:.6;cursor:progress;transform:none}
 @media (min-width:62rem) and (max-width:84rem){.menu a:not(.botao){padding:.5rem .45rem;font-size:.84rem}}
+
+/* =====================================================================================
+   TEMA CREPÚSCULO (pedido do criador: menos infantil e menos claro).
+   Camada única no fim do arquivo: apagar este bloco devolve o tema claro anterior.
+   ===================================================================================== */
+:root{
+  color-scheme:dark;
+  --fundo:#0d1124; --fundo-2:#121831; --sup:#1a2140; --sup-2:#222a4e; --acento:#e3b45c; --acento-2:#8fc7d8;
+  --tinta:#eef0f8; --tinta-2:#b6bdd8; --linha:rgba(238,240,248,.14);
+  --vidro:rgba(13,17,36,.8); --vidro-forte:rgba(26,33,64,.92);
+  --sombra:0 14px 34px rgba(0,0,0,.45); --sombra-sm:0 4px 14px rgba(0,0,0,.35);
+  --raio:.6rem; --raio-sm:.4rem;
+  --fonte:"Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+h1,h2,h3,h4{font-weight:800}
+a,.carrossel__cta,.chefe__titulo,.lenda-cartao figcaption,.lenda-texto p:first-child,.ficha-autor h3,.canais span{color:var(--acento)}
+.pers__papel,.eixo__rot{color:var(--acento)!important}
+:focus-visible,.fragmento__btn:focus-visible,.aviso:focus,.campo input:focus-visible,.campo select:focus-visible,.campo textarea:focus-visible{outline-color:var(--acento)}
+.pular-conteudo{background:var(--sup)}
+
+/* botões e controles: planos, sem o "degrau" de brinquedo */
+.botao{color:#1b1406;background:linear-gradient(180deg,#efc878,#d79f45);border-radius:var(--raio-sm);box-shadow:var(--sombra-sm);letter-spacing:.03em}
+.botao:hover,.botao:active{box-shadow:var(--sombra)}.botao:active{transform:none}
+.botao--sec,.botao--sec:hover{color:var(--tinta);background:rgba(13,17,36,.6);border:1px solid rgba(238,240,248,.35)}
+.botao--mini{box-shadow:none}
+.ctl{background:var(--sup-2);border:1px solid var(--linha)}.ctl:hover{background:#2c3663}
+.ponto::before{background:rgba(238,240,248,.3)}.ponto[aria-current="true"]::before,.carrossel__prog span,.trilha li::before{background:var(--acento)}
+.carrossel__prog{background:rgba(238,240,248,.12)}
+.passos li::before,.disputas--num li::before{background:var(--acento);color:#1b1406}
+#avatar-etapa,.ad__controle{accent-color:var(--acento)}
+.menu a:not(.botao){border-radius:var(--raio-sm)}
+.menu a:not(.botao):hover,.menu a[aria-current="true"],.menu a[aria-current="page"]{background:rgba(227,180,92,.18)}
+html.js .topo__alternar{background:var(--sup);border:1px solid var(--linha)}
+@media (max-width:68rem){html.js .menu{background:var(--fundo-2)}}
+.topo{border-bottom:1px solid var(--linha)}
+
+/* hero */
+.viagem{background:radial-gradient(60rem 36rem at 82% 8%,rgba(214,138,86,.55),transparent 62%),linear-gradient(180deg,#141a3c 0%,#2b2f63 40%,#6b4a72 72%,#10142a 100%)}
+.viagem::before{background:linear-gradient(90deg,rgba(11,14,32,.86) 0%,rgba(11,14,32,.62) 38%,rgba(11,14,32,0) 68%)}
+.viagem__fallback{filter:brightness(.55) saturate(.8) hue-rotate(12deg)}
+.viagem h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.viagem h1 span+span{background:none;color:var(--acento);filter:none;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.viagem__lead{color:#dde1f2;text-shadow:0 1px 10px rgba(0,0,0,.7);font-weight:500}
+.viagem__selo,.secao__rotulo,.secao__rotulo--rosa{background:rgba(13,17,36,.7);border:1px solid rgba(227,180,92,.45);color:var(--acento);border-radius:var(--raio-sm);box-shadow:none}
+@media (max-width:40rem){.viagem::before{background:linear-gradient(180deg,rgba(11,14,32,.85) 0%,rgba(11,14,32,.6) 45%,rgba(11,14,32,0) 70%)}}
+
+/* superfícies */
+.carrossel,.lenda-cartao,.painel,.passos li,.contato-cartao{border:1px solid var(--linha)}
+.painel{border-left:.25rem solid var(--cor,var(--acento))}
+.carrossel__slide h2{color:#fff}.carrossel__slide p,.lenda-texto p:not(:first-child){color:var(--tinta-2);font-weight:500}
+.fragmento,.reino,.chefe,.pers,.slot,.extra,.pedag,.eixo,.publ,.disputas li,.ficha-autor,.aviso,.chip,.chip-estatico,.reino__ver,.trilha__no,.frase__palavra,.slot-letra,.sobre-indice a{background:var(--sup);color:var(--tinta)}
+.sobre-indice a:hover,.fragmento__btn[aria-pressed="true"]{background:color-mix(in srgb,var(--cor,var(--acento)) 22%,var(--sup))}
+.fragmento,.pers,.pedag,.eixo,.publ{border-top-width:.2rem}
+.chip,.chip-estatico,.reino__ver,.etiqueta,.selo,.ad__rotulo,.sobre-indice a{border-radius:var(--raio-sm)}
+.chip,.chip-estatico,.reino__ver{border-width:1px}
+.chip[aria-pressed="true"]{background:var(--cor,var(--acento));color:#10132a}
+.reino__topo{background:linear-gradient(135deg,color-mix(in srgb,var(--cor) 42%,var(--sup)),color-mix(in srgb,var(--cor) 16%,var(--sup)));color:#fff}
+.etiqueta{background:rgba(13,17,36,.55);color:#fff}
+.pedag__ex,.eixo__icone,.publ__icone{background:color-mix(in srgb,var(--cor) 16%,var(--sup-2))}
+.selo,.ad__rotulo,.antes-depois figcaption,.dica3d{background:rgba(13,17,36,.85);color:var(--acento)}
+.chefe__figura{background:var(--fundo-2)}
+.chefe__figura canvas{background:radial-gradient(closest-side at 50% 55%,#4a5488,transparent)}
+.pers__medalha{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--cor) 55%,var(--sup)),var(--sup-2));font-size:1.4rem;border-radius:var(--raio-sm);filter:saturate(.75)}
+.aventura{background:linear-gradient(160deg,color-mix(in srgb,var(--cor) 24%,var(--sup)),var(--sup) 60%);border:1px solid var(--linha)}
+.aventura__emblema{background:color-mix(in srgb,var(--cor) 40%,var(--sup-2));border-radius:var(--raio-sm);box-shadow:var(--sombra-sm);animation:none}
+.ecos{background:var(--sup);border:1px dashed rgba(227,180,92,.5)}
+.slot{border-bottom:.2rem solid var(--acento)}
+
+/* seções e divisórias */
+.secao--azul,.secao--sol{background:linear-gradient(180deg,var(--fundo) 0,var(--fundo-2) 100%)}
+.secao--letras{background:radial-gradient(40rem 22rem at 90% 0,rgba(182,120,190,.22),transparent 60%),var(--fundo-2)}
+.nuvem-div,.nuvem-div--sol{display:none}
+.chamada{background:linear-gradient(180deg,var(--fundo-2),#241f45)}
+.pe{background:#080b19;color:var(--tinta-2)}.pe a{color:var(--acento-2)}
+.sobre-topo{background:radial-gradient(44rem 24rem at 85% 0,rgba(214,138,86,.3),transparent 60%),linear-gradient(180deg,#1b2148,var(--fundo))}
+
+/* palcos 3D e quadros */
+.palco{border:1px solid var(--linha);background:radial-gradient(40rem 20rem at 70% 0,rgba(214,138,86,.35),transparent 60%),linear-gradient(180deg,#1d2450,#3b3a6c 70%,#151a36)}
+.antes-depois,.janela-mundo{border:1px solid var(--linha)}
+.antes-depois>svg,.antes-depois div>svg,.antes-depois svg{filter:brightness(.78) saturate(.8)}
+.janela-mundo>svg{filter:brightness(.82) saturate(.8)}
+
+/* Reino das Letras */
+.slot-letra{border:2px dashed rgba(227,180,92,.45);color:var(--acento)}
+.slot-letra.cheio{border:2px solid var(--acento);background:var(--sup-2)}
+.tecla{color:#1b1406;background:var(--acento);border-radius:var(--raio-sm);box-shadow:var(--sombra-sm)}
+.letras-msg,.chip-estatico--rosa{color:var(--acento)}.chip-estatico--rosa{border-color:rgba(227,180,92,.45)}
+
+/* formulário */
+.campo input[type=text],.campo input[type=email],.campo select,.campo textarea{background:var(--fundo);color:var(--tinta);border:1px solid rgba(238,240,248,.35)}
+.campo__erro{color:#ff9d95}.campo--erro input,.campo--erro select,.campo--erro textarea{border-color:#ff9d95;background:#2a1820}
+.aviso--ok{background:#10291f;border-color:#4cc191}.aviso--ok h3{color:#7fe0b4}
+.aviso--erro{background:#2a1820;border-color:#ff9d95}.aviso--erro h3,.aviso--erro a{color:#ff9d95}

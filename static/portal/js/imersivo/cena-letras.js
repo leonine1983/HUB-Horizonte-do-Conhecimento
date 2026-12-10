@@ -14,7 +14,7 @@ const brilho = (THREE, cor, tam) => { const c = document.createElement('canvas')
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, opacity: 0 })); s.scale.set(tam, tam, 1); return s; };
 
 export function criarLetras(THREE, { letras, palavra, caps }) {
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xfff0f7, 16, 36);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x3a2f5e, 16, 36);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80); camera.position.set(0, 2.4, 10.5); scene.add(camera);
   scene.add(new THREE.HemisphereLight(0xfff4fb, 0xfff0cc, 2.3)); const sol = new THREE.DirectionalLight(0xfff2d2, 2); sol.position.set(-4, 8, 7); scene.add(sol);
   const chao = ilhaBase(THREE, { raio: 5, prof: 3.4, topo: '#ffd1e6', rocha: '#c9a5c8', seed: 14 }); chao.position.y = -1.6; scene.add(chao);

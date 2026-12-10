@@ -5,9 +5,9 @@ const damp = (a, b, k) => a + (b - a) * k;
 const L = (THREE, c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
 
 export function criarAvatar(THREE, { caps }) {
-  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xe4f6ff, 16, 40);
+  const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x2f2f5e, 16, 40);
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80); camera.position.set(0, 1.7, 7.6); scene.add(camera);
-  scene.add(new THREE.HemisphereLight(0xe4f6ff, 0xfff0cc, 2.2)); const sol = new THREE.DirectionalLight(0xfff2d2, 2.2); sol.position.set(-4, 8, 6); scene.add(sol);
+  scene.add(new THREE.HemisphereLight(0xe4f6ff, 0xfff0cc, 1.9)); const sol = new THREE.DirectionalLight(0xfff2d2, 2.2); sol.position.set(-4, 8, 6); scene.add(sol);
   const chao = ilhaBase(THREE, { raio: 3.4, prof: 3, topo: '#8fe6a0', seed: 9 }); chao.position.y = -1.55; scene.add(chao);
   const agua = new THREE.Mesh(new THREE.CircleGeometry(3.3, 28), new THREE.MeshBasicMaterial({ color: 0x5fd3e6, transparent: true, opacity: 0 })); agua.rotation.x = -Math.PI / 2; agua.position.y = -0.2; scene.add(agua);
 

@@ -122,3 +122,7 @@ Medição em um quadro estático (movimento reduzido, WebGL por software): contr
 Pedido do criador: usar os personagens do código do jogo em vez de arquivos de imagem. Os 10 cartões de chefes passam a ser desenhados no navegador: `tools/gerar_modelos_portal.js` copia os construtores do jogo original (só leitura) para `static/portal/js/imersivo/modelos-jogo.js` (gerado; regenerar com `ACORN_DIR=<dir>/node_modules node tools/gerar_modelos_portal.js`) e `galeria-chefes.js` desenha cada um uma vez. Os SVGs ficam só como reserva (sem WebGL ou sem JavaScript).
 `manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Chromium: 10/10 retratos com WebGL; 10/10 ilustrações sem WebGL. **Não testado** em aparelho real.
 Próximo: personagens e criaturas (hoje com emoji).
+
+## HOME-TEMA-CREPUSCULO (2026-12-09)
+Pedido do criador: página menos infantil e menos clara. Camada "TEMA CREPÚSCULO" no fim de `imersivo.css` (apagar o bloco devolve o CSS claro; as cores das cenas 3D foram trocadas nos `cena-*.js`). Vale para `/` e `/sobre/`.
+`manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Sem erros de console em 1366 e 390 px. Contraste de texto (estimativa por cor computada): só os emojis das medalhas abaixo de 4,5:1. **Não testado** em aparelho real. Não remedido o contraste por pixel da Hero (agora sobre fundo escuro).
