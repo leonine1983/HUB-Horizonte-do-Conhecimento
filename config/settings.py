@@ -14,7 +14,7 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-inseguro-troque-em-producao")
 if not DEBUG and SECRET_KEY.startswith("dev-inseguro"):
     raise RuntimeError("Defina DJANGO_SECRET_KEY em produção.")
-DOMINIO_PUBLICO = "horizonte-conhecimento.cauans.solutions.icu"
+DOMINIO_PUBLICO = "horizonte-conhecimento.cauans.solutions.icu,app-producao-hubhorizontedoco-zfex.hospedagemelastica.com.br,localhost,127.0.0.1"
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", f"localhost,127.0.0.1,testserver,{DOMINIO_PUBLICO}").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", f"https://{DOMINIO_PUBLICO}").split(",") if o]
 
