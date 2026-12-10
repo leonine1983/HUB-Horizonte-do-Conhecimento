@@ -134,7 +134,9 @@
     </ul>
     <div class="ecos revela"><h3>{{ ecos.titulo }}</h3><p>{{ ecos.texto }}</p></div>
     <h3 class="revela">Quem vive nos ambientes</h3>
-    <ul class="habitantes">{% for h in habitantes %}<li class="chip-estatico">{{ h }}</li>{% endfor %}</ul>
+    <ul class="bichos" id="habitantes">{% for id, nome in habitantes %}
+      <li><span class="pers__medalha" aria-hidden="true" data-modelo="{{ id }}"><b>{{ nome|first }}</b><canvas width="288" height="288" aria-hidden="true"></canvas></span><span>{{ nome }}</span></li>{% endfor %}
+    </ul>
     <h3 class="revela" style="margin-top:2.2rem">Chefes da Arena</h3>
     <p class="secao__lead">Dez chefes, da vila ao castelo nas nuvens. Os retratos são desenhados na hora com os modelos 3D do próprio jogo.</p>
     <ul class="chefes" id="chefes">

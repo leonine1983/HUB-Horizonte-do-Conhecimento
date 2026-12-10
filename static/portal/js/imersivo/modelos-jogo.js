@@ -5,6 +5,8 @@ export function criarModelos(THREE) {
 const BASE_Y_NUVEM_CASTELO = 0;
 const grupoNuvemCastelo = { add() {} };
 const criarSpriteTexto = () => new THREE.Object3D();
+const cena = { add() {} };
+const camera = new THREE.PerspectiveCamera();
 
 const FATOR_ESCALA_MUNDO = 1.05;
 
@@ -632,6 +634,78 @@ function estadoSubmersaPadraoCS(){
   };
 }
 
+function _csGCor3(geo, c0, c1, c2, corte){   // gradiente em 3 paradas por altura normalizada (0..1); `corte` = onde fica a cor do meio
+  const p = geo.attributes.position; let mn = 1e9, mx = -1e9;
+  for(let i = 0; i < p.count; i++){ const y = p.getY(i); if(y < mn) mn = y; if(y > mx) mx = y; }
+  const a = new THREE.Color(c0), b = new THREE.Color(c1), c = new THREE.Color(c2), t = new THREE.Color(), col = new Float32Array(p.count * 3);
+  for(let i = 0; i < p.count; i++){ const u = (p.getY(i) - mn) / ((mx - mn) || 1);
+    if(u < corte) t.copy(a).lerp(b, u / corte); else t.copy(b).lerp(c, (u - corte) / (1 - corte));
+    col[i * 3] = t.r; col[i * 3 + 1] = t.g; col[i * 3 + 2] = t.b; }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); return geo;
+}
+
+const CS_SERPENTE_SEGMENTOS = 14, CS_SERPENTE_ESPACO = 0.5, CS_SERPENTE_ANEIS = 12;
+
+function raioSegmentoSerpenteCS(i){ const f = Math.min(1, Math.max(0, i / (CS_SERPENTE_SEGMENTOS - 1))); return 0.34 * (1 - 0.62 * f * f) + 0.06; }
+
+function criarModeloSerpenteCS(){
+  const mats = [], geos = [], cache = {};
+  const G = function(g){ geos.push(g); return g; }, M = function(m){ mats.push(m); return m; };
+  const matV = M(new THREE.MeshLambertMaterial({ vertexColors: true, emissive: 0x101018, emissiveIntensity: 0.5 }));
+  const C = function(hex){ return cache[hex] || (cache[hex] = M(new THREE.MeshLambertMaterial({ color: hex, emissive: 0x101010, emissiveIntensity: 0.3 }))); };
+  const Esf = function(r, w, h){ return G(new THREE.SphereGeometry(r, w, h)); };
+  const raiz = new THREE.Group();
+  const cHead = new THREE.Color(0x1b2466), cTail = new THREE.Color(0x0c4a48), N = CS_SERPENTE_SEGMENTOS, segs = [];
+  const geoUnit = G(new THREE.SphereGeometry(1, 8, 6)), geoGlow = G(new THREE.SphereGeometry(1, 6, 4)), spikeGeo = G(new THREE.ConeGeometry(1, 1, 5));
+  const spikeMat = M(new THREE.MeshLambertMaterial({ color: 0x9a1226, emissive: 0x500510, emissiveIntensity: 0.8 }));
+  const toothMat = M(new THREE.MeshLambertMaterial({ color: 0xfff4d8, emissive: 0x403828, emissiveIntensity: 0.5 }));
+  for(let i = 0; i < N; i++){
+    const f = i / (N - 1), r = raioSegmentoSerpenteCS(i), g = new THREE.Group(); let glow = null, glowMat = null;
+    if(i > 0){
+      const topo = cHead.clone().lerp(cTail, f).getHex();
+      const m = new THREE.Mesh(G(_csGCor3(geoUnit.toNonIndexed(), 0x8a7a4a, topo, topo, 0.4)), matV); m.scale.set(r, r * 0.92, r * 1.18); g.add(m);
+      glowMat = M(new THREE.MeshBasicMaterial({ color: 0xff5030 })); glow = new THREE.Mesh(geoGlow, glowMat); glow.scale.setScalar(r * 0.22); glow.position.set(0, r * 0.95, 0.05); g.add(glow);
+      const sp = new THREE.Mesh(spikeGeo, spikeMat); sp.scale.set(r * 0.28, r * (1.5 - f * 0.6), r * 0.28); sp.position.set(0, r * 1.15, -r * 0.1); sp.rotation.x = -0.35; g.add(sp);
+      [1, -1].forEach(function(s){ const s2 = new THREE.Mesh(spikeGeo, spikeMat); s2.scale.set(r * 0.16, r * 0.7, r * 0.16); s2.position.set(s * r * 0.75, r * 0.7, -r * 0.1); s2.rotation.set(-0.3, 0, -s * 0.8); g.add(s2); });
+    }
+    raiz.add(g); segs.push({ g: g, r: r, glow: glow, glowMat: glowMat });
+  }
+  const caudaFin = new THREE.Mesh(G(_csGCor3(new THREE.SphereGeometry(1, 8, 6).toNonIndexed(), 0x5a0a18, 0x9a1226, 0x300510, 0.5)), matV); caudaFin.scale.set(0.05, 0.5, 0.5); caudaFin.position.z = -0.14; segs[N - 1].g.add(caudaFin);
+  const capuz = [];
+  [1, -1].forEach(function(s){ const piv = new THREE.Group(); piv.position.set(s * 0.15, 0.05, 0); segs[1].g.add(piv);
+    const m = new THREE.Mesh(G(_csGCor3(new THREE.SphereGeometry(1, 8, 6).toNonIndexed(), 0x6a0f20, 0x1b2466, 0x1b2466, 0.5)), matV); m.scale.set(0.03, 0.5, 0.4); m.position.set(s * 0.1, 0.12, 0); piv.add(m); capuz.push({ piv: piv, s: s }); });
+  const cabeca = new THREE.Group(); cabeca.scale.setScalar(1.5); segs[0].g.add(cabeca);
+  const cranio = new THREE.Mesh(G(_csGCor3(new THREE.SphereGeometry(1, 14, 10).toNonIndexed(), 0x8a7a4a, 0x1b2466, 0x12184a, 0.35)), matV); cranio.scale.set(0.42, 0.3, 0.72); cranio.position.set(0, 0.05, 0.12); cabeca.add(cranio);
+  const focinho = new THREE.Mesh(Esf(1, 10, 8), C(0x151c52)); focinho.scale.set(0.3, 0.16, 0.42); focinho.position.set(0, 0, 0.7); cabeca.add(focinho);
+  const matBoca = M(new THREE.MeshLambertMaterial({ color: 0x8a0a14, emissive: 0x600008, emissiveIntensity: 0.9 }));
+  const interior = new THREE.Mesh(Esf(1, 10, 8), matBoca); interior.scale.set(0.3, 0.1, 0.55); interior.position.set(0, -0.1, 0.42); cabeca.add(interior);
+  const mand = new THREE.Group(); mand.position.set(0, -0.1, -0.15); cabeca.add(mand);
+  const mm = new THREE.Mesh(G(_csGCor3(new THREE.SphereGeometry(1, 10, 8).toNonIndexed(), 0x8a7a4a, 0x151c52, 0x151c52, 0.4)), matV); mm.scale.set(0.34, 0.1, 0.62); mm.position.set(0, -0.02, 0.5); mand.add(mm);
+  const lingua = new THREE.Mesh(G(new THREE.BoxGeometry(0.05, 0.02, 0.5)), C(0xff2a3a)); lingua.position.set(0, 0.03, 0.8); mand.add(lingua);
+  [-1, 1].forEach(function(s){ const g1 = new THREE.Mesh(G(new THREE.ConeGeometry(0.03, 0.14, 5)), C(0xff2a3a)); g1.rotation.x = Math.PI / 2; g1.position.set(s * 0.04, 0.03, 1.08); g1.rotation.z = s * 0.3; mand.add(g1); });
+  const geoDente = G(new THREE.ConeGeometry(0.025, 0.1, 5));
+  for(let k = 0; k < 5; k++) [1, -1].forEach(function(s){ const th = new THREE.Mesh(geoDente, toothMat); th.position.set(s * 0.2, 0.06, 0.2 + k * 0.17); mand.add(th); });
+  [1, -1].forEach(function(s){
+    const f1 = new THREE.Mesh(G(new THREE.ConeGeometry(0.06, 0.36, 6)), toothMat); f1.rotation.x = Math.PI; f1.position.set(s * 0.17, -0.2, 0.62); f1.rotation.z = -s * 0.12; cabeca.add(f1);
+    const f2 = new THREE.Mesh(G(new THREE.ConeGeometry(0.03, 0.2, 5)), toothMat); f2.rotation.x = Math.PI; f2.position.set(s * 0.22, -0.13, 0.38); cabeca.add(f2);
+  });
+  const olhos = [];
+  [1, -1].forEach(function(s){
+    const g = new THREE.Group(); g.position.set(s * 0.29, 0.2, 0.4); g.rotation.y = s * 0.5; cabeca.add(g);
+    const mat = M(new THREE.MeshBasicMaterial({ color: 0xffb800 })); g.add(new THREE.Mesh(Esf(0.13, 10, 8), mat));
+    const pup = new THREE.Mesh(Esf(0.13, 8, 6), M(new THREE.MeshBasicMaterial({ color: 0x000000 }))); pup.scale.set(0.16, 0.95, 0.3); pup.position.z = 0.1; g.add(pup);
+    const sob = new THREE.Mesh(G(new THREE.BoxGeometry(0.34, 0.06, 0.16)), C(0x0a0e30)); sob.position.set(0, 0.15, 0.04); sob.rotation.z = s * 0.55; g.add(sob);
+    olhos.push({ mat: mat, pup: pup });
+  });
+  [1, -1].forEach(function(s){ const c = new THREE.Mesh(G(new THREE.ConeGeometry(0.07, 0.5, 6)), C(0x9a1226)); c.position.set(s * 0.24, 0.32, -0.18); c.rotation.set(-0.9, 0, -s * 0.5); cabeca.add(c); });
+  const crista = new THREE.Mesh(spikeGeo, spikeMat); crista.scale.set(0.05, 0.28, 0.25); crista.position.set(0, 0.34, 0); crista.rotation.x = -0.3; cabeca.add(crista);
+  const aneis = [], geoAnel = G(new THREE.TorusGeometry(1, 0.06, 4, 14));
+  for(let j = 0; j < CS_SERPENTE_ANEIS; j++){
+    const mat = M(new THREE.MeshBasicMaterial({ color: 0xff3a2a, transparent: true, opacity: 0, depthWrite: false })), m = new THREE.Mesh(geoAnel, mat); m.visible = false; raiz.add(m); aneis.push({ m: m, mat: mat, j: j });
+  }
+  return { tipo: 'serpente_corrente', raiz: raiz, segs: segs, cabeca: cabeca, olhos: olhos, aneis: aneis, mand: mand, lingua: lingua, matBoca: matBoca, capuz: capuz, geometrias: geos, materiais: mats };
+}
+
 const CS_GUARDIAO_ONDAS = 3, CS_GUARDIAO_SETAS = 8, CS_GUARDIAO_BOLHAS = 10;
 
 function criarModeloGuardiaoCS(){
@@ -689,6 +763,49 @@ function criarModeloGuardiaoCS(){
     bracos: bracos, pendentes: pendentes, ondas: ondas, setas: setas, bolhas: bolhas, feixe: feixe,
     matCorpo: mCorpo, matNucleo: mNucleo, matBolha: mBolha, matSeta: mSeta, matFeixe: mFeixe, geometrias: geos, materiais: mats };
 }
+
+const OC_CRIATURA_PECAS = Object.freeze({
+  tartaruga: [
+    { t: 'e', p: [0, 0.05, 0], s: [0.55, 0.28, 0.72], cor: 0x3f7a4a }, { t: 'c', p: [0, -0.2, 0], s: [0.7, 0.08, 0.95], cor: 0xd8c98a },
+    { t: 'e', p: [0, 0.02, 0.82], s: [0.17, 0.15, 0.22], cor: 0x8fb06a },
+    { t: 'e', p: [0.7, -0.08, 0.3], s: [0.42, 0.05, 0.18], cor: 0x8fb06a }, { t: 'e', p: [-0.7, -0.08, 0.3], s: [0.42, 0.05, 0.18], cor: 0x8fb06a },
+    { t: 'e', p: [0.38, -0.08, -0.62], s: [0.2, 0.04, 0.13], cor: 0x8fb06a }, { t: 'e', p: [-0.38, -0.08, -0.62], s: [0.2, 0.04, 0.13], cor: 0x8fb06a }
+  ],
+  arraia: [
+    { t: 'e', p: [0, 0, 0], s: [1.1, 0.1, 0.8], cor: 0x6f86a8 }, { t: 'e', p: [0, 0.07, 0.15], s: [0.35, 0.1, 0.4], cor: 0x8aa0c0 },
+    { t: 'k', eixo: 'z', p: [0, 0, -0.7], s: [0.05, 0.05, -1.3], cor: 0x56688a },
+    { t: 'e', p: [0.25, 0.02, 0.72], s: [0.1, 0.07, 0.14], cor: 0x56688a }, { t: 'e', p: [-0.25, 0.02, 0.72], s: [0.1, 0.07, 0.14], cor: 0x56688a }
+  ],
+  cavalo_marinho: [
+    { t: 'e', p: [0, 0, 0], s: [0.12, 0.3, 0.12], cor: 0xf2a33a }, { t: 'e', p: [0, 0.34, 0.07], s: [0.1, 0.1, 0.14], cor: 0xf5b550 },
+    { t: 'y', eixo: 'z', p: [0, 0.32, 0.18], s: [0.035, 0.035, 0.16], cor: 0xe08f2a },
+    { t: 'k', p: [0, -0.28, -0.05], s: [0.08, -0.3, 0.08], cor: 0xe08f2a }, { t: 'e', p: [0, 0.1, -0.1], s: [0.03, 0.15, 0.04], cor: 0xffd27a }
+  ],
+  peixe_cristal: [
+    { t: 'k', eixo: 'z', p: [0, 0, 0], s: [0.2, 0.2, 0.5], cor: 0xa8f0ff }, { t: 'k', eixo: 'z', p: [0, 0, 0], s: [0.2, 0.2, -0.5], cor: 0x7fd8ff },
+    { t: 'k', eixo: 'z', p: [0, 0, -0.5], s: [0.14, 0.14, -0.3], cor: 0xd8fbff }
+  ],
+  polvo_pequeno: [
+    { t: 'e', p: [0, 0.05, -0.05], s: [0.28, 0.32, 0.3], cor: 0xc4513f }, { t: 'e', p: [0, -0.18, 0.2], s: [0.22, 0.12, 0.2], cor: 0xd96a55 },
+    { t: 'e', p: [0.28, -0.3, 0.22], s: [0.2, 0.05, 0.1], cor: 0xb04436 }, { t: 'e', p: [-0.28, -0.3, 0.22], s: [0.2, 0.05, 0.1], cor: 0xb04436 },
+    { t: 'e', p: [0.25, -0.3, -0.25], s: [0.2, 0.05, 0.1], cor: 0xb04436 }, { t: 'e', p: [-0.25, -0.3, -0.25], s: [0.2, 0.05, 0.1], cor: 0xb04436 }
+  ],
+  caranguejo: [
+    { t: 'e', p: [0, 0, 0], s: [0.26, 0.1, 0.2], cor: 0xe0653a }, { t: 'e', p: [0.3, 0, 0.22], s: [0.09, 0.07, 0.12], cor: 0xf07a4a }, { t: 'e', p: [-0.3, 0, 0.22], s: [0.09, 0.07, 0.12], cor: 0xf07a4a },
+    { t: 'c', p: [0.3, -0.1, -0.02], s: [0.14, 0.03, 0.03], cor: 0xb84a2a }, { t: 'c', p: [-0.3, -0.1, -0.02], s: [0.14, 0.03, 0.03], cor: 0xb84a2a },
+    { t: 'c', p: [0.28, -0.1, -0.12], s: [0.14, 0.03, 0.03], cor: 0xb84a2a }, { t: 'c', p: [-0.28, -0.1, -0.12], s: [0.14, 0.03, 0.03], cor: 0xb84a2a }
+  ],
+  criatura_coral: [
+    { t: 'e', p: [0, 0, 0], s: [0.36, 0.3, 0.36], cor: 0xe86f9a }, { t: 'k', p: [0.15, 0.2, 0.05], s: [0.07, 0.3, 0.07], cor: 0xf5a0c0 },
+    { t: 'k', p: [-0.12, 0.22, -0.08], s: [0.07, 0.34, 0.07], cor: 0xf5a0c0 }, { t: 'k', p: [0, 0.26, 0.14], s: [0.06, 0.26, 0.06], cor: 0xffc0d8 },
+    { t: 'e', p: [0.1, 0.05, 0.3], s: [0.05, 0.05, 0.03], cor: 0xffffff }, { t: 'e', p: [-0.1, 0.05, 0.3], s: [0.05, 0.05, 0.03], cor: 0xffffff }
+  ],
+  agua_viva: [
+    { t: 'e', p: [0, 0.2, 0], s: [0.42, 0.28, 0.42], cor: 0xc9a8ff }, { t: 'e', p: [0, 0.38, 0], s: [0.18, 0.1, 0.18], cor: 0xe6d6ff },
+    { t: 'y', p: [0.15, -0.55, 0.1], s: [0.025, 0.7, 0.025], cor: 0xb08cf0 }, { t: 'y', p: [-0.15, -0.6, 0.08], s: [0.025, 0.75, 0.025], cor: 0xb08cf0 },
+    { t: 'y', p: [0.05, -0.65, -0.16], s: [0.025, 0.8, 0.025], cor: 0xb08cf0 }, { t: 'y', p: [-0.08, -0.5, -0.15], s: [0.025, 0.65, 0.025], cor: 0xb08cf0 }
+  ]
+});
 
 function _ocPecaTris(pc){
   const sx = pc.s[0], sy = pc.s[1], sz = pc.s[2], px = pc.p[0], py = pc.p[1], pz = pc.p[2], tris = [];
@@ -993,11 +1110,699 @@ function pecasAbissalOC(pose){
   return P;
 }
 
+const CORES_JACARE = [
+  { corpo:0x4a7c3f, barriga:0xcfd98a, rugosidade:0.75 },
+  { corpo:0x3c6b4a, barriga:0xc7e0a8, rugosidade:0.8 },
+  { corpo:0x5c6e3a, barriga:0xd9d08a, rugosidade:0.7 },
+  { corpo:0x4a5c5e, barriga:0xb8d0c8, rugosidade:0.85 }, // variante acinzentada, mais rara visualmente
+  // [v336] Variantes amarronzadas (pedido do usuário: "deve ter a cor
+  // amarronzando") — jacaré-do-papo-amarelo/jacaré-de-pântano real tende
+  // pro couro marrom-barro, não só verde. Peso maior no array (3 entradas
+  // marrons contra 4 verdes/cinza) pra ficar bem mais comum sem eliminar
+  // as variantes antigas.
+  { corpo:0x6b4a2f, barriga:0xcaa872, rugosidade:0.82 },
+  { corpo:0x7a5a35, barriga:0xd8b98a, rugosidade:0.78 },
+  { corpo:0x5e4028, barriga:0xb99968, rugosidade:0.85 },
+];
+
+const geoTorsoJacare = new THREE.CylinderGeometry(0.72, 1.02, 2.0, 4);
+
+const geoBarrigaJacare = new THREE.BoxGeometry(1.15, 1.7, 0.12);
+
+const geoListraBarrigaJacare = new THREE.BoxGeometry(1.0, 0.035, 0.02);
+
+const geoEspinhoJacare = (() => {
+  const g = new THREE.ConeGeometry(0.16, 0.42, 4);
+  g.rotateY(Math.PI/4); g.scale(0.35, 1, 1); g.rotateX(-0.5);
+  return g;
+})();
+
+const geoCoxaJacare = new THREE.BoxGeometry(0.5, 0.9, 0.7);
+
+const geoPeJacare = new THREE.BoxGeometry(0.55, 0.22, 1.0);
+
+const geoGarraJacare = (() => {
+  const g = new THREE.ConeGeometry(0.09, 0.24, 4);
+  g.rotateX(Math.PI/2); g.scale(1, 0.6, 1);
+  return g;
+})();
+
+const geoBracoJacare = (() => {
+  const s = new THREE.Shape();
+  s.moveTo(0,.26); s.lineTo(.85,.26); s.lineTo(1.25,.16); s.lineTo(.95,.08);
+  s.lineTo(1.28,0); s.lineTo(.95,-.08); s.lineTo(1.25,-.18); s.lineTo(.85,-.26);
+  s.lineTo(0,-.26); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth:0.09, bevelEnabled:false });
+  g.rotateY(Math.PI/2); g.rotateX(-Math.PI/2); g.translate(-0.045, 0, 0);
+  return g;
+})();
+
+const geoCranioJacare = new THREE.BoxGeometry(1.45, 0.95, 1.15);
+
+const geoFocinhoGrandeJacare = new THREE.BoxGeometry(1.15, 0.5, 1.7);
+
+const geoLinhaFocinhoJacare = new THREE.BoxGeometry(1.0, 0.02, 0.04);
+
+const geoBocaJacareGrande = new THREE.BoxGeometry(1.0, 0.34, 1.6);
+
+const geoMandibulaJacare = new THREE.BoxGeometry(1.05, 0.2, 1.5);
+
+const geoDenteFrenteJacare = new THREE.ConeGeometry(0.08, 0.2, 4);
+
+const geoDenteLadoJacare = (() => { const g = new THREE.ConeGeometry(0.09, 0.26, 4); g.rotateX(Math.PI); return g; })();
+
+const geoOrelhaJacare = new THREE.BoxGeometry(0.14, 0.62, 0.6);
+
+const geoOlhoBolhaJacare = (() => { const g = new THREE.CylinderGeometry(0.14, 0.14, 0.03, 24); g.rotateZ(Math.PI/2); return g; })();
+
+const geoNarinaFlapJacare = new THREE.BoxGeometry(0.12, 0.4, 0.45);
+
+const geoNarinaFuroJacare = (() => { const g = new THREE.CylinderGeometry(0.09, 0.09, 0.03, 24); g.rotateZ(Math.PI/2); return g; })();
+
+const geoBochechaJacare = (() => { const g = new THREE.CylinderGeometry(0.24, 0.24, 0.04, 24); g.rotateZ(Math.PI/2); return g; })();
+
+const geoSorrisoJacare = new THREE.BoxGeometry(0.02, 0.05, 0.55);
+
+const geoSegmentosCaudaJacare = [
+  new THREE.BoxGeometry(0.6,0.6,0.8), new THREE.BoxGeometry(0.5,0.5,0.7),
+  new THREE.BoxGeometry(0.42,0.42,0.6), new THREE.BoxGeometry(0.32,0.32,0.5),
+  new THREE.BoxGeometry(0.22,0.22,0.4)
+];
+
+const matDenteJacare = new THREE.MeshStandardMaterial({ color:0xf3eee4, roughness:0.8 });
+
+const matBocaJacare = new THREE.MeshStandardMaterial({ color:0x262626, roughness:0.6 });
+
+const matBochechaJacare = new THREE.MeshStandardMaterial({ color:0xdf9f76, roughness:0.9 });
+
+function construirRigJacare(matCorpo, matBarriga){
+  const grupo = new THREE.Group();
+  const bodyPivot = new THREE.Group();
+  bodyPivot.position.set(0, 1.7, 0);
+  grupo.add(bodyPivot);
+  const torso = new THREE.Mesh(geoTorsoJacare, matCorpo);
+  torso.scale.set(1, 1, 0.62);
+  bodyPivot.add(torso);
+  const belly = new THREE.Mesh(geoBarrigaJacare, matBarriga);
+  belly.position.set(0, 0, 0.6);
+  bodyPivot.add(belly);
+  for(let i=0;i<5;i++){
+    const l = new THREE.Mesh(geoListraBarrigaJacare, matBocaJacare);
+    l.position.set(0, -0.65 + i*0.32, 0.67);
+    bodyPivot.add(l);
+  }
+  [[0,.8,-.4],[0,.4,-.52],[0,-.05,-.6]].forEach(p=>{
+    const s = new THREE.Mesh(geoEspinhoJacare, matCorpo);
+    s.position.set(...p);
+    bodyPivot.add(s);
+  });
+  const nk1 = new THREE.Mesh(geoEspinhoJacare, matCorpo); nk1.position.set(0,1.15,-.35); bodyPivot.add(nk1);
+  const nk2 = new THREE.Mesh(geoEspinhoJacare, matCorpo); nk2.position.set(0,.85,-.5); bodyPivot.add(nk2);
+  // [ALTERADO v338] Perna ganhou um pivô de JOELHO de verdade — pedido do
+  // usuário ("movimentos naturais como os de um humano... novos pivôs de
+  // JOELHO e COTOVELO"). Antes, a coxa (th) e o pé+garras eram todos filhos
+  // diretos do pivô de quadril (piv), então giravam sempre como um bloco
+  // rígido só (sem dobra intermediária) — por isso a passada parecia
+  // "reta"/deslizando. Agora o PÉ+GARRAS passam a ser filhos de um novo
+  // grupo `knee` (pivô do joelho), posicionado onde a coxa termina; a coxa
+  // continua exatamente onde estava, presa direto no quadril. Os deslocamentos
+  // locais do pé/garras dentro de `knee` foram recalculados (posição antiga
+  // MENOS a posição do joelho) para que, com rotation.x=0 no joelho, a pose
+  // de repouso fique PIXEL-A-PIXEL idêntica à de antes — só existe diferença
+  // visual quando `knee.rotation.x` é animado (ver WALK_JACARE/atualizarJacares).
+  function legSide(sinal){
+    const piv = new THREE.Group();
+    piv.position.set(sinal*0.55, -0.75, 0.05);
+    bodyPivot.add(piv);
+    const th = new THREE.Mesh(geoCoxaJacare, matCorpo); th.position.set(0,-0.25,0); piv.add(th);
+    const knee = new THREE.Group(); knee.position.set(0, -0.60, 0.14); piv.add(knee); // ~onde a coxa termina
+    knee.userData.baseY = knee.position.y; // guardado pra footLift somar em cima sem perder a posição de repouso
+    const ft = new THREE.Mesh(geoPeJacare, matCorpo); ft.position.set(0,-0.24,0.16); knee.add(ft); // -0.84,0.3 menos a posição do joelho
+    for(const cx of [-0.16, 0, 0.16]){
+      const cl = new THREE.Mesh(geoGarraJacare, matDenteJacare);
+      cl.position.set(cx, -0.25, 0.64); // -0.85,0.78 menos a posição do joelho
+      knee.add(cl);
+    }
+    return { piv, knee };
+  }
+  const pernaL = legSide(-1), pernaR = legSide(1);
+  const legL = pernaL.piv, legR = pernaR.piv;
+  const kneeL = pernaL.knee, kneeR = pernaR.knee;
+  // [ALTERADO v338] Braço ganhou pivô de COTOVELO — mesma lógica de não
+  // alterar a pose de repouso: o mesh do braço (nadadeira) é reparentado do
+  // ombro (armR/armL) direto para um novo grupo `elbow` filho DELE, mas
+  // criado na origem (0,0,0) do ombro — ou seja, com rotation.x=0 no
+  // cotovelo, a nadadeira fica exatamente onde estava antes. A rotação do
+  // cotovelo entra como "follow-through"/atraso de fase sobre o balanço do
+  // braço (a nadadeira é uma peça só, sem separação real de antebraço —
+  // ver comentário em WALK_JACARE), dando uma sensação de chicote/atraso
+  // natural no movimento em vez de um braço rígido.
+  const armR = new THREE.Group(); armR.position.set(0.74, 0.7, 0.2); bodyPivot.add(armR);
+  const armL = new THREE.Group(); armL.position.set(-0.74, 0.7, 0.2); bodyPivot.add(armL);
+  const elbowR = new THREE.Group(); armR.add(elbowR);
+  const elbowL = new THREE.Group(); armL.add(elbowL);
+  elbowR.add(new THREE.Mesh(geoBracoJacare, matCorpo));
+  elbowL.add(new THREE.Mesh(geoBracoJacare, matCorpo));
+  const headPivot = new THREE.Group(); headPivot.position.set(0, 1.0, 0.05); bodyPivot.add(headPivot);
+  const skull = new THREE.Mesh(geoCranioJacare, matCorpo); skull.position.set(0,.35,.15); headPivot.add(skull);
+  const snout = new THREE.Mesh(geoFocinhoGrandeJacare, matCorpo); snout.position.set(0,.32,1.45); headPivot.add(snout);
+  for(const z of [1.05,1.45,1.85]){
+    const l = new THREE.Mesh(geoLinhaFocinhoJacare, matBocaJacare); l.position.set(0,.58,z); headPivot.add(l);
+  }
+  const mouth = new THREE.Mesh(geoBocaJacareGrande, matBocaJacare); mouth.position.set(0,.02,1.3); headPivot.add(mouth);
+  const jawPivot = new THREE.Group(); jawPivot.position.set(0,-.02,.55); headPivot.add(jawPivot);
+  const jaw = new THREE.Mesh(geoMandibulaJacare, matCorpo); jaw.position.set(0,-.12,.7); jawPivot.add(jaw);
+  for(const s of [-1,1]){
+    const tt = new THREE.Mesh(geoDenteFrenteJacare, matDenteJacare); tt.position.set(s*.45,-.02,1.35); jawPivot.add(tt);
+  }
+  for(const s of [-1,1]) for(let i=0;i<5;i++){
+    const tt = new THREE.Mesh(geoDenteLadoJacare, matDenteJacare); tt.position.set(s*.58,.05,.95+i*.27); headPivot.add(tt);
+  }
+  // [NOVO v338] Olhos guardados num array (`olhos`) — antes eram só uma
+  // variável local `e` sobrescrita a cada volta do loop, descartada depois.
+  // Precisamos das referências agora pra animar a piscada (blink) em
+  // atualizarJacares, escalando olho.scale.y momentaneamente pra 0.
+  const olhos = [];
+  for(const s of [-1,1]){
+    const fin = new THREE.Mesh(geoOrelhaJacare, matCorpo); fin.position.set(s*.38,1.05,.45); headPivot.add(fin);
+    const e = new THREE.Mesh(geoOlhoBolhaJacare, matBocaJacare); e.position.set(s*.46,1.08,.45); headPivot.add(e); olhos.push(e);
+    const nf = new THREE.Mesh(geoNarinaFlapJacare, matCorpo); nf.position.set(s*.4,.66,2.12); headPivot.add(nf);
+    const n = new THREE.Mesh(geoNarinaFuroJacare, matBocaJacare); n.position.set(s*.47,.7,2.12); headPivot.add(n);
+    const ck = new THREE.Mesh(geoBochechaJacare, matBochechaJacare); ck.position.set(s*.74,.25,.5); headPivot.add(ck);
+    const sm = new THREE.Mesh(geoSorrisoJacare, matBocaJacare); sm.position.set(s*.73,.16,.85); sm.rotation.x=.35; headPivot.add(sm);
+  }
+  const tailPivot = new THREE.Group(); tailPivot.position.set(0,-.7,-.45); bodyPivot.add(tailPivot);
+  {
+    let parent = tailPivot, prev = 0;
+    geoSegmentosCaudaJacare.forEach((geo, i) => {
+      const g = new THREE.Group(); g.position.z = -prev; g.rotation.x = .12 + i*.09;
+      const b = new THREE.Mesh(geo, matCorpo); b.position.z = -geo.parameters.depth/2; g.add(b);
+      const sp = new THREE.Mesh(geoEspinhoJacare, matCorpo);
+      sp.scale.setScalar(1 - i*0.12);
+      sp.position.set(0, geo.parameters.height/2 + .1, -geo.parameters.depth*.5);
+      g.add(sp);
+      parent.add(g); parent = g; prev = geo.parameters.depth;
+    });
+  }
+  return { grupo, bodyPivot, headPivot, jawPivot, legL, legR, armL, armR, tailPivot,
+    // [NOVO v338] Pivôs/refs adicionais pro rig de marcha natural + piscada.
+    kneeL, kneeR, elbowL, elbowR, olhos };
+}
+
+function createShellFurMaterial(baseTex, furColor, layer, totalLayers=16){
+  const h = layer / totalLayers;
+  return new THREE.ShaderMaterial({
+    uniforms:{
+      baseTex:{value:baseTex},
+      furColor:{value:new THREE.Color(furColor)},
+      layer:{value:h},
+      time:{value:0},
+      wind:{value:new THREE.Vector2(0,0)},
+      rage:{value:0}, // intensidade de fúria
+      breath:{value:0} // respiração
+    },
+    vertexShader:`
+      varying vec2 vUv;
+      varying float vHeight;
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      uniform float layer;
+      uniform float time;
+      uniform vec2 wind;
+      uniform float breath;
+      void main(){
+        vUv = uv;
+        vHeight = layer;
+        // respiração expande o pelo
+        float breathScale = 1.0 + breath*0.03*layer;
+        vec3 pos = position*breathScale + normal * layer * 0.32;
+        // vento em 2 frequências
+        float windF = sin(time*0.9 + position.y*2.2)*0.022 + sin(time*2.3 + position.x*4.0)*0.012;
+        pos.x += windF*layer + wind.x*layer*0.12;
+        pos.z += cos(time*0.7 + position.x*1.8)*0.018*layer + wind.y*layer*0.12;
+        vWorldPos = (modelMatrix * vec4(pos,1.0)).xyz;
+        vNormal = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(pos,1.0);
+      }
+    `,
+    fragmentShader:`
+      varying vec2 vUv;
+      varying float vHeight;
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      uniform sampler2D baseTex;
+      uniform vec3 furColor;
+      uniform float rage;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+      float noise(vec2 p){
+        vec2 i=floor(p), f=fract(p);
+        float a=hash(i), b=hash(i+vec2(1,0)), c=hash(i+vec2(0,1)), d=hash(i+vec2(1,1));
+        vec2 u=f*f*(3.0-2.0*f);
+        return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;
+      }
+      void main(){
+        vec4 base = texture2D(baseTex, vUv);
+        float n = noise(vUv*28.0);
+        float density = 1.0 - vHeight*0.12;
+        float furMask = step(0.10, n) * step(hash(vUv*40.0), density);
+        float tip = smoothstep(0.0, 1.0, vHeight);
+        float alpha = furMask * (1.0 - tip*0.55) * density;
+        if(alpha < 0.12) discard;
+        // self-shadowing simulado
+        float selfShadow = 1.0 - tip*0.4 - (1.0-density)*0.3;
+        vec3 col = mix(base.rgb, furColor, 0.4 + tip*0.3);
+        col *= selfShadow;
+        // glow de fúria nas pontas
+        vec3 rageGlow = vec3(1.0,0.3,0.1) * rage * tip * 0.6;
+        col += rageGlow;
+        // escurece ponta do pelo (o mais próxima da pele)
+        col *= 1.0 - tip*0.2;
+        gl_FragColor = vec4(col, alpha*0.92);
+      }
+    `,
+    transparent:true,
+    depthWrite:false,
+    side:THREE.DoubleSide
+  });
+}
+
+function makeBaseTexture(base,dark,light){
+  const s=512; const c=document.createElement('canvas'); c.width=c.height=s; const x=c.getContext('2d');
+  // base com gradiente
+  const g = x.createLinearGradient(0,0,s,s);
+  g.addColorStop(0, base); g.addColorStop(0.5, dark); g.addColorStop(1, base);
+  x.fillStyle = g; x.fillRect(0,0,s,s);
+  // padrões de pelo simulando raízes
+  for(let i=0;i<2000;i++){
+    const px=Math.random()*s, py=Math.random()*s;
+    const size = Math.random()*4+1;
+    x.fillStyle = Math.random()>0.5 ? dark+'33' : light+'28';
+    x.beginPath();
+    x.ellipse(px,py, size, size*2.5, Math.random()*Math.PI, 0, Math.PI*2);
+    x.fill();
+  }
+  // listras sutis
+  for(let i=0;i<30;i++){
+    x.strokeStyle = light+'18';
+    x.lineWidth = Math.random()*3+1;
+    x.beginPath();
+    const y1 = Math.random()*s;
+    x.moveTo(0,y1);
+    x.quadraticCurveTo(s/2,y1+Math.random()*80-40, s, y1+Math.random()*60-30);
+    x.stroke();
+  }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,1.5); t.anisotropy=16; return t;
+}
+
+const VARIANTES_LOBO=[
+  {id:'cinzento', base:'#8d867a', dark:'#4a443c', light:'#d8d1c0', fur:'#5c564e', eyes:0xff3300},
+  {id:'negro', base:'#1c1c1c', dark:'#060606', light:'#3a3a3a', fur:'#0a0a0a', eyes:0xff0033},
+  {id:'avermelhado', base:'#7e1c0a', dark:'#2a0805', light:'#c44a2a', fur:'#3a120a', eyes:0xffaa00},
+  {id:'artico', base:'#e8f0f2', dark:'#b0c0c8', light:'#ffffff', fur:'#9ab0b8', eyes:0x66bbff},
+  {id:'prata', base:'#c8ccd4', dark:'#6a707a', light:'#f0f4fa', fur:'#8a9098', eyes:0xbb77ff},
+  {id:'branco', base:'#e8e2d4', dark:'#b8b0a0', light:'#fffdf4', fur:'#d8d0c0', eyes:0x66bbff},
+];
+
+function construirModeloLobo(variante){
+  const v=VARIANTES_LOBO.find(x=>x.id===variante)||VARIANTES_LOBO[0];
+  const baseTex=makeBaseTexture(v.base,v.dark,v.light);
+  const matSkin=new THREE.MeshStandardMaterial({map:baseTex, roughness:0.88, metalness:0.02});
+  const matDark=new THREE.MeshStandardMaterial({map:baseTex, color:new THREE.Color(v.dark), roughness:0.9});
+  const matMuscle=new THREE.MeshStandardMaterial({color:0x6a1a1a, roughness:0.95}); // músculos visíveis
+  const group=new THREE.Group();
+  // CORPO BASE - anatomia aprimorada
+  const bodyParts=[];
+  const chest=new THREE.Mesh(new THREE.SphereGeometry(0.46,22,16), matSkin);
+  chest.scale.set(0.95,0.88,1.22); chest.position.set(0,0.88,0.44); chest.castShadow=true;
+  group.add(chest); bodyParts.push(chest);
+  // Músculos peitorais visíveis
+  const pecL=new THREE.Mesh(new THREE.SphereGeometry(0.18,12,8), matMuscle);
+  pecL.scale.set(1,0.8,1.3); pecL.position.set(-0.22,0.82,0.52); group.add(pecL);
+  const pecR=pecL.clone(); pecR.position.x=0.22; group.add(pecR);
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.34,0.62,10,18), matSkin);
+  torso.rotation.z=Math.PI/2; torso.position.set(0,0.86,0.02); torso.castShadow=true;
+  group.add(torso); bodyParts.push(torso);
+  const hips=new THREE.Mesh(new THREE.SphereGeometry(0.36,20,14), matSkin);
+  hips.scale.set(1.08,0.88,1.02); hips.position.set(0,0.9,-0.50); hips.castShadow=true;
+  group.add(hips); bodyParts.push(hips);
+  // Costelas sutis
+  for(let i=0;i<4;i++){
+    const rib=new THREE.Mesh(new THREE.TorusGeometry(0.28,0.025,6,16,Math.PI), matMuscle);
+    rib.position.set(0, 0.84+i*0.06, 0.12);
+    rib.rotation.set(Math.PI/2,0,0);
+    group.add(rib);
+  }
+  // SHELL FUR - 16 camadas em cada parte do corpo
+  const shellLayers=[];
+  bodyParts.forEach(mesh=>{
+    for(let l=1;l<=16;l++){
+      const mat=createShellFurMaterial(baseTex, v.fur, l, 16);
+      const shell=mesh.clone(); shell.material=mat;
+      shell.castShadow=false; shell.receiveShadow=false;
+      shell.scale.setScalar(1.001);
+      group.add(shell);
+      shellLayers.push(mat);
+    }
+  });
+  // PESCOÇO muscul muscul muscular
+  const neckG=new THREE.Group(); neckG.position.set(0,0.96,0.64); group.add(neckG);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.38,0.58,18), matSkin);
+  neck.rotation.x=Math.PI/2.4; neck.position.set(0,0.08,0.16); neck.castShadow=true;
+  neckG.add(neck);
+  // Juba mais densa com 14 camadas
+  for(let l=1;l<=14;l++){
+    const m=createShellFurMaterial(baseTex, v.dark, l, 14);
+    const s=neck.clone(); s.material=m; s.scale.setScalar(1.03); neckG.add(s); shellLayers.push(m);
+  }
+  // CABEÇA - anatomia premium
+  const head=new THREE.Group(); head.position.set(0,0.36,0.44); neckG.add(head);
+  const skull=new THREE.Mesh(new THREE.SphereGeometry(0.32,24,18), matSkin);
+  skull.scale.set(0.94,0.84,1.15); skull.castShadow=true; head.add(skull);
+  // Focinho
+  const muzzle=new THREE.Mesh(new THREE.CapsuleGeometry(0.12,0.46,12,14), new THREE.MeshStandardMaterial({color:v.dark, roughness:0.92}));
+  muzzle.rotation.x=Math.PI/2; muzzle.position.set(0,-0.06,0.62); muzzle.castShadow=true; head.add(muzzle);
+  // Nariz úmido brilh
+  const noseMat = new THREE.MeshStandardMaterial({color:0x050505, roughness:0.15, metalness:0.3, emissive:0x110000, emissiveIntensity:0.2});
+  const nose=new THREE.Mesh(new THREE.SphereGeometry(0.068,14,12), noseMat);
+  nose.position.set(0,0.012,0.92); nose.scale.set(1.6,0.95,0.85); head.add(nose);
+  // Queixo
+  const jawG=new THREE.Group(); jawG.position.set(0,-0.15,0.50); head.add(jawG);
+  const jaw=new THREE.Mesh(new THREE.CapsuleGeometry(0.095,0.40,8,12), new THREE.MeshStandardMaterial({color:v.light, roughness:0.85}));
+  jaw.rotation.x=Math.PI/2; jaw.position.set(0,0,0.13); jawG.add(jaw);
+  // Presas afiadas
+  const fangGeo=new THREE.ConeGeometry(0.026,0.20,8);
+  const fangMat = new THREE.MeshStandardMaterial({color:0xfff8d0, roughness:0.3, metalness:0.2});
+  [[-0.10,0.02,0.66],[0.10,0.02,0.66]].forEach(p=>{
+    const f=new THREE.Mesh(fangGeo, fangMat);
+    f.position.set(p[0],p[1],p[2]); f.rotation.x=Math.PI; head.add(f);
+  });
+  [[-0.09,-0.02,0.33],[0.09,-0.02,0.33]].forEach(p=>{
+    const f=new THREE.Mesh(fangGeo, fangMat);
+    f.position.set(p[0],p[1],p[2]); jawG.add(f);
+  });
+  // Dentes menores
+  const smallFangGeo=new THREE.ConeGeometry(0.016,0.12,6);
+  for(let i=0;i<4;i++){
+    const f=new THREE.Mesh(smallFangGeo, fangMat);
+    f.position.set(-0.06+i*0.04, -0.04, 0.55); jawG.add(f);
+    const f2=f.clone(); f2.position.y=0.06; head.add(f2);
+  }
+  // OLHOS com emissive dinâmico
+  const eyeMat=new THREE.MeshStandardMaterial({color:v.eyes, emissive:v.eyes, emissiveIntensity:0.6, roughness:0.1, metalness:0.4});
+  const eyeL=new THREE.Mesh(new THREE.SphereGeometry(0.09,14,12), eyeMat); eyeL.scale.z=0.5; eyeL.position.set(-0.19,0.06,0.24); head.add(eyeL);
+  const eyeR=eyeL.clone(); eyeR.position.x=0.19; head.add(eyeR);
+  // Pupilas
+  const pupilGeo = new THREE.CircleGeometry(0.04, 12);
+  const pupilMat = new THREE.MeshBasicMaterial({color:0x000000});
+  const pupilL = new THREE.Mesh(pupilGeo, pupilMat); pupilL.position.set(-0.19,0.06,0.285); pupilL.scale.z=0.6; head.add(pupilL);
+  const pupilR = pupilL.clone(); pupilR.position.x=0.19; head.add(pupilR);
+  // Orelhas com mais detalhe
+  const earGeo=new THREE.ConeGeometry(0.14,0.40,6);
+  const earL=new THREE.Mesh(earGeo, matDark); earL.position.set(-0.19,0.33,-0.08); earL.rotation.z=0.2; head.add(earL);
+  const earR=new THREE.Mesh(earGeo, matDark); earR.position.set(0.19,0.33,-0.08); earR.rotation.z=-0.2; head.add(earR);
+  // Interior rosa das orelhas
+  const innerEarMat = new THREE.MeshStandardMaterial({color:0xc06666, roughness:0.7});
+  const innerL=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.28,5), innerEarMat);
+  innerL.position.set(-0.19,0.32,-0.07); innerL.rotation.z=0.2; head.add(innerL);
+  const innerR=innerL.clone(); innerR.position.x=0.19; innerR.rotation.z=-0.2; head.add(innerR);
+  // PERNAS - mais musculosas
+  function leg(x,z,hind){
+    const g=new THREE.Group(); g.position.set(x,0.74,z);
+    const up=new THREE.Mesh(new THREE.CapsuleGeometry(0.13,0.36,10,12), matSkin);
+    up.position.y=-0.18; up.rotation.x=hind?-0.38:0.28; up.castShadow=true; g.add(up);
+    // Músculo da coxa
+    const musc=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,8), matMuscle);
+    musc.position.set(0,-0.22, hind?-0.04:0.04); g.add(musc);
+    const j=new THREE.Group(); j.position.set(0,-0.38, hind?-0.08:0.06); g.add(j);
+    const low=new THREE.Mesh(new THREE.CapsuleGeometry(0.092,0.38,10,12), matDark);
+    low.position.y=-0.2; low.rotation.x=hind?0.58:-0.28; low.castShadow=true; j.add(low);
+    const paw=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.14,8,10), matDark);
+    paw.rotation.x=Math.PI/2; paw.position.set(0,-0.44,0.06); j.add(paw);
+    // Garras
+    for(let i=-1;i<=1;i++){
+      const claw=new THREE.Mesh(new THREE.ConeGeometry(0.018,0.09,5), new THREE.MeshStandardMaterial({color:0x1a1a1a}));
+      claw.position.set(i*0.04,-0.44,0.18); claw.rotation.x=-Math.PI/2.5; paw.add(claw);
+    }
+    g.userData={up,j,hind}; return g;
+  }
+  const legs=[leg(-0.24,0.42,false), leg(0.24,0.42,false), leg(-0.22,-0.46,true), leg(0.22,-0.46,true)];
+  legs.forEach(l=>group.add(l));
+  // RABO - mais segmentos e expressivo
+  const tailRoot=new THREE.Group(); tailRoot.position.set(0,0.94,-0.60); group.add(tailRoot);
+  let par=tailRoot; const tailSegs=[];
+  for(let i=0;i<7;i++){
+    const sg=new THREE.Group(); sg.position.z=-0.22; par.add(sg);
+    const b=new THREE.Mesh(new THREE.CapsuleGeometry(0.18-i*0.024,0.22,10,12), i%2?matDark:matSkin);
+    b.rotation.x=Math.PI/2; b.position.z=-0.1; b.castShadow=true; sg.add(b);
+    // Shell fur no rabo
+    for(let l=1;l<=10;l++){
+      const m=createShellFurMaterial(baseTex, v.fur, l, 10);
+      const s=b.clone(); s.material=m; s.scale.setScalar(1.01); sg.add(s);
+      shellLayers.push(m);
+    }
+    par=sg; tailSegs.push(sg);
+  }
+  group.userData.parts={head,jawG,neckG,chest,legs,tailRoot,tailSegs,shellLayers,earL,earR,eyeL,eyeR,eyeMat,pupilL,pupilR,nose};
+  group.userData.variant=v;
+  group.userData.state='idle';
+  group.userData.rage=0;
+  group.userData.breath=0;
+  group.userData.hp=100;
+  return group;
+}
+
+function criarModeloPlantaCarnivora(){
+  const mat = (color, roughness=.72, emissive=0x000000, intensity=0) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, emissive, emissiveIntensity: intensity });
+  const leafMat      = mat(0x315f2d, .78);
+  const leafLightMat = mat(0x638f38, .72);
+  const leafDarkMat  = mat(0x173d27, .82);
+  const veinMat      = mat(0x9bb94f, .55);
+  const lipOuterMat  = mat(0x9b2348, .58);
+  const lipInnerMat  = mat(0xd34b63, .52);
+  const mouthMat     = mat(0x18050a, .38, 0x280009, .22);
+  const wetMatBase   = new THREE.MeshStandardMaterial({ color:0xa92f48, roughness:.18, metalness:0, transparent:true, opacity:.82 });
+  const toothMat     = mat(0xe8d4a9, .42);
+  const rootMat      = mat(0x553622, .9);
+  const grupoPlanta = new THREE.Group();
+  function mesh(geometry, material, parent=grupoPlanta) {
+    const m = new THREE.Mesh(geometry, material); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+  }
+  function organicStem(parent, radius, height, material) {
+    const g = new THREE.CylinderGeometry(radius*.72, radius, height, 18, 10, false);
+    const s = mesh(g, material, parent);
+    const p = g.attributes.position;
+    for (let i=0; i<p.count; i++) {
+      const y = p.getY(i);
+      const f = Math.sin(y*3.1)*.045 + Math.sin(y*7.3)*.018;
+      p.setX(i, p.getX(i) + f);
+      p.setZ(i, p.getZ(i) + Math.cos(y*2.7)*.025);
+    }
+    g.computeVertexNormals();
+    return s;
+  }
+  function createVein(parent, points, radius=.018, material=veinMat) {
+    const curve = new THREE.CatmullRomCurve3(points);
+    return mesh(new THREE.TubeGeometry(curve, 18, radius, 6, false), material, parent);
+  }
+  function createNaturalLeaf(parent, {
+    length=1.6, width=.55, thickness=.08, angle=0,
+    lift=.2, material=leafMat, seed=1
+  }={}) {
+    const group = new THREE.Group();
+    parent.add(group);
+    group.rotation.y = angle;
+    const shape = new THREE.Shape();
+    const n = 18;
+    for (let i=0;i<=n;i++) {
+      const u = i/n;
+      const x = (u-.5)*length;
+      const w = Math.sin(u*Math.PI) * width * (.78 + .22*Math.sin((u*5+seed)*2.1));
+      shape.lineTo(x, w);
+    }
+    for (let i=n;i>=0;i--) {
+      const u=i/n;
+      const x=(u-.5)*length;
+      const w=Math.sin(u*Math.PI)*width*(.78+.22*Math.sin((u*5+seed)*2.1));
+      shape.lineTo(x,-w);
+    }
+    const geom = new THREE.ExtrudeGeometry(shape, {
+      depth: thickness, bevelEnabled:true, bevelSegments:2,
+      steps:1, bevelSize:.025, bevelThickness:.025
+    });
+    geom.center();
+    const folha = mesh(geom, material, group);
+    folha.rotation.z = lift;
+    const pos = geom.attributes.position;
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i);
+      const y=pos.getY(i);
+      const nx=x/Math.max(.001,length*.5);
+      const ny=y/Math.max(.001,width);
+      pos.setZ(i, pos.getZ(i) + .18*(nx*nx) + .055*(1-Math.min(1,Math.abs(ny))));
+    }
+    geom.computeVertexNormals();
+    createVein(group, [
+      new THREE.Vector3(-length*.45,0,.10),
+      new THREE.Vector3(-length*.05,0,.17),
+      new THREE.Vector3(length*.43,0,.12)
+    ], .018, veinMat);
+    return {group, leaf:folha};
+  }
+  function jawPlate(parent, scale, pos, rot, material) {
+    const g=new THREE.SphereGeometry(1,48,24);
+    const m=mesh(g,material,parent);
+    m.scale.set(...scale);
+    m.position.set(...pos);
+    m.rotation.set(...rot);
+    return m;
+  }
+  function addNaturalTeeth(parent, y, z, flip=false) {
+    const count=11;
+    for(let i=0;i<count;i++){
+      const x=(i-(count-1)/2)*.285;
+      const h=.36+Math.random()*.20;
+      const r=.075+Math.random()*.035;
+      const t=mesh(new THREE.ConeGeometry(r,h,10),toothMat,parent);
+      t.position.set(x,y,z);
+      t.rotation.x=flip?Math.PI:0;
+      t.rotation.z=(Math.random()-.5)*.12 + (x*.035)*(flip?-1:1);
+    }
+  }
+  function trapLeaf(parent,side) {
+    const item=createNaturalLeaf(parent,{
+      length:2.75,width:.92,thickness:.085,
+      angle:side<0?-.10:.10,lift:.16,
+      material:side<0?leafLightMat:leafMat,seed:side
+    });
+    item.group.position.set(side*1.12,.46,.14);
+    item.group.rotation.z=side*.30;
+    item.group.userData.baseRotation=item.group.rotation.clone();
+    for(let j=-2;j<=2;j++){
+      createVein(item.group,[
+        new THREE.Vector3(j*.18,0,.10),
+        new THREE.Vector3(j*.32,.16,.13),
+        new THREE.Vector3(j*.58,.28,.10)
+      ],.012,veinMat);
+    }
+    return {blade:item.group,vein:null};
+  }
+  // Raízes visíveis junto ao solo.
+  const roots = new THREE.Group();
+  grupoPlanta.add(roots);
+  for(let i=0;i<9;i++){
+    const a=i*Math.PI*2/9 + Math.random()*.18;
+    const curve=new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0,.12,0),
+      new THREE.Vector3(Math.cos(a)*.35,.04,Math.sin(a)*.35),
+      new THREE.Vector3(Math.cos(a)*(.9+Math.random()*.5),-.02,Math.sin(a)*(.9+Math.random()*.5))
+    ]);
+    mesh(new THREE.TubeGeometry(curve,12,.035+Math.random()*.025,7,false),rootMat,roots);
+  }
+  const base = new THREE.Group();
+  grupoPlanta.add(base);
+  // Roseta de folhas naturais.
+  for(let i=0;i<9;i++){
+    const a=i*Math.PI*2/9;
+    const L=.95+Math.random()*.65;
+    const W=.25+Math.random()*.17;
+    const item=createNaturalLeaf(base,{
+      length:L*1.55,width:W*1.75,thickness:.075,
+      angle:a,lift:.10+(Math.random()-.5)*.12,
+      material:i%3===0?leafLightMat:(i%3===1?leafMat:leafDarkMat),seed:i
+    });
+    item.group.position.y=.18+Math.random()*.08;
+    item.group.position.x=Math.cos(a)*.35;
+    item.group.position.z=Math.sin(a)*.35;
+  }
+  // Caule irregular, com folhas laterais.
+  const stem = new THREE.Group();
+  stem.position.set(0,.18,0);
+  grupoPlanta.add(stem);
+  const stemBody=organicStem(stem,.31,2.35,leafMat);
+  stemBody.position.y=1.17;
+  stemBody.rotation.z=-.07;
+  for(let i=0;i<5;i++){
+    const a=i*Math.PI*2/5;
+    const item=createNaturalLeaf(stem,{
+      length:1.05+Math.random()*.48,width:.28+Math.random()*.12,
+      angle:a,lift:.18,material:i%2?leafDarkMat:leafLightMat,seed:i+20
+    });
+    item.group.position.set(Math.cos(a)*.25,.65+i*.28,Math.sin(a)*.25);
+  }
+  // Pescoço orgânico.
+  const neck = new THREE.Group();
+  neck.position.set(0,2.38,0);
+  grupoPlanta.add(neck);
+  const neckBody=organicStem(neck,.39,.9,leafMat);
+  neckBody.position.y=.43;
+  neckBody.rotation.z=-.06;
+  // Cabeça/mandíbulas.
+  const head = new THREE.Group();
+  head.position.set(.02,3.18,.04);
+  head.rotation.z=-.06;
+  grupoPlanta.add(head);
+  const upper = new THREE.Group();
+  const lower = new THREE.Group();
+  head.add(upper,lower);
+  upper.position.y=.25;
+  lower.position.y=-.20;
+  jawPlate(upper,[1.58,.58,1.02],[0,.62,0],[0,0,0],lipOuterMat);
+  jawPlate(upper,[1.38,.39,.93],[0,.39,.14],[0,0,0],lipInnerMat);
+  jawPlate(lower,[1.54,.54,1.00],[0,.03,.02],[0,0,0],lipOuterMat);
+  jawPlate(lower,[1.33,.36,.88],[0,.20,.12],[0,0,0],lipInnerMat);
+  jawPlate(head,[1.30,.54,.84],[0,.14,.19],[0,0,0],mouthMat);
+  jawPlate(head,[1.12,.17,.70],[0,.36,.44],[0,0,0],wetMatBase);
+  const tongue=jawPlate(lower,[.72,.13,.46],[0,-.13,.46],[-.13,0,0],wetMatBase);
+  for(let i=0;i<7;i++){
+    const x=(i-3)*.32;
+    createVein(upper,[
+      new THREE.Vector3(x*.25,.42,.91),
+      new THREE.Vector3(x*.65,.54,1.0),
+      new THREE.Vector3(x,.66,.96)
+    ],.012,veinMat);
+  }
+  addNaturalTeeth(upper,.23,.79,false);
+  addNaturalTeeth(lower,.12,.76,true);
+  // Duas folhas-trampa grandes que funcionam como "mandíbulas" secundárias.
+  const trapLeft=new THREE.Group();
+  const trapRight=new THREE.Group();
+  trapLeft.position.set(-.48,1.05,.10);
+  trapRight.position.set(.48,1.05,.10);
+  grupoPlanta.add(trapLeft,trapRight);
+  trapLeaf(trapLeft,-1);
+  trapLeaf(trapRight,1);
+  // Espinhos irregulares nas bordas das folhas-trampa.
+  for(let i=0;i<8;i++){
+    const u=(i+1)/9;
+    const x=-.82+u*1.64;
+    const toothL=mesh(new THREE.ConeGeometry(.065,.25+Math.random()*.14,8),toothMat,trapLeft);
+    toothL.position.set(x-1.12,.68,.78);
+    toothL.rotation.x=Math.PI;
+    toothL.rotation.z=-.18+(Math.random()-.5)*.15;
+    const toothR=mesh(new THREE.ConeGeometry(.065,.25+Math.random()*.14,8),toothMat,trapRight);
+    toothR.position.set(-x+1.12,.68,.78);
+    toothR.rotation.x=Math.PI;
+    toothR.rotation.z=.18+(Math.random()-.5)*.15;
+  }
+  // Pivôs devolvidos para as próximas etapas (a máquina de estados/dano/
+  // animação por frame vem em A1-A4 — nada disso existe ainda aqui).
+  return {
+    grupo: grupoPlanta,
+    roots, base, stem, stemBody, neck, neckBody,
+    head, upper, lower, tongue,
+    trapLeft, trapRight
+  };
+}
+
 const materialPele   = new THREE.MeshStandardMaterial({ color: estadoJogador.avatar.corPele, roughness:0.65 });
 
 const pescoco = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.14, 10), materialPele);
 
 const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 20), materialPele);
+
+const materialNarizOrelha = new THREE.MeshStandardMaterial({ color: 0xA0622E, roughness:0.6 });
+
+const nariz = new THREE.Mesh(new THREE.SphereGeometry(0.033, 10, 10), materialNarizOrelha);
 
 const materiaisLumi = {
   corpo:       new THREE.MeshStandardMaterial({ color:0xE3342B, roughness:0.35 }),
@@ -1487,6 +2292,45 @@ function hubChefeCriarMalhaGRaizes(esc){   // THREE (só quando alguém chamar �
   G.grupo.scale.set(G.esc, G.esc, G.esc); return G;
 }
 
+function hubLojaChapeuCogumelo(E, Q, n, cTopo, cBase){
+  const g = new THREE.Group(), geo = new THREE.SphereGeometry(E, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.54); geo.scale(1, Q, 1);
+  const pos = geo.attributes.position, cores = new Float32Array(pos.count * 3), cT = new THREE.Color(cTopo), cB = new THREE.Color(cBase), tmp = new THREE.Color();
+  geo.computeBoundingBox(); const bb = geo.boundingBox;
+  for(let i = 0; i < pos.count; i++){ const k = (pos.getY(i) - bb.min.y) / (bb.max.y - bb.min.y); tmp.lerpColors(cB, cT, THREE.MathUtils.clamp(k, 0, 1)); cores[i * 3] = tmp.r; cores[i * 3 + 1] = tmp.g; cores[i * 3 + 2] = tmp.b; }
+  geo.setAttribute('color', new THREE.BufferAttribute(cores, 3));
+  const topo = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 })); topo.castShadow = true; g.add(topo);
+  let seed = 7; const rnd = function(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; };   // pintinhas sempre iguais
+  const cp = [16249572, 15984320], up = new THREE.Vector3(0, 1, 0);
+  for(let i = 0; i < n; i++){
+    const K = 0.22 + rnd() * 0.95, O = rnd() * Math.PI * 2, G = E * (0.96 + rnd() * 0.08);
+    const w = new THREE.Vector3(G * Math.sin(K) * Math.cos(O), G * Math.cos(K) * Q, G * Math.sin(K) * Math.sin(O));
+    const P = new THREE.Vector3(Math.sin(K) * Math.cos(O), Math.cos(K) / Q, Math.sin(K) * Math.sin(O)).normalize(), f = 0.16 + rnd() * 0.17;
+    const pinta = new THREE.Mesh(new THREE.SphereGeometry(f, 16, 12), new THREE.MeshStandardMaterial({ color: cp[i % 2], roughness: 0.85 }));
+    pinta.scale.set(1, 0.38, 1); pinta.position.copy(w).addScaledVector(P, 0.015); pinta.quaternion.setFromUnitVectors(up, P); g.add(pinta);
+  }
+  return g;
+}
+
+function hubLojaMusguito(){
+  const G = new THREE.Group(), mat = function(c, r){ return new THREE.MeshStandardMaterial({ color: c, roughness: r }); };
+  const corpoMat = mat(16116438, 0.9), corpo = new THREE.Mesh(new THREE.SphereGeometry(0.45, 24, 18), corpoMat); corpo.scale.set(1, 1.15, 0.92); corpo.position.y = 0.62; corpo.castShadow = true; G.add(corpo);
+  const olhoMat = mat(2829107, 0.35), brilhoMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  [-1, 1].forEach(function(w){
+    const o = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 12), olhoMat); o.position.set(w * 0.17, 0.74, 0.37); G.add(o);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.033, 10, 8), brilhoMat); b.position.set(w * 0.17 + 0.032, 0.775, 0.45); G.add(b);
+    const ch = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), mat(16163765, 1)); ch.scale.set(1, 0.7, 0.5); ch.position.set(w * 0.3, 0.58, 0.33); G.add(ch);
+  });
+  const nariz = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), mat(10116959, 0.8)); nariz.scale.set(1.3, 0.55, 0.5); nariz.position.set(0, 0.585, 0.415); G.add(nariz);
+  const geoBraco = new THREE.CapsuleGeometry(0.07, 0.26, 6, 12), geoPerna = new THREE.CapsuleGeometry(0.085, 0.2, 6, 12), bracos = [];
+  [-1, 1].forEach(function(w){
+    const pb = new THREE.Group(); pb.position.set(w * 0.44, 0.74, 0); const mb = new THREE.Mesh(geoBraco, corpoMat); mb.position.y = -0.17; mb.castShadow = true; pb.add(mb); G.add(pb); bracos.push(pb);
+    const pp = new THREE.Group(); pp.position.set(w * 0.18, 0.32, 0); const mp = new THREE.Mesh(geoPerna, corpoMat); mp.position.y = -0.13; mp.castShadow = true; pp.add(mp); G.add(pp);
+  });
+  const chapeu = hubLojaChapeuCogumelo(0.62, 0.58, 6, 0xe8b84b, 0xc08f2a); chapeu.position.y = 1; G.add(chapeu);
+  const avental = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.4, 0.04), mat(0x2f8f4e, 0.8)); avental.position.set(0, 0.42, 0.4); avental.rotation.x = -0.12; G.add(avental);   // avental de vendedor
+  return { grupo: G, braco: bracos[1] };
+}
+
 function hubCaAurora(){   // personagem-coruja → { grupo, asa }
   const G = new THREE.Group(), mat = function(c, r){ return new THREE.MeshStandardMaterial({ color: c, roughness: r }); };
   const pena = mat(0x8A6A4A, 0.9), barriga = mat(0xF1E4C8, 0.9), bico = mat(0xF2B84B, 0.6), azul = mat(0x2E6FB7, 0.8);
@@ -1506,6 +2350,838 @@ function hubCaAurora(){   // personagem-coruja → { grupo, asa }
   const cach = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.1, 16), azul); cach.position.y = 0.98; G.add(cach);   // cachecol azul da Central
   return { grupo: G, asa: asas[1] };
 }
+
+const FabricaYora = (function(){
+  'use strict';
+  /* ---- caches de geometria/material (permite centenas de NPCs leves) ---- */
+  const cacheG = new Map(), cacheM = new Map();
+  function geo(k, fn){ if(!cacheG.has(k)) cacheG.set(k, fn()); return cacheG.get(k); }
+  const gEsf  = (r,w=14,h=10)=> geo(`e${r}|${w}|${h}`, ()=> new THREE.SphereGeometry(r,w,h));
+  // pelos chapéus: boné/capacete/bandana cobrem só o topo da cabeça).
+  // Mesma assinatura da demo original (Qwen_html_20260811_9jds4kn3p.html):
+  // gEsfCap(raio, ângulo-do-topo-em-radianos). Aditivo puro — nenhum
+  // helper existente foi alterado.
+  const gEsfCap = (r,tl,w=12,h=8)=> geo(`ec${r}|${tl}|${w}|${h}`, ()=> new THREE.SphereGeometry(r,w,h,0,Math.PI*2,0,tl));
+  const gCil  = (rt,rb,h,s=12)=> geo(`c${rt}|${rb}|${h}|${s}`, ()=> new THREE.CylinderGeometry(rt,rb,h,s));
+  const gCone = (r,h,s=6)=> geo(`k${r}|${h}|${s}`, ()=> new THREE.ConeGeometry(r,h,s,3));
+  const gTor  = (r,t,a=6,b=14)=> geo(`t${r}|${t}|${a}|${b}`, ()=> new THREE.TorusGeometry(r,t,a,b));
+  // do pescador e "arco" do caçador — meia argola/curva de arame).
+  const gTorArc = (r,t,arc,a=6,b=14)=> geo(`ta${r}|${t}|${arc}`, ()=> new THREE.TorusGeometry(r,t,a,b,arc));
+  const gBox  = (w,h,d)=> geo(`b${w}|${h}|${d}`, ()=> new THREE.BoxGeometry(w,h,d));
+  // que o jogo NÃO importa hoje (o jogo usa só 'three', sem addons extras).
+  // Pra não adicionar uma dependência nova nesta fase (aditividade mínima),
+  // gRB cai pra um THREE.BoxGeometry comum — visualmente quase idêntico em
+  // baixo/médio detalhe (a diferença é só o chanfro/arredondamento da
+  // borda). Revisar em fase futura se o resultado ficar "quadrado demais"
+  // nas roupas/mochilas de perto.
+  const gRB   = (w,h,d /*, r=.04 (ignorado nesta fase) */)=> geo(`b${w}|${h}|${d}`, ()=> new THREE.BoxGeometry(w,h,d));
+  const gCap  = (r,l)=> geo(`p${r}|${l}`, ()=> new THREE.CapsuleGeometry(r,l,4,8));
+  function gTuf(r,h,c){ return geo(`f${r}|${h}|${c}`, ()=>{
+    const g = new THREE.ConeGeometry(r,h,6,4); g.translate(0,h/2,0);
+    const pos = g.attributes.position;
+    for(let i=0;i<pos.count;i++){ const y = pos.getY(i)/h; pos.setX(i, pos.getX(i)+c*h*y*y); }
+    return g;
+  });}
+  function MM(cor, flat=true, rough=.85){
+    const k = `${cor}|${flat}|${rough}`;
+    if(!cacheM.has(k)) cacheM.set(k, new THREE.MeshStandardMaterial({ color:cor, flatShading:flat, roughness:rough, envMapIntensity:.45 }));
+    return cacheM.get(k);
+  }
+  const MS = (cor, rough=.6)=> MM(cor, false, rough);
+  /* ---- RNG determinístico por NPC (cabelo/detalhes sempre iguais p/ mesmo seed) ---- */
+  function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; } }
+  /* ---- paletas (combinações = centenas de versões possíveis) ---- */
+  const CORES_PELE   = [0xf6d7b8, 0xf2c79a, 0xe0ac7e, 0xc98d5f, 0xa96f44, 0x8d5a33, 0x6f4526, 0x52351d];
+  const CORES_CABELO = [0x1d1a17, 0x3b2a1c, 0x6a4a2c, 0x8f613a, 0xc9973f, 0xb4552e, 0x8a8a8a, 0xe8e8e8, 0xd94f70, 0x3f6fb4];
+  const CORES_CAMISA = [0xbcdca6, 0xf2c94c, 0xeb7d5b, 0x6fb4d9, 0xd96fa8, 0x9b7ede, 0xf5f5f5, 0x4a5568, 0xe8912a, 0x58b09c];
+  const CORES_CALCA  = [0x4f9159, 0x3b4a6b, 0x5a5a66, 0x7a4a28, 0x2f3a4a, 0x8a8a92, 0x6b3f6b, 0x37543f];
+  /* ---- preset padrão + fundir() (merge raso por bloco, ex.: 'cabelo', 'roupa') ---- */
+  const PADRAO = {
+    nome:'NPC', idade:'adulto', genero:'m', seed:1,
+    pele:0xf2c79a,
+    cabelo:{ estilo:'curto', cor:0x3b2a1c, cor2:null },
+    // `faixas` adicionados aos defaults de roupa (usados por
+    // fazendeiro/chef/carpinteiro/ferreiro/padeira/jardineira e por
+    // bombeiro/marinheiro/eletricista, respectivamente). Presets antigos
+    // (crianças, professor etc.) não os definem — herdam `null` daqui e o
+    // visual deles fica 100% inalterado.
+    roupa:{ camisa:0xbcdca6, gola:null, calca:0x4f9159, sapato:0x3a3a41, saia:null, logo:false, gravata:null, avental:null, faixas:null },
+    // mão direita/esquerda, chapéu + cor do chapéu, cor de bandeira do
+    // guia, e os acessórios extra esteto/badge/quiver/violao/bobina).
+    // Mesma lógica: default null/false, só as 20 novas PRESETS os usam.
+    acessorios:{ mochila:false, bussola:false, oculos:false, bengala:false, livro:false, flor:false, barba:false,
+                 ferramenta:null, ferramentaE:null, chapeu:null, chapeuCor:null, corBandeira:null,
+                 esteto:false, badge:false, quiver:false, violao:false, bobina:false,
+                 // [NOVO — guarda-chuva dos idosos] default false; só true nos
+                 // presets idoso/idosa (ver PRESETS abaixo). Visibilidade real
+                 // é controlada em runtime por atualizarProtecaoChuvaNPCs().
+                 guardaChuva:false },
+    detalhe:'alto', sombra:true
+  };
+  function fundir(pad, o){
+    const r = {...pad};
+    for(const k in o) r[k] = (o[k] && typeof o[k]==='object' && !Array.isArray(o[k])) ? {...pad[k], ...o[k]} : o[k];
+    return r;
+  }
+  /* ---- PRESETS por tipo de NPC (mapeamento antigo→novo, ver CHECKPOINT v370-PLANEJAMENTO §5) ---- */
+  const PRESETS = {};
+  PRESETS.criancaM = { nome:'Menino', idade:'crianca', genero:'m', seed:11,
+    pele:0xf2c79a, cabelo:{ estilo:'espetado', cor:0x6a4a2c, cor2:0x85603c },
+    roupa:{ camisa:0xbcdca6, gola:0x3f8d54, calca:0x4f9159, sapato:0x3a3a41, logo:true },
+    acessorios:{ mochila:true, bussola:true } };
+  PRESETS.criancaF = { nome:'Menina', idade:'crianca', genero:'f', seed:22,
+    pele:0xe0ac7e, cabelo:{ estilo:'rabo', cor:0x74482b, cor2:0x8f613a },
+    roupa:{ camisa:0xbcdca6, gola:0x3f8d54, calca:0x4f9159, sapato:0x7a4a28, saia:0x3f7d4c, logo:true },
+    acessorios:{ mochila:true, bussola:true, flor:true } };
+  PRESETS.teenM = { nome:'Adolescente', idade:'teen', genero:'m', seed:33,
+    pele:0xc98d5f, cabelo:{ estilo:'espetado', cor:0x1d1a17, cor2:0x3f6fb4 },
+    roupa:{ camisa:0x6fb4d9, calca:0x3b4a6b, sapato:0xf5f5f5 },
+    acessorios:{ mochila:true } };
+  PRESETS.teenF = { nome:'Adolescente', idade:'teen', genero:'f', seed:44,
+    pele:0xf6d7b8, cabelo:{ estilo:'longo', cor:0xc9973f, cor2:0xe8b45a },
+    roupa:{ camisa:0xd96fa8, calca:0x5a5a66, sapato:0xf5f5f5, saia:0x6b3f6b },
+    acessorios:{ mochila:true, flor:true } };
+  PRESETS.adultoM = { nome:'Homem', idade:'adulto', genero:'m', seed:55,
+    pele:0xa96f44, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0x58b09c, calca:0x2f3a4a, sapato:0x3a3a41 },
+    acessorios:{ mochila:true } };
+  PRESETS.adultoF = { nome:'Mulher', idade:'adulto', genero:'f', seed:66,
+    pele:0x8d5a33, cabelo:{ estilo:'coque', cor:0x3b2a1c },
+    roupa:{ camisa:0xf2c94c, calca:0x7a4a28, sapato:0x6d4425, saia:0xb4552e },
+    acessorios:{} };
+  PRESETS.professor = { nome:'Professor', idade:'adulto', genero:'m', seed:77,
+    pele:0xf2c79a, cabelo:{ estilo:'curto', cor:0x3b2a1c, cor2:0x8a8a8a },
+    roupa:{ camisa:0xf5f5f5, calca:0x5a5a66, sapato:0x3a3a41, gravata:0xb4552e },
+    acessorios:{ oculos:true, livro:true } };
+  PRESETS.professora = { nome:'Professora', idade:'adulto', genero:'f', seed:88,
+    pele:0xe0ac7e, cabelo:{ estilo:'coque', cor:0x6a4a2c },
+    roupa:{ camisa:0x9b7ede, calca:0x2f3a4a, sapato:0x6d4425, saia:0x3b4a6b },
+    acessorios:{ oculos:true, livro:true } };
+  PRESETS.idoso = { nome:'Idoso', idade:'idoso', genero:'m', seed:99,
+    pele:0xf6d7b8, cabelo:{ estilo:'careca', cor:0xe8e8e8, cor2:0xe8e8e8 },
+    roupa:{ camisa:0x8a8a92, calca:0x5a5a66, sapato:0x3a3a41 },
+    acessorios:{ oculos:true, bengala:true, barba:true, guardaChuva:true } };
+  PRESETS.idosa = { nome:'Idosa', idade:'idoso', genero:'f', seed:111,
+    pele:0xf2c79a, cabelo:{ estilo:'coque', cor:0xe8e8e8 },
+    roupa:{ camisa:0xeb7d5b, calca:0x8a8a92, sapato:0x6d4425, saia:0x37543f },
+    acessorios:{ oculos:true, bengala:true, guardaChuva:true } };
+  // ══════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════
+  // Portados sem alteração de cor/seed da demo standalone
+  // (Qwen "Yora NPCs — Fábrica de Personagens + Profissões"). Seeds
+  // 201-220, sem colisão com os seeds 11-111 dos 10 presets acima.
+  // `detalhe:'alto', sombra:false` igual à demo (sombra desligada nesses
+  // 20 por padrão — ainda pode ser ligada por quem instanciar, passando
+  // `sombra:true` no objeto de override de fundir()).
+  PRESETS.pescador = { nome:'Pescador', idade:'adulto', genero:'m', seed:201,
+    pele:0xe0ac7e, cabelo:{ estilo:'curto', cor:0x3b2a1c },
+    roupa:{ camisa:0xf2c94c, calca:0x3b4a6b, sapato:0x6d4425 },
+    acessorios:{ ferramenta:'vara', ferramentaE:'balde', chapeu:'bucket', chapeuCor:0xf2c94c }, detalhe:'alto', sombra:false };
+  PRESETS.mecanico = { nome:'Mecânico', idade:'adulto', genero:'m', seed:202,
+    pele:0xc98d5f, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0x3f6fb4, calca:0x2f3a4a, sapato:0x3a3a41 },
+    acessorios:{ ferramenta:'chave', chapeu:'bone', chapeuCor:0xc0392b, barba:true }, detalhe:'alto', sombra:false };
+  PRESETS.cacador = { nome:'Caçador', idade:'adulto', genero:'m', seed:203,
+    pele:0xa96f44, cabelo:{ estilo:'curto', cor:0x6a4a2c },
+    roupa:{ camisa:0x6b8f4e, calca:0x7a4a28, sapato:0x6d4425 },
+    acessorios:{ ferramenta:'arco', quiver:true, chapeu:'bucket', chapeuCor:0x6b8f4e }, detalhe:'alto', sombra:false };
+  PRESETS.chefe = { nome:'Chef', idade:'adulto', genero:'m', seed:204,
+    pele:0xf2c79a, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0xf5f5f5, calca:0x2b2b30, sapato:0x3a3a41 },
+    acessorios:{ ferramentaE:'frigideira', chapeu:'toque', barba:true }, detalhe:'alto', sombra:false };
+  PRESETS.pintora = { nome:'Pintora', idade:'adulto', genero:'f', seed:205,
+    pele:0xf6d7b8, cabelo:{ estilo:'coque', cor:0xb4552e },
+    roupa:{ camisa:0x6fb4d9, calca:0x5a5a66, sapato:0x6d4425, avental:0x8a8a92 },
+    acessorios:{ ferramenta:'pincel', chapeu:'boina', chapeuCor:0xc0392b }, detalhe:'alto', sombra:false };
+  PRESETS.fazendeiro = { nome:'Fazendeiro', idade:'adulto', genero:'m', seed:206,
+    pele:0xc98d5f, cabelo:{ estilo:'curto', cor:0xc9973f },
+    roupa:{ camisa:0xc0392b, calca:0x3b4a6b, sapato:0x6d4425, avental:0x3b4a6b },
+    acessorios:{ ferramenta:'enxada', chapeu:'palha' }, detalhe:'alto', sombra:false };
+  PRESETS.carpinteiro = { nome:'Carpinteiro', idade:'adulto', genero:'m', seed:207,
+    pele:0xf2c79a, cabelo:{ estilo:'curto', cor:0x8f613a },
+    roupa:{ camisa:0xe8912a, calca:0x5a5a66, sapato:0x3a3a41, avental:0x8a5a33 },
+    acessorios:{ ferramenta:'martelo', chapeu:'bone', chapeuCor:0x8a5a33, barba:true }, detalhe:'alto', sombra:false };
+  PRESETS.medica = { nome:'Médica', idade:'adulto', genero:'f', seed:208,
+    pele:0x8d5a33, cabelo:{ estilo:'coque', cor:0x1d1a17 },
+    roupa:{ camisa:0xf5f5f5, calca:0x58b09c, sapato:0xf5f5f5 },
+    acessorios:{ ferramentaE:'kit', esteto:true, oculos:true }, detalhe:'alto', sombra:false };
+  PRESETS.bombeiro = { nome:'Bombeiro', idade:'adulto', genero:'m', seed:209,
+    pele:0xa96f44, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0xc0392b, calca:0x2b2b30, sapato:0x3a3a41, faixas:0xf2c94c },
+    acessorios:{ ferramenta:'machado', chapeu:'capacete', chapeuCor:0xf2c94c }, detalhe:'alto', sombra:false };
+  PRESETS.policial = { nome:'Policial', idade:'adulto', genero:'m', seed:210,
+    pele:0xe0ac7e, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0x3b4a6b, calca:0x2f3a4a, sapato:0x3a3a41 },
+    acessorios:{ ferramenta:'radio', chapeu:'bone', chapeuCor:0x2f3a4a, badge:true }, detalhe:'alto', sombra:false };
+  PRESETS.cientista = { nome:'Cientista', idade:'adulto', genero:'f', seed:211,
+    pele:0xf6d7b8, cabelo:{ estilo:'longo', cor:0xc9973f },
+    roupa:{ camisa:0xf5f5f5, calca:0x5a5a66, sapato:0x8a8a92 },
+    acessorios:{ ferramenta:'lupa', oculos:true }, detalhe:'alto', sombra:false };
+  PRESETS.musico = { nome:'Músico', idade:'teen', genero:'m', seed:212,
+    pele:0x8d5a33, cabelo:{ estilo:'espetado', cor:0xd94f70, cor2:0x9b7ede },
+    roupa:{ camisa:0x9b7ede, calca:0x3b4a6b, sapato:0xf5f5f5 },
+    acessorios:{ violao:true }, detalhe:'alto', sombra:false };
+  PRESETS.fotografo = { nome:'Fotógrafo', idade:'adulto', genero:'m', seed:213,
+    pele:0xf2c79a, cabelo:{ estilo:'curto', cor:0x6a4a2c },
+    roupa:{ camisa:0x4a5568, calca:0x7a4a28, sapato:0x6d4425 },
+    acessorios:{ ferramenta:'camera', chapeu:'bucket', chapeuCor:0x5a5a66 }, detalhe:'alto', sombra:false };
+  PRESETS.minerador = { nome:'Minerador', idade:'adulto', genero:'m', seed:214,
+    pele:0xc98d5f, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0x4a5568, calca:0x2b2b30, sapato:0x3a3a41 },
+    acessorios:{ ferramenta:'picareta', chapeu:'miner', chapeuCor:0xf2c94c, barba:true }, detalhe:'alto', sombra:false };
+  PRESETS.marinheiro = { nome:'Marinheiro', idade:'adulto', genero:'m', seed:215,
+    pele:0xf6d7b8, cabelo:{ estilo:'curto', cor:0xc9973f },
+    roupa:{ camisa:0xf5f5f5, calca:0x3b4a6b, sapato:0x3a3a41, faixas:0x3f6fb4 },
+    acessorios:{ ferramenta:'luneta', chapeu:'marinheiro' }, detalhe:'alto', sombra:false };
+  PRESETS.padeira = { nome:'Padeira', idade:'adulto', genero:'f', seed:216,
+    pele:0xe0ac7e, cabelo:{ estilo:'rabo', cor:0x6a4a2c },
+    roupa:{ camisa:0xf5f5f5, calca:0x8a8a92, sapato:0x6d4425, avental:0xf2c94c },
+    acessorios:{ ferramentaE:'pao', chapeu:'bandana', chapeuCor:0xd96fa8 }, detalhe:'alto', sombra:false };
+  PRESETS.jardineira = { nome:'Jardineira', idade:'adulto', genero:'f', seed:217,
+    pele:0xa96f44, cabelo:{ estilo:'rabo', cor:0x1d1a17 },
+    roupa:{ camisa:0xd96fa8, calca:0x37543f, sapato:0x6d4425, avental:0x3f7d4c },
+    acessorios:{ ferramenta:'regador', chapeu:'palha', flor:true }, detalhe:'alto', sombra:false };
+  // NOTA: a demo original também tem um preset PRESETS.ferreiro (chave
+  // com o mesmo nome de um NPC já existente no jogo, `ferreiro_joao`, ver
+  // array NPCS). São coisas DIFERENTES sem colisão real: `NPCS` é lore/
+  // diálogo do jogo (usa o modelo genérico de 10 presets, sorteado
+  // aleatoriamente por criarNPC()); `FabricaYora.PRESETS.ferreiro` é só
+  // uma APARÊNCIA de corpo adicional, num namespace próprio. Mantido o
+  // nome idêntico à demo por fidelidade à fonte original.
+  PRESETS.ferreiro = { nome:'Ferreiro', idade:'adulto', genero:'m', seed:218,
+    pele:0x6f4526, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0x4a5568, calca:0x2b2b30, sapato:0x3a3a41, avental:0x6d4425 },
+    acessorios:{ ferramenta:'martelo', barba:true }, detalhe:'alto', sombra:false };
+  PRESETS.eletricista = { nome:'Eletricista', idade:'adulto', genero:'f', seed:219,
+    pele:0xf2c79a, cabelo:{ estilo:'rabo', cor:0x1d1a17 },
+    roupa:{ camisa:0xe8912a, calca:0x5a5a66, sapato:0x3a3a41, faixas:0xf2c94c },
+    acessorios:{ ferramenta:'tesoura', bobina:true, chapeu:'capacete', chapeuCor:0xf2c94c }, detalhe:'alto', sombra:false };
+  PRESETS.guia = { nome:'Guia', idade:'adulto', genero:'m', seed:220,
+    pele:0xc98d5f, cabelo:{ estilo:'curto', cor:0x1d1a17 },
+    roupa:{ camisa:0x58b09c, calca:0x3b4a6b, sapato:0xf5f5f5 },
+    acessorios:{ ferramenta:'bandeira', corBandeira:0xd94f70, chapeu:'bone', chapeuCor:0x58b09c, mochila:true }, detalhe:'alto', sombra:false };
+  // ════════════ [FIM] 20 PRESETS DE PROFISSÃO ════════════
+  /* ---- gerador aleatório (centenas de combinações, usado p/ multidão/extras) ---- */
+  function presetAleatorio(seed){
+    const r = mulberry(seed);
+    const pick = a => a[(r()*a.length)|0];
+    const idades = ['crianca','teen','adulto','adulto','adulto','idoso'];
+    const genero = r()<.5?'m':'f';
+    const idade  = pick(idades);
+    const estilos = genero==='f' ? ['longo','rabo','coque'] : ['espetado','curto','careca'];
+    return {
+      nome:'NPC'+seed, idade, genero, seed,
+      pele: pick(CORES_PELE),
+      cabelo:{ estilo: idade==='idoso' ? (genero==='f'?'coque':'careca') : pick(estilos),
+               cor: idade==='idoso' ? pick([0x8a8a8a,0xe8e8e8]) : pick(CORES_CABELO),
+               cor2: pick(CORES_CABELO) },
+      roupa:{ camisa:pick(CORES_CAMISA), calca:pick(CORES_CALCA), sapato:pick([0x3a3a41,0x6d4425,0xf5f5f5]),
+              saia: genero==='f' && r()<.5 ? pick(CORES_CALCA) : null,
+              gola: r()<.3 ? pick(CORES_CAMISA) : null },
+      acessorios:{ mochila:r()<.4, oculos:r()<.25 || idade==='idoso', bengala:idade==='idoso' && r()<.8,
+                   livro:r()<.15, flor:genero==='f' && r()<.25, barba:genero==='m' && (idade==='idoso'||r()<.15) },
+      detalhe:'baixo', sombra:false
+    };
+  }
+  // ══════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════
+  // infraestrutura pura, acima). Esta fase porta a função que MONTA o
+  // corpo 3D completo do NPC (pernas, tronco, cabeça, cabelo por estilo,
+  // braços, acessórios, casca de gelo pra timeline de morte por gelo).
+  // Renomeada de `criarNPC` (nome da fábrica original) para
+  // `criarPersonagem`, porque o jogo JÁ TEM uma função global chamada
+  // `criarNPC` (o NPC genérico antigo, logo abaixo deste bloco) — nomes
+  // diferentes evitam qualquer ambiguidade de leitura, mesmo estando os
+  // dois em namespaces diferentes e não colidindo de verdade.
+  // IMPORTANTE: esta função ainda NÃO é chamada em lugar nenhum do jogo
+  // nesta etapa — só fica definida e pronta. O primeiro NPC de teste real
+  // Fonte: Qwen_html_20260811_9jds4kn3p.html, linhas 174-416.
+  //
+  // Diferenças da fábrica original, registradas por transparência:
+  // 1) `cena.add(raiz)` reaproveita a MESMA cena que o jogo já usa (var
+  //    `cena`, ver topo do arquivo) — a fábrica original criava sua
+  //    própria cena/câmera/renderer isolados (era uma demo standalone);
+  //    aqui isso nunca é feito, só a cena existente é usada.
+  // 2) A lista interna de NPCs criados pela fábrica (`_npcs`, privada
+  //    deste namespace) NÃO se chama `NPCs` como no arquivo original,
+  //    pra ficar claramente separada de qualquer lista de NPCs que o
+  //    jogo já mantém pros seus próprios sistemas (aldeias, cache de
+  //    NPCs ativos etc. — ver obterNPCsAtivosCache no jogo, sistema
+  //    daquele lado só é conectado na Fase G/H, não aqui).
+  // 3) A linha `qtdTxt.textContent = NPCs.length` da fábrica original
+  //    (atualizava um HUD de contagem que só existe na demo standalone)
+  //    foi removida — o jogo não tem esse elemento de HUD.
+  const _npcs = [];
+  function criarPersonagem(o = {}, pos = {}){
+    o = fundir(PADRAO, o);
+    const rnd = mulberry(o.seed);
+    const det = o.detalhe==='alto';
+    const npc = {
+      o, P:{}, balaoEl:null, balaoAte:0,
+      matsOrig:null,
+      wander:{ t:0, alvo:new THREE.Vector3() },
+      ehProtag:false, // (Fase B: sem conceito de "protagonista" ainda — decidido na Fase E/F)
+      maq:{ estado:'idle', fase:0, sec:null, tSec:0, morto:false, morrendo:false,
+            tipoMorte:null, tMorte:0, blink:0, proxBlink:1+rnd()*2, externo:null,
+            renascendo:0, estilacou:false, flashed:false }
+    };
+    const raiz = npc.raiz = new THREE.Group();
+    const corpo = npc.corpo = new THREE.Group();
+    raiz.add(corpo); cena.add(raiz);
+    raiz.position.set(pos.x||0, pos.y||0, pos.z||0);
+    raiz.rotation.y = pos.ry||0;
+    raiz.scale.setScalar({ crianca:.62, teen:.85, adulto:1, idoso:.97 }[o.idade]);
+    npc.curv = o.idade==='idoso' ? .16 : 0;                       // corcunda leve
+    npc.velBase = { crianca:1.2, teen:1.6, adulto:1.8, idoso:.9 }[o.idade];
+    const add = (g, m, pai, x=0,y=0,z=0)=>{ const me = new THREE.Mesh(g, m); me.position.set(x,y,z); me.castShadow = o.sombra; pai.add(me); return me; };
+    const P = npc.P;
+    const matPele = MS(o.pele, .8);
+    /* ---- pernas + sapatos ---- */
+    function perna(lado){
+      const g = new THREE.Group(); g.position.set(.15*lado, .65, 0); corpo.add(g);
+      add(gCil(.095,.085,.50), MM(o.roupa.calca), g, 0,-.24,0);
+      if(o.roupa.saia){ add(gCil(.10,.095,.14), MM(0xf3ead8), g, 0,-.50,0); }            // soquete c/ saia
+      const pe = add(gRB(.18,.11,.30), MM(o.roupa.sapato), g, 0,-.575,.05); pe.rotation.y = .1*lado;
+      add(gEsf(.085), MM(o.roupa.sapato), g, 0,-.575,.18).scale.set(1,.72,1.1);
+      add(gRB(.19,.045,.32), MM(0x26262c), g, 0,-.625,.05);
+      return g;
+    }
+    P.pernaE = perna(1); P.pernaD = perna(-1);
+    /* ---- quadril / saia / cinto ---- */
+    if(o.roupa.saia) add(gCil(.30,.46,.32,12), MM(o.roupa.saia), corpo, 0,.80,0);
+    add(gCil(.295,.31,.08,16), MM(o.roupa.gravata?0x2f3a4a:0x3c6b46), corpo, 0,.97,0);
+    /* ---- tronco + gola ---- */
+    P.tronco = add(gCil(.28,.36,.66,16), MM(o.roupa.camisa), corpo, 0,1.08,0);
+    add(gEsf(.28), MM(o.roupa.camisa), corpo, 0,.82,0).scale.set(1.2,.6,1);
+    if(o.roupa.gola){ const gl = add(gTor(.14,.045,8,18), MM(o.roupa.gola), corpo, 0,1.42,0); gl.rotation.x = Math.PI/2; }
+    add(gCil(.085,.09,.14,10), matPele, corpo, 0,1.46,0);
+    if(o.roupa.gravata){                                                              // gravata (professor)
+      add(gBox(.07,.07,.02), MM(o.roupa.gravata), corpo, 0,1.36,.29);
+      add(gBox(.08,.34,.02), MM(o.roupa.gravata), corpo, 0,1.14,.30).rotation.x = -.06;
+    }
+    // (bombeiro/marinheiro/eletricista) — dois anéis finos no tronco.
+    if(o.roupa.faixas){ const mFx = MM(o.roupa.faixas);
+      add(gCil(.345,.355,.05,16), mFx, corpo, 0,1.05,0);
+      add(gCil(.315,.325,.05,16), mFx, corpo, 0,1.25,0);
+    }
+    // avental (fazendeiro/chef/carpinteiro/ferreiro/padeira/jardineira)
+    if(o.roupa.avental){ const mAv = MM(o.roupa.avental);
+      add(gBox(.36,.55,.03), mAv, corpo, 0,1.02,.325);
+      add(gBox(.22,.16,.03), mAv, corpo, 0,1.34,.30);
+      [1,-1].forEach(l=> add(gBox(.03,.22,.02), mAv, corpo, .11*l,1.42,.20).rotation.x = .5);
+    }
+    // crachá (policial) e estetoscópio (médica)
+    if(o.acessorios.badge) add(gBox(.05,.07,.012), MM(0xc9a24b), corpo, .15,1.30,.30);
+    if(o.acessorios.esteto){ const mEst = MS(0x333338,.4);
+      add(gTor(.14,.014,6,16), mEst, corpo, 0,1.42,0).rotation.x = Math.PI/2;
+      add(gBox(.014,.28,.014), mEst, corpo, .06,1.24,.30);
+      add(gCil(.045,.045,.02,10), mEst, corpo, .06,1.10,.31).rotation.x = Math.PI/2;
+    }
+    /* ---- logo da camiseta (só qdo flag logo) ---- */
+    if(o.roupa.logo && det){
+      const cv = document.createElement('canvas'); cv.width=256; cv.height=170;
+      const cx = cv.getContext('2d');
+      cx.strokeStyle='#2f7d4c'; cx.lineWidth=9;
+      cx.beginPath(); cx.arc(128,92,55,Math.PI,0); cx.stroke();
+      cx.beginPath(); cx.moveTo(58,92); cx.lineTo(198,92); cx.stroke();
+      cx.lineWidth=7; cx.beginPath(); cx.moveTo(92,92); cx.lineTo(92,58); cx.moveTo(164,92); cx.lineTo(164,58); cx.stroke();
+      cx.fillStyle='#e8912a'; cx.font='bold 34px Arial'; cx.textAlign='center';
+      cx.fillText('YORA CHILD',128,132);
+      cx.fillStyle='#2f7d4c'; cx.font='bold 14px Arial'; cx.fillText('TRILHAS & AVENTURAS',128,156);
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
+      const pl = new THREE.Mesh(new THREE.PlaneGeometry(.38,.25),
+        new THREE.MeshStandardMaterial({ map:tx, transparent:true, roughness:.9 }));
+      pl.position.set(0,1.10,.33); corpo.add(pl);
+    }
+    /* ---- cabeça + rosto ---- */
+    P.cabeca = new THREE.Group(); P.cabeca.position.set(0,1.94,0); corpo.add(P.cabeca);
+    add(gEsf(.5, det?32:16, det?22:12), matPele, P.cabeca).scale.set(1.05,1,.98);
+    add(gEsf(.16), matPele, P.cabeca,  .18,-.28,.36).scale.set(1,.8,.7);
+    add(gEsf(.16), matPele, P.cabeca, -.18,-.28,.36).scale.set(1,.8,.7);
+    add(gEsf(.09), matPele, P.cabeca,  .50,-.04,0);
+    add(gEsf(.09), matPele, P.cabeca, -.50,-.04,0);
+    add(gEsf(.032), matPele, P.cabeca, 0,-.12,.50);
+    if(o.genero==='f' && det){
+      const mb = new THREE.MeshStandardMaterial({ color:0xe8926b, transparent:true, opacity:.32, roughness:1 });
+      add(gEsf(.07), mb, P.cabeca,  .30,-.19,.42).castShadow = false;
+      add(gEsf(.07), mb, P.cabeca, -.30,-.19,.42).castShadow = false;
+    }
+    // olhos
+    P.olhos = [];
+    const matOlho = MS(0x6b4423,.35), matPest = MM(0x4a3423);
+    [1,-1].forEach(l=>{
+      const g = new THREE.Group(); g.position.set(.20*l,-.03,.42); P.cabeca.add(g);
+      add(gEsf(.12,16,12), MS(0xf7f4ea), g).scale.set(1,1.28,.55);
+      add(gEsf(.088), matOlho, g, 0,-.012,.055);
+      add(gEsf(.042), MS(0x221a14,.35), g, 0,-.012,.095);
+      if(det) add(gEsf(.024,8,6), MS(0xf7f4ea), g, .032,.045,.105);
+      if(o.genero==='f'){ add(gEsf(.125,12,8), matPest, g, 0,.02,.0).scale.set(1.04,1.1,.62); } // cílios
+      P.olhos.push(g);
+      add(gBox(o.genero==='f'?.16:.18, o.genero==='f'?.035:.05,.03), MM(o.cabelo.cor), P.cabeca, .20*l,.19,.46).rotation.z = -.14*l;
+    });
+    add(gTor(.075,.014,6,16), MM(0x4a2c1a), P.cabeca, 0,-.26,.45).rotation.z = Math.PI*1.1; // sorriso
+    if(o.acessorios.oculos && det){                                                     // óculos
+      const mo = MS(0x222228,.4);
+      [1,-1].forEach(l=> add(gTor(.115,.012,6,14), mo, P.cabeca, .20*l,-.02,.50));
+      add(gBox(.10,.012,.012), mo, P.cabeca, 0,-.02,.50);
+      [1,-1].forEach(l=> add(gBox(.012,.012,.14), mo, P.cabeca, .30*l,-.02,.42));
+    }
+    if(o.acessorios.barba){                                                             // barba grisalha
+      add(gEsf(.24), MM(o.cabelo.cor), P.cabeca, 0,-.30,.30).scale.set(1.25,.9,.8);
+      add(gTor(.06,.016,6,12), MM(o.cabelo.cor), P.cabeca, 0,-.20,.47).rotation.z = Math.PI;
+    }
+    // ════════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════════════
+    // Portado da demo (Qwen_html_20260811_9jds4kn3p.html) sem alterações
+    // de geometria/posição. `o.acessorios.chapeu` só é preenchido pelas 20
+    // novas PRESETS de profissão (pescador..guia) — os 10 presets antigos
+    // (crianças/professor/idoso) nunca definem esse campo, então este
+    // bloco inteiro fica inerte (nenhum `if` entra) para eles: visual
+    // 100% inalterado.
+    if(o.acessorios.chapeu){
+      const chP = o.acessorios.chapeu, mChP = MM(o.acessorios.chapeuCor||0x333333);
+      if(chP==='palha'){ const mPalha=MM(0xd9b45a);
+        add(gCil(.36,.38,.05,14),mPalha,P.cabeca,0,.44,0); add(gCil(.24,.27,.20,14),mPalha,P.cabeca,0,.55,0);
+        add(gTor(.265,.02,6,14),MM(0xb4552e),P.cabeca,0,.48,0).rotation.x=Math.PI/2; }
+      if(chP==='bone'){ add(gEsfCap(.53,Math.PI*.5,14,10),mChP,P.cabeca,0,.06,0);
+        add(gBox(.30,.03,.24),mChP,P.cabeca,0,.34,.42).rotation.x=-.15; }
+      if(chP==='toque'){ add(gCil(.24,.26,.26,12),MS(0xf5f5f5),P.cabeca,0,.60,0);
+        add(gEsf(.24),MS(0xf5f5f5),P.cabeca,0,.74,0); }
+      if(chP==='boina'){ add(gEsf(.5),mChP,P.cabeca,0,.42,0).scale.set(1.1,.35,1.1);
+        add(gCil(.02,.02,.03,6),mChP,P.cabeca,0,.60,0); }
+      if(chP==='capacete'||chP==='miner'){ add(gEsfCap(.55,Math.PI*.55,14,10),mChP,P.cabeca,0,.05,0);
+        add(gTor(.52,.025,6,16),mChP,P.cabeca,0,.10,0).rotation.x=Math.PI/2;
+        if(chP==='miner') add(gBox(.09,.08,.06),MS(0xf7f4ea),P.cabeca,0,.30,.48); }
+      if(chP==='marinheiro'){ add(gCil(.30,.33,.14,12),MS(0xf5f5f5),P.cabeca,0,.50,0);
+        add(gTor(.31,.02,6,14),MM(0x3f6fb4),P.cabeca,0,.45,0).rotation.x=Math.PI/2; }
+      if(chP==='bucket'){ add(gCil(.32,.42,.24,14),mChP,P.cabeca,0,.50,0);
+        add(gEsfCap(.34,Math.PI*.5,12,8),mChP,P.cabeca,0,.60,0); }
+      if(chP==='bandana'){ add(gEsfCap(.53,Math.PI*.5,14,10),mChP,P.cabeca,0,.05,0);
+        add(gEsf(.05),mChP,P.cabeca,.40,.30,-.20); }
+    }
+    // ════════════ [FIM] CHAPÉUS PROFISSIONAIS ════════════
+    /* ---- CABELO por estilo ---- */
+    const mC1 = MM(o.cabelo.cor), mC2 = MM(o.cabelo.cor2 || o.cabelo.cor);
+    if(o.cabelo.estilo!=='careca'){
+      add(new THREE.SphereGeometry(.55, det?20:10, det?14:8, 0, Math.PI*2, 0, Math.PI*.55), mC1, P.cabeca, 0,.05,-.02);
+    }
+    const tufo = (g,m,x,y,z, dx,dy,dz, ry)=>{ const t = new THREE.Mesh(g,m); t.position.set(x,y,z);
+      t.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(dx,dy,dz).normalize());
+      if(ry) t.rotateY(ry); t.castShadow = o.sombra; P.cabeca.add(t); return t; };
+    const est = o.cabelo.estilo;
+    if(est==='espetado'){
+      const n = det?70:12;
+      for(let i=0;i<n;i++){
+        const a = rnd()*6.28, e = Math.acos(1-rnd()*1.15);
+        const d = new THREE.Vector3(Math.sin(e)*Math.cos(a), Math.cos(e)*.95+.08, Math.sin(e)*Math.sin(a)*.92).normalize();
+        if(d.z>.45 && d.y<.4) continue;
+        tufo(gTuf(.06+rnd()*.05,.2+rnd()*.25,.4), i%2?mC1:mC2, d.x*.46, d.y*.46+.05, d.z*.46, d.x,d.y,d.z, rnd()*6.28);
+      }
+    }
+    if(est==='curto'){
+      const n = det?14:6;
+      for(let i=0;i<n;i++){ const a=rnd()*6.28, e=rnd()*.9;
+        const d=new THREE.Vector3(Math.sin(e)*Math.cos(a),Math.cos(e),Math.sin(e)*Math.sin(a)).normalize();
+        tufo(gTuf(.08,.18,.3), i%2?mC1:mC2, d.x*.5, d.y*.5+.05, d.z*.5, d.x,d.y,d.z, rnd()*6.28); }
+    }
+    if(est==='longo' || est==='rabo'){
+      const vt = add(gEsf(.5), mC2, P.cabeca, 0,-.28,-.36); vt.scale.set(1.05,1.7,.6);
+      [[.50,-.05,.12],[-.50,-.05,.12]].forEach(s=> tufo(gTuf(.09,.6,.45), mC1, s[0],s[1],s[2], s[0]>0?.25:-.25,-1,.2));
+      [[.28,.32,.42],[-.12,.35,.46],[-.30,.31,.41]].forEach(f=> tufo(gTuf(.075,.26,.5), mC1, f[0],f[1],f[2], f[0]*.5,-.6,.8));
+    }
+    if(est==='rabo'){
+      P.rabo = new THREE.Group(); P.rabo.position.set(0,.30,-.46); P.cabeca.add(P.rabo);
+      add(gEsf(.15), mC1, P.rabo, 0,.04,0);
+      add(gTor(.085,.028,8,12), MM(0xc0392b), P.rabo, 0,-.02,-.02).rotation.x = 1.25;
+      const f1 = new THREE.Mesh(gTuf(.13,.85,.5), mC1); f1.position.set(0,-.04,-.04);
+      f1.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(0,-.8,-.55).normalize());
+      f1.castShadow = o.sombra; P.rabo.add(f1);
+    }
+    if(est==='coque'){
+      add(gEsf(.16), mC1, P.cabeca, 0,.42,-.30);
+      add(gTor(.09,.025,8,12), MM(0xc0392b), P.cabeca, 0,.32,-.22).rotation.x = 1.1;
+      [[.28,.32,.42],[-.28,.32,.42]].forEach(f=> tufo(gTuf(.07,.24,.5), mC1, f[0],f[1],f[2], f[0]*.5,-.6,.8));
+    }
+    if(est==='careca'){
+      [1,-1].forEach(l=> add(gEsf(.12), mC2, P.cabeca, .44*l,-.10,-.15).scale.set(.6,1,1.4)); // franja lateral
+    }
+    if(o.acessorios.flor && det){
+      const fl = new THREE.Group(); fl.position.set(.36,.32,.38); fl.rotation.set(-.4,0,-.3); P.cabeca.add(fl);
+      for(let i=0;i<5;i++){ const a=i*6.28/5; add(gEsf(.035,8,6), MS(0xffffff,.5), fl, Math.cos(a)*.05, Math.sin(a)*.05, 0).scale.set(1,1,.5); }
+      add(gEsf(.028,8,6), MS(0xf2c94c,.5), fl, 0,0,.01);
+    }
+    /* ---- braços (+ dedos só no alto detalhe) ---- */
+    function braco(lado){
+      const ombro = new THREE.Group(); ombro.position.set(.32*lado,1.32,0); corpo.add(ombro);
+      add(gCil(.095,.11,.24), MM(o.roupa.camisa), ombro, 0,-.08,0);
+      add(gCil(.062,.058,.26), matPele, ombro, 0,-.30,0);
+      const cot = new THREE.Group(); cot.position.set(0,-.44,0); ombro.add(cot);
+      add(gCil(.055,.05,.24), matPele, cot, 0,-.11,0);
+      add(gEsf(.08), matPele, cot, 0,-.26,0);
+      if(det) for(let i=0;i<3;i++){ const d = add(gCap(.019,.05), matPele, cot, .026*(i-1),-.29,.05); d.rotation.x = Math.PI/2.2; }
+      return { ombro, cot };
+    }
+    P.bracoD = braco(-1); P.bracoE = braco(1);
+    /* ---- acessórios de mão: bússola / livro / bengala ---- */
+    if(o.acessorios.bussola){
+      P.bussola = new THREE.Group(); P.bussola.position.set(0,-.30,.02); P.bracoD.cot.add(P.bussola);
+      const b = P.bussola, mO = MS(0xc9a24b,.3);
+      add(gCil(.13,.13,.05,20), mO, b).rotation.x = Math.PI/2;
+      add(gTor(.125,.016,8,20), mO, b, 0,0,.026);
+      add(gEsf(.105,16,12), MS(0xf6f1df), b, 0,0,.028).scale.set(1,1,.3);
+      add(gCone(.018,.09), MM(0xc0392b), b, 0,.03,.045);
+      const ag = add(gCone(.018,.09), MM(0x2c3e70), b, 0,-.03,.045); ag.rotation.z = Math.PI;
+      add(gTor(.03,.011,6,12), mO, b, 0,.165,0);
+    }
+    if(o.acessorios.livro){
+      const lv = new THREE.Group(); lv.position.set(0,-.30,.10); P.bracoE.cot.add(lv);
+      add(gRB(.24,.05,.32), MM(0xb4552e), lv);
+      add(gBox(.22,.052,.02), MS(0xf7f4ea), lv, 0,0,.15);
+    }
+    if(o.acessorios.bengala){
+      P.bengala = new THREE.Group(); P.bengala.position.set(0,-.28,.06); P.bracoE.cot.add(P.bengala);
+      add(gCil(.018,.022,1.05,8), MM(0x6d4425), P.bengala, 0,-.5,0);
+      add(gEsf(.045), MM(0xc9a24b), P.bengala, 0,.03,0);
+    }
+    // [NOVO — pedido do usuário: "npcs idosos devem usar guarda-chuva
+    // quando chover e escondê-los quando a chuva passar"] Guarda-chuva
+    // preso na mão direita (P.bracoD.cot — livre pros idosos, que não
+    // usam bússola). Construído aqui, na criação do NPC, mas começa
+    // INVISÍVEL (`.visible = false`): quem liga/desliga a visibilidade
+    // é o sistema de clima do mundo (ver atualizarProtecaoChuvaNPCs),
+    // trocando P.guardaChuva.visible conforme está chovendo ou não —
+    // mesmo NPC, sem recriar geometria, só aparece/some. Aditivo: só
+    // existe quando o.acessorios.guardaChuva===true (hoje só idoso/
+    // idosa), qualquer outro preset simplesmente não ganha o campo.
+    if(o.acessorios.guardaChuva){
+      P.guardaChuva = new THREE.Group(); P.guardaChuva.position.set(0,-.30,.05); P.bracoD.cot.add(P.guardaChuva);
+      add(gCil(.016,.016,.72,8), MM(0x3a3a41), P.guardaChuva, 0,-.30,0); // cabo
+      add(gEsf(.03), MM(0x2c2c33), P.guardaChuva, 0,.07,0); // ponteira
+      const cupula = add(gCone(.34,.26,10), MM(0x8a2f3f), P.guardaChuva, 0,.20,0); // cúpula
+      cupula.rotation.x = Math.PI; // abre pra cima
+      P.guardaChuva.visible = false; // só aparece quando começar a chover (ver atualizarProtecaoChuvaNPCs)
+    }
+    // ════════════════════════════════════════════════════════════════
+    // ════════════════════════════════════════════════════════════════
+    // Portado da demo sem alteração de geometria. `o.acessorios.ferramenta`
+    // (mão direita) / `ferramentaE` (mão esquerda) só existem nas 20 novas
+    // PRESETS de profissão — inerte para todos os outros presets.
+    const mFerMetal = MM(0xb9b9bf), mFerMadeira = MM(0x6d4425);
+    const ferD = o.acessorios.ferramenta, ferE = o.acessorios.ferramentaE;
+    const naMaoProf = cot =>{ const gN = new THREE.Group(); gN.position.set(0,-.30,.06); cot.add(gN); return gN; };
+    function buildFerramentaProf(tipo, gF){
+      switch(tipo){
+        case 'vara': { const v=add(gCil(.012,.016,1.5,6), mFerMadeira, gF); v.rotation.x=-1.15;
+          add(gCil(.004,.004,.7,4), MS(0xeeeeee,.3), gF, 0,.62,.62); break; }
+        case 'balde': add(gCil(.12,.10,.16,12), MM(0x3f6fb4), gF);
+          add(gCil(.10,.10,.02,12), MM(0x274a6b), gF, 0,.07,0);
+          add(gTorArc(.12,.012,Math.PI), mFerMetal, gF, 0,.10,0); break;
+        case 'chave': add(gBox(.035,.34,.02), mFerMetal, gF); add(gTor(.05,.02,6,10), mFerMetal, gF, 0,.19,0); break;
+        case 'arco': { const b=add(gTorArc(.30,.015,Math.PI,6,12), mFerMadeira, gF); b.rotation.z=Math.PI/2;
+          add(gCil(.004,.004,.6,4), MS(0xeeeeee,.3), gF); break; }
+        case 'frigideira': add(gCil(.14,.13,.04,14), MM(0x2b2b30), gF); add(gBox(.18,.025,.03), MM(0x2b2b30), gF, .20,0,0); break;
+        case 'pincel': add(gCil(.014,.014,.16,6), MM(0xe8912a), gF); add(gCone(.02,.06,6), MM(0x4a5568), gF, 0,.11,0); break;
+        case 'enxada': add(gCil(.02,.02,1.3,6), mFerMadeira, gF); add(gBox(.18,.14,.02), mFerMetal, gF, 0,.68,.06).rotation.x=.6; break;
+        case 'martelo': add(gCil(.02,.02,.42,6), mFerMadeira, gF); add(gBox(.18,.08,.08), mFerMetal, gF, 0,.24,0); break;
+        case 'machado': add(gCil(.022,.022,.55,6), mFerMadeira, gF); add(gBox(.03,.18,.12), mFerMetal, gF, .06,.26,0); break;
+        case 'picareta': add(gCil(.02,.02,.5,6), mFerMadeira, gF);
+          add(gCone(.03,.35,6), mFerMetal, gF, .12,.26,0).rotation.z=-1.9;
+          add(gCone(.03,.35,6), mFerMetal, gF, -.12,.26,0).rotation.z=1.2+Math.PI; break;
+        case 'camera': add(gBox(.16,.10,.06), MM(0x2b2b30), gF); add(gCil(.035,.035,.06,10), MM(0x4a5568), gF, 0,0,.05).rotation.x=Math.PI/2; break;
+        case 'radio': add(gBox(.06,.12,.03), MM(0x2b2b30), gF); add(gCil(.005,.005,.14,4), MM(0x2b2b30), gF, .02,.12,0); break;
+        case 'regador': add(gCil(.09,.11,.16,12), MM(0x58b09c), gF);
+          add(gCil(.015,.025,.22,6), MM(0x58b09c), gF, .12,.05,0).rotation.z=-1.0;
+          add(gTor(.06,.012,6,10), MM(0x58b09c), gF, -.10,.05,0); break;
+        case 'bandeira': add(gCil(.014,.014,1.2,6), mFerMadeira, gF);
+          add(gBox(.4,.24,.012), MM(o.acessorios.corBandeira||0xe8912a), gF, .21,.45,0); break;
+        case 'kit': add(gRB(.24,.16,.10), MS(0xf5f5f5), gF);
+          add(gBox(.10,.03,.012), MM(0xc0392b), gF, 0,0,.055); add(gBox(.03,.10,.012), MM(0xc0392b), gF, 0,0,.055); break;
+        case 'lupa': add(gTor(.07,.015,6,12), MM(0xc9a24b), gF, 0,.16,0);
+          add(gCil(.015,.015,.16,6), mFerMadeira, gF, 0,.02,0);
+          add(gCil(.065,.065,.01,12), MS(0xaadfff,.1), gF, 0,.16,0).rotation.x=Math.PI/2; break;
+        case 'luneta': add(gCil(.03,.04,.26,10), MM(0xc9a24b), gF).rotation.x=1.2; break;
+        case 'pao': add(gBox(.30,.03,.20), mFerMetal, gF, 0,.02,0);
+          add(gEsf(.06), MM(0xc9973f), gF, -.08,.07,0).scale.set(1.4,.8,1);
+          add(gEsf(.06), MM(0xb4762e), gF, .07,.07,0).scale.set(1.4,.8,1); break;
+        case 'tesoura': add(gBox(.02,.22,.01), mFerMetal, gF, .01,0,0).rotation.z=.25;
+          add(gBox(.02,.22,.01), mFerMetal, gF, -.01,0,0).rotation.z=-.25;
+          add(gTor(.03,.01,4,8), MM(0xc0392b), gF, .035,-.12,0); add(gTor(.03,.01,4,8), MM(0xc0392b), gF, -.035,-.12,0); break;
+      }
+    }
+    if(ferD){ P.ferrD = naMaoProf(P.bracoD.cot); buildFerramentaProf(ferD, P.ferrD); }
+    if(ferE){ P.ferrE = naMaoProf(P.bracoE.cot); buildFerramentaProf(ferE, P.ferrE); }
+    // paleta de tintas na mão oposta ao pincel (pintora)
+    if(ferD==='pincel'){
+      add(gCil(.13,.13,.015,12), mFerMadeira, P.bracoE.cot, 0,-.30,.05);
+      [0xc0392b,0x3f6fb4,0xf2c94c,0x58b09c].forEach((cTinta,iTinta)=>{ const aTinta=iTinta*1.7;
+        add(gEsf(.018,6,5), MM(cTinta), P.bracoE.cot, Math.cos(aTinta)*.07, -.288, Math.sin(aTinta)*.07+.05); });
+    }
+    // carcás (caçador), violão (músico) e bobina de fio (eletricista) —
+    // presos direto ao tronco, não a um braço específico.
+    if(o.acessorios.quiver){ const qv = new THREE.Group(); qv.position.set(.18,1.30,-.30); qv.rotation.z=-.3; corpo.add(qv);
+      add(gCil(.06,.06,.30,10), MM(0x74452a), qv);
+      for(let iQv=0;iQv<3;iQv++) add(gCone(.02,.16,5), MM(0xf5f5f5), qv, (iQv-1)*.03,.22,0); }
+    if(o.acessorios.violao){ const vl = new THREE.Group(); vl.position.set(-.12,1.05,-.38); vl.rotation.z=.5; corpo.add(vl);
+      add(gEsf(.17), MM(0x8a5a33), vl).scale.set(1,.9,.45);
+      add(gEsf(.13), MM(0x8a5a33), vl, 0,.22,0).scale.set(1,.9,.45);
+      add(gCil(.02,.02,.45,6), MM(0x4a2c1a), vl, 0,.5,0); }
+    if(o.acessorios.bobina) add(gTor(.12,.035,8,14), MM(0xe8912a), corpo, .30,1.38,0).rotation.z=1.2;
+    // ════════════ [FIM] FERRAMENTAS DE MÃO ════════════
+    /* ---- mochila/bolsa ---- */
+    if(o.acessorios.mochila){
+      const mB = MM(0x8a5a33), mBE = MM(0x74452a);
+      const moch = new THREE.Group(); moch.position.set(.08,1.12,-.36); moch.rotation.y = .18; corpo.add(moch);
+      add(gRB(.50,.54,.22), mB, moch);
+      add(gRB(.52,.18,.24), mBE, moch, 0,.19,0);
+      const bolsa = new THREE.Group(); bolsa.position.set(.48,.92,-.02); bolsa.rotation.y = .30; corpo.add(bolsa);
+      add(gRB(.32,.36,.19), mB, bolsa);
+      add(gRB(.34,.17,.21), mBE, bolsa, 0,.11,.01);
+      add(gBox(.09,.95,.028), mBE, corpo, .28,1.10,.31).rotation.z = -.35;
+    }
+    P.casca = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05,1),
+      new THREE.MeshStandardMaterial({ color:0xaadfff, transparent:true, opacity:.4, flatShading:true, roughness:.2 }));
+    P.casca.position.set(0,1.05,0); P.casca.scale.set(.8,1.15,.8);
+    P.casca.visible = false; corpo.add(P.casca);
+    if(o.idade==='crianca') P.cabeca.scale.multiplyScalar(1.15);   // cabeça grande de criança
+    /* ---- pose base conforme acessórios ---- */
+    npc.poseBase = function(){
+      if(o.acessorios.bussola){ P.bracoD.ombro.rotation.set(-1.2,0,-.3); P.bracoD.cot.rotation.set(-.7,0,0); P.bussola.rotation.x = 1.6; }
+      // mesma pose "de trabalho" da demo, só entra pra presets com
+      // acessorios.ferramenta definido (as 20 profissões).
+      else if(ferD){ P.bracoD.ombro.rotation.set(-.75,0,-.25); P.bracoD.cot.rotation.set(-.45,0,0); }
+      else { P.bracoD.ombro.rotation.set(-.25,0,-.12); P.bracoD.cot.rotation.set(-.35,0,0); }
+      if(o.acessorios.livro){ P.bracoE.ombro.rotation.set(-1.0,0,.25); P.bracoE.cot.rotation.set(-1.1,0,0); }
+      else if(o.acessorios.bengala){ P.bracoE.ombro.rotation.set(-.35,0,.15); P.bracoE.cot.rotation.set(-.35,0,0); P.bengala.rotation.x = .35; }
+      else if(ferE){ P.bracoE.ombro.rotation.set(-.85,0,.25); P.bracoE.cot.rotation.set(-.7,0,0); }
+      else if(o.acessorios.mochila){ P.bracoE.ombro.rotation.set(-.45,0,.3); P.bracoE.cot.rotation.set(-1.6,0,0); }
+      else { P.bracoE.ombro.rotation.set(-.25,0,.12); P.bracoE.cot.rotation.set(-.35,0,0); }
+    };
+    npc.poseBase();
+    // funções que ele chama (falar/morrer/renascer/acenar/olharBussola/
+    // mover/parar, definidas logo abaixo nesta mesma Fase C) já estão
+    // disponíveis neste ponto do arquivo (closures do namespace
+    // FabricaYora, declaradas antes do uso graças a function hoisting
+    // dentro da mesma IIFE — mesmo padrão de segurança já usado em outras
+    // partes do jogo). Mesmos nomes de método da fábrica original
+    // (PT + aliases EN), pedido de ouro nº 4 do prompt original.
+    npc.api = {
+      morrer:(t)=>morrer(npc,t), renascer:()=>renascer(npc), falar:(t,m)=>falar(npc,t,m),
+      acenar:()=>acenar(npc), olharBussola:()=>olharBussola(npc),
+      mover:(x,z,c)=>mover(npc,x,z,c), parar:()=>parar(npc),
+      die:(t)=>morrer(npc,t), kill:(t)=>morrer(npc,t), respawn:()=>renascer(npc), revive:()=>renascer(npc),
+      say:(t,m)=>falar(npc,t,m), talk:(t,m)=>falar(npc,t,m), wave:()=>acenar(npc),
+      lookCompass:()=>olharBussola(npc), move:(x,z,c)=>mover(npc,x,z,c), stop:()=>parar(npc),
+      get morto(){ return npc.maq.morto; },
+      get estado(){ return npc.maq.morto ? 'morto' : npc.maq.estado; },
+      get objeto(){ return npc.raiz; },
+      get posicao(){ return npc.raiz.position; },
+    };
+    // NOTA: `atirar`/`shoot` do prompt original (regra de ouro nº 4) fica
+    // de fora de `npc.api` de propósito — não é uma ação DE UM NPC
+    // específico (é "disparar um projétil genérico que acerta o NPC vivo
+    // mais próximo", ação do JOGADOR/dev, não do personagem). Portado
+    // como `FabricaYora.atirar(tipo)` avulso, não como npc.api.atirar.
+    // Decisão registrada pra rever se o Rogério preferir diferente.
+    _npcs.push(npc);
+    return npc;
+  }
+  // ══════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════
+  // Esta fase porta tudo que falta pra `npc.api` (montado acima, dentro de
+  // criarPersonagem) funcionar de verdade: pools de partículas
+  // compartilhadas, as ações por NPC (falar/morrer/renascer/acenar/
+  // olharBussola/mover/parar) e as timelines de morte (fogo/gelo/arma).
+  // AINDA sem nenhuma chamada dessas ações em lugar nenhum do jogo — e
+  // sem o LOOP que anima tudo isso por frame (isso é Fase D, junto com os
+  // balões de fala, que também precisam de um loop por frame pra projetar
+  // a posição na tela). Fonte: Qwen_html_20260811_9jds4kn3p.html,
+  // linhas 507-648 (pools + ações + timelines; SEM a parte de projéteis/
+  // teclado/multidão da demo, que não se aplica ao jogo — ver nota no
+  // final desta fase).
+  /* ---- pools compartilhados de partículas (brasas/fumaça/gelo/penas) ---- */
+  function criarPool(g, m, n){
+    const itens = [];
+    for(let i=0;i<n;i++){ const me = new THREE.Mesh(g,m); me.visible=false; cena.add(me);
+      itens.push({ m:me, vel:new THREE.Vector3(), rot:new THREE.Vector3(), vida:0, total:1, grav:0, esc0:1 }); }
+    return {
+      spawn(pos, vel, vida, grav=0, esc=1){ const it = itens.find(i=>i.vida<=0); if(!it) return;
+        it.vida=it.total=vida; it.grav=grav; it.esc0=esc; it.m.visible=true; it.m.position.copy(pos); it.vel.copy(vel);
+        it.rot.set((Math.random()-.5)*8,(Math.random()-.5)*8,(Math.random()-.5)*8);
+        it.m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3); },
+      update(dt){ for(const it of itens){ if(it.vida<=0) continue; it.vida-=dt;
+        if(it.vida<=0){ it.m.visible=false; continue; } it.vel.y-=it.grav*dt;
+        it.m.position.addScaledVector(it.vel,dt);
+        it.m.rotation.x+=it.rot.x*dt; it.m.rotation.y+=it.rot.y*dt; it.m.rotation.z+=it.rot.z*dt;
+        it.m.scale.setScalar(it.esc0*(.3+.7*(it.vida/it.total))); } }
+    };
+  }
+  const vTmpFabrica = new THREE.Vector3();
+  const velAle = s => vTmpFabrica.set((Math.random()-.5)*s, Math.random()*s, (Math.random()-.5)*s).clone();
+  // original. Se o F3 (debug de performance do jogo) mostrar queda de FPS
+  // depois que NPCs de verdade forem trocados pra fábrica (Fase F/G), é
+  // aqui que dá pra reduzir esses números primeiro — pendência registrada
+  // pra Fase J (performance).
+  const poolBrasa = criarPool(new THREE.TetrahedronGeometry(.05), new THREE.MeshBasicMaterial({color:0xff7a1a}), 120);
+  const poolFumo  = criarPool(new THREE.IcosahedronGeometry(.09,0), new THREE.MeshBasicMaterial({color:0x8a8a8a,transparent:true,opacity:.55}), 60);
+  const poolGelo  = criarPool(new THREE.TetrahedronGeometry(.09), new THREE.MeshStandardMaterial({color:0xbfe6ff,flatShading:true}), 100);
+  const poolPena  = criarPool(new THREE.PlaneGeometry(.12,.07), new THREE.MeshBasicMaterial({color:0xfafafa,side:THREE.DoubleSide}), 100);
+  const luzFlash  = new THREE.PointLight(0xffffff, 0, 10); cena.add(luzFlash);
+  /* ---- ações por NPC (ignoram se morto; renascer só se morto) ---- */
+  const vivo = n => !n.maq.morto && !n.maq.morrendo;
+  function normTipo(t){ t=(t||'').toString().toLowerCase();
+    return ({fire:'fogo',burn:'fogo',ice:'gelo',freeze:'gelo',weapon:'arma',gun:'arma',hit:'arma',feather:'arma'})[t]||t; }
+  function falar(npc, txt, ms=2600){
+    if(!vivo(npc)) return;
+    // nº 2 do prompt original) em vez de `.balao` da demo — evita colidir
+    // com qualquer CSS `.balao` que o jogo já tenha. O CSS da classe em si
+    // (posição/estilo visual do balão) é portado na Fase D — até lá, o
+    // `div` é criado mas fica sem estilo (invisível/deselegante se algo
+    // chamar falar() antes da Fase D; não é o caso nesta fase, nada chama).
+    if(!npc.balaoEl){ npc.balaoEl = document.createElement('div'); npc.balaoEl.className='balaoNpc'; document.body.appendChild(npc.balaoEl); }
+    npc.balaoEl.textContent = txt; npc.balaoEl.classList.add('visivel');
+    npc.balaoAte = performance.now()+ms;
+  }
+  function morrer(npc, tipo){
+    tipo = normTipo(tipo);
+    if(!vivo(npc) || !['fogo','gelo','arma'].includes(tipo)) return;
+    // clona materiais só deste NPC pra tingir sem afetar os outros (que
+    // compartilham os mesmos materiais cacheados via MM()/MS())
+    if(!npc.matsOrig){ npc.matsOrig = new Map();
+      npc.corpo.traverse(m=>{ if(m.isMesh && m.material && m.material.color && !m.material.transparent){ npc.matsOrig.set(m, m.material); m.material = m.material.clone(); } }); }
+    const M = npc.maq;
+    M.morrendo=true; M.tipoMorte=tipo; M.tMorte=0; M.estilacou=false; M.flashed=false; M.sec=null;
+    if(tipo==='fogo') falar(npc,'Fogo! FOGO! 🔥',1200);
+    if(tipo==='gelo') falar(npc,'Que frio... brrr! 🥶',1200);
+    if(tipo==='arma') falar(npc,'Ai! Não de novo! 🪶',1200);
+  }
+  function renascer(npc){
+    if(!npc.maq.morto) return;
+    if(npc.matsOrig){ for(const [m, orig] of npc.matsOrig){ m.material.dispose(); m.material = orig; } npc.matsOrig = null; }
+    npc.corpo.visible = true; npc.corpo.rotation.set(0,0,0); npc.corpo.position.set(0,0,0);
+    npc.P.casca.visible = false;
+    npc.corpo.scale.setScalar(.01); npc.maq.renascendo = .6;
+    npc.maq.morto = false; npc.maq.morrendo = false;
+    falar(npc,'De volta! ✨');
+  }
+  function acenar(npc){ if(!vivo(npc)) return; npc.maq.sec='acenar'; npc.maq.tSec=2.2; falar(npc,'Oi oi! 👋'); }
+  function olharBussola(npc){ if(!vivo(npc)) return; npc.maq.sec='olharBussola'; npc.maq.tSec=3; falar(npc,'O norte é ali! 🧭'); }
+  function mover(npc,x,z,c=false){ if(!vivo(npc)) return; npc.maq.externo={x,z,correr:c}; }
+  function parar(npc){ npc.maq.externo=null; }
+  const corAlvoFabrica = new THREE.Color();
+  function tint(npc, cor, k){ corAlvoFabrica.set(cor); for(const [m, orig] of npc.matsOrig) m.material.color.copy(orig.color).lerp(corAlvoFabrica,k); }
+  /* ---- timelines de morte (por NPC) ---- */
+  function pontoCorpo(npc, out){
+    out.copy(npc.raiz.position);
+    const s = npc.raiz.scale.y;
+    out.x += (Math.random()-.5)*.6*s; out.y += (.3+Math.random()*1.7)*s; out.z += (Math.random()-.5)*.4*s;
+    return out;
+  }
+  function timelineMorte(npc, dt){
+    const M = npc.maq; M.tMorte += dt; const t = M.tMorte, corpo = npc.corpo;
+    if(M.tipoMorte==='fogo'){
+      tint(npc,0x1a1a1a, Math.min(t/1.1,1)*.9);
+      corpo.position.x = (Math.random()-.5)*.04;
+      if(Math.random()<.7) poolBrasa.spawn(pontoCorpo(npc,vTmpFabrica), velAle(1).add(new THREE.Vector3(0,1.2,0)), .6, 0, 1);
+      if(Math.random()<.3) poolFumo.spawn(pontoCorpo(npc,vTmpFabrica), velAle(.4).add(new THREE.Vector3(0,.9,0)), 1.2, 0, 1.4);
+      if(t>1.15){ const q=Math.min((t-1.15)/.6,1); corpo.rotation.x=q*1.5; corpo.position.y=q*.2; }
+      if(t>1.9){ M.morrendo=false; M.morto=true; }
+    }
+    if(M.tipoMorte==='gelo'){
+      npc.P.casca.visible = t<1.55;
+      tint(npc,0xbfe6ff, Math.min(t/.7,1)*.8);
+      if(t>.75&&t<1.35){ const q=(t-.75)/.6; corpo.rotation.x=-q*Math.PI/2; corpo.position.y=q*.3; }
+      if(t>=1.35&&t<1.55) corpo.position.x=(Math.random()-.5)*.03;
+      if(t>=1.55){ corpo.visible=false;
+        if(!M.estilacou){ M.estilacou=true;
+          for(let i=0;i<30;i++) poolGelo.spawn(pontoCorpo(npc,vTmpFabrica), velAle(4).add(new THREE.Vector3(0,2,0)), 1.1, 6, 1); } }
+      if(t>2.1){ M.morrendo=false; M.morto=true; }
+    }
+    if(M.tipoMorte==='arma'){
+      if(!M.flashed){ M.flashed=true;
+        luzFlash.position.copy(npc.raiz.position); luzFlash.position.y += 1.2; luzFlash.intensity=60;
+        for(let i=0;i<20;i++) poolPena.spawn(pontoCorpo(npc,vTmpFabrica), velAle(4).add(new THREE.Vector3(0,2.5,0)), 1.4, 3, 1); }
+      const q=Math.min(t/.9,1), e=1-Math.pow(1-q,3);
+      corpo.rotation.z = e*Math.PI*2.5; corpo.position.y = e*.25;
+      if(t>1.5){ M.morrendo=false; M.morto=true; }
+    }
+  }
+  // (atirar/atualizarProjetil, teclas 1/2/3) que dispara do jogador
+  // contra "o NPC vivo mais próximo" — isso é uma ferramenta de TESTE da
+  // demo standalone, não uma feature do jogo. Fica de fora desta
+  // integração por ora; o jogo já tem seu próprio sistema de dano
+  // (aplicarDanoNpcErrante/aplicarDanoNpcVerme, ver auditoria no
+  // CHECKPOINT-v370-integracao-npcs-PLANEJAMENTO.md) que vai chamar
+  // `npc.api.morrer(tipo)` diretamente na Fase H — sem precisar de
+  // projétil nenhum. Se o Rogério quiser as teclas 1/2/3 como ferramenta
+  // de debug (`?debug` já existe no jogo), é um adendo simples pra
+  // Fase E ou depois.
+  // ══════════════════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════════════════════════════
+  // Última peça que faltava pro conjunto Fase C (pools/ações/timelines)
+  // funcionar de fato a cada quadro: projeção 2D dos balões de fala
+  // (`.balaoNpc`, CSS portado acima, antes do `</style>` do jogo) e um
+  // único ponto de entrada por frame — `FabricaYora.atualizar(dt)` — que
+  // envelhece as partículas dos 4 pools, apaga o flash de luz aos poucos,
+  // roda a timeline de morte de qualquer NPC `morrendo`, e reposiciona os
+  // balões visíveis na tela. Fonte: Qwen_html_20260811_9jds4kn3p.html,
+  // função `atualizarBaloes` (linhas 768-779) + os 4 trechos de
+  // `poolX.update`/`luzFlash` de dentro de `animar()` (linha 786-787).
+  // NOTA: a máquina de estados de locomoção/animação por NPC
+  // (`atualizarNPC` da demo — corcunda, aceno, wander, marcha) NÃO é
+  // portada nesta fase: ela mistura entrada de teclado do protagonista e
+  // IA de wander da demo standalone, que não fazem sentido soltos aqui —
+  // isso é trabalho da Fase F/G, quando a fábrica assume NPCs de verdade
+  // do mundo/aldeia e usa a IA que o jogo já tem.
+  // AINDA NÃO chamado em lugar nenhum do loop principal do jogo — isso é
+  // Fase E, junto com o primeiro NPC de teste atrás da flag
+  // `?debugFabrica`. Com `_npcs` vazia, chamar `atualizar(dt)` hoje seria
+  // inofensivo (laços vazios), mas a ligação com o `requestAnimationFrame`
+  // do jogo fica pra quando houver algo de fato pra atualizar.
+  const vBalaoFabrica = new THREE.Vector3();
+  function atualizarBaloesFabrica(){
+    for(const n of _npcs){
+      if(!n.balaoEl) continue;
+      if(performance.now() > n.balaoAte) n.balaoEl.classList.remove('visivel');
+      if(!n.balaoEl.classList.contains('visivel')) continue;
+      n.P.cabeca.getWorldPosition(vBalaoFabrica); vBalaoFabrica.y += .85*n.raiz.scale.y;
+      vBalaoFabrica.project(camera);
+      if(vBalaoFabrica.z>1){ n.balaoEl.classList.remove('visivel'); continue; }
+      n.balaoEl.style.left = ( vBalaoFabrica.x*.5+.5)*innerWidth +'px';
+      n.balaoEl.style.top  = (-vBalaoFabrica.y*.5+.5)*innerHeight +'px';
+    }
+  }
+  function atualizar(dt){
+    poolBrasa.update(dt); poolFumo.update(dt); poolGelo.update(dt); poolPena.update(dt);
+    if(luzFlash.intensity>0) luzFlash.intensity = Math.max(0, luzFlash.intensity - dt*90);
+    for(const n of _npcs){
+      if(n.maq.morrendo) timelineMorte(n, dt);
+      // `maq.renascendo = .6` de propósito, pensando num "crescimento"
+      // de volta ao tamanho normal — mas a demo original tratava isso na
+      // máquina de estados `atualizarNPC()`, que o comentário da Fase D
+      // (acima) registrou explicitamente como NÃO portada ainda. Sem
+      // este bloco, um NPC que renasce ficava permanentemente do
+      // tamanho de um alfinete. Cresce de volta a escala 1 em 0.6s
+      // (mesmo valor já gravado em maq.renascendo por renascer()) — só
+      // consome um número que já existia, não muda nenhum outro sistema.
+      if(n.maq.renascendo > 0){
+        n.maq.renascendo = Math.max(0, n.maq.renascendo - dt);
+        const q = 1 - (n.maq.renascendo / .6);
+        n.corpo.scale.setScalar(Math.max(.01, Math.min(1, q)));
+      }
+    }
+    atualizarBaloesFabrica();
+  }
+  // Nada disso é chamado ainda; existe só pronto pra uso futuro.
+  return {
+    geo, gEsf, gCil, gCone, gTor, gBox, gRB, gCap, gTuf, MM, MS,
+    mulberry, CORES_PELE, CORES_CABELO, CORES_CAMISA, CORES_CALCA,
+    PADRAO, fundir, PRESETS, presetAleatorio,
+    criarPersonagem, listaInterna: _npcs,
+    poolBrasa, poolFumo, poolGelo, poolPena, luzFlash,
+    falar, morrer, renascer, acenar, olharBussola, mover, parar,
+    timelineMorte, vivo, atualizar
+  };
+})();
 
 const M_DRAGAO = {
   corpo:   new THREE.MeshStandardMaterial({ color:0x6B2620, roughness:0.7, metalness:0.1 }),
@@ -2229,5 +3905,5 @@ const _SC_PARTES = Object.freeze({
   cristalga:[ ['cap', [0, 0.5, 0], [0.95, 0.62, 0.8], 0xff8a6a], ['cri', [0, 1.1, 0.05], [0.16, 0.4, 0.16], 0x8ff0ff], ['cri', [0.4, 1.0, -0.2], [0.12, 0.3, 0.12], 0xcfe8ff], ['cri', [-0.4, 1.0, -0.2], [0.12, 0.3, 0.12], 0xcfe8ff], ['cx', [0, 0.28, 0], [1.0, 0.14, 0.85], 0xb8574a], ['cap', [0.95, 0.4, 0.6], [0.3, 0.26, 0.4], 0xff6a4a], ['cap', [-0.95, 0.4, 0.6], [0.3, 0.26, 0.4], 0xff6a4a], ['cil', [0.22, 0.78, 0.65], [0.05, 0.3, 0.05], 0xf3ead2], ['cil', [-0.22, 0.78, 0.65], [0.05, 0.3, 0.05], 0xf3ead2], ['cil', [0.8, 0.12, 0.2], [0.07, 0.26, 0.07], 0xb8574a], ['cil', [-0.8, 0.12, 0.2], [0.07, 0.26, 0.07], 0xb8574a], ['cil', [0.8, 0.12, -0.3], [0.07, 0.26, 0.07], 0xb8574a], ['cil', [-0.8, 0.12, -0.3], [0.07, 0.26, 0.07], 0xb8574a] ]
 });
 
-return { hubChefeCriarMalhaFlorido, hubChefeCriarMalhaGVentos, hubChefeCriarMalhaGRaizes, criarMalhaMinibossOC, criarModeloGuardiaoCS, criarModeloDragao, criarObscuron, criarModeloLumi, hubCaAurora, _ECOS_BUILD, _ecosCtx, _ecosFinalizar, _SC_PARTES };
+return { hubChefeCriarMalhaFlorido, hubChefeCriarMalhaGVentos, hubChefeCriarMalhaGRaizes, criarMalhaMinibossOC, criarModeloGuardiaoCS, criarModeloDragao, criarObscuron, criarModeloLumi, hubCaAurora, _ECOS_BUILD, _ecosCtx, _ecosFinalizar, _SC_PARTES, hubLojaMusguito, criarModeloPlantaCarnivora, construirModeloLobo, construirRigJacare, CORES_JACARE, criarModeloSerpenteCS, montarMalhaCriaturaOC, OC_CRIATURA_PECAS, FabricaYora };
 }

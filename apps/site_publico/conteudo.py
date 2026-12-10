@@ -332,7 +332,8 @@ for _item in PERSONAGENS + CRIATURAS_SANTUARIO:
     _item["inicial"] = _item["nome"].split()[-1][0]
     _item["modelo"] = _item["id"] if _item["id"] in COM_MODELO_3D else ""
 
-HABITANTES = ["Cogumelos", "Plantas carnívoras", "Dragões", "Lobos", "Crocodilos", "Serpentes", "Criaturas marinhas", "NPCs"]
+HABITANTES = [("cogumelos", "Cogumelos"), ("plantas", "Plantas carnívoras"), ("dragoes", "Dragões"), ("lobos", "Lobos"),
+              ("crocodilos", "Crocodilos"), ("serpentes", "Serpentes"), ("marinhas", "Criaturas marinhas"), ("npcs", "NPCs")]
 
 AVENTURAS = [
     {"id": "exploracao", "titulo": "Exploração", "cor": "#4cc16e", "icone": "🧭",

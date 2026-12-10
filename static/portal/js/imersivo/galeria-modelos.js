@@ -46,6 +46,33 @@ const PERSONAGENS = {
   ...Object.fromEntries(['cascolume', 'ventis', 'pipo', 'lumibolha', 'trombito', 'camaleonix', 'dracofolha', 'cristalga'].map((id) => [id, criatura(id)])),
 };
 
+// "Quem vive nos ambientes"
+const HABITANTES = {
+  cogumelos: (m) => m.hubLojaMusguito().grupo,
+  plantas: (m) => m.criarModeloPlantaCarnivora().grupo,
+  dragoes: (m) => m.criarModeloDragao(),
+  lobos: (m) => m.construirModeloLobo(),
+  crocodilos: (m, THREE) => {
+    const p = m.CORES_JACARE[0];
+    return m.construirRigJacare(new THREE.MeshStandardMaterial({ color: p.corpo, roughness: p.rugosidade }),
+      new THREE.MeshStandardMaterial({ color: p.barriga, roughness: 0.9 })).grupo;
+  },
+  // O jogo posiciona os segmentos durante a animação; aqui eles ficam numa pose em S, vista de lado.
+  serpentes: (m) => {
+    const s = m.criarModeloSerpenteCS();
+    s.segs.forEach((seg, i) => seg.g.position.set(Math.sin(i * 0.6) * 0.75, Math.max(0, 3 - i) * 0.22, -i * 0.42));
+    s.raiz.rotation.y = 0.75;
+    return s.raiz;
+  },
+  marinhas: (m, THREE) => {
+    const d = m.montarMalhaCriaturaOC(m.OC_CRIATURA_PECAS.tartaruga.pecas || m.OC_CRIATURA_PECAS.tartaruga);
+    const geo = new THREE.BufferGeometry();
+    for (const [nome, dados] of [['position', d.pos], ['normal', d.nor], ['color', d.cor]]) geo.setAttribute(nome, new THREE.BufferAttribute(dados, 3));
+    return new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  },
+  npcs: (m) => m.FabricaYora.criarPersonagem(m.FabricaYora.PRESETS.professora).raiz,
+};
+
 // Os chefes de peças nascem na pose "dormindo": o retrato usa a pose acordada.
 function posar(g) {
   const pose = g.malhas.normal ? 'normal' : Object.keys(g.malhas)[0];
@@ -123,3 +150,4 @@ function galeria(idLista, fabricas, larg, alt, reserva) {
 
 galeria('chefes', CHEFES, L, A, usarIlustracao);
 galeria('galeria', PERSONAGENS, Q, Q, () => {});
+galeria('habitantes', HABITANTES, Q, Q, () => {});

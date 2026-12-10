@@ -15,12 +15,16 @@ const RAIZES = [
   'hubChefeCriarMalhaFlorido', 'hubChefeCriarMalhaGVentos', 'hubChefeCriarMalhaGRaizes',
   'criarMalhaMinibossOC', 'criarModeloGuardiaoCS', 'criarModeloDragao', 'criarObscuron',
   'criarModeloLumi', 'hubCaAurora', '_ECOS_BUILD', '_ecosCtx', '_ecosFinalizar', '_SC_PARTES',
+  'hubLojaMusguito', 'criarModeloPlantaCarnivora', 'construirModeloLobo', 'construirRigJacare', 'CORES_JACARE',
+  'criarModeloSerpenteCS', 'montarMalhaCriaturaOC', 'OC_CRIATURA_PECAS', 'FabricaYora',
 ];
 // Dependências do mundo do jogo que o portal substitui (posição no mapa, placa com o nome).
 const SUBSTITUTOS = {
   BASE_Y_NUVEM_CASTELO: 'const BASE_Y_NUVEM_CASTELO = 0;',
   grupoNuvemCastelo: 'const grupoNuvemCastelo = { add() {} };',
   criarSpriteTexto: 'const criarSpriteTexto = () => new THREE.Object3D();',
+  cena: 'const cena = { add() {} };',
+  camera: 'const camera = new THREE.PerspectiveCamera();',
 };
 
 const bruto = fs.readFileSync(ORIGEM, 'utf8');
@@ -59,7 +63,7 @@ while (fila.length) {
   fecho.add(nome);
   fila.push(...referencias(decl.get(nome).n));
 }
-if (fecho.size > 120) throw new Error('fecho grande demais (' + fecho.size + '): revisar SUBSTITUTOS');
+if (fecho.size > 220) throw new Error('fecho grande demais (' + fecho.size + '): revisar SUBSTITUTOS');
 
 const blocos = new Map();   // uma declaração `const a=…, b=…` entra uma vez só
 [...fecho].map((k) => decl.get(k)).sort((a, b) => a.ordem - b.ordem).forEach((d) => blocos.set(d.ordem, d.src));

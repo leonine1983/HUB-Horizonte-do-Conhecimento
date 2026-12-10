@@ -130,3 +130,7 @@ Pedido do criador: página menos infantil e menos clara. Camada "TEMA CREPÚSCUL
 ## HOME-PERSONAGENS-3D (2026-12-10)
 12 cartões da galeria de personagens passam a usar os modelos do jogo (Glub, Solu, Lumi, Aurora e as 8 criaturas do Santuário); os outros 12 (Aurion, Tobias e os 10 regentes) mostram a inicial do nome: nenhum modelo confirmado foi localizado para eles. As criaturas do Santuário usam as peças do jogo (`_SC_PARTES`) na pose parada, sem a correção de cor ambiente do Santuário. `galeria-chefes.js` virou `galeria-modelos.js`.
 `manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Chromium: 12/12 personagens e 10/10 chefes com WebGL; sem WebGL, iniciais e ilustrações. **Não testado** em aparelho real.
+
+## HOME-HABITANTES-3D (2026-12-10)
+A lista "Quem vive nos ambientes" ganha retratos com os modelos do jogo (cogumelo da loja, planta carnívora, dragão, lobo, jacaré, serpente das correntes, tartaruga e um personagem da FabricaYora). A serpente recebe uma pose fixa (o jogo posiciona o corpo na animação).
+`manage.py test apps.site_publico`: OK. `tools/testar_home_imersiva.py`: sem falhas. Chromium com WebGL: 8/8 habitantes, 12/12 personagens, 10/10 chefes. **Não testado** em aparelho real.
