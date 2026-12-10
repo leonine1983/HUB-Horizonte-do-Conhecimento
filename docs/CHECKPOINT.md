@@ -10,7 +10,7 @@
 - Contraste do título da Hero: véu acima da cena 3D (ACHADO-E9-02 mitigado).
 - Retratos 3D: 10 chefes, 12 personagens/criaturas e 8 habitantes, desenhados no navegador por `static/portal/js/imersivo/galeria-modelos.js`. Construtores copiados do jogo por `tools/gerar_modelos_portal.js` → `modelos-jogo.js` (**gerado**; `ACORN_DIR=<dir>/node_modules`, com `acorn` e `acorn-walk`). Reserva sem WebGL: SVG (chefes) ou inicial do nome.
 - Tema "crepúsculo": camada no fim de `imersivo.css` + cores das cenas `cena-*.js`.
-- Emojis → ícones de linha Lucide (`apps/site_publico/templatetags/icones.py`, licença ISC ao lado). **No branch `style/icones-sobrios` até o criador aprovar a junção.**
+- Emojis → ícones de linha Lucide (`apps/site_publico/templatetags/icones.py`, licença ISC ao lado). Juntado à `main` em 2026-12-10, com aprovação do criador.
 **Pendente:** teste em celular real (agora há 30 retratos 3D: observar tempo de carregamento e memória em Android simples); confirmar se o Musguito é o Tobias; modelos de Aurion e dos 10 regentes não localizados; publicação no servidor (falta saber onde hospedar).
 **Aprendizados:** `::before` com o mesmo `z-index` de um filho posterior é pintado por baixo dele; criaturas do Santuário são peças `[tipo, posição, escala, cor]` (`_SC_PARTES`), não funções; a Serpente das Correntes só posiciona o corpo na animação; a regra de teste do portal exige `aria-hidden` em todo `canvas`.
 
