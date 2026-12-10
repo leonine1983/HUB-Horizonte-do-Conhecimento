@@ -1,7 +1,7 @@
 # CHECKPOINT — HUB · Horizonte do Conhecimento
 
 > Documento autossuficiente. Consolida as três trilhas do projeto (migração Django, modularização do jogo e Home imersiva).
-> Atualizado em **2026-12-08** · Base de código: commit `e8be030` + 3 commits locais (consolidação documental, fechamento parcial da Etapa 9 e Etapa 10 parcial da Home) · Ciclos: **CONSOLIDAÇÃO-DOC-01 (A)**, **HOME-E9-FECHAMENTO (B)** e **HOME-E10**.
+> Atualizado em **2026-12-08** · Base de código: `main` em `aab55b9` (`e8be030` + 3 commits: consolidação documental, fechamento parcial da Etapa 9 e Etapa 10 parcial da Home) · Ciclos: **CONSOLIDAÇÃO-DOC-01 (A)**, **HOME-E9-FECHAMENTO (B)** e **HOME-E10**.
 > Fontes: `MIGRACAO-STATUS.md`, `docs/imersivo/CONTROLE-ETAPAS.md` e `docs/historico/CHECKPOINT-*.md`. Em caso de conflito, **o código e os testes valem mais que qualquer checkpoint**.
 
 ## 1. Identidade
@@ -65,7 +65,7 @@ Detalhes e resultados em **`docs/SEGURANCA.md`**. Resumo: `check --deploy` com H
 
 ## 9. Estado Git
 - Branch `main`, alinhada com `origin/main` no início do ciclo; histórico: `b27f4df` (home imersiva, Sobre, SEO) → `e8be030` (scripts de publicação).
-- Ciclos de 2026-12-08: checkpoints antigos movidos com `git mv` para `docs/historico/`; criados `docs/CHECKPOINT.md`, `CONTROLE_DE_ETAPAS.md`, `REGISTRO_TESTES.md`, `FEEDBACK_EVOLUCAO.md`; `README.md` e nota no topo de `MIGRACAO-STATUS.md` atualizados. **3 commits locais** à frente de `origin/main` (consolidação documental; menu do portal; Etapa 10 parcial). **Push NÃO realizado** (não autorizado/sem credenciais nesta sessão): o GitHub ainda está em `e8be030`.
+- Ciclos de 2026-12-08: checkpoints antigos movidos com `git mv` para `docs/historico/`; criados `docs/CHECKPOINT.md`, `CONTROLE_DE_ETAPAS.md`, `REGISTRO_TESTES.md`, `FEEDBACK_EVOLUCAO.md`; `README.md` e nota no topo de `MIGRACAO-STATUS.md` atualizados. 3 commits: `fc5fe2b` (consolidação documental), `1238688` (menu do portal) e `aab55b9` (Etapa 10 parcial). **Push realizado em 2026-12-09** para `origin/main` (`e8be030..aab55b9`, sem force), após `manage.py check` limpo e `manage.py test` com 144 testes OK (1 skipped).
 - `subir-para-github.sh/.bat` fazem `git push -u origin main` (sem force).
 
 ## 10. Pendências priorizadas
@@ -89,7 +89,7 @@ Detalhes e resultados em **`docs/SEGURANCA.md`**. Resumo: `check --deploy` com H
 Tudo está em Git. Reverter este ciclo: `git revert <commit>` (só documentação/movimentação de arquivos). O jogo original nunca é tocado (hash travado).
 
 ## 12. Próxima ação exata
-1. Se este ciclo foi apenas commitado localmente: executar `sh subir-para-github.sh` (ou `git push origin main`) numa máquina com credenciais.
+1. Conferir que a cópia local está atualizada com `origin/main` (`git pull`).
 2. Escolher entre: **corrigir o contraste do título da Hero** (pequena mudança de CSS/cena, a validar com `contraste-hero.json`), **P-DEPLOY** (servidor real: brotli, TLS, HSTS), **testes em aparelhos reais**, **reexecutar os e2e de estado do jogo**, ou **C** (nova evolução, com diagnóstico prévio).
 3. Não reiniciar etapas concluídas. Não alterar `/jogo/`. Não regenerar o modular sem rodar paridade + testes.
 

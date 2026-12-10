@@ -18,7 +18,7 @@ Status permitidos: PENDENTE · EM ANÁLISE · EM EXECUÇÃO · BLOQUEADA · CONC
 | M07 | Desempenho e compatibilidade | **PARCIAL** | Medição de rede do boot (v37); **peso real da Home medido em 2026-12-08** (≈2,2 MB, sem compressão; `/sobre/` ≈39 KB); **sem** medição em GPU/celular reais nem FPS |
 | M08 | Integração global e regressão | **PARCIAL** | Paridade original×modular **OK em 2026-12-08** (`docs/PARIDADE-ETAPA10.json`); 144 testes Django OK; e2e de estado do jogo não reexecutados |
 | M09 | Testes e validação | **PARCIAL** | **144 testes Django + 48/48 da Home + paridade + `check --deploy` + `pip-audit` em 2026-12-08**; leitor de tela, GPU/celular reais e servidor real **não executados** |
-| M10 | Consolidação e continuidade | **EM EXECUÇÃO** | Documentos consolidados; `docs/SEGURANCA.md` criado; commits locais; **push pendente** (ver `CHECKPOINT.md` §9) |
+| M10 | Consolidação e continuidade | **EM EXECUÇÃO** | Documentos consolidados; `docs/SEGURANCA.md` criado; commits enviados ao GitHub em 2026-12-09 (ver `CHECKPOINT.md` §9) |
 
 ## B. Trilha 1 — Migração Django e modularização (14 etapas, `MIGRACAO-STATUS.md`)
 
