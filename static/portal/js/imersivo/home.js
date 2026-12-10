@@ -125,4 +125,4 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 })();
 
 /* ---------- Seções interativas (Lenda e Mapa): módulo carregado em ociosidade ---------- */
-(window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => import('./secoes.js'), { timeout: 1500 });
+(window.requestIdleCallback || ((f) => setTimeout(f, 300)))(() => { import('./secoes.js'); import('./galeria-chefes.js'); }, { timeout: 1500 });

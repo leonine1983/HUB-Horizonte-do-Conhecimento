@@ -130,7 +130,7 @@ def _chefe(id_, nome, titulo, icone, regiao, resumo, arena, extras=()):
     return {
         "id": id_, "nome": nome, "titulo": titulo, "icone": icone, "regiao": regiao,
         "img": f"portal/img/chefes/{id_}.svg",
-        "alt": f"Ilustração de {nome}, {titulo.lower()}.",
+        "alt": f"{nome}, {titulo.lower()}.",
         "resumo": resumo,
         "ficha": [("Região", regiao)] + list(extras) + [("Arena dos Chefes", arena)],
     }

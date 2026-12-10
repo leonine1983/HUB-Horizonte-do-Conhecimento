@@ -117,3 +117,8 @@ Medição em um quadro estático (movimento reduzido, WebGL por software): contr
 | 390×844 | 0,0 → 0,0 % | oculto |
 
 `manage.py test apps.site_publico`: OK. `tools/testar_home_imersiva.py` contra o Django: sem falhas (`previa/imersivo/testes-contraste-hero.json`). **Não testado** em aparelho real.
+
+## HOME-CHEFES-3D (2026-12-09) — retratos com os modelos do jogo
+Pedido do criador: usar os personagens do código do jogo em vez de arquivos de imagem. Os 10 cartões de chefes passam a ser desenhados no navegador: `tools/gerar_modelos_portal.js` copia os construtores do jogo original (só leitura) para `static/portal/js/imersivo/modelos-jogo.js` (gerado; regenerar com `ACORN_DIR=<dir>/node_modules node tools/gerar_modelos_portal.js`) e `galeria-chefes.js` desenha cada um uma vez. Os SVGs ficam só como reserva (sem WebGL ou sem JavaScript).
+`manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Chromium: 10/10 retratos com WebGL; 10/10 ilustrações sem WebGL. **Não testado** em aparelho real.
+Próximo: personagens e criaturas (hoje com emoji).

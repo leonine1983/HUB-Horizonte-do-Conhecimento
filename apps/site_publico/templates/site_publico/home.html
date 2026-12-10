@@ -136,13 +136,15 @@
     <h3 class="revela">Quem vive nos ambientes</h3>
     <ul class="habitantes">{% for h in habitantes %}<li class="chip-estatico">{{ h }}</li>{% endfor %}</ul>
     <h3 class="revela" style="margin-top:2.2rem">Chefes da Arena</h3>
-    <p class="secao__lead">Dez chefes, da vila ao castelo nas nuvens. As imagens são ilustrações feitas para este portal; não são capturas do jogo.</p>
+    <p class="secao__lead">Dez chefes, da vila ao castelo nas nuvens. Os retratos são desenhados na hora com os modelos 3D do próprio jogo.</p>
     <ul class="chefes" id="chefes">
       {% for c in chefes %}
       <li class="chefe revela" id="chefe-{{ c.id }}">
-        <figure class="chefe__figura">
-          <img src="{% static c.img %}" width="640" height="400" alt="{{ c.alt }}" loading="lazy">
-          <span class="selo">Ilustração</span>
+        <figure class="chefe__figura" data-modelo="{{ c.id }}">
+          <canvas width="640" height="400" aria-hidden="true" data-reserva="{% static c.img %}"></canvas>
+          <span class="so-leitor">{{ c.alt }}</span>
+          <noscript><img src="{% static c.img %}" width="640" height="400" alt="{{ c.alt }}" loading="lazy"></noscript>
+          <span class="selo">Modelo do jogo</span>
         </figure>
         <div class="chefe__corpo">
           <h4><span aria-hidden="true">{{ c.icone }}</span> {{ c.nome }}</h4>

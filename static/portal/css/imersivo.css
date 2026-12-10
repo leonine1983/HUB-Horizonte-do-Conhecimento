@@ -153,7 +153,9 @@ a{color:#0b6a8a}
 .chefes{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));list-style:none;padding:0;margin:2rem 0 0}
 .chefe{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra-sm);overflow:hidden}
 .chefe__figura{position:relative;margin:0;background:var(--fundo-2)}
-.chefe__figura img{display:block;width:100%;height:auto}
+.chefe__figura img,.chefe__figura canvas{display:block;width:100%;height:auto}
+.chefe__figura canvas{aspect-ratio:8/5;background:radial-gradient(closest-side at 50% 55%,#fff,transparent)}
+html:not(.js) .chefe__figura canvas{display:none}
 .selo{position:absolute;left:.6rem;top:.6rem;padding:.2rem .6rem;border-radius:999px;background:rgba(255,255,255,.92);font-size:.72rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#0b6a8a}
 .chefe__corpo{padding:1rem 1.1rem 1.2rem;font-size:.95rem}
 .chefe__corpo h3{font-size:1.15rem;margin-bottom:.1rem}
