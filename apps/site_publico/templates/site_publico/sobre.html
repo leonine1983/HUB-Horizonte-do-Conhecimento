@@ -1,5 +1,5 @@
 {% extends "base_imersivo.html" %}
-{% load static %}
+{% load static %}{% load icones %}
 {% block titulo %}Sobre o projeto e contato | Horizonte do Conhecimento{% endblock %}
 {% block descricao %}Conheça o projeto Horizonte do Conhecimento: quem criou, a missão, a visão, a proposta pedagógica, a tecnologia por trás do jogo e como falar com a equipe.{% endblock %}
 {% block og_titulo %}Sobre o projeto e contato | Horizonte do Conhecimento{% endblock %}
@@ -78,7 +78,7 @@
     <div class="publico">
       {% for t in sobre.tecnologia %}
       <article class="publ" style="--cor:var(--turquesa)">
-        <div class="publ__icone" aria-hidden="true">{{ t.icone }}</div>
+        <div class="publ__icone" aria-hidden="true">{{ t.icone|icone }}</div>
         <h3>{{ t.titulo }}</h3>
         <p>{{ t.texto }}</p>
         {% if t.link == "instalar" %}<p><a href="{% url 'instalar' %}">Criar atalho do jogo</a></p>{% endif %}

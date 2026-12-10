@@ -1,5 +1,5 @@
 {% extends "base_imersivo.html" %}
-{% load static %}
+{% load static %}{% load icones %}
 {% block conteudo %}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
@@ -149,7 +149,7 @@
           <span class="selo">Modelo do jogo</span>
         </figure>
         <div class="chefe__corpo">
-          <h4><span aria-hidden="true">{{ c.icone }}</span> {{ c.nome }}</h4>
+          <h4>{{ c.nome }}</h4>
           <p class="chefe__titulo">{{ c.titulo }}</p>
           <p>{{ c.resumo }}</p>
           <dl class="chefe__ficha">{% for nome, valor in c.ficha %}<div><dt>{{ nome }}:</dt><dd>{{ valor }}</dd></div>{% endfor %}</dl>
@@ -168,7 +168,7 @@
     <div class="aventuras">
       {% for a in aventuras %}
       <article class="aventura revela" style="--cor:{{ a.cor }}">
-        <div class="aventura__emblema" aria-hidden="true"><span>{{ a.icone }}</span></div>
+        <div class="aventura__emblema" aria-hidden="true"><span>{{ a.icone|icone }}</span></div>
         <h3>{{ a.titulo }}</h3>
         <ul>{% for i in a.itens %}<li>{{ i }}</li>{% endfor %}</ul>
       </article>
@@ -206,7 +206,7 @@
   <div class="contorno">
     <p class="secao__rotulo revela">Mochila e inventário</p>
     <h2 id="titulo-mochila" class="revela">Tudo o que você reúne vira possibilidade.</h2>
-    <ul class="mochila">{% for nome, ic in mochila %}<li class="slot revela"><span aria-hidden="true">{{ ic }}</span>{{ nome }}</li>{% endfor %}</ul>
+    <ul class="mochila">{% for nome, ic in mochila %}<li class="slot revela"><span aria-hidden="true">{{ ic|icone }}</span>{{ nome }}</li>{% endfor %}</ul>
     <ol class="passos">{% for t, d in mochila_acoes %}<li class="revela"><strong>{{ t }}</strong><span>{{ d }}</span></li>{% endfor %}</ol>
   </div>
 </section>
@@ -278,7 +278,7 @@
     <div class="eixos">
       {% for e in bncc %}
       <article class="eixo revela" style="--cor:{{ e.cor }}">
-        <div class="eixo__icone" aria-hidden="true">{{ e.icone }}</div>
+        <div class="eixo__icone" aria-hidden="true">{{ e.icone|icone }}</div>
         <h3>{{ e.nome }}</h3>
         <p>{{ e.texto }}</p>
         <p class="eixo__rot">Experiências relacionadas</p>
@@ -335,7 +335,7 @@
     <p class="secao__rotulo revela">Progressão e conquistas</p>
     <h2 id="titulo-progressao" class="revela">Uma jornada que cresce com você.</h2>
     <ol class="trilha">
-      {% for nome, ic in progressao %}<li class="revela"><span class="trilha__no" aria-hidden="true">{{ ic }}</span><span class="trilha__nome">{{ nome }}</span></li>{% endfor %}
+      {% for nome, ic in progressao %}<li class="revela"><span class="trilha__no" aria-hidden="true">{{ ic|icone }}</span><span class="trilha__nome">{{ nome }}</span></li>{% endfor %}
     </ol>
   </div>
 </section>
@@ -367,7 +367,7 @@
     <h2 id="titulo-escolas" class="revela">Para quem é o Horizonte?</h2>
     <div class="publico">
       {% for p in publico %}
-      <article class="publ revela" style="--cor:{{ p.cor }}"><div class="publ__icone" aria-hidden="true">{{ p.icone }}</div><h3>{{ p.nome }}</h3><p>{{ p.texto }}</p></article>
+      <article class="publ revela" style="--cor:{{ p.cor }}"><div class="publ__icone" aria-hidden="true">{{ p.icone|icone }}</div><h3>{{ p.nome }}</h3><p>{{ p.texto }}</p></article>
       {% endfor %}
     </div>
   </div>

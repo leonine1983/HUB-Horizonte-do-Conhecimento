@@ -453,3 +453,8 @@ html.js .topo__alternar{background:var(--sup);border:1px solid var(--linha)}
 .bichos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.8rem}
 .bichos li{--cor:#8aa0d6;display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:.8rem .5rem;background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);font-weight:700;font-size:.9rem;text-align:center}
 .bichos .pers__medalha{width:7rem;height:7rem}
+
+/* ícones de linha no lugar dos emojis */
+.ico{width:1em;height:1em;display:block;color:var(--acento)}
+.aventura__emblema,.eixo__icone,.publ__icone,.trilha__no,.slot>span{display:grid;place-items:center}
+.slot .ico{font-size:1.7rem}

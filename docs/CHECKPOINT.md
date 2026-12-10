@@ -4,6 +4,16 @@
 > Atualizado em **2026-12-08** · Base de código: `main` em `aab55b9` (`e8be030` + 3 commits: consolidação documental, fechamento parcial da Etapa 9 e Etapa 10 parcial da Home) · Ciclos: **CONSOLIDAÇÃO-DOC-01 (A)**, **HOME-E9-FECHAMENTO (B)** e **HOME-E10**.
 > Fontes: `MIGRACAO-STATUS.md`, `docs/imersivo/CONTROLE-ETAPAS.md` e `docs/historico/CHECKPOINT-*.md`. Em caso de conflito, **o código e os testes valem mais que qualquer checkpoint**.
 
+## Atualização 2026-12-09/10 (ler junto com as seções abaixo; onde divergir, vale esta)
+**Pedidos do criador:** usar os personagens do código do jogo em vez de arquivos de imagem; página menos infantil e menos clara.
+**Feito no portal (o jogo original não mudou):**
+- Contraste do título da Hero: véu acima da cena 3D (ACHADO-E9-02 mitigado).
+- Retratos 3D: 10 chefes, 12 personagens/criaturas e 8 habitantes, desenhados no navegador por `static/portal/js/imersivo/galeria-modelos.js`. Construtores copiados do jogo por `tools/gerar_modelos_portal.js` → `modelos-jogo.js` (**gerado**; `ACORN_DIR=<dir>/node_modules`, com `acorn` e `acorn-walk`). Reserva sem WebGL: SVG (chefes) ou inicial do nome.
+- Tema "crepúsculo": camada no fim de `imersivo.css` + cores das cenas `cena-*.js`.
+- Emojis → ícones de linha Lucide (`apps/site_publico/templatetags/icones.py`, licença ISC ao lado). **No branch `style/icones-sobrios` até o criador aprovar a junção.**
+**Pendente:** teste em celular real (agora há 30 retratos 3D: observar tempo de carregamento e memória em Android simples); confirmar se o Musguito é o Tobias; modelos de Aurion e dos 10 regentes não localizados; publicação no servidor (falta saber onde hospedar).
+**Aprendizados:** `::before` com o mesmo `z-index` de um filho posterior é pintado por baixo dele; criaturas do Santuário são peças `[tipo, posição, escala, cor]` (`_SC_PARTES`), não funções; a Serpente das Correntes só posiciona o corpo na animação; a regra de teste do portal exige `aria-hidden` em todo `canvas`.
+
 ## 1. Identidade
 - **Projeto:** HUB — Horizonte do Conhecimento (jogo 3D educativo/aventura + portal público).
 - **Repositório:** https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento.git
@@ -90,7 +100,7 @@ Tudo está em Git. Reverter este ciclo: `git revert <commit>` (só documentaçã
 
 ## 12. Próxima ação exata
 1. Conferir que a cópia local está atualizada com `origin/main` (`git pull`).
-2. Escolher entre: **corrigir o contraste do título da Hero** (pequena mudança de CSS/cena, a validar com `contraste-hero.json`), **P-DEPLOY** (servidor real: brotli, TLS, HSTS), **testes em aparelhos reais**, **reexecutar os e2e de estado do jogo**, ou **C** (nova evolução, com diagnóstico prévio).
+2. Escolher entre: **testes em aparelhos reais** (portal novo), **P-DEPLOY** (servidor real: brotli, TLS, HSTS), **reexecutar os e2e de estado do jogo**, ou **C** (nova evolução, com diagnóstico prévio).
 3. Não reiniciar etapas concluídas. Não alterar `/jogo/`. Não regenerar o modular sem rodar paridade + testes.
 
 ## 13. Como retomar (comandos)
