@@ -444,3 +444,9 @@ html.js .topo__alternar{background:var(--sup);border:1px solid var(--linha)}
 .campo__erro{color:#ff9d95}.campo--erro input,.campo--erro select,.campo--erro textarea{border-color:#ff9d95;background:#2a1820}
 .aviso--ok{background:#10291f;border-color:#4cc191}.aviso--ok h3{color:#7fe0b4}
 .aviso--erro{background:#2a1820;border-color:#ff9d95}.aviso--erro h3,.aviso--erro a{color:#ff9d95}
+
+/* retratos dos personagens: modelo do jogo, ou a inicial do nome como reserva */
+.pers__medalha{position:relative;overflow:hidden;width:5.6rem;height:5.6rem;font-size:1.7rem;filter:none;color:var(--tinta)}
+.pers__medalha canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.pers__medalha[data-pronto] canvas{opacity:1}
+.pers__medalha[data-pronto] b{visibility:hidden}

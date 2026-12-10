@@ -127,7 +127,7 @@
     <ul class="galeria" id="galeria">
       {% for p in personagens %}
       <li class="pers revela" data-grupo="{{ p.grupo }}" id="pers-{{ p.id }}" style="--cor:{{ p.cor }}">
-        <span class="pers__medalha" aria-hidden="true">{{ p.icone }}</span>
+        <span class="pers__medalha" aria-hidden="true"{% if p.modelo %} data-modelo="{{ p.modelo }}"{% endif %}><b>{{ p.inicial }}</b>{% if p.modelo %}<canvas width="288" height="288" aria-hidden="true"></canvas>{% endif %}</span>
         <div class="pers__corpo"><h3>{{ p.nome }}</h3><p class="pers__papel">{{ p.papel }}</p><p class="pers__local">{{ p.local }}</p>{% if p.detalhe %}<p>{{ p.detalhe }}</p>{% endif %}</div>
       </li>
       {% endfor %}

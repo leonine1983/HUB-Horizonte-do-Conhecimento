@@ -324,6 +324,14 @@ ECOS = {
     "pendente": "Nomes, papéis e imagens dos oito Guardiões ECOS: a confirmar com o criador antes de publicar.",
 }
 
+# Retratos: quem tem modelo 3D no jogo (ver static/portal/js/imersivo/galeria-modelos.js).
+# Os demais mostram a inicial do nome.
+COM_MODELO_3D = {"glub", "lumi", "aurora", "solu", "cascolume", "ventis", "pipo", "lumibolha",
+                 "trombito", "camaleonix", "dracofolha", "cristalga"}
+for _item in PERSONAGENS + CRIATURAS_SANTUARIO:
+    _item["inicial"] = _item["nome"].split()[-1][0]
+    _item["modelo"] = _item["id"] if _item["id"] in COM_MODELO_3D else ""
+
 HABITANTES = ["Cogumelos", "Plantas carnívoras", "Dragões", "Lobos", "Crocodilos", "Serpentes", "Criaturas marinhas", "NPCs"]
 
 AVENTURAS = [

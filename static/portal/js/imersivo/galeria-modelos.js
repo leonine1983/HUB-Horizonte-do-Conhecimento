@@ -1,9 +1,10 @@
-// Retratos dos chefes desenhados na hora com os modelos 3D do próprio jogo (sem arquivos de imagem).
+// Retratos de chefes e personagens desenhados na hora com os modelos 3D do próprio jogo (sem arquivos de imagem).
 // Um único renderizador (fora da tela) desenha cada modelo uma vez e copia para o <canvas> 2D do cartão.
-// Sem WebGL, ou se um modelo falhar, o cartão volta para a ilustração em SVG.
+// Sem WebGL, ou se um modelo falhar: o chefe volta para a ilustração SVG e o personagem fica com a inicial do nome.
 import { carregarThree, liberar, sobDemanda } from './nucleo.js';
 
-const L = 640, A = 400;
+const L = 640, A = 400;   // chefes
+const Q = 288;            // personagens (quadrado)
 
 // id do cartão -> como montar o modelo. `giro` vira o modelo para a câmera.
 const CHEFES = {
@@ -17,6 +18,32 @@ const CHEFES = {
   'guardiao-do-abismo-cristalino': (m) => m.criarModeloGuardiaoCS().raiz,
   'dragao-anciao': (m) => m.criarModeloDragao(),
   'obscuron': (m) => m.criarObscuron(0, 0, 0),
+};
+
+// Companheiros ECOS: mesmo caminho do jogo (contexto -> construtor -> ajuste de escala).
+const eco = (id) => (m) => { const c = m._ecosCtx('f', id); m._ECOS_BUILD[id](c); return m._ecosFinalizar(c); };
+
+// Criaturas do Santuário: o jogo as desenha como peças [tipo, posição, escala, cor] sobre 4 formas básicas
+// (mesmas geometrias de santuarioPracaConstruirV375), aqui na pose parada.
+const criatura = (id) => (m, THREE) => {
+  const formas = {
+    cil: new THREE.CylinderGeometry(1, 1, 1, 24), cx: new THREE.BoxGeometry(1, 1, 1),
+    cap: new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), cri: new THREE.OctahedronGeometry(1),
+  };
+  const grupo = new THREE.Group();
+  for (const [tipo, pos, esc, cor] of m._SC_PARTES[id]) {
+    const peca = new THREE.Mesh(formas[tipo], new THREE.MeshLambertMaterial({ color: cor, flatShading: tipo === 'cri', side: tipo === 'cap' ? THREE.DoubleSide : THREE.FrontSide }));
+    peca.position.fromArray(pos); peca.scale.fromArray(esc); grupo.add(peca);
+  }
+  return grupo;
+};
+
+const PERSONAGENS = {
+  glub: eco('glub'),
+  solu: eco('solu'),
+  lumi: (m) => m.criarModeloLumi(),
+  aurora: (m) => m.hubCaAurora().grupo,
+  ...Object.fromEntries(['cascolume', 'ventis', 'pipo', 'lumibolha', 'trombito', 'camaleonix', 'dracofolha', 'cristalga'].map((id) => [id, criatura(id)])),
 };
 
 // Os chefes de peças nascem na pose "dormindo": o retrato usa a pose acordada.
@@ -38,7 +65,8 @@ function caixaVisivel(THREE, raiz) {
   return caixa;
 }
 
-function retratar(THREE, renderer, modelo, canvas) {
+function retratar(THREE, renderer, modelo, canvas, larg, alt) {
+  renderer.setSize(larg, alt, false);
   const cena = new THREE.Scene();
   cena.add(new THREE.HemisphereLight(0xffffff, 0x8a7ab8, 2.2));
   const sol = new THREE.DirectionalLight(0xfff3d6, 1.9); sol.position.set(3, 5, 4); cena.add(sol);
@@ -46,13 +74,13 @@ function retratar(THREE, renderer, modelo, canvas) {
 
   const caixa = caixaVisivel(THREE, pivo);
   const centro = caixa.getCenter(new THREE.Vector3()), tam = caixa.getSize(new THREE.Vector3());
-  const camera = new THREE.PerspectiveCamera(28, L / A, 0.01, 1000);
+  const camera = new THREE.PerspectiveCamera(28, larg / alt, 0.01, 1000);
   const meio = Math.tan((camera.fov * Math.PI) / 360);
-  const dist = Math.max(tam.y / 2 / meio, tam.x / 2 / (meio * camera.aspect)) * 1.34 + tam.z / 2;
+  const dist = Math.max(tam.y / 2 / meio, tam.x / 2 / (meio * camera.aspect)) * (larg === alt ? 1.08 : 1.34) + tam.z / 2;
   camera.position.set(centro.x, centro.y + dist * 0.16, centro.z + dist); camera.lookAt(centro);
 
   renderer.render(cena, camera);
-  canvas.width = L; canvas.height = A;
+  canvas.width = larg; canvas.height = alt;
   canvas.getContext('2d').drawImage(renderer.domElement, 0, 0);
   liberar(cena);
 }
@@ -66,27 +94,32 @@ function usarIlustracao(figura) {
   delete figura.dataset.modelo;
 }
 
-const lista = document.getElementById('chefes');
-if (lista) {
+// Desenha todas as figuras [data-modelo] de uma lista quando ela se aproxima da tela.
+function galeria(idLista, fabricas, larg, alt, reserva) {
+  const lista = document.getElementById(idLista);
+  if (!lista) return;
   sobDemanda(lista, async () => {
-    const figuras = [...lista.querySelectorAll('figure[data-modelo]')];
+    const figuras = [...lista.querySelectorAll('[data-modelo]')];
     let renderer;
     try {
       const [THREE, { criarModelos }] = await Promise.all([carregarThree(), import('./modelos-jogo.js')]);
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setSize(L, A, false);
       for (const figura of figuras) {
         try {
-          // Um conjunto novo por chefe: o descarte de materiais de um não afeta o seguinte.
-          retratar(THREE, renderer, CHEFES[figura.dataset.modelo](criarModelos(THREE)), figura.querySelector('canvas'));
+          // Um conjunto novo por retrato: o descarte de materiais de um não afeta o seguinte.
+          const modelo = fabricas[figura.dataset.modelo](criarModelos(THREE), THREE);
+          retratar(THREE, renderer, modelo, figura.querySelector('canvas'), larg, alt);
           figura.dataset.pronto = '1';
-        } catch (e) { console.warn('Retrato indisponível:', figura.dataset.modelo, e); usarIlustracao(figura); }
+        } catch (e) { console.warn('Retrato indisponível:', figura.dataset.modelo, e); reserva(figura); }
         await new Promise((r) => requestAnimationFrame(r));
       }
     } catch (e) {
-      console.warn('Sem 3D para os retratos; usando ilustrações.', e); figuras.forEach(usarIlustracao);
+      console.warn('Sem 3D para os retratos; usando a reserva.', e); figuras.forEach(reserva);
     }
     if (renderer) { renderer.dispose(); renderer.forceContextLoss(); }
     return { destruir() {} };
   });
 }
+
+galeria('chefes', CHEFES, L, A, usarIlustracao);
+galeria('galeria', PERSONAGENS, Q, Q, () => {});

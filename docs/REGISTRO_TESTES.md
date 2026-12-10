@@ -126,3 +126,7 @@ Próximo: personagens e criaturas (hoje com emoji).
 ## HOME-TEMA-CREPUSCULO (2026-12-09)
 Pedido do criador: página menos infantil e menos clara. Camada "TEMA CREPÚSCULO" no fim de `imersivo.css` (apagar o bloco devolve o CSS claro; as cores das cenas 3D foram trocadas nos `cena-*.js`). Vale para `/` e `/sobre/`.
 `manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Sem erros de console em 1366 e 390 px. Contraste de texto (estimativa por cor computada): só os emojis das medalhas abaixo de 4,5:1. **Não testado** em aparelho real. Não remedido o contraste por pixel da Hero (agora sobre fundo escuro).
+
+## HOME-PERSONAGENS-3D (2026-12-10)
+12 cartões da galeria de personagens passam a usar os modelos do jogo (Glub, Solu, Lumi, Aurora e as 8 criaturas do Santuário); os outros 12 (Aurion, Tobias e os 10 regentes) mostram a inicial do nome: nenhum modelo confirmado foi localizado para eles. As criaturas do Santuário usam as peças do jogo (`_SC_PARTES`) na pose parada, sem a correção de cor ambiente do Santuário. `galeria-chefes.js` virou `galeria-modelos.js`.
+`manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Chromium: 12/12 personagens e 10/10 chefes com WebGL; sem WebGL, iniciais e ilustrações. **Não testado** em aparelho real.

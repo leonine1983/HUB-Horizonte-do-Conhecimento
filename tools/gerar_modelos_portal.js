@@ -14,6 +14,7 @@ const SAIDA = path.join(RAIZ, 'static/portal/js/imersivo/modelos-jogo.js');
 const RAIZES = [
   'hubChefeCriarMalhaFlorido', 'hubChefeCriarMalhaGVentos', 'hubChefeCriarMalhaGRaizes',
   'criarMalhaMinibossOC', 'criarModeloGuardiaoCS', 'criarModeloDragao', 'criarObscuron',
+  'criarModeloLumi', 'hubCaAurora', '_ECOS_BUILD', '_ecosCtx', '_ecosFinalizar', '_SC_PARTES',
 ];
 // Dependências do mundo do jogo que o portal substitui (posição no mapa, placa com o nome).
 const SUBSTITUTOS = {
