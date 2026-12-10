@@ -103,3 +103,17 @@ Saída real: `Ran 144 tests in 287.229s — OK (skipped=1)`.
 - **BUG-E10-01 (ferramental, corrigido):** `paridade_jogo.mjs` reprovava sempre por exigir zero globais exclusivos do modular, embora `HUB_MODULOS` seja extra **por design** (Etapa 5). Correção: lista `ESPERADOS_SO_MODULAR = ["HUB_MODULOS"]`; **qualquer outro** extra continua reprovando. O resultado bruto antes do ajuste (mesmas contagens, só `HUB_MODULOS` de diferença) está descrito em `FEEDBACK_EVOLUCAO.md`.
 - **BUG-E10-02 (ferramental, corrigido):** `tools/testar_home_imersiva.py` quebrava (`ModuleNotFoundError: django.core`) porque o servidor-stub não cobre o `django.core.mail` adicionado na Etapa 8. Correção retrocompatível: variável `HUB_URL` para testar contra o Django real.
 - **ACHADO-E9-02 (aberto, agora quantificado):** ver T-E10-04.
+
+## HOME-E9-CONTRASTE (2026-12-09) — ACHADO-E9-02 mitigado
+**Causa:** o véu branco `.viagem::before` tinha o mesmo `z-index:-1` da cena 3D e vinha antes na ordem do DOM, então era pintado por baixo dela. **Correção:** cena e imagem de reserva em `z-index:-2` (`imersivo.css`).
+
+Medição em um quadro estático (movimento reduzido, WebGL por software): contraste de cada pixel do glifo contra o mesmo pixel sem o texto (ignora o halo; não é comparável aos números do T-E10-04). Porcentagem de pixels abaixo do limiar (3:1 no título, 4,5:1 no parágrafo), antes → depois:
+
+| Janela | Título | Parágrafo |
+|---|---|---|
+| 1440×900 | 11,3 → 3,4 % | 8,1 → 5,9 % |
+| 1366×768 | 11,3 → 3,2 % | 7,8 → 4,4 % |
+| 1024×768 | 14,0 → 5,1 % | 13,5 → 3,9 % |
+| 390×844 | 0,0 → 0,0 % | oculto |
+
+`manage.py test apps.site_publico`: OK. `tools/testar_home_imersiva.py` contra o Django: sem falhas (`previa/imersivo/testes-contraste-hero.json`). **Não testado** em aparelho real.

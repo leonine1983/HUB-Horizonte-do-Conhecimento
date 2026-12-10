@@ -67,7 +67,8 @@ a{color:#0b6a8a}
   background:
     radial-gradient(60rem 36rem at 82% 4%,rgba(255,236,170,.95),rgba(255,236,170,0) 60%),
     linear-gradient(180deg,#6fcdfb 0%,#a9e3ff 38%,#d7f2ff 70%,#f6fcff 100%)}
-.viagem__fallback,.viagem__tela{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+/* cena em -2: o véu .viagem::before (-1) precisa ficar ACIMA dela, atrás do texto (ACHADO-E9-02) */
+.viagem__fallback,.viagem__tela{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 .viagem__fallback{object-fit:cover;object-position:60% 55%;transition:opacity .8s}
 .viagem__tela{display:block;opacity:0;transition:opacity .9s;touch-action:pan-y}
 .viagem--3d .viagem__tela{opacity:1}

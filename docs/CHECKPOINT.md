@@ -70,7 +70,7 @@ Detalhes e resultados em **`docs/SEGURANCA.md`**. Resumo: `check --deploy` com H
 
 ## 10. Pendências priorizadas
 **Alta**
-- P-E9/E10: decidir o tratamento do título da Hero (ACHADO-E9-02); leitor de tela real; FPS/GPU/celular reais; brotli em servidor real; og:image PNG/JPG 1200×630.
+- P-E9/E10: conferir no aparelho o título da Hero após a correção do véu (ACHADO-E9-02, mitigado em 2026-12-09); leitor de tela real; FPS/GPU/celular reais; brotli em servidor real; og:image PNG/JPG 1200×630.
 - P-DEPLOY: instalar em servidor real seguindo `docs/DEPLOY.md` (`DJANGO_DEBUG=0`, `collectstatic`, `/instalar/` em aparelhos).
 - P-NUM: criador decidir qual numeração das 14 etapas vale (divergência §4.1).
 - P-MISS: criador informar se existe backup das passadas 6–11.
