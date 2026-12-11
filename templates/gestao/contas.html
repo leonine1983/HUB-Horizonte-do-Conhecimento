@@ -1,0 +1,45 @@
+{% extends "gestao/base.html" %}
+{% block titulo %}Contas{% endblock %}
+{% block conteudo %}
+<header class="cabeca">
+  <p class="marca">Gestão</p>
+  <h1>Contas</h1>
+  <p class="sub">{{ pagina.paginator.count }} conta{{ pagina.paginator.count|pluralize }}{% if q %} para «{{ q }}»{% endif %}. Dados pessoais de usuários, inclusive menores: use só para atender pedidos e moderação.</p>
+</header>
+
+<form method="get" class="busca" role="search">
+  <label for="q" class="so-leitor">Buscar por apelido ou e-mail</label>
+  <input id="q" type="search" name="q" value="{{ q }}" placeholder="Buscar por apelido ou e-mail" autocomplete="off">
+  <button type="submit">Buscar</button>
+  {% if q %}<a href="{% url 'gestao:lista' %}">Limpar</a>{% endif %}
+</form>
+
+<div class="tabela-rolavel">
+<table class="tabela">
+  <caption class="so-leitor">Contas cadastradas</caption>
+  <thead><tr><th scope="col">Apelido</th><th scope="col">E-mail</th><th scope="col">Cadastro</th><th scope="col">Último acesso</th><th scope="col">Tipo</th><th scope="col"><span class="so-leitor">Ação</span></th></tr></thead>
+  <tbody>
+  {% for u in pagina %}
+    <tr>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email|default:"—" }}</td>
+      <td>{{ u.date_joined|date:"d/m/Y H:i" }}</td>
+      <td>{{ u.last_login|date:"d/m/Y H:i"|default:"—" }}</td>
+      <td>{% if u.is_superuser %}Administrador{% elif u.is_staff %}Equipe{% else %}Jogador{% endif %}</td>
+      <td>{% if u.motivo_protegida %}<span class="suave" title="{{ u.motivo_protegida }}">protegida</span>{% else %}<a class="remover" href="{% url 'gestao:remover' u.pk %}">Remover</a>{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Nenhuma conta encontrada.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% if pagina.has_other_pages %}
+<nav class="paginacao" aria-label="Páginas">
+  {% if pagina.has_previous %}<a href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}pagina={{ pagina.previous_page_number }}">← Anterior</a>{% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}<a href="?{% if q %}q={{ q|urlencode }}&amp;{% endif %}pagina={{ pagina.next_page_number }}">Próxima →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

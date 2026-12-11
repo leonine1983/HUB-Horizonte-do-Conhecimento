@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.facebook",
     "apps.hub",
     "apps.site_publico",
+    "apps.contas",
 ]
 
 MIDDLEWARE = [
@@ -161,3 +162,28 @@ SOCIALACCOUNT_PROVIDERS = {
     "google": _provedor("GOOGLE", ["profile", "email"]),
     "facebook": _provedor("FACEBOOK", ["public_profile", "email"]),
 }
+
+# --- Contas próprias: versão do texto aceito no cadastro e painel de gestão ---
+# TROCAR esta versão sempre que o texto legal mudar. O texto atual é PROVISÓRIO (aguarda revisão do criador/jurídico).
+TERMOS_VERSAO = os.environ.get("DJANGO_TERMOS_VERSAO", "2026-12-11-provisoria")
+# Caminho do painel (obscuridade não é segurança: o acesso real é por equipe + permissão).
+GESTAO_URL = os.environ.get("DJANGO_GESTAO_URL", "gestao").strip("/") + "/"
+
+# --- Cadastro próprio (substitui o modo "só social") ---
+SOCIALACCOUNT_ONLY = False
+ACCOUNT_LOGIN_METHODS = {"username", "email"}
+ACCOUNT_SIGNUP_FIELDS = ["username*", "email*", "password1*", "password2*"]
+ACCOUNT_SIGNUP_FORM_CLASS = "apps.site_publico.forms_conta.CadastroForm"
+ACCOUNT_UNIQUE_EMAIL = True
+ACCOUNT_USERNAME_MIN_LENGTH = 3
+ACCOUNT_PREVENT_ENUMERATION = True
+# none | optional | mandatory. Só ligar depois de validar o SMTP.
+ACCOUNT_EMAIL_VERIFICATION = os.environ.get("DJANGO_EMAIL_VERIFICACAO", "none")
+AUTH_PASSWORD_VALIDATORS = [
+    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 8}},
+    {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
+    {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
+]
+
+ACCOUNT_ADAPTER = "apps.site_publico.adapters.ContaAdapter"

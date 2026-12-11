@@ -458,3 +458,4 @@ html.js .topo__alternar{background:var(--sup);border:1px solid var(--linha)}
 .ico{width:1em;height:1em;display:block;color:var(--acento)}
 .aventura__emblema,.eixo__icone,.publ__icone,.trilha__no,.slot>span{display:grid;place-items:center}
 .slot .ico{font-size:1.7rem}
+

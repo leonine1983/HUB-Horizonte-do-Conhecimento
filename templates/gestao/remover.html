@@ -1,0 +1,32 @@
+{% extends "gestao/base.html" %}
+{% block titulo %}Remover conta{% endblock %}
+{% block conteudo %}
+<header class="cabeca">
+  <p class="marca">Gestão</p>
+  <h1>Remover conta</h1>
+  <p class="sub">Conta <strong>{{ alvo.username }}</strong> ({{ alvo.email|default:"sem e-mail" }}), criada em {{ alvo.date_joined|date:"d/m/Y" }}.</p>
+</header>
+
+<div class="alerta">
+  <p><strong>Esta ação é definitiva.</strong> Apagamos a conta, os registros de aceite e as ligações com redes sociais. As sessões abertas deixam de valer.</p>
+  <p>Fica apenas um registro de auditoria sem dados pessoais legíveis (id antigo, quem removeu, data e um código derivado do e-mail).</p>
+</div>
+
+<form method="post" class="formulario" novalidate>
+  {% csrf_token %}
+  <div class="campo{% if erro %} com-erro{% endif %}">
+    <label for="confirmacao">Para confirmar, digite o apelido: <code>{{ alvo.username }}</code></label>
+    <input id="confirmacao" type="text" name="confirmacao" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+  </div>
+  <div class="campo">
+    <label for="motivo">Motivo (opcional, até 200 caracteres)</label>
+    <input id="motivo" type="text" name="motivo" maxlength="200" autocomplete="off" placeholder="Ex.: pedido do responsável">
+    <p class="ajuda">Não escreva dados pessoais aqui.</p>
+  </div>
+  <div class="acoes">
+    <button type="submit" class="perigo">Remover definitivamente</button>
+    <a href="{% url 'gestao:lista' %}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

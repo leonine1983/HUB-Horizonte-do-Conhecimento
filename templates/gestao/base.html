@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d1124">
+<title>{% block titulo %}Gestão{% endblock %} | Horizonte do Conhecimento</title>
+<link rel="stylesheet" href="{% static 'portal/css/conta.css' %}">
+</head>
+<body class="gestao">
+<div class="cena" aria-hidden="true"></div>
+<main class="cartao largo">
+  <a class="voltar" href="/">← Horizonte do Conhecimento</a>
+  {% for m in messages %}<p class="aviso {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+  {% block conteudo %}{% endblock %}
+</main>
+</body>
+</html>

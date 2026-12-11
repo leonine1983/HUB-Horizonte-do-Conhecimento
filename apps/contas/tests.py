@@ -1,0 +1,120 @@
+from django.contrib.auth import get_user_model
+from django.test import TestCase, override_settings
+from django.urls import reverse
+
+from .models import AceiteTermos, RegistroRemocao
+
+User = get_user_model()
+DADOS = {"username": "jogador01", "email": "jogador01@example.com", "password1": "Horizonte!2026xyz", "password2": "Horizonte!2026xyz", "aceite": "on"}
+
+
+class PainelBase(TestCase):
+    def setUp(self):
+        self.admin = User.objects.create_superuser("chefe", "chefe@example.com", "Horizonte!2026xyz")
+        self.alvo = User.objects.create_user("aluno01", "aluno01@Example.com", "Horizonte!2026xyz")
+        self.url_lista = reverse("gestao:lista")
+        self.url_remover = reverse("gestao:remover", args=[self.alvo.pk])
+
+
+class AcessoTests(PainelBase):
+    def test_anonimo_vai_para_o_login(self):
+        r = self.client.get(self.url_lista)
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/accounts/login/", r["Location"])
+
+    def test_jogador_comum_recebe_404(self):
+        self.client.force_login(self.alvo)
+        self.assertEqual(self.client.get(self.url_lista).status_code, 404)
+        self.assertEqual(self.client.post(self.url_remover, {"confirmacao": "aluno01"}).status_code, 404)
+        self.assertTrue(User.objects.filter(pk=self.alvo.pk).exists())
+
+    def test_equipe_sem_permissao_de_excluir_recebe_404(self):
+        User.objects.create_user("monitor", "m@example.com", "Horizonte!2026xyz", is_staff=True)
+        self.client.force_login(User.objects.get(username="monitor"))
+        self.assertEqual(self.client.get(self.url_lista).status_code, 404)
+
+    def test_administrador_ve_a_lista_e_a_busca(self):
+        self.client.force_login(self.admin)
+        r = self.client.get(self.url_lista, {"q": "aluno01"})
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "aluno01")
+        self.assertNotContains(r, "chefe@example.com")
+        self.assertEqual(r["Cache-Control"], "no-store")
+
+
+class RemocaoTests(PainelBase):
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.admin)
+
+    def test_confirmacao_errada_nao_remove(self):
+        r = self.client.post(self.url_remover, {"confirmacao": "outro"})
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(User.objects.filter(pk=self.alvo.pk).exists())
+        self.assertFalse(RegistroRemocao.objects.exists())
+
+    def test_remove_e_registra_sem_dado_pessoal(self):
+        AceiteTermos.objects.create(usuario=self.alvo, versao="v1")
+        r = self.client.post(self.url_remover, {"confirmacao": "aluno01", "motivo": "pedido do responsável"})
+        self.assertRedirects(r, self.url_lista)
+        self.assertFalse(User.objects.filter(username="aluno01").exists())
+        self.assertFalse(AceiteTermos.objects.exists())
+        reg = RegistroRemocao.objects.get()
+        self.assertEqual(reg.removido_por, self.admin)
+        self.assertEqual(len(reg.email_hash), 64)
+        self.assertNotIn("@", reg.email_hash)
+        self.assertNotIn("aluno01", str(reg.__dict__))
+
+    def test_get_nao_remove(self):
+        self.assertEqual(self.client.get(self.url_remover).status_code, 200)
+        self.assertTrue(User.objects.filter(pk=self.alvo.pk).exists())
+
+    def test_nao_remove_conta_da_equipe_nem_a_propria(self):
+        outro = User.objects.create_user("monitor", "m@example.com", "Horizonte!2026xyz", is_staff=True)
+        for alvo in (outro, self.admin):
+            self.client.post(reverse("gestao:remover", args=[alvo.pk]), {"confirmacao": alvo.username})
+            self.assertTrue(User.objects.filter(pk=alvo.pk).exists())
+        self.assertFalse(RegistroRemocao.objects.exists())
+
+
+@override_settings(ACCOUNT_EMAIL_VERIFICATION="none")
+class AceiteNoCadastroTests(TestCase):
+    def test_cadastro_grava_o_aceite_com_a_versao(self):
+        r = self.client.post("/accounts/signup/", DADOS)
+        form = r.context["form"] if getattr(r, "context", None) and "form" in r.context else None
+        self.assertEqual(r.status_code, 302, f"status={r.status_code} erros={form.errors.as_json() if form else None}")
+        u = User.objects.get(username="jogador01")
+        self.assertEqual(AceiteTermos.objects.get(usuario=u).versao, "2026-12-11-provisoria")
+
+
+@override_settings(ACCOUNT_EMAIL_VERIFICATION="none")
+class BoasVindasTests(TestCase):
+    def test_cadastro_leva_a_pagina_de_boas_vindas_com_destino(self):
+        r = self.client.post("/accounts/signup/", {**DADOS, "destino": "/jogo/"})
+        self.assertRedirects(r, "/accounts/boas-vindas/?next=%2Fjogo%2F", fetch_redirect_response=False)
+
+    def test_sem_destino_vai_a_boas_vindas_simples(self):
+        r = self.client.post("/accounts/signup/", DADOS)
+        self.assertRedirects(r, "/accounts/boas-vindas/", fetch_redirect_response=False)
+
+    def test_destino_externo_e_ignorado(self):
+        r = self.client.post("/accounts/signup/", {**DADOS, "destino": "https://malicioso.example/"})
+        self.assertRedirects(r, "/accounts/boas-vindas/", fetch_redirect_response=False)
+
+    def test_pagina_mostra_confirmacao_e_botao_do_jogo(self):
+        self.client.post("/accounts/signup/", DADOS)
+        h = self.client.get("/accounts/boas-vindas/").content.decode()
+        self.assertIn("Conta criada!", h)
+        self.assertIn("jogador01", h)
+        self.assertIn('href="/jogo/"', h)
+
+    def test_destino_externo_na_pagina_cai_no_jogo(self):
+        self.client.post("/accounts/signup/", DADOS)
+        h = self.client.get("/accounts/boas-vindas/", {"next": "https://malicioso.example/"}).content.decode()
+        self.assertNotIn("malicioso.example", h)
+        self.assertIn('href="/jogo/"', h)
+
+    def test_anonimo_vai_ao_login(self):
+        r = self.client.get("/accounts/boas-vindas/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/accounts/login/", r["Location"])
