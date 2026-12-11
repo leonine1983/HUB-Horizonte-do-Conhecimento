@@ -1,0 +1,8 @@
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d1124;color:#eef0f8;font:1rem/1.6 system-ui,sans-serif}
+main{width:min(26rem,90vw);padding:2rem 0}
+a{color:#f2c66d}
+button,input[type=submit]{font:inherit;padding:.6rem 1.2rem;border:0;border-radius:.5rem;background:#f2c66d;color:#0d1124;cursor:pointer}
+ul{padding:0;list-style:none}li{margin:.5rem 0}
+li a{display:block;padding:.7rem 1rem;border:1px solid #4a5275;border-radius:.5rem}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}

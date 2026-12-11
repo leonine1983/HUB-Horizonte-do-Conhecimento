@@ -1,0 +1,18 @@
+{% load static %}<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block head_title %}Conta{% endblock %} | Horizonte do Conhecimento</title>
+<link rel="stylesheet" href="{% static 'portal/css/conta.css' %}">
+</head>
+<body>
+<main>
+  <p><a href="/">← Horizonte do Conhecimento</a></p>
+  {% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+  {% if user.is_authenticated %}<p><a href="{% url 'account_logout' %}">Sair da conta</a></p>{% endif %}
+</main>
+</body>
+</html>

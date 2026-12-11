@@ -28,7 +28,7 @@ class SeoLigadoTests(TestCase):
         h = self.client.get("/").content.decode()
         self.assertEqual(checar_html(h), [])  # JSON-LD não conta como script inline
         self.assertIn(f'<link rel="canonical" href="https://{DOM}/">', h)
-        self.assertIn(f'content="https://{DOM}/static/portal/img/hero-fallback.webp"', h)
+        self.assertIn(f'content="https://{DOM}/static/portal/img/og-horizonte.jpg"', h)
         self.assertNotIn('content="noindex"', h)
         s = self.client.get("/sobre/").content.decode()
         self.assertIn(f'<link rel="canonical" href="https://{DOM}/sobre/">', s)

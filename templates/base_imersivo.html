@@ -8,7 +8,10 @@
 {# SEO só com DJANGO_INDEXAR=1 (seo.py); senão noindex, sem canonical/og:url/og:image. #}
 {% if seo.indexar %}<link rel="canonical" href="{{ seo.canonica }}">
 <meta property="og:url" content="{{ seo.canonica }}">
-<meta property="og:image" content="{{ seo.base }}{% static 'portal/img/hero-fallback.webp' %}">
+<meta property="og:image" content="{{ seo.base }}{% static 'portal/img/og-horizonte.jpg' %}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Menu do jogo HUB, Horizonte do Conhecimento">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{ seo.ld|safe }}</script>{% else %}<meta name="robots" content="noindex">{% endif %}
 <meta property="og:type" content="website">
@@ -46,6 +49,7 @@
 <footer class="pe" id="rodape">
   <div class="contorno pe__grade">
     <section class="pe__bloco pe__marca" aria-labelledby="pe-sobre">
+      <p><a href="{% url 'account_login' %}">Minha conta</a></p>
       <h2 class="pe__titulo" id="pe-sobre">Horizonte do Conhecimento</h2>
       <p>Um universo de aventura, criatividade e aprendizagem, para explorar direto no navegador.</p>
     </section>

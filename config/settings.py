@@ -14,12 +14,23 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-inseguro-troque-em-producao")
 if not DEBUG and SECRET_KEY.startswith("dev-inseguro"):
     raise RuntimeError("Defina DJANGO_SECRET_KEY em produção.")
-DOMINIO_PUBLICO = "horizonte-conhecimento.cauans.solutions.icu,app-producao-hubhorizontedoco-zfex.hospedagemelastica.com.br,localhost,127.0.0.1"
-ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", f"localhost,127.0.0.1,testserver,{DOMINIO_PUBLICO}").split(",") if h]
-CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", f"https://{DOMINIO_PUBLICO}").split(",") if o]
+DOMINIO_PUBLICO = "horizonte-conhecimento.cauans.solutions.icu"  # um único domínio: usado no SEO
+DOMINIO_HOSPEDAGEM = "app-producao-hubhorizontedoco-zfex.hospedagemelastica.com.br"
+_PUBLICOS = (DOMINIO_PUBLICO, DOMINIO_HOSPEDAGEM)
+ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(("localhost", "127.0.0.1", "testserver", *_PUBLICOS))).split(",") if h]
+CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", ",".join(f"https://{h}" for h in _PUBLICOS)).split(",") if o]
 
 INSTALLED_APPS = [
     "django.contrib.staticfiles",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "allauth",
+    "allauth.account",
+    "allauth.socialaccount",
+    "allauth.socialaccount.providers.google",
+    "allauth.socialaccount.providers.facebook",
     "apps.hub",
     "apps.site_publico",
 ]
@@ -29,8 +40,12 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",  # M7: estáticos com gzip/brotli pré-comprimidos + ETag/Last-Modified
     "django.middleware.gzip.GZipMiddleware",  # M7: HTML/JSON dinâmicos
     "config.seguranca.SegurancaMiddleware",  # M8: CSP (modo por env) + Permissions-Policy
+    "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",  # M8: sem formulários hoje; pronto para as contas (etapas futuras)
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "allauth.account.middleware.AccountMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",  # M8: aplica X_FRAME_OPTIONS
 ]
 
@@ -41,14 +56,14 @@ TEMPLATES = [
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
-        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "apps.site_publico.seo.contexto"]},
+        "OPTIONS": {"context_processors": ["django.template.context_processors.request", "apps.site_publico.seo.contexto", "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages"]},
     }
 ]
 
 WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES = {
-    "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}
+    "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.environ.get("DJANGO_DB_PATH") or BASE_DIR / "db.sqlite3"}
 }
 
 LANGUAGE_CODE = "pt-br"
@@ -127,3 +142,22 @@ DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_EMAIL_REMETENTE", "webmaster@localho
 
 # --- Etapa 9: SEO ligado por padrão (domínio em DOMINIO_PUBLICO). DJANGO_INDEXAR=0 volta ao modo noindex. ---
 INDEXAR = os.environ.get("DJANGO_INDEXAR", "1") == "1"
+
+# --- Login social (django-allauth): só redes sociais, sem senha local ---
+AUTHENTICATION_BACKENDS = ["allauth.account.auth_backends.AuthenticationBackend"]
+LOGIN_REDIRECT_URL = ACCOUNT_LOGOUT_REDIRECT_URL = "/"
+SOCIALACCOUNT_ONLY = True
+ACCOUNT_EMAIL_VERIFICATION = "none"
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = "http" if DEBUG else "https"
+
+
+def _provedor(prefixo, escopo):
+    """O provedor só aparece quando as duas credenciais existem no ambiente."""
+    cid, segredo = os.environ.get(f"{prefixo}_CLIENT_ID", ""), os.environ.get(f"{prefixo}_SECRET", "")
+    return {"SCOPE": escopo, "APPS": [{"client_id": cid, "secret": segredo}] if cid and segredo else []}
+
+
+SOCIALACCOUNT_PROVIDERS = {
+    "google": _provedor("GOOGLE", ["profile", "email"]),
+    "facebook": _provedor("FACEBOOK", ["public_profile", "email"]),
+}

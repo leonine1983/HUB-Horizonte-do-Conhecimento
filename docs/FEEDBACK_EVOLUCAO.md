@@ -83,3 +83,21 @@ Registro cumulativo de ganho e impacto por ciclo. Regra: só afirmar o que foi *
 **Achado aberto (decisão de design necessária):** em desktop, 8,8–12,1 % dos pixels do título da Hero ficam abaixo de 3:1 (a linha em degradê cruza props rosa/roxos); mediana ≈5,5:1. Opções: escurecer o fim do degradê, película translúcida atrás do texto, ou mover a câmera/ilhas. Não aplicado sem autorização.
 
 **Ganhos esperados, não validados:** retomada em chat novo usando o prompt do `CHECKPOINT.md`; desempenho em GPU/celular reais; compressão brotli real.
+
+---
+
+### PUBLICAÇÃO-01 (2026-12-10)
+- **Antes:** SEO com lista de domínios (URL inválida), sem og:image, sem login, sem CI.
+- **Agora:** domínio único no SEO, og:image 1200×630, login social (Google/Facebook, só com credenciais), CI obrigatório no PR.
+- **Ganho real:** links compartilhados com prévia correta (após o deploy) e porta de qualidade antes da `main`.
+- **Não validado ainda:** efeito no site publicado, login com credenciais reais, desempenho e acessibilidade em aparelho real.
+- **Preservado:** jogo original imutável (hash travado), `/jogo/` e `/jogo-modular/`.
+
+---
+
+### PUBLICAÇÃO-01 (2026-12-10)
+- **Antes:** SEO com lista de domínios (URL inválida), sem og:image, sem login, sem CI.
+- **Agora:** domínio único no SEO, og:image 1200×630, login social (Google/Facebook, só com credenciais), CI obrigatório no PR.
+- **Ganho real:** links compartilhados com prévia correta (após o deploy) e porta de qualidade antes da `main`.
+- **Não validado ainda:** efeito no site publicado, login com credenciais reais, desempenho e acessibilidade em aparelho real.
+- **Preservado:** jogo original imutável (hash travado), `/jogo/` e `/jogo-modular/`.

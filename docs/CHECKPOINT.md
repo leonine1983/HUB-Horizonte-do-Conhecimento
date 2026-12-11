@@ -125,3 +125,67 @@ sh tools/verificar_arquivos_ausentes.sh
 - Servidor local morre ao fim de cada chamada de shell: rodar servidor + e2e num script, em segundo plano (`setsid nohup`); uma chamada só estoura 300 s.
 - `camera.far` muda com o perfil de qualidade: não testar valor fixo.
 - Hash do original é a trava de integridade; regenerar o modular apaga `static/jogo/` (o vendor extra fica em `tools/vendor_extra/`).
+
+---
+
+## Atualização 2026-12-10 — publicação (sem commit; base `29c185c`)
+
+**Feito:** correção de `DOMINIO_PUBLICO` (um só domínio; `DOMINIO_HOSPEDAGEM` entra só em hosts e CSRF); og:image 1200×630 (`static/portal/img/og-horizonte.jpg`).
+
+**Testes:** 144 Django (45 portal + 99 hub), 1 pulado, 0 falhas; `check --deploy` só com os 2 avisos de HSTS (W005, W021); `pip-audit` sem vulnerabilidades conhecidas.
+**Não executado:** site publicado, acessibilidade e desempenho.
+
+**Decisões do criador (registradas, ainda não implementadas):**
+1. `main` protegida: PR obrigatório, testes, estáticos e og:image validados. Falta o workflow em `.github/workflows/` e a regra no GitHub.
+2. Redis gerenciado com autenticação, TLS, monitoramento e alertas. Hoje o cache é LocMem (limite do contato vale por worker).
+3. Cron do servidor: limpeza diária de tokens e tentativas de login, e backups.
+4. Backup AES-256; 30 diários e 12 mensais; RPO 24 h; RTO 4 h.
+5. Produção: `ADMIN_URL`, `DJANGO_DEBUG=0`, `DJANGO_SECRET_KEY` segura, HTTPS, domínios autorizados.
+
+**Divergências a resolver:** o código não tem admin, autenticação nem models. Logo `ADMIN_URL` e a limpeza de logins não têm alvo; os tokens do contato são assinados e não são armazenados; não há dados de usuário no banco para backup.
+
+**Restrições:** sem commit sem autorização; jogo original imutável; sem novas macroetapas sem aprovação.
+**Próxima etapa:** testar o site publicado; depois acessibilidade e desempenho.
+
+### Teste do site publicado (2026-12-10, leitura de HTML)
+Host: `app-producao-hubhorizontedoco-zfex.hospedagemelastica.com.br`. `/`, `/sobre/` e `/jogo/` respondem.
+- ALTA: canonical, og:url e og:image publicados com a lista de domínios (URL inválida). Corrige com o patch; paliativo: `DJANGO_INDEXAR=0`.
+- MÉDIA: formulário de contato indisponível (definir `DJANGO_CONTATO_DESTINO` ou `DJANGO_CONTATO_EMAIL`, e SMTP `DJANGO_EMAIL_*`).
+- Não verificado: DEBUG, cabeçalhos/HTTPS, robots/sitemap, domínio próprio, execução 3D, console, acessibilidade e desempenho.
+
+### Acessibilidade e desempenho (2026-12-10, local, com a correção)
+axe-core 4.10.3 + Chromium headless; `/` e `/sobre/`, 1366×768 e 390×844.
+- 0 violações graves ou críticas; 0 erros de console.
+- Menor: `aria-allowed-role` em `.ativo` (`/`). Moderada: `aside` não está no nível principal (`/sobre/`).
+- Contraste: vários itens que o axe não conseguiu avaliar (revisão manual pendente).
+- Transferido (corpo das respostas): `/` ≈390 KB, `/sobre/` ≈14 KB. Renderização do 3D não confirmada nesta medição.
+- Pendente: leitor de tela, celular real, FPS, medição no site publicado.
+
+### Login social (2026-12-10, a pedido do criador; não publicado)
+`django-allauth` 65 (testado com 65.23.1), `SOCIALACCOUNT_ONLY`, Google e Facebook (aparecem só com credenciais no ambiente). Rota `/accounts/login/`, link "Minha conta" no rodapé, CSP liberada apenas em `/accounts/`. O jogo segue sem exigir login.
+- Variáveis: `GOOGLE_CLIENT_ID`, `GOOGLE_SECRET`, `FACEBOOK_CLIENT_ID`, `FACEBOOK_SECRET`, `DJANGO_DB_PATH`.
+- Callback: `https://<domínio>/accounts/google/login/callback/` (e `/facebook/`).
+- Publicação exige `pip install -r requirements.txt` e `python manage.py migrate`.
+- 77 testes OK (portal e hub sem `test_modular`, não repetido).
+- Pendente: disco persistente ou banco gerenciado, backup, política de privacidade e consentimento (LGPD, art. 14, menores), admin com `ADMIN_URL`, teste com credenciais reais.
+- SMTP (contato): `smtp.gmail.com:587`, usuário e senha de app somente no ambiente.
+
+---
+
+## Atualização 2026-12-10 (noite) — PR #1 e CI verde
+
+**Estado Git:** branch `feat/dominios-og-login-social`, commits `7fd86b0` (domínios, og:image, login social) e `c662948` (workflow de CI), ambos enviados ao GitHub sem force. **PR #1** aberto contra `main`.
+**CI:** `.github/workflows/ci.yml` (job `qualidade`): check, migrações, `check --deploy`, collectstatic, og:image 1200×630, suíte Django completa, pip-audit. Execução no PR #1 (run 48695970224, commit `c662948`): **success** (≈5m44s). Contagem de testes não registrada (o GitHub só informou o resultado final).
+**Decisão 1 do criador (main protegida):** workflow criado; **falta ativar a regra** em Settings → Branches (PR obrigatório + check `qualidade`).
+**Ainda não feito:** merge do PR #1; publicação no servidor (`pip install -r requirements.txt`, `migrate`, disco persistente para o SQLite via `DJANGO_DB_PATH`, credenciais Google/Facebook); privacidade e consentimento (LGPD, art. 14); Redis, cron e backup (decisões 2–4); teste do site publicado depois do deploy.
+**Próxima ação exata:** (1) fazer o merge do PR #1 quando este commit de documentação também estiver verde; (2) ativar a proteção da `main`; (3) publicar e retestar o site (canonical, og:image, `/accounts/login/`).
+
+---
+
+## Atualização 2026-12-10 (noite) — PR #1 e CI verde
+
+**Estado Git:** branch `feat/dominios-og-login-social`, commits `7fd86b0` (domínios, og:image, login social) e `c662948` (workflow de CI), ambos enviados ao GitHub sem force. **PR #1** aberto contra `main`.
+**CI:** `.github/workflows/ci.yml` (job `qualidade`): check, migrações, `check --deploy`, collectstatic, og:image 1200×630, suíte Django completa, pip-audit. Execução no PR #1 (run 48695970224, commit `c662948`): **success** (≈5m44s). Contagem de testes não registrada (o GitHub só informou o resultado final).
+**Decisão 1 do criador (main protegida):** workflow criado; **falta ativar a regra** em Settings → Branches (PR obrigatório + check `qualidade`).
+**Ainda não feito:** merge do PR #1; publicação no servidor (`pip install -r requirements.txt`, `migrate`, disco persistente para o SQLite via `DJANGO_DB_PATH`, credenciais Google/Facebook); privacidade e consentimento (LGPD, art. 14); Redis, cron e backup (decisões 2–4); teste do site publicado depois do deploy.
+**Próxima ação exata:** (1) fazer o merge do PR #1 quando este commit de documentação também estiver verde; (2) ativar a proteção da `main`; (3) publicar e retestar o site (canonical, og:image, `/accounts/login/`).

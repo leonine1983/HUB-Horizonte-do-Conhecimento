@@ -87,6 +87,8 @@ class SegurancaMiddleware:
             pol = CSP_ORIGINAL
         else:
             pol = CSP_SITE
+            if request.path.startswith("/accounts/"):  # o POST de login redireciona ao provedor
+                pol = pol.replace("form-action 'self'", "form-action 'self' https://accounts.google.com https://www.facebook.com")
         r["Content-Security-Policy" if self.modo == "enforce" else "Content-Security-Policy-Report-Only"] = pol
         r.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()")
         return r
