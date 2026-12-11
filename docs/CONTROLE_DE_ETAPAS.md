@@ -84,3 +84,11 @@ Cópia fiel do estado, sem alteração:
 - **Critérios e resultado:** (1) 48/48 da Home → APROVADO; (2) paridade → APROVADO após BUG-E10-01; (3) `check --deploy` sem erros → APROVADO COM RESSALVA (2 avisos HSTS conscientes); (4) `pip-audit` limpo → APROVADO; (5) suíte Django completa → ver `REGISTRO_TESTES.md` §7.1; (6) contraste → ACHADO aberto.
 - **Status:** Etapa 10 da Home **PARCIAL**; Etapa 9 da Home **PARCIAL** (mesmos itens humanos/aparelho + decisão de design).
 - **Reversão:** `git revert` do commit do ciclo.
+
+---
+
+### Ciclo PUBLICAÇÃO-01 (2026-12-10) — M10 em execução
+- **Entregue:** correção de `DOMINIO_PUBLICO`, og:image 1200×630, login social (django-allauth), CI de qualidade.
+- **Evidência:** PR #1; check `qualidade` = success (run 48695970224, commit `c662948`).
+- **Aberto:** merge do PR; regra de proteção da `main`; deploy real; privacidade/LGPD; Redis, cron e backup.
+- **Status:** PARCIAL (código e CI prontos; publicação e proteção pendentes).

@@ -137,3 +137,12 @@ A lista "Quem vive nos ambientes" ganha retratos com os modelos do jogo (cogumel
 
 ## HOME-ICONES (2026-12-10)
 Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.site_publico`: 45 OK. `tools/testar_home_imersiva.py`: sem falhas. Chromium: nenhum emoji visível nas duas páginas. **Não testado** em aparelho real.
+
+---
+
+### T-CI-01 — CI no PR #1 (2026-12-10)
+- **Etapa:** PUBLICAÇÃO-01. **Ambiente:** GitHub Actions, ubuntu-latest, Python 3.12.
+- **Procedimento:** workflow `ci.yml` no PR #1 (commit `c662948`).
+- **Esperado:** todos os passos verdes.
+- **Observado:** job `qualidade` concluído com **success** (run 48695970224, ≈5m44s). Contagem individual de testes não coletada.
+- **Status:** APROVADO (teste automatizado). **Não coberto:** site publicado, leitor de tela, celular real, FPS, login com credenciais reais.
