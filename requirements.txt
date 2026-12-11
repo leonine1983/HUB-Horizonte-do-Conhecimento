@@ -1,3 +1,4 @@
 Django>=5.2,<5.3
 whitenoise[brotli]>=6.9,<7
+django-allauth[socialaccount]>=65,<66
 gunicorn>=22,<24
