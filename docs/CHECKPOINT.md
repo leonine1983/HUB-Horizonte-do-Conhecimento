@@ -179,3 +179,13 @@ axe-core 4.10.3 + Chromium headless; `/` e `/sobre/`, 1366×768 e 390×844.
 **Decisão 1 do criador (main protegida):** workflow criado; **falta ativar a regra** em Settings → Branches (PR obrigatório + check `qualidade`).
 **Ainda não feito:** merge do PR #1; publicação no servidor (`pip install -r requirements.txt`, `migrate`, disco persistente para o SQLite via `DJANGO_DB_PATH`, credenciais Google/Facebook); privacidade e consentimento (LGPD, art. 14); Redis, cron e backup (decisões 2–4); teste do site publicado depois do deploy.
 **Próxima ação exata:** (1) fazer o merge do PR #1 quando este commit de documentação também estiver verde; (2) ativar a proteção da `main`; (3) publicar e retestar o site (canonical, og:image, `/accounts/login/`).
+
+---
+
+## Atualização 2026-12-10 (noite) — PR #1 e CI verde
+
+**Estado Git:** branch `feat/dominios-og-login-social`, commits `7fd86b0` (domínios, og:image, login social) e `c662948` (workflow de CI), ambos enviados ao GitHub sem force. **PR #1** aberto contra `main`.
+**CI:** `.github/workflows/ci.yml` (job `qualidade`): check, migrações, `check --deploy`, collectstatic, og:image 1200×630, suíte Django completa, pip-audit. Execução no PR #1 (run 48695970224, commit `c662948`): **success** (≈5m44s). Contagem de testes não registrada (o GitHub só informou o resultado final).
+**Decisão 1 do criador (main protegida):** workflow criado; **falta ativar a regra** em Settings → Branches (PR obrigatório + check `qualidade`).
+**Ainda não feito:** merge do PR #1; publicação no servidor (`pip install -r requirements.txt`, `migrate`, disco persistente para o SQLite via `DJANGO_DB_PATH`, credenciais Google/Facebook); privacidade e consentimento (LGPD, art. 14); Redis, cron e backup (decisões 2–4); teste do site publicado depois do deploy.
+**Próxima ação exata:** (1) fazer o merge do PR #1 quando este commit de documentação também estiver verde; (2) ativar a proteção da `main`; (3) publicar e retestar o site (canonical, og:image, `/accounts/login/`).

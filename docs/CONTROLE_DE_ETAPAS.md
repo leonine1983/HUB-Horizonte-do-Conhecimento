@@ -92,3 +92,11 @@ Cópia fiel do estado, sem alteração:
 - **Evidência:** PR #1; check `qualidade` = success (run 48695970224, commit `c662948`).
 - **Aberto:** merge do PR; regra de proteção da `main`; deploy real; privacidade/LGPD; Redis, cron e backup.
 - **Status:** PARCIAL (código e CI prontos; publicação e proteção pendentes).
+
+---
+
+### Ciclo PUBLICAÇÃO-01 (2026-12-10) — M10 em execução
+- **Entregue:** correção de `DOMINIO_PUBLICO`, og:image 1200×630, login social (django-allauth), CI de qualidade.
+- **Evidência:** PR #1; check `qualidade` = success (run 48695970224, commit `c662948`).
+- **Aberto:** merge do PR; regra de proteção da `main`; deploy real; privacidade/LGPD; Redis, cron e backup.
+- **Status:** PARCIAL (código e CI prontos; publicação e proteção pendentes).

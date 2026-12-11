@@ -92,3 +92,12 @@ Registro cumulativo de ganho e impacto por ciclo. Regra: só afirmar o que foi *
 - **Ganho real:** links compartilhados com prévia correta (após o deploy) e porta de qualidade antes da `main`.
 - **Não validado ainda:** efeito no site publicado, login com credenciais reais, desempenho e acessibilidade em aparelho real.
 - **Preservado:** jogo original imutável (hash travado), `/jogo/` e `/jogo-modular/`.
+
+---
+
+### PUBLICAÇÃO-01 (2026-12-10)
+- **Antes:** SEO com lista de domínios (URL inválida), sem og:image, sem login, sem CI.
+- **Agora:** domínio único no SEO, og:image 1200×630, login social (Google/Facebook, só com credenciais), CI obrigatório no PR.
+- **Ganho real:** links compartilhados com prévia correta (após o deploy) e porta de qualidade antes da `main`.
+- **Não validado ainda:** efeito no site publicado, login com credenciais reais, desempenho e acessibilidade em aparelho real.
+- **Preservado:** jogo original imutável (hash travado), `/jogo/` e `/jogo-modular/`.
