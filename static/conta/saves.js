@@ -4,7 +4,6 @@
   'use strict';
   var cfg = JSON.parse(document.getElementById('hz-conta').textContent);
   var real = null; try { real = window.localStorage; } catch (e) {}
-  var LOCAIS = ['zonas_conhecimento_log_diagnostico_v1', 'hub_telacheia_off_v1'];
   var pre = 'hz:' + cfg.usuario + ':', mapa = new Map(), versao = new Map(), sujas = new Map();
   function ler(k) { try { return real.getItem(k); } catch (e) { return null; } }
   function gravar(k, v) { try { v === null ? real.removeItem(k) : real.setItem(k, v); } catch (e) {} }
@@ -15,7 +14,6 @@
     var s = cfg.saves[k]; versao.set(k, s[1]); if (s[0] !== null) mapa.set(k, s[0]);
   });
   var chavesReais = []; try { chavesReais = Object.keys(real); } catch (e) {}
-  LOCAIS.forEach(function (k) { var v = ler(pre + 'l:' + k); if (v !== null) mapa.set(k, v); });
 
   var conflito = false;
   chavesReais.filter(function (k) { return k.indexOf(pre + 'p:') === 0; }).forEach(function (rk) {
@@ -30,7 +28,6 @@
   var timer = null, enviando = false, parado = false;
   function marcar(k) {
     var v = mapa.has(k) ? mapa.get(k) : null;
-    if (LOCAIS.indexOf(k) >= 0) return gravar(pre + 'l:' + k, v);
     var base = sujas.has(k) ? sujas.get(k) : (versao.get(k) || 0);
     sujas.set(k, base); gravar(pre + 'p:' + k, JSON.stringify({ v: v, base: base }));
     agendar(document.visibilityState === 'hidden' ? 0 : 1500);
@@ -95,8 +92,28 @@
       (ler('zonas_conhecimento_save_v2') !== null || ler('zc_reinos_v1') !== null) &&
       window.confirm('Há um progresso salvo neste aparelho, sem conta. Vincular à conta ' + cfg.nome + '?')) {
     gravar('hz:legado', String(cfg.usuario));
-    chavesReais.forEach(function (k) { if (k.indexOf('hz:') !== 0 && LOCAIS.indexOf(k) < 0) virtual.setItem(k, ler(k)); });
+    chavesReais.forEach(function (k) { if (k.indexOf('hz:') !== 0) virtual.setItem(k, ler(k)); });
   }
+  // Sair: envia o que falta, confirma se algo ficou para trás e encerra a sessão.
+  function sair() {
+    if (!window.confirm('Sair da conta ' + cfg.nome + '?')) return;
+    var limite = Date.now() + 8000;
+    (function esperar() {
+      if (sujas.size && !parado && Date.now() < limite) { enviar(); return setTimeout(esperar, 200); }
+      if (sujas.size && !window.confirm('Parte do progresso ainda não foi enviada. Ela fica neste aparelho e sobe quando você entrar de novo. Sair mesmo assim?')) return;
+      try { window.sessionStorage.clear(); } catch (e) {}
+      var f = document.createElement('form'), t = document.createElement('input');
+      f.method = 'post'; f.action = cfg.sair; t.type = 'hidden'; t.name = 'csrfmiddlewaretoken'; t.value = cfg.csrf;
+      f.appendChild(t); document.body.appendChild(f); f.submit();
+    })();
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.createElement('button');
+    b.id = 'hz-sair'; b.type = 'button'; b.textContent = 'Sair';
+    b.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);z-index:2147483646;min-height:32px;padding:4px 14px;background:#0b1020cc;color:#fff;border:1px solid #ffffff66;border-radius:16px;font:14px system-ui;cursor:pointer';
+    b.addEventListener('click', function () { b.blur(); sair(); });
+    document.body.appendChild(b);
+  });
   if (conflito) aviso('Carregamos o progresso mais novo da sua conta. Toque para recarregar.');
   window.addEventListener('online', function () { agendar(0); });
   window.addEventListener('pagehide', enviar);

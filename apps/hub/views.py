@@ -26,7 +26,7 @@ def _entregar(request, caminho):
     corte = m.end() if m else 0
     u = request.user
     cfg = {"usuario": u.pk, "nome": u.get_full_name() or u.email or u.get_username(), "csrf": get_token(request),
-           "url": reverse("hub:salvar"), "saves": dados_do_usuario(u)}
+           "url": reverse("hub:salvar"), "sair": reverse("account_logout"), "saves": dados_do_usuario(u)}
     bloco = (json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
 
     def partes():

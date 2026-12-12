@@ -19,13 +19,14 @@
 
 ## Decisões
 - Arquivo original continua imutável em disco; a resposta de `/jogo/` deixou de ser byte a byte (só o bloco da conta é acrescentado).
-- Log de diagnóstico e preferência de tela cheia ficam só no aparelho. Cache de áudio (IndexedDB) não sincroniza.
+- Todo o `localStorage` do jogo é da conta (inclui log e preferências). O cache de áudio (IndexedDB) é recriável e não sincroniza.
+- Botão "Sair" no jogo: envia o pendente, confirma e encerra a sessão.
 - Conflito: vence o servidor; a cópia local fica em `hz:<id>:conflito:<chave>`.
 
 ## Pendências
 - Alta: confirmar credenciais OAuth em produção (sem elas ninguém entra); banco em disco persistente (`DJANGO_DB_PATH`) e backup; testar em navegador/Quest.
 - Alta: LGPD/menores (política de privacidade, consentimento; Google/Facebook têm idade mínima).
-- Média: botão "Sair" dentro do jogo (aparelhos compartilhados); adaptar `testes_e2e/` e scripts de `tools/` que abrem o jogo sem login.
+- Média: adaptar `testes_e2e/` e scripts de `tools/` que abrem o jogo sem login.
 
 ## Limitações conhecidas
 - `/static/jogo/` e o repositório são públicos: o login protege o acesso pelo site, não o código.

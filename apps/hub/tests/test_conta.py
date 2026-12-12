@@ -33,3 +33,9 @@ class ContaTests(TestCase):
         self._salvar(self.a, "novo")
         self.assertEqual(self._salvar(self.a, "velho", origem="y").json()["conflitos"], ["k"])
         self.assertEqual(SaveJogo.objects.get().valor, "novo")
+
+    def test_sair_encerra_a_sessao(self):
+        self.client.force_login(self.a)
+        self.assertIn(b'"sair": "/accounts/logout/"', b"".join(self.client.get("/jogo-modular/").streaming_content))
+        self.client.post("/accounts/logout/")
+        self.assertEqual(self.client.get("/jogo-modular/").status_code, 302)
