@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1124">
 <title>{% block head_title %}Conta{% endblock %} | Horizonte do Conhecimento</title>
 <link rel="stylesheet" href="{% static 'portal/css/conta.css' %}">
 </head>
 <body>
-<main>
-  <p><a href="/">← Horizonte do Conhecimento</a></p>
-  {% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}
+<div class="cena" aria-hidden="true"></div>
+<main class="cartao">
+  <a class="voltar" href="/">← Horizonte do Conhecimento</a>
+  {% include "account/_mensagens.html" %}
   {% block content %}{% endblock %}
-  {% if user.is_authenticated %}<p><a href="{% url 'account_logout' %}">Sair da conta</a></p>{% endif %}
+  {% if user.is_authenticated %}<p class="sair"><a href="{% url 'account_logout' %}">Sair da conta</a></p>{% endif %}
 </main>
+<script src="{% static 'portal/js/conta.js' %}" defer></script>
 </body>
 </html>

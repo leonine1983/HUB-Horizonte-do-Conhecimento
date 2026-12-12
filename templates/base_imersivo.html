@@ -26,6 +26,7 @@
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo principal</a>
+{% include "account/_mensagens.html" with flutuante=True %}
 <header class="topo" id="topo">
   <div class="contorno topo__linha">
     <a class="marca" href="{% url 'site_publico:inicio' %}" aria-label="Horizonte do Conhecimento — página inicial">
@@ -38,7 +39,7 @@
     <nav class="topo__nav" id="menu-principal" aria-label="Principal">
       <ul class="menu">
         {% for m in menu %}<li><a href="{% if m.pagina %}{% url m.pagina %}{% elif m.alvo == 'inicio' %}{% url 'site_publico:inicio' %}{% else %}{% url 'site_publico:inicio' %}#{{ m.alvo }}{% endif %}" data-secao="{{ m.alvo }}"{% if m.alvo == pagina_atual %} aria-current="page"{% endif %}>{{ m.rotulo }}</a></li>{% endfor %}
-        <li class="menu__jogar"><a class="botao botao--mini" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a></li>
+        <li class="menu__jogar"><a class="botao botao--mini" href="{% if user.is_authenticated %}{% url 'hub:jogo' %}{% else %}{% url 'account_login' %}?next={% url 'hub:jogo' %}{% endif %}" data-portal>Jogar agora</a></li>
       </ul>
     </nav>
   </div>
