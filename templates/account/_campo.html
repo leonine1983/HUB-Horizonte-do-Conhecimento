@@ -1,6 +1,14 @@
+{% if campo.widget_type == "checkbox" and campo.name == "aceite" %}
+<div class="campo aceite-campo{% if campo.errors %} com-erro{% endif %}">
+  {{ campo }}
+  <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+  {% for e in campo.errors %}<p class="erro" role="alert">{{ e }}</p>{% endfor %}
+</div>
+{% else %}
 <div class="campo{% if campo.errors %} com-erro{% endif %}">
   <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
   {{ campo }}
   {% if campo.help_text %}<div class="ajuda">{{ campo.help_text }}</div>{% endif %}
   {% for e in campo.errors %}<p class="erro" role="alert">{{ e }}</p>{% endfor %}
 </div>
+{% endif %}

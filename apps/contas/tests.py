@@ -125,6 +125,14 @@ class BoasVindasTests(TestCase):
         r = self.client.post("/accounts/signup/", {**DADOS, "destino": "/jogo/"})
         self.assertRedirects(r, "/accounts/boas-vindas/?next=%2Fjogo%2F", fetch_redirect_response=False)
 
+    def test_erro_de_cadastro_mostra_resumo_e_mantem_o_destino(self):
+        dados = {**DADOS, "destino": "/jogo/"}
+        dados.pop("aceite")
+        h = self.client.post("/accounts/signup/", dados).content.decode()
+        self.assertIn("Não foi possível criar a conta", h)
+        self.assertIn("Para criar a conta é preciso aceitar.", h)
+        self.assertIn('name="destino" value="/jogo/"', h)
+
     def test_anonimo_vai_ao_login(self):
         r = self.client.get("/accounts/boas-vindas/")
         self.assertEqual(r.status_code, 302)
