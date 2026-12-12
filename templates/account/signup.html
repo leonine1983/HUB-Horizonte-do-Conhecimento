@@ -7,7 +7,7 @@
   <p class="sub">Escolha um apelido, informe um e-mail e crie uma senha. Não é preciso criar conta para jogar.</p>
 </header>
 
-<form method="post" action="{% url 'account_signup' %}" class="formulario" novalidate>
+<form method="post" action="{% url 'account_signup' %}" class="formulario" data-enviando="Criando conta…" novalidate>
   {% csrf_token %}
   {# O destino vai em "destino" (e não em "next") para o cadastro passar pela página de boas-vindas. #}
   {% firstof redirect_field_value request.POST.destino as destino_atual %}{% if destino_atual %}<input type="hidden" name="destino" value="{{ destino_atual }}">{% endif %}

@@ -137,3 +137,68 @@ class BoasVindasTests(TestCase):
         r = self.client.get("/accounts/boas-vindas/")
         self.assertEqual(r.status_code, 302)
         self.assertIn("/accounts/login/", r["Location"])
+
+
+@override_settings(ACCOUNT_EMAIL_VERIFICATION="none")
+class AvisosTests(TestCase):
+    """Sucesso e erro precisam ser visíveis, claros e aparecer na tela certa."""
+
+    def _criar(self):
+        return User.objects.create_user("maria", "maria@ex.com", "Senha-forte-123!")
+
+    def test_login_errado_mostra_resumo_claro(self):
+        self._criar()
+        h = self.client.post("/accounts/login/", {"login": "maria", "password": "errada"}).content.decode()
+        self.assertIn("Não foi possível entrar.", h)
+        self.assertIn('role="alert"', h)
+        self.assertIn("incorretos", h)
+
+    def test_login_vazio_pede_para_preencher(self):
+        h = self.client.post("/accounts/login/", {}).content.decode()
+        self.assertIn("Preencha os campos destacados para entrar.", h)
+
+    def test_email_repetido_mostra_erro_no_campo(self):
+        self._criar()
+        h = self.client.post("/accounts/signup/", {**DADOS, "email": "maria@ex.com"}).content.decode()
+        self.assertIn("Não foi possível criar a conta", h)
+        self.assertIn("já está registrado", h)
+
+    def test_sair_mostra_aviso_na_home(self):
+        self.client.force_login(self._criar())
+        r = self.client.post("/accounts/logout/", follow=True)
+        h = r.content.decode()
+        self.assertIn("Você saiu da conta. Até logo!", h)
+        self.assertIn('class="mensagem success"', h)
+        self.assertIn("mensagens--flutuante", h)
+
+    def test_aviso_so_aparece_uma_vez(self):
+        self.client.force_login(self._criar())
+        self.client.post("/accounts/logout/", follow=True)
+        self.assertNotIn("Você saiu da conta", self.client.get("/").content.decode())
+
+    def test_entrar_para_o_jogo_nao_deixa_aviso_preso(self):
+        self._criar()
+        self.client.post("/accounts/login/", {"login": "maria", "password": "Senha-forte-123!", "next": "/jogo/"})
+        self.assertNotIn("Você entrou como", self.client.get("/").content.decode())
+
+    def test_entrar_normalmente_mostra_aviso_de_boas_vindas(self):
+        self._criar()
+        r = self.client.post("/accounts/login/", {"login": "maria", "password": "Senha-forte-123!"}, follow=True)
+        self.assertIn("Você entrou como maria.", r.content.decode())
+
+    def test_cadastro_nao_duplica_aviso_nas_boas_vindas(self):
+        r = self.client.post("/accounts/signup/", DADOS, follow=True)
+        h = r.content.decode()
+        self.assertIn("Conta criada!", h)
+        self.assertNotIn("Você entrou como", h)
+
+    def test_painel_de_gestao_usa_o_mesmo_aviso(self):
+        adm = User.objects.create_user("adm", "adm@ex.com", "Senha-forte-123!", is_staff=True)
+        from django.contrib.auth.models import Permission
+        adm.user_permissions.add(Permission.objects.get(codename="delete_user"))
+        self.client.force_login(adm)
+        alvo = self._criar()
+        h = self.client.post(reverse("gestao:remover", args=[alvo.pk]), {"confirmacao": "errado"}).content.decode()
+        self.assertIn("Não foi possível remover.", h)
+        r = self.client.post(reverse("gestao:remover", args=[alvo.pk]), {"confirmacao": alvo.username}, follow=True)
+        self.assertIn('class="mensagem success"', r.content.decode())

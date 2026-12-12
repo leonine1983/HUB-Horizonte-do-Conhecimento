@@ -9,11 +9,11 @@
   <p class="sub">Use seu usuário (ou e-mail) e sua senha. Não é preciso entrar para jogar.</p>
 </header>
 
-<form method="post" action="{% url 'account_login' %}" class="formulario" novalidate>
+<form method="post" action="{% url 'account_login' %}" class="formulario" data-enviando="Entrando…" novalidate>
   {% csrf_token %}
   {% if redirect_field_value %}<input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}">{% endif %}
-  {% if form.non_field_errors %}<div class="erro" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
-  {% include "account/_campo.html" with campo=form.login %}
+  {% if form.errors %}<div class="resumo-erro" role="alert">{% if form.non_field_errors %}<strong>Não foi possível entrar.</strong> {% for e in form.non_field_errors %}{{ e }} {% endfor %}Confira os dados e tente de novo.{% else %}Preencha os campos destacados para entrar.{% endif %}</div>{% endif %}
+  {% include "account/_campo.html" with campo=form.login rotulo="Usuário ou e-mail" %}
   {% include "account/_campo.html" with campo=form.password %}
   {% if form.remember %}<label class="lembrar">{{ form.remember }} Manter conectado neste aparelho</label>{% endif %}
   <button class="botao-principal" type="submit">Entrar</button>

@@ -26,6 +26,7 @@
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo principal</a>
+{% include "account/_mensagens.html" with flutuante=True %}
 <header class="topo" id="topo">
   <div class="contorno topo__linha">
     <a class="marca" href="{% url 'site_publico:inicio' %}" aria-label="Horizonte do Conhecimento — página inicial">

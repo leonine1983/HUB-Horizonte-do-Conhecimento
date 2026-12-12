@@ -12,9 +12,10 @@
 <div class="cena" aria-hidden="true"></div>
 <main class="cartao">
   <a class="voltar" href="/">← Horizonte do Conhecimento</a>
-  {% for m in messages %}<p class="aviso {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+  {% include "account/_mensagens.html" %}
   {% block content %}{% endblock %}
   {% if user.is_authenticated %}<p class="sair"><a href="{% url 'account_logout' %}">Sair da conta</a></p>{% endif %}
 </main>
+<script src="{% static 'portal/js/conta.js' %}" defer></script>
 </body>
 </html>

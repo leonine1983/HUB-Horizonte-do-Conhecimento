@@ -12,3 +12,13 @@ class ContaAdapter(DefaultAccountAdapter):
         ):
             return f"{base}?{urlencode({'next': destino})}"
         return base
+
+    def add_message(self, request, level, message_template=None, message_context=None, extra_tags="", message=None):
+        # O aviso "Você entrou como…" só faz sentido onde ele aparece. O jogo (/jogo/) não mostra avisos e a
+        # página de boas-vindas já confirma o cadastro; sem este filtro o aviso ficaria guardado e surgiria
+        # tarde, em outra tela.
+        if message_template == "account/messages/logged_in.txt":
+            destino = request.POST.get("next", "")
+            if request.path.startswith("/accounts/signup") or destino.startswith("/jogo"):
+                return
+        return super().add_message(request, level, message_template, message_context, extra_tags, message)

@@ -12,8 +12,9 @@
 <div class="cena" aria-hidden="true"></div>
 <main class="cartao largo">
   <a class="voltar" href="/">← Horizonte do Conhecimento</a>
-  {% for m in messages %}<p class="aviso {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+  {% include "account/_mensagens.html" %}
   {% block conteudo %}{% endblock %}
 </main>
+<script src="{% static 'portal/js/conta.js' %}" defer></script>
 </body>
 </html>

@@ -91,3 +91,13 @@ div.erro p{margin:.2rem 0}
 .divisor::before,.divisor::after{content:"";flex:1;height:1px;background:var(--borda)}
 .aviso.success{border-color:#7fd69a;background:rgba(127,214,154,.12)}
 .aviso.error{background:rgba(255,100,100,.1)}
+
+/* Senha com botão mostrar/ocultar e dica de conferência */
+.senha-caixa{position:relative}
+.senha-caixa input{padding-right:5.2rem !important}
+.senha-ver{position:absolute;top:50%;right:.45rem;transform:translateY(-50%);min-height:2.1rem;padding:.2rem .7rem;border:1px solid var(--borda);border-radius:.5rem;background:transparent;color:var(--ouro);font-size:.85rem;font-weight:600}
+.senha-ver:hover{background:rgba(242,198,109,.12)}
+.dica-senha{margin:.4rem 0 0;font-size:.9rem;font-weight:600}
+.dica-senha:empty{display:none}
+.dica-senha.ok{color:#7fd69a}
+.dica-senha.ruim{color:#ffb4b4}
