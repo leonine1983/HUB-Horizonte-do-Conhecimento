@@ -114,6 +114,17 @@ class BoasVindasTests(TestCase):
         self.assertNotIn("malicioso.example", h)
         self.assertIn('href="/jogo/"', h)
 
+    def test_pagina_de_cadastro_envia_destino_e_nao_next(self):
+        h = self.client.get("/accounts/signup/", {"next": "/jogo/"}).content.decode()
+        self.assertIn('name="destino" value="/jogo/"', h)
+        self.assertNotIn('name="next"', h)
+
+    def test_fluxo_real_do_cadastro_passa_pelas_boas_vindas(self):
+        h = self.client.get("/accounts/signup/", {"next": "/jogo/"}).content.decode()
+        self.assertIn('name="destino"', h)
+        r = self.client.post("/accounts/signup/", {**DADOS, "destino": "/jogo/"})
+        self.assertRedirects(r, "/accounts/boas-vindas/?next=%2Fjogo%2F", fetch_redirect_response=False)
+
     def test_anonimo_vai_ao_login(self):
         r = self.client.get("/accounts/boas-vindas/")
         self.assertEqual(r.status_code, 302)

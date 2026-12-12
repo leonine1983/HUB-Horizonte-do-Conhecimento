@@ -1,0 +1,22 @@
+{% extends "allauth/layouts/base.html" %}
+{% block head_title %}Criar conta{% endblock %}
+{% block content %}
+<header class="cabeca">
+  <p class="marca">Horizonte do Conhecimento</p>
+  <h1>Criar conta</h1>
+  <p class="sub">Escolha um apelido, informe um e-mail e crie uma senha. Não é preciso criar conta para jogar.</p>
+</header>
+
+<form method="post" action="{% url 'account_signup' %}" class="formulario" novalidate>
+  {% csrf_token %}
+  {# O destino vai em "destino" (e não em "next") para o cadastro passar pela página de boas-vindas. #}
+  {% if redirect_field_value %}<input type="hidden" name="destino" value="{{ redirect_field_value }}">{% endif %}
+  {% if form.non_field_errors %}<div class="erro" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+  {% for campo in form %}{% include "account/_campo.html" with campo=campo %}{% endfor %}
+  <button class="botao-principal" type="submit">Criar conta</button>
+</form>
+
+<p class="alternativa">Já tem conta? <a href="{{ login_url }}">Entrar</a></p>
+
+<div class="rodape-cartao"><a class="jogar" href="/jogo/">Jogar sem entrar</a></div>
+{% endblock %}
