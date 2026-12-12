@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0d1124">
 <title>{% block titulo %}Gestão{% endblock %} | Horizonte do Conhecimento</title>
-<link rel="stylesheet" href="{% static 'portal/css/conta.css' %}">
+<link rel="stylesheet" href="{% static 'portal/css/conta.css' %}?v=4">
 </head>
 <body class="gestao">
 <div class="cena" aria-hidden="true"></div>
@@ -15,6 +15,6 @@
   {% include "account/_mensagens.html" %}
   {% block conteudo %}{% endblock %}
 </main>
-<script src="{% static 'portal/js/conta.js' %}" defer></script>
+<script src="{% static 'portal/js/conta.js' %}?v=4" defer></script>
 </body>
 </html>

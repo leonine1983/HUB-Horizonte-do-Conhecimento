@@ -1,6 +1,6 @@
 {# Avisos do sistema (sucesso, erro, informação). Uso: {% include "account/_mensagens.html" %} ou com flutuante=True #}
 {% if messages %}
-<link rel="stylesheet" href="{% load static %}{% static 'portal/css/avisos.css' %}">
+<link rel="stylesheet" href="{% load static %}{% static 'portal/css/avisos.css' %}?v=4">
 <div class="mensagens{% if flutuante %} mensagens--flutuante{% endif %}" aria-live="polite">
 {% for m in messages %}
   <div class="mensagem {{ m.tags }}" role="{% if m.level >= 40 %}alert{% else %}status{% endif %}" data-mensagem>
@@ -10,5 +10,5 @@
   </div>
 {% endfor %}
 </div>
-<script src="{% static 'portal/js/avisos.js' %}" defer></script>
+<script src="{% static 'portal/js/avisos.js' %}?v=4" defer></script>
 {% endif %}

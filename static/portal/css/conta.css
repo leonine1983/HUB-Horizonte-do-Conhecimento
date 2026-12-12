@@ -74,8 +74,8 @@ code{padding:.1rem .4rem;border-radius:.3rem;background:rgba(255,255,255,.1)}
 .campo .ajuda ul{margin:.25rem 0 0;padding-left:1.2rem}
 .campo.com-erro input:not([type=checkbox]){border-color:#ff8a8a;box-shadow:0 0 0 2px rgba(255,138,138,.25)}
 .campo.com-erro.aceite-campo{padding:.7rem .8rem;border:1px solid #ff8a8a;border-radius:.65rem;background:rgba(255,100,100,.08)}
-p.erro,.erro p{margin:.4rem 0 0;color:#ffb4b4;font-size:.9rem;font-weight:600}
-p.erro::before{content:"⚠ "}
+p.erro,.erro p{margin:.45rem 0 0;padding:.5rem .75rem;border-left:4px solid #ff6b6b;border-radius:.4rem;background:rgba(255,100,100,.14);color:#ffd0d0;font-size:.92rem;font-weight:600;line-height:1.4}
+p.erro::before{content:"⚠ ";color:#ff8a8a}
 div.erro{padding:.8rem 1rem;border:1px solid #ff8a8a;border-radius:.65rem;background:rgba(255,100,100,.1)}
 div.erro p{margin:.2rem 0}
 .resumo-erro{padding:.85rem 1rem;border:1px solid #ff8a8a;border-radius:.65rem;background:rgba(255,100,100,.1);color:#ffd0d0;font-weight:600}
