@@ -36,8 +36,12 @@ class LoginLayoutTests(TestCase):
         self.assertIn("Criar conta", h)
 
     @override_settings(SOCIALACCOUNT_PROVIDERS=SEM_CREDENCIAIS)
-    def test_jogo_continua_livre_pela_pagina_de_login(self):
-        self.assertIn('href="/jogo/"', self.client.get("/accounts/login/").content.decode())
+    def test_login_e_cadastro_nao_oferecem_jogar_sem_entrar(self):
+        for url in ("/accounts/login/", "/accounts/signup/"):
+            h = self.client.get(url).content.decode()
+            self.assertNotIn("Jogar sem entrar", h)
+            self.assertNotIn('href="/jogo/"', h)
+            self.assertNotIn("Não é preciso", h)
 
     @override_settings(SOCIALACCOUNT_PROVIDERS=GOOGLE)
     def test_com_credenciais_google_vira_botao_real(self):

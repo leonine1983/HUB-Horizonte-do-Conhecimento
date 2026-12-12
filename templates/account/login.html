@@ -6,7 +6,7 @@
 <header class="cabeca">
   <p class="marca">Horizonte do Conhecimento</p>
   <h1>Entrar</h1>
-  <p class="sub">Use seu usuário (ou e-mail) e sua senha. Não é preciso entrar para jogar.</p>
+  <p class="sub">Entre para jogar. Use seu usuário (ou e-mail) e sua senha.</p>
 </header>
 
 <form method="post" action="{% url 'account_login' %}" class="formulario" data-enviando="Entrando…" novalidate>
@@ -43,5 +43,4 @@
 </ul>
 {% endif %}
 
-<div class="rodape-cartao"><a class="jogar" href="/jogo/">Jogar sem entrar</a></div>
 {% endblock %}

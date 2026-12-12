@@ -4,7 +4,7 @@
 <header class="cabeca">
   <p class="marca">Horizonte do Conhecimento</p>
   <h1>Criar conta</h1>
-  <p class="sub">Escolha um apelido, informe um e-mail e crie uma senha. Não é preciso criar conta para jogar.</p>
+  <p class="sub">Crie sua conta para jogar. Escolha um apelido, informe um e-mail e crie uma senha.</p>
 </header>
 
 <form method="post" action="{% url 'account_signup' %}" class="formulario" data-enviando="Criando conta…" novalidate>
@@ -19,5 +19,4 @@
 
 <p class="alternativa">Já tem conta? <a href="{{ login_url }}">Entrar</a></p>
 
-<div class="rodape-cartao"><a class="jogar" href="/jogo/">Jogar sem entrar</a></div>
 {% endblock %}
