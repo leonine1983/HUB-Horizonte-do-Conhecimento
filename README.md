@@ -2,6 +2,8 @@
 
 Estado (verificado em 2026-12-08): `manage.py check` limpo e **144 testes OK**. Portal imersivo (`/`, `/sobre/`) com Home imersiva etapas 1–8 concluídas e 9 parcial; `/jogo/` serve o HTML original byte a byte; `/jogo-modular/` serve a versão modular gerada (modularização na Etapa 6, pausada). Detalhes em `docs/CHECKPOINT.md`.
 
+**2026-12-12:** o jogo exige login e os saves são por conta. Ver `docs/HUB.md`.
+
 ## Documentação de continuidade (comece aqui)
 - `docs/CHECKPOINT.md` — estado real, pendências, prompt de retomada
 - `docs/CONTROLE_DE_ETAPAS.md` — 10 macroetapas + trilhas existentes

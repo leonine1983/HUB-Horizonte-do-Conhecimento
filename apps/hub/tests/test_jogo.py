@@ -1,11 +1,16 @@
 import hashlib
+import re
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.contrib.auth import get_user_model
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 
-class JogoOriginalTests(SimpleTestCase):
+class JogoOriginalTests(TestCase):
+    def setUp(self):
+        self.client.force_login(get_user_model().objects.create_user("t"))
+
     def test_arquivo_original_imutavel(self):
         h = hashlib.sha256()
         with open(settings.JOGO_ORIGINAL_PATH, "rb") as f:
@@ -21,13 +26,10 @@ class JogoOriginalTests(SimpleTestCase):
 
     def test_resposta_identica_byte_a_byte(self):
         r = self.client.get("/jogo/")
-        h = hashlib.sha256()
-        tamanho = 0
-        for bloco in r.streaming_content:
-            h.update(bloco)
-            tamanho += len(bloco)
-        self.assertEqual(h.hexdigest(), settings.JOGO_ORIGINAL_SHA256)
-        self.assertEqual(tamanho, 31392630)
+        html = b"".join(r.streaming_content)
+        html, n = re.subn(rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", html, count=1, flags=re.S)
+        self.assertEqual(n, 1)  # só o bloco da conta é acrescentado
+        self.assertEqual(hashlib.sha256(html).hexdigest(), settings.JOGO_ORIGINAL_SHA256)
 
     def test_apenas_get(self):
         r = self.client.post("/jogo/")
