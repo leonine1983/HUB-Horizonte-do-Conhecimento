@@ -34,6 +34,8 @@ INSTALLED_APPS = [
     "apps.hub",
     "apps.site_publico",
     "apps.contas",
+    "apps.perfil",
+    "django.contrib.admin",
 ]
 
 MIDDLEWARE = [
@@ -72,6 +74,7 @@ TIME_ZONE = "America/Sao_Paulo"
 USE_I18N = True
 USE_TZ = True
 
+MEDIA_ROOT = os.environ.get("DJANGO_MEDIA_ROOT") or BASE_DIR / "media"  # privado: servido só por views
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"

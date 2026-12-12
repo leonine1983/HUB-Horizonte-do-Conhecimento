@@ -1,0 +1,49 @@
+import io, tempfile
+from django.contrib.auth.models import User
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from PIL import Image
+from apps.hub.models import SaveJogo
+from apps.perfil.models import Avatar, Perfil
+
+@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
+class PerfilTests(TestCase):
+    def setUp(self):
+        self.u = User.objects.create_user("ana")
+        self.client.force_login(self.u)
+
+    def img(self):
+        b = io.BytesIO()
+        Image.new("RGB", (800, 600)).save(b, "PNG")
+        return SimpleUploadedFile("a.png", b.getvalue(), "image/png")
+
+    def test_exige_login(self):
+        self.client.logout()
+        self.assertEqual(self.client.get("/perfil/").status_code, 302)
+
+    def test_edita_recorta_e_nao_altera_progressao(self):
+        r = self.client.post("/perfil/", {"apelido": "Aninha", "nova_foto": self.img(), "nivel": 99, "xp": 999})
+        self.assertEqual(r.status_code, 302)
+        p = Perfil.objects.get(usuario=self.u)
+        self.assertEqual((p.apelido, p.nivel, p.xp, p.foto.width, p.foto.height), ("Aninha", 1, 0, 512, 512))
+
+    def test_avatar_bloqueado(self):
+        a = Avatar.objects.create(nome="M", categoria="Magos", imagem=self.img(), nivel_necessario=5)
+        self.client.post(f"/perfil/avatar/{a.pk}/")
+        self.assertIsNone(Perfil.objects.get(usuario=self.u).avatar)
+
+    def test_privacidade(self):
+        self.client.post("/perfil/", {"nova_foto": self.img()})
+        p = Perfil.objects.get()
+        self.client.logout()
+        self.assertEqual(self.client.get(f"/perfil/{p.codigo}/").status_code, 404)
+        Perfil.objects.update(publico=True)
+        self.assertEqual(self.client.get(f"/perfil/{p.codigo}/").status_code, 200)
+        self.assertEqual(self.client.get(f"/perfil/{p.codigo}/foto/").status_code, 404)
+
+    def test_progresso_vem_do_save_da_propria_conta(self):
+        outro = User.objects.create_user("bia")
+        SaveJogo.objects.create(usuario=outro, chave="zonas_conhecimento_save_v2", valor='{"nivel": 50}')
+        SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"nivel": 7, "xp": 120}')
+        r = self.client.get("/perfil/")
+        self.assertContains(r, "Nível 7, 120 XP")
