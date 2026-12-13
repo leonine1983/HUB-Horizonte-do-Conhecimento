@@ -207,3 +207,11 @@ Conquistas com nome, emoji, descrição e bloqueio, lidas do catálogo do jogo o
 ### PERFIL-03 (2026-12-12)
 Estatísticas do save e linha do tempo (`Marco`, data do servidor). Usuário aplicou PERFIL-01/02 localmente (66445bd, 7cb14bc). Push pendente.
 **Próximo:** galeria, vitrine, abas, teste visual no celular.
+
+## PERFIL-04 e merge na main (2026-12-13)
+**Feito:** PR #3 mesclado na `main` (merge commit `3fc88a8`, 16 commits): correção do destino do cadastro (PR #2), login obrigatório e saves por conta, app `perfil` completo e revisão de design (ver `docs/PERFIL-DESIGN.md`). Medalhas em ícone de linha (decisão do portal: sem emoji), formulário no tema crepúsculo, foco visível, movimento reduzido respeitado.
+**CI:** o primeiro CI do PR #3 falhou na auditoria de dependências (Pillow 12.3.0 com vulnerabilidades; fix na 13.0.0). `requirements.txt` agora fixa `pillow>=13,<14`. Reproduzido localmente: check, migrações, `check --deploy`, collectstatic, pip-audit limpo e 192 testes OK (1 ignorado). Não vi o log do GitHub; a causa foi inferida pela reprodução local. O resultado do CI no último push não foi conferido por mim.
+**Não verificado:** leitor de tela, aparelho real, upload de foto real em produção com Pillow 13.
+**Pendente (do criador):** apagar as branches `feat/login-layout`, `feat/login-obrigatorio-saves`, `fix/cadastro-destino`, `login-completo`, `feat/perfil-jogador`, `feat/perfil-jogador-design` (todas já dentro da `main`); ativar proteção da `main` (PR + check `qualidade`).
+**Pendente (projeto):** privacidade e consentimento (LGPD, art. 14) para nome, data de nascimento e foto de menores; credenciais Google/Facebook; banco persistente com backup; `/favicon.ico` (404); galeria, vitrine e abas do perfil; CSP em enforce.
+**Próxima ação exata:** conferir o CI da `main`, apagar as branches, ativar a proteção, e então decidir entre LGPD/consentimento (bloqueia divulgação) ou galeria/vitrine do perfil.
