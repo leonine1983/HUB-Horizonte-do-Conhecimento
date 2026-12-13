@@ -4,7 +4,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from PIL import Image
 from apps.hub.models import SaveJogo
-from apps.perfil.models import Avatar, Perfil
+from apps.perfil.models import Avatar, Marco, Perfil
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class PerfilTests(TestCase):
@@ -53,3 +53,11 @@ class PerfilTests(TestCase):
         p = Perfil.objects.create(usuario=self.u)
         self.assertEqual([m["id"] for m in p.medalhas if m["feita"]], ["primeiros_passos"])
         self.assertContains(self.client.get("/perfil/"), "Primeiros Passos")
+
+    def test_estatisticas_e_jornada_sem_duplicar(self):
+        s = SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"nivel": 12, "conquistasDesbloqueadas": ["primeiros_passos"], "errantesDerrotados": {"total": 4}}')
+        s.save()
+        self.assertEqual(Marco.objects.filter(usuario=self.u).count(), 2)
+        r = self.client.get("/perfil/")
+        self.assertContains(r, "Alcançou o nível 10")
+        self.assertContains(r, "<dd>4</dd>")

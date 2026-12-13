@@ -203,3 +203,7 @@ Perfil rebaseado sobre `origin/login-completo` (branch `feat/perfil-jogador`). N
 ### PERFIL-02 (2026-12-12)
 Conquistas com nome, emoji, descrição e bloqueio, lidas do catálogo do jogo original (somente leitura) e do save da conta. Sem data de desbloqueio (o perfil não a lê). **Push pendente: o usuário pediu para enviar na próxima atualização.**
 **Próximo:** estatísticas, jornada, galeria, vitrine, teste no celular.
+
+### PERFIL-03 (2026-12-12)
+Estatísticas do save e linha do tempo (`Marco`, data do servidor). Usuário aplicou PERFIL-01/02 localmente (66445bd, 7cb14bc). Push pendente.
+**Próximo:** galeria, vitrine, abas, teste visual no celular.

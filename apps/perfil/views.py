@@ -4,7 +4,7 @@ from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 from .forms import PerfilForm
-from .models import Avatar, Perfil
+from .models import Avatar, Perfil, registrar_marcos
 
 def _meu(request):
     return Perfil.objects.get_or_create(usuario=request.user)[0]
@@ -18,6 +18,7 @@ def meu_perfil(request):
         messages.success(request, "Perfil salvo.")
         return redirect("perfil:meu")
     p = _meu(request)
+    registrar_marcos(request.user)  # saves anteriores a esta versão
     return render(request, "perfil/meu.html", {"p": p, "form": form, "avatares": Avatar.objects.filter(ativo=True).order_by("categoria", "nivel_necessario")})
 
 @login_required
