@@ -6,6 +6,7 @@ from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django.utils.functional import cached_property
 from apps.hub.models import SaveJogo
+from . import catalogo
 
 class Avatar(models.Model):
     CATEGORIAS = [(c, c) for c in ("Guerreiros", "Magos", "Arqueiros", "Exploradores", "Especiais", "Lendários")]
@@ -55,9 +56,14 @@ class Perfil(models.Model):
         return self._num("estrelas")
 
     @property
-    def conquistas(self):
+    def medalhas(self):
         c = self.progresso.get("conquistasDesbloqueadas")
-        return len(c) if isinstance(c, (list, dict)) else 0
+        feitas = {x for x in c if isinstance(x, str)} if isinstance(c, list) else set()
+        return [{**item, "feita": item["id"] in feitas} for item in catalogo.conquistas()]
+
+    @property
+    def conquistas(self):
+        return sum(m["feita"] for m in self.medalhas)
 
 @receiver(post_delete, sender=Perfil)
 def apagar_foto(sender, instance, **kwargs):

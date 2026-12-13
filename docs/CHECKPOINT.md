@@ -199,3 +199,7 @@ axe-core 4.10.3 + Chromium headless; `/` e `/sobre/`, 1366×768 e 390×844.
 ### PERFIL-01b (2026-12-12)
 Perfil rebaseado sobre `origin/login-completo` (branch `feat/perfil-jogador`). Nível, XP, estrelas e conquistas vêm do `SaveJogo` da conta; foto apagada junto com a conta; `/admin/` sob `GESTAO_URL`. O save é gravado pelo navegador, portanto pode ser adulterado: não usar para ranking ou prêmios sem validação no servidor. Substitui o patch perfil-01 e a ação "PERFIL-02" sobre receber eventos.
 **Próximo:** nomes das conquistas, jornada, estatísticas e galeria; teste visual no celular.
+
+### PERFIL-02 (2026-12-12)
+Conquistas com nome, emoji, descrição e bloqueio, lidas do catálogo do jogo original (somente leitura) e do save da conta. Sem data de desbloqueio (o perfil não a lê). **Push pendente: o usuário pediu para enviar na próxima atualização.**
+**Próximo:** estatísticas, jornada, galeria, vitrine, teste no celular.

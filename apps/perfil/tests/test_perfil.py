@@ -47,3 +47,9 @@ class PerfilTests(TestCase):
         SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"nivel": 7, "xp": 120}')
         r = self.client.get("/perfil/")
         self.assertContains(r, "Nível 7, 120 XP")
+
+    def test_conquistas_do_save(self):
+        SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"conquistasDesbloqueadas": ["primeiros_passos", "inventada"]}')
+        p = Perfil.objects.create(usuario=self.u)
+        self.assertEqual([m["id"] for m in p.medalhas if m["feita"]], ["primeiros_passos"])
+        self.assertContains(self.client.get("/perfil/"), "Primeiros Passos")

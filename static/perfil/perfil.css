@@ -4,3 +4,4 @@ header{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding:1.5rem 
 input:not([type=checkbox]),textarea{display:block;box-sizing:border-box;width:100%;padding:.6rem;font:inherit}
 button{min-height:44px;padding:0 1.2rem;background:#ffd27a;color:#171a36;border:0;border-radius:8px;font-weight:700}button:disabled{opacity:.6}
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}li{display:grid;gap:.3rem;justify-items:center;text-align:center}li img{width:6rem;height:6rem;object-fit:cover;border-radius:50%}.bloqueado img{filter:brightness(.15)}
+.medalha{font-size:3rem}.bloqueado .medalha{filter:brightness(0) invert(.35)}progress{width:100%;max-width:20rem}
