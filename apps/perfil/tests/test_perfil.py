@@ -61,3 +61,21 @@ class PerfilTests(TestCase):
         r = self.client.get("/perfil/")
         self.assertContains(r, "Alcançou o nível 10")
         self.assertContains(r, "<dd>4</dd>")
+
+
+class MedalhasSemEmojiTests(TestCase):
+    """Regra de design do projeto: ícones de linha, nunca emoji colorido, nas medalhas."""
+
+    def test_toda_conquista_do_catalogo_vira_icone_svg(self):
+        from django.template import Context, Template
+        from apps.perfil import catalogo
+        t = Template("{% load perfil_icones %}{{ e|medalha }}")
+        for c in catalogo.conquistas():
+            html = t.render(Context({"e": c["emoji"]}))
+            self.assertIn("<svg", html, c["id"])
+            self.assertNotIn(c["emoji"], html, c["id"])
+
+    def test_descricao_troca_a_estrela_pela_palavra(self):
+        from django.template import Context, Template
+        out = Template("{% load perfil_icones %}{{ d|sem_emoji }}").render(Context({"d": "Tenha 50.000 ⭐ depositadas no banco."}))
+        self.assertEqual(out, "Tenha 50.000 estrelas depositadas no banco.")
