@@ -26,6 +26,7 @@
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo principal</a>
+{% include "account/_mensagens.html" with flutuante=True %}
 <header class="topo" id="topo">
   <div class="contorno topo__linha">
     <a class="marca" href="{% url 'site_publico:inicio' %}" aria-label="Horizonte do Conhecimento — página inicial">
@@ -38,7 +39,8 @@
     <nav class="topo__nav" id="menu-principal" aria-label="Principal">
       <ul class="menu">
         {% for m in menu %}<li><a href="{% if m.pagina %}{% url m.pagina %}{% elif m.alvo == 'inicio' %}{% url 'site_publico:inicio' %}{% else %}{% url 'site_publico:inicio' %}#{{ m.alvo }}{% endif %}" data-secao="{{ m.alvo }}"{% if m.alvo == pagina_atual %} aria-current="page"{% endif %}>{{ m.rotulo }}</a></li>{% endfor %}
-        <li class="menu__jogar"><a class="botao botao--mini" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a></li>
+        <li class="menu__jogar"><a class="botao botao--mini" href="{% if user.is_authenticated %}{% url 'hub:jogo' %}{% else %}{% url 'account_login' %}?next={% url 'hub:jogo' %}{% endif %}" data-portal>Jogar agora</a></li>
+        {% if user.is_authenticated %}<li><a href="{% url 'perfil:meu' %}">Meu perfil</a></li>{% endif %}
       </ul>
     </nav>
   </div>
@@ -49,7 +51,7 @@
 <footer class="pe" id="rodape">
   <div class="contorno pe__grade">
     <section class="pe__bloco pe__marca" aria-labelledby="pe-sobre">
-      <p><a href="{% url 'account_login' %}">Minha conta</a></p>
+      <p><a href="{% if user.is_authenticated %}{% url 'perfil:meu' %}{% else %}{% url 'account_login' %}{% endif %}">Minha conta</a></p>
       <h2 class="pe__titulo" id="pe-sobre">Horizonte do Conhecimento</h2>
       <p>Um universo de aventura, criatividade e aprendizagem, para explorar direto no navegador.</p>
     </section>

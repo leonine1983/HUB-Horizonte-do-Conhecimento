@@ -189,3 +189,21 @@ axe-core 4.10.3 + Chromium headless; `/` e `/sobre/`, 1366×768 e 390×844.
 **Decisão 1 do criador (main protegida):** workflow criado; **falta ativar a regra** em Settings → Branches (PR obrigatório + check `qualidade`).
 **Ainda não feito:** merge do PR #1; publicação no servidor (`pip install -r requirements.txt`, `migrate`, disco persistente para o SQLite via `DJANGO_DB_PATH`, credenciais Google/Facebook); privacidade e consentimento (LGPD, art. 14); Redis, cron e backup (decisões 2–4); teste do site publicado depois do deploy.
 **Próxima ação exata:** (1) fazer o merge do PR #1 quando este commit de documentação também estiver verde; (2) ativar a proteção da `main`; (3) publicar e retestar o site (canonical, og:image, `/accounts/login/`).
+
+## PERFIL-01 (2026-12-12) — branch `feat/perfil-jogador`
+**Feito:** app `apps/perfil` (`/perfil/`): edição, foto com recorte 512px WebP sem EXIF, avatares com bloqueio por nível (cadastro em `/admin/`), perfil público opcional. 151 testes OK (1 pulado). Jogo original intocado.
+**Não feito:** conquistas, galeria, estatísticas, gráficos, jornada, vitrine, abas, molduras por nível; teste visual/mobile; CSP em enforce; push.
+**Atenção:** produção precisa de volume persistente gravável em `DJANGO_MEDIA_ROOT` e `createsuperuser`; revisar proteção do `/admin/` (rate limit).
+**Próxima ação (prompt de retomada):** "Continue o HUB, repositório leonine1983/HUB-Horizonte-do-Conhecimento, branch feat/perfil-jogador (se não estiver no remoto, aplicarei o patch perfil-01). Leia docs/CHECKPOINT.md, seção PERFIL-01. Implemente PERFIL-02: como o progresso do jogo vive só no navegador, proponha como o servidor vai receber e validar eventos sem confiar no cliente e sem alterar jogo_original sem minha autorização. Depois, conquistas, estatísticas e jornada apenas com dados reais, com testes. Não refaça o PERFIL-01."
+
+### PERFIL-01b (2026-12-12)
+Perfil rebaseado sobre `origin/login-completo` (branch `feat/perfil-jogador`). Nível, XP, estrelas e conquistas vêm do `SaveJogo` da conta; foto apagada junto com a conta; `/admin/` sob `GESTAO_URL`. O save é gravado pelo navegador, portanto pode ser adulterado: não usar para ranking ou prêmios sem validação no servidor. Substitui o patch perfil-01 e a ação "PERFIL-02" sobre receber eventos.
+**Próximo:** nomes das conquistas, jornada, estatísticas e galeria; teste visual no celular.
+
+### PERFIL-02 (2026-12-12)
+Conquistas com nome, emoji, descrição e bloqueio, lidas do catálogo do jogo original (somente leitura) e do save da conta. Sem data de desbloqueio (o perfil não a lê). **Push pendente: o usuário pediu para enviar na próxima atualização.**
+**Próximo:** estatísticas, jornada, galeria, vitrine, teste no celular.
+
+### PERFIL-03 (2026-12-12)
+Estatísticas do save e linha do tempo (`Marco`, data do servidor). Usuário aplicou PERFIL-01/02 localmente (66445bd, 7cb14bc). Push pendente.
+**Próximo:** galeria, vitrine, abas, teste visual no celular.

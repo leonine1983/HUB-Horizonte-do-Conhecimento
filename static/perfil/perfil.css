@@ -1,0 +1,48 @@
+body{margin:0;background:#171a36;color:#eef0ff;font:16px/1.5 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:1rem}a{color:#ffd27a}
+header{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding:1.5rem 0}h1{margin:0;font:700 2rem Georgia,serif}
+.retrato{width:10rem;height:10rem;border-radius:50%;border:6px double #ffd27a;object-fit:cover;background:#282d5c}
+input:not([type=checkbox]),textarea{display:block;box-sizing:border-box;width:100%;padding:.6rem;font:inherit}
+button{min-height:44px;padding:0 1.2rem;background:#ffd27a;color:#171a36;border:0;border-radius:8px;font-weight:700}button:disabled{opacity:.6}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}li{display:grid;gap:.3rem;justify-items:center;text-align:center}li img{width:6rem;height:6rem;object-fit:cover;border-radius:50%}.bloqueado img{filter:brightness(.15)}
+.medalha{font-size:3rem}.bloqueado .medalha{filter:grayscale(1);opacity:.45}progress{width:100%;max-width:20rem}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}dd{margin:0;font-size:2rem;color:#ffd27a}ol{padding-left:1.2rem}ol li{display:list-item;text-align:left}ol{list-style:decimal}
+.inicial{display:grid;place-items:center;font:700 4rem Georgia,serif;color:#ffd27a}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;border-block:1px solid #3a3f75}nav a{padding:.6rem 0}
+.botao{display:inline-block;padding:.6rem 1.2rem;border-radius:8px;background:#ffd27a;color:#171a36;font-weight:700;text-decoration:none}
+.medalhas li{align-content:start;padding:1rem .6rem;border:2px solid #ffd27a;border-radius:12px;background:#282d5c}.medalhas li.bloqueado{border-color:#3a3f75;background:#1e2246}
+progress{appearance:none;height:.7rem;border:0;border-radius:1rem;overflow:hidden;background:#3a3f75;vertical-align:middle}progress::-webkit-progress-bar{background:#3a3f75}progress::-webkit-progress-value{background:#ffd27a}progress::-moz-progress-bar{background:#ffd27a}
+h2{scroll-margin-top:1rem;margin-top:2.5rem}
+
+/* Revisão de design: medalhas em ícone de linha, formulário no tema escuro, foco, toque e movimento. */
+:root{--saida:cubic-bezier(.23,1,.32,1)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+a{text-underline-offset:.2em}
+.aviso{margin:.5rem 0 0;padding:.7rem .9rem;border:1px solid #6f7ab0;border-left-width:5px;border-radius:.6rem;background:#1e2246;font-weight:600}
+.aviso.success{border-color:#4cc191;background:#10291f}.aviso.error{border-color:#ff9d95;background:#2a1820}
+.medalha{display:grid;place-items:center;width:3.5rem;height:3.5rem;font-size:1.9rem;color:#ffd27a;border:2px solid currentColor;border-radius:50%}
+.medalha .ico{display:block;width:1em;height:1em}
+.bloqueado .medalha{color:#8a91c4;filter:none;opacity:1;border-style:dashed}
+.medalhas li.bloqueado{color:#c9cdee}
+dd{font-variant-numeric:tabular-nums}
+.formulario{display:grid;gap:1rem;max-width:36rem}
+.formulario p{margin:0;display:grid;gap:.35rem}
+.formulario label{font-weight:600}
+.formulario input:not([type=checkbox]):not([type=range]):not([type=file]),.formulario textarea{min-height:2.9rem;border:1px solid #3a3f75;border-radius:.65rem;background:#0f1230;color:#eef0ff}
+.formulario textarea{min-height:8rem;resize:vertical}
+.formulario input:focus,.formulario textarea:focus{border-color:#ffd27a}
+.formulario input[type=date]{color-scheme:dark}
+.formulario p:has(input[type=checkbox]){display:flex;align-items:center;gap:.7rem}
+.formulario p:has(input[type=checkbox]) label{order:2;font-weight:400}
+.formulario input[type=checkbox]{flex:none;width:1.4rem;height:1.4rem;accent-color:#ffd27a}
+.formulario input[type=range]{accent-color:#ffd27a;min-height:2.75rem}
+.formulario input[type=file]{padding:.5rem 0;color:#c9cdee}
+.formulario .helptext{font-size:.88rem;color:#aab1d3}
+.formulario .errorlist{margin:0;padding:.5rem .75rem;border-left:4px solid #ff6b6b;border-radius:.4rem;background:rgba(255,100,100,.14);color:#ffd0d0;font-weight:600;display:block}
+.formulario .errorlist li{display:block;text-align:left}
+#previa{width:10rem;height:10rem;border-radius:50%;border:3px solid #ffd27a}
+button,.botao{transition:transform 160ms var(--saida),background-color 160ms ease}
+button:not(:disabled):active,.botao:active{transform:scale(.97)}
+button:disabled{cursor:default}
+@media (hover:hover) and (pointer:fine){button:not(:disabled):hover,.botao:hover{background:#ffe0a1}}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion:reduce){button,.botao{transition:none}button:not(:disabled):active,.botao:active{transform:none}html{scroll-behavior:auto}}

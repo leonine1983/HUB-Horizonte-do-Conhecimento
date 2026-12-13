@@ -1,0 +1,16 @@
+{% extends "allauth/layouts/base.html" %}
+{% block head_title %}Conta criada{% endblock %}
+{% block content %}
+<div class="boas-vindas">
+  <div class="selo-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <p class="marca">Horizonte do Conhecimento</p>
+  <h1>Conta criada!</h1>
+  <p class="sub">Bem-vindo(a), <strong>{{ user.username }}</strong>. Você já está conectado neste aparelho.</p>
+  <ul class="lista-ok">
+    <li>Guardamos apenas seu apelido, seu e-mail e o seu aceite das regras.</li>
+    <li>O jogo continua como antes. Por enquanto, o progresso fica salvo neste aparelho.</li>
+  </ul>
+  <p><a class="jogar" href="{{ destino }}">Jogar agora</a></p>
+  <p class="alternativa"><a href="/">Voltar ao início</a></p>
+</div>
+{% endblock %}

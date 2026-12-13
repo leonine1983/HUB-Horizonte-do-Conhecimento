@@ -1,0 +1,38 @@
+# HUB DO PROJETO — Horizonte do Conhecimento (v1, 2026-12-12)
+
+## Estado
+- Base: `main` em `de615a4`; trabalho na branch `feat/login-obrigatorio-saves` (ainda não publicada).
+- Etapa atual: login obrigatório e saves por conta — **parcial** (falta navegador real e produção).
+- Conclusão geral estimada do projeto: não medida.
+- Stack: Django 5.2, django-allauth (Google/Facebook), SQLite, WhiteNoise, Gunicorn, Three.js r185.
+- Histórico e arquitetura anteriores: `docs/CHECKPOINT.md` (continua válido, exceto "sem models/login").
+
+# CHECKPOINT — login e saves
+
+## Implementado
+- `/jogo/` e `/jogo-modular/` exigem sessão.
+- `apps/hub/models.py::SaveJogo` (usuario, chave, valor, versao, origem) + migração `0001`.
+- `POST /jogo/save/` (`apps/hub/saves.py`): CSRF, confere o dono, limites, recusa sobrescrever versão mais nova de outro aparelho.
+- `static/conta/saves.js`: `localStorage` virtual por usuário, fila offline, vínculo do save antigo com confirmação.
+- `apps/hub/views.py::_entregar` injeta o bloco da conta após `<head>`.
+- `Procfile`/`Dockerfile` rodam `migrate`.
+
+## Decisões
+- Arquivo original continua imutável em disco; a resposta de `/jogo/` deixou de ser byte a byte (só o bloco da conta é acrescentado).
+- Todo o `localStorage` do jogo é da conta (inclui log e preferências). O cache de áudio (IndexedDB) é recriável e não sincroniza.
+- Botão "Sair" no jogo: envia o pendente, confirma e encerra a sessão.
+- Conflito: vence o servidor; a cópia local fica em `hz:<id>:conflito:<chave>`.
+
+## Pendências
+- Alta: confirmar credenciais OAuth em produção (sem elas ninguém entra); banco em disco persistente (`DJANGO_DB_PATH`) e backup; testar em navegador/Quest.
+- Alta: LGPD/menores (política de privacidade, consentimento; Google/Facebook têm idade mínima).
+- Média: adaptar `testes_e2e/` e scripts de `tools/` que abrem o jogo sem login.
+
+## Limitações conhecidas
+- `/static/jogo/` e o repositório são públicos: o login protege o acesso pelo site, não o código.
+
+## Próxima etapa
+Aplicar o patch, rodar testes, abrir PR e validar login + save em dois navegadores com duas contas.
+
+## Prompt de retomada
+> Continue o repo `leonine1983/HUB-Horizonte-do-Conhecimento`. Leia `docs/HUB.md` e `docs/CHECKPOINT.md`. Aplique o patch de login/saves se a branch ainda não existir, rode `python manage.py test`, abra PR (não faça merge sem autorização) e valide no navegador com duas contas. Não altere `jogo_original/`.

@@ -4,24 +4,55 @@ O HTML original tem 31 MB e contém sequências como `{{` e `{%` dentro do
 código JavaScript. Por isso ele é entregue com FileResponse, byte a byte,
 sem passar pelo motor de templates. Não alterar o arquivo original.
 """
+import re
+
 from django.conf import settings
-from django.http import FileResponse, Http404
+from django.contrib.auth.decorators import login_required
+from django.http import Http404, StreamingHttpResponse
+from django.middleware.csrf import get_token
+from django.templatetags.static import static
+from django.urls import reverse
+from django.utils.html import format_html, json_script
 from django.views.decorators.http import require_GET
+
+from .saves import dados_do_usuario
+
+
+def _entregar(request, caminho):
+    """Envia o HTML do jogo com o bloco da conta logo após <head>. O arquivo em disco não muda."""
+    arquivo = open(caminho, "rb")
+    inicio = arquivo.read(65536)
+    m = re.search(rb"<head[^>]*>", inicio, re.I)
+    corte = m.end() if m else 0
+    u = request.user
+    cfg = {"usuario": u.pk, "nome": u.get_full_name() or u.email or u.get_username(), "csrf": get_token(request),
+           "url": reverse("hub:salvar"), "sair": reverse("account_logout"), "saves": dados_do_usuario(u)}
+    bloco = (json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
+
+    def partes():
+        with arquivo:
+            yield inicio[:corte]
+            yield bloco
+            yield inicio[corte:]
+            yield from iter(lambda: arquivo.read(65536), b"")
+
+    r = StreamingHttpResponse(partes(), content_type="text/html; charset=utf-8")
+    r["Cache-Control"] = "private, no-store"
+    r["X-Content-Type-Options"] = "nosniff"
+    return r
 
 
 @require_GET
+@login_required
 def jogo(request):
     caminho = settings.JOGO_ORIGINAL_PATH
     if not caminho.is_file():
         raise Http404("Arquivo do jogo não encontrado.")
-    resposta = FileResponse(open(caminho, "rb"), content_type="text/html; charset=utf-8")
-    # Revalidação: o arquivo é grande e imutável por etapa; ETag fica para a Etapa M7.
-    resposta["Cache-Control"] = "no-cache"
-    resposta["X-Content-Type-Options"] = "nosniff"
-    return resposta
+    return _entregar(request, caminho)
 
 
 @require_GET
+@login_required
 def jogo_modular(request):
     """Versão modular (Onda 0 da M3): HTML esqueleto + arquivos em /static/jogo/.
 
@@ -31,7 +62,4 @@ def jogo_modular(request):
     caminho = settings.BASE_DIR / "apps" / "hub" / "jogo_modular" / "index.html"
     if not caminho.is_file():
         raise Http404("HTML modular não gerado. Rode tools/gerar_jogo_modular.py.")
-    resposta = FileResponse(open(caminho, "rb"), content_type="text/html; charset=utf-8")
-    resposta["Cache-Control"] = "no-cache"
-    resposta["X-Content-Type-Options"] = "nosniff"
-    return resposta
+    return _entregar(request, caminho)

@@ -11,4 +11,4 @@ USER app
 ENV GUNICORN_BIND=0.0.0.0:8000 DJANGO_DEBUG=0
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s CMD python -c "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/',timeout=4).status==200 else 1)"
-CMD ["gunicorn", "config.wsgi:application", "-c", "deploy/gunicorn.conf.py"]
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application -c deploy/gunicorn.conf.py"]

@@ -1,0 +1,15 @@
+/* Avisos de sucesso, erro e informação (usado na conta e na home). */
+.mensagens{display:grid;gap:.6rem;margin:0 0 1.1rem}
+.mensagem{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem .85rem;border:1px solid #6f7ab0;border-radius:.75rem;background:#18213f;color:#eef0f8;font:600 .95rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 .5rem 1.4rem rgba(0,0,0,.28);animation:aviso-entra .25s ease-out}
+.mensagem p{margin:0;flex:1}
+.mensagem__icone{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;font-size:.9rem;font-weight:800;background:#6f7ab0;color:#0d1124}
+.mensagem.success{border-color:#4cc191;background:#10291f;color:#eafaf2}
+.mensagem.success .mensagem__icone{background:#4cc191}
+.mensagem.error,.mensagem.warning{border-color:#ff9d95;background:#2a1820;color:#ffe9e6}
+.mensagem.error .mensagem__icone,.mensagem.warning .mensagem__icone{background:#ff9d95}
+.mensagem__fechar{flex:none;width:1.75rem;height:1.75rem;padding:0;border:0;border-radius:.4rem;background:transparent;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer;opacity:.75}
+.mensagem__fechar:hover{opacity:1;background:rgba(255,255,255,.12)}
+.mensagem.saindo{opacity:0;transform:translateY(-.4rem);transition:opacity .25s,transform .25s}
+.mensagens--flutuante{position:fixed;top:.9rem;left:50%;z-index:9999;width:min(30rem,calc(100% - 1.5rem));margin:0;transform:translateX(-50%)}
+@keyframes aviso-entra{from{opacity:0;transform:translateY(-.5rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mensagem{animation:none}.mensagem.saindo{transition:none}}

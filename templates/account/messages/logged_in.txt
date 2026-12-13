@@ -1,0 +1,1 @@
+{% load account %}{% user_display user as nome %}Você entrou como {{ nome }}.

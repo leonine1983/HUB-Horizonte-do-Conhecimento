@@ -18,7 +18,7 @@ class EntregaTests(SimpleTestCase):
         self.assertEqual(r2.status_code, 304)
 
     def test_html_dinamico_e_comprimido_com_gzip(self):
-        r = Client().get("/jogo-modular/", headers={"Accept-Encoding": "gzip"})
+        r = Client().get("/", headers={"Accept-Encoding": "gzip"})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r["Content-Encoding"], "gzip")
 

@@ -1,0 +1,1 @@
+{% extends "perfil/base.html" %}{% block corpo %}<header>{% if p.foto and p.mostrar_foto %}<img class="retrato" src="{% url 'perfil:foto' p.codigo %}" alt="Foto do jogador">{% endif %}<div><h1>{{ p.apelido|default:"Jogador" }}</h1><p>Nível {{ p.nivel }}</p><p>{{ p.biografia }}</p></div></header>{% endblock %}

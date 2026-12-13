@@ -8,7 +8,8 @@ import subprocess
 import unittest
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.contrib.auth import get_user_model
+from django.test import SimpleTestCase, TestCase
 
 PASTA_HTML = settings.BASE_DIR / "apps" / "hub" / "jogo_modular"
 PASTA_STATIC = settings.BASE_DIR / "static" / "jogo"
@@ -148,7 +149,10 @@ def reconstruir_resto_pre_onda1(corpo):
     return desfazer_log(desfazer_estado(desfazer_ej(desfazer_genericos(corpo))))
 
 
-class JogoModularTests(SimpleTestCase):
+class JogoModularTests(TestCase):
+    def setUp(self):
+        self.client.force_login(get_user_model().objects.create_user("t"))
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -222,6 +226,7 @@ class JogoModularTests(SimpleTestCase):
         r = self.client.get("/jogo-modular/")
         self.assertEqual(r.status_code, 200)
         corpo = b"".join(r.streaming_content)
+        corpo = re.sub(rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", corpo, count=1, flags=re.S)
         self.assertEqual(sha(corpo), self.manifesto["html"]["sha256"])
         self.assertEqual(self.client.post("/jogo-modular/").status_code, 405)
 
