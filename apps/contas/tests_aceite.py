@@ -23,7 +23,7 @@ class NovoAceiteTests(TestCase):
         self.assertTrue(AceiteTermos.objects.filter(usuario=self.u, versao=settings.TERMOS_VERSAO).exists())
 
     def test_sem_marcar_nao_grava_e_destino_externo_e_recusado(self):
-        self.assertEqual(self.client.post("/accounts/aceite/", {}).status_code, 200)
+        self.assertContains(self.client.post("/accounts/aceite/", {}), "Para continuar é preciso aceitar.")
         self.assertFalse(AceiteTermos.objects.exists())
         r = self.client.post("/accounts/aceite/", {"aceite": "on", "next": "https://mau.example/"})
         self.assertEqual(r["Location"], "/jogo/")

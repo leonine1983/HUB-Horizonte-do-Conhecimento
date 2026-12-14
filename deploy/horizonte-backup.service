@@ -1,0 +1,10 @@
+# /etc/systemd/system/horizonte-backup.service
+[Unit]
+Description=Backup cifrado do Horizonte do Conhecimento
+
+[Service]
+Type=oneshot
+User=horizonte
+EnvironmentFile=/etc/horizonte.env
+WorkingDirectory=/srv/horizonte_conhecimento
+ExecStart=/srv/horizonte_conhecimento/.venv/bin/python tools/backup.py

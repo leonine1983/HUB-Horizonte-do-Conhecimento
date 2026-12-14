@@ -233,3 +233,9 @@ PR #7 (LEGAL-01): check `qualidade` = success; merge pendente. 201 testes OK na 
 **Testes:** contas, perfil, site_publico e hub (conta, jogo, entrega, pwa) nesta sessão; `test_modular` e `test_pwa_instalar` não rodados aqui.
 **Pendente:** revisar os textos antes de ligar; teste visual da tela de aceite.
 **Prompt de retomada:** Continue o HUB (repo leonine1983/HUB-Horizonte-do-Conhecimento). PR #7 (privacidade e regras, commit d0eff0a) com CI verde, aguardando merge do criador. LEGAL-02 (novo aceite, DJANGO_EXIGIR_ACEITE, desligado por padrão) está no legal-02.patch, sobre a branch feat/privacidade-e-regras: aplicar com git am na branch feat/novo-aceite, rodar manage.py test, push e PR; mesclar depois do #7. Não alterar jogo_original/; sem merge sem autorização.
+
+**LEGAL-02b (2026-12-14):** branch enviada (56f5dd5). Fluxo login, aceite e perfil verificado no Chromium a 390 px; corrigida a mensagem de erro da tela de aceite (`legal-03.patch`). `test_pwa_instalar` 6 OK. PR #7 e PR da `feat/novo-aceite` pendentes.
+
+## BACKUP-01 (2026-12-14)
+PR #7/#8: conteúdo LEGAL na `main` (52cf03c), CI do #8 OK. Nesta branch `feat/backup`: mensagem do aceite (LEGAL-02b), `tools/backup.py`, timer systemd, `docs/BACKUP.md`, política cita backups e `TERMOS_VERSAO=2026-12-14-provisoria`. Falta: instalar no servidor, cópia externa, alerta, ensaio de restauração; confirmar se a hospedagem atual permite gpg e agendamento; revisar textos antes de ligar `DJANGO_EXIGIR_ACEITE`.
+**Retomada:** aplicar `backup-01.patch` sobre a `main`, testar, PR; não alterar `jogo_original/`; sem merge sem autorização.
