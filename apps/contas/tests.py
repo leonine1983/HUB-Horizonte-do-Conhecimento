@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -84,7 +85,7 @@ class AceiteNoCadastroTests(TestCase):
         form = r.context["form"] if getattr(r, "context", None) and "form" in r.context else None
         self.assertEqual(r.status_code, 302, f"status={r.status_code} erros={form.errors.as_json() if form else None}")
         u = User.objects.get(username="jogador01")
-        self.assertEqual(AceiteTermos.objects.get(usuario=u).versao, "2026-12-11-provisoria")
+        self.assertEqual(AceiteTermos.objects.get(usuario=u).versao, settings.TERMOS_VERSAO)
 
 
 @override_settings(ACCOUNT_EMAIL_VERIFICATION="none")

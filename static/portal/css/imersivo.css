@@ -459,3 +459,10 @@ html.js .topo__alternar{background:var(--sup);border:1px solid var(--linha)}
 .aventura__emblema,.eixo__icone,.publ__icone,.trilha__no,.slot>span{display:grid;place-items:center}
 .slot .ico{font-size:1.7rem}
 
+
+/* Paginas de texto legal (/privacidade/, /regras/) */
+.legal{max-width:46rem}
+.secao .legal h2{font-size:1.35rem;margin:2rem 0 .5rem}
+.secao .legal h2:first-child{margin-top:0}
+.legal a{text-decoration:underline}
+.secao.legal-corpo{padding-top:2rem}

@@ -1,0 +1,14 @@
+{% extends "base_imersivo.html" %}
+{% block titulo %}{{ titulo }} | Horizonte do Conhecimento{% endblock %}
+{% block descricao %}{{ titulo }} do Horizonte do Conhecimento.{% endblock %}
+{% block og_titulo %}{{ titulo }} | Horizonte do Conhecimento{% endblock %}
+{% block og_descricao %}{{ titulo }} do Horizonte do Conhecimento.{% endblock %}
+{% block conteudo %}
+<section class="sobre-topo" aria-labelledby="titulo-legal">
+  <div class="contorno legal">
+    <h1 id="titulo-legal">{{ titulo }}</h1>
+    <p>Versão {{ versao }}. Este texto é provisório e ainda passará por revisão jurídica.</p>
+  </div>
+</section>
+<div class="secao secao--azul legal-corpo"><div class="contorno legal">{% block texto %}{% endblock %}</div></div>
+{% endblock %}

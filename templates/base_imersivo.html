@@ -65,6 +65,8 @@
     <section class="pe__bloco" aria-labelledby="pe-inst">
       <h2 class="pe__titulo" id="pe-inst">Informações</h2>
       <p>{{ autor.papel }}: <strong>{{ autor.nome }}</strong>.</p>
+      <p><a href="{% url 'site_publico:privacidade' %}">Política de privacidade</a></p>
+      <p><a href="{% url 'site_publico:regras' %}">Regras de uso</a></p>
       <p class="pe__tec">Jogo 3D no navegador, feito com Three.js (WebGL) e tecnologias web abertas.</p>
     </section>
   </div>
