@@ -36,3 +36,11 @@ Aplicar o patch, rodar testes, abrir PR e validar login + save em dois navegador
 
 ## Prompt de retomada
 > Continue o repo `leonine1983/HUB-Horizonte-do-Conhecimento`. Leia `docs/HUB.md` e `docs/CHECKPOINT.md`. Aplique o patch de login/saves se a branch ainda não existir, rode `python manage.py test`, abra PR (não faça merge sem autorização) e valide no navegador com duas contas. Não altere `jogo_original/`.
+
+## Atualização 2026-12-13 — LEGAL-01
+Estado atual em `docs/CHECKPOINT.md`, seção LEGAL-01 (login por conta já está na `main`). Status: parcial até PR, CI e revisão dos textos.
+**Prompt de retomada:** Continue o HUB — Horizonte do Conhecimento (Django 5.2, Three.js r185; repo leonine1983/HUB-Horizonte-do-Conhecimento). Leia docs/CHECKPOINT.md (seção LEGAL-01 no fim) e docs/HUB.md. Base: main ea859de; branch feat/privacidade-e-regras (se não estiver no remoto, aplicar legal-01.patch com git am). Confira git status e rode manage.py check e manage.py test antes de mudar algo. Não altere jogo_original/. Commit, push e merge só com autorização do criador. Próximo: publicar a branch, abrir PR e conferir o CI; o criador revisa os textos; depois, pedir novo aceite às contas antigas quando TERMOS_VERSAO mudar.
+
+## Atualização — LEGAL-02
+Ver `docs/CHECKPOINT.md`, seção LEGAL-02.
+**Prompt de retomada:** Continue o HUB (repo leonine1983/HUB-Horizonte-do-Conhecimento). PR #7 (privacidade e regras, commit d0eff0a) com CI verde, aguardando merge do criador. LEGAL-02 (novo aceite, DJANGO_EXIGIR_ACEITE, desligado por padrão) está no legal-02.patch, sobre a branch feat/privacidade-e-regras: aplicar com git am na branch feat/novo-aceite, rodar manage.py test, push e PR; mesclar depois do #7. Não alterar jogo_original/; sem merge sem autorização.

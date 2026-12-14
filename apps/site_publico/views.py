@@ -128,3 +128,21 @@ def sobre(request):
         return render(request, "site_publico/sobre.html", _contexto_sobre(request, form, estado="falha",
                       erro_geral="Não conseguimos enviar a sua mensagem agora. O texto continua no formulário: tente novamente em instantes."), status=503)
     return redirect(reverse("site_publico:sobre") + "?enviado=1#contato", permanent=False)
+
+
+def _legal(request, template, titulo):
+    """Páginas de texto legal. A versão exibida é a mesma gravada no aceite do cadastro."""
+    return render(request, template, {
+        "menu": _menu(), "autor": conteudo.AUTOR, "titulo": titulo, "versao": settings.TERMOS_VERSAO,
+        "contato_email": settings.CONTATO["email"], "form_ativo": bool(settings.CONTATO_DESTINO),
+    })
+
+
+@require_GET
+def privacidade(request):
+    return _legal(request, "site_publico/privacidade.html", "Política de privacidade")
+
+
+@require_GET
+def regras(request):
+    return _legal(request, "site_publico/regras.html", "Regras de uso")

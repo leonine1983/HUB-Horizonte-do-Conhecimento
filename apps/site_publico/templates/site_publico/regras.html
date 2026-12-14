@@ -1,0 +1,18 @@
+{% extends "site_publico/_legal.html" %}
+{% block texto %}
+<h2>Sua conta</h2>
+<ul>
+  <li>Se você tem menos de 18 anos, crie a conta só com a autorização do seu responsável.</li>
+  <li>Não compartilhe a sua senha nem use a conta de outra pessoa.</li>
+</ul>
+<h2>Convivência</h2>
+<ul>
+  <li>No apelido, na biografia e na foto, não publique ofensas nem dados pessoais, seus ou de outras pessoas, como telefone, endereço ou escola.</li>
+  <li>Não tente burlar, sobrecarregar ou invadir o site.</li>
+  <li>Contas que descumprirem estas regras podem ser removidas.</li>
+</ul>
+<h2>O jogo</h2>
+<p>O Horizonte do Conhecimento está em desenvolvimento e pode mudar, ter falhas ou ficar fora do ar. O jogo, os textos e as imagens têm direitos reservados ao autor, {{ autor.nome }}. Bibliotecas de terceiros seguem as próprias licenças.</p>
+<h2>Seus dados</h2>
+<p>Veja a <a href="{% url 'site_publico:privacidade' %}">política de privacidade</a>.</p>
+{% endblock %}

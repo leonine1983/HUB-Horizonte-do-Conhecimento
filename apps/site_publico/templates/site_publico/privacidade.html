@@ -1,0 +1,36 @@
+{% extends "site_publico/_legal.html" %}
+{% block texto %}
+<h2>Em poucas palavras</h2>
+<p>Guardamos o necessário para você entrar e continuar o seu jogo. Não há anúncios nem ferramentas de análise de visitantes, e não vendemos dados. Se você tem menos de 18 anos, leia esta página com seu responsável.</p>
+<h2>Quem responde pelos dados</h2>
+<p>{{ autor.nome }}, criador do Horizonte do Conhecimento.</p>
+<h2>O que guardamos na sua conta</h2>
+<ul>
+  <li>Nome de usuário, e-mail e senha (a senha é guardada embaralhada, não em texto).</li>
+  <li>O registro de que você aceitou as regras, com a data e a versão do texto.</li>
+  <li>O progresso e as preferências do jogo, e os marcos da sua jornada.</li>
+  <li>Só se você preencher: nome completo, apelido, biografia, foto e avatar. A foto é recortada e perde os metadados, como a localização.</li>
+  <li>Se você entrar com Google ou Facebook: os dados de perfil e o e-mail que o serviço nos envia.</li>
+</ul>
+<h2>Para que usamos</h2>
+<p>Para identificar a sua conta, salvar o jogo entre aparelhos e mostrar o seu perfil. A equipe de gestão pode ver as contas para atendê-las e removê-las.</p>
+<h2>Perfil público</h2>
+<p>Começa desligado. Se você ligar, quem tiver o link verá apelido, nível e biografia. A foto só aparece se você marcar também essa opção.</p>
+<h2>No seu aparelho</h2>
+<p>Usamos cookies necessários para manter você conectado, proteger formulários e mostrar avisos. O jogo também guarda cópias do progresso e arquivos de áudio no navegador.</p>
+<h2>Câmera e jogo em grupo</h2>
+<p>A câmera só é pedida quando você escolhe ler um QR Code. A leitura é feita no próprio aparelho, sem enviar a imagem ao nosso servidor.</p>
+<p>Nos modos em grupo, os aparelhos se conectam entre si. Quem participa pode descobrir o endereço de rede do seu aparelho, e um servidor do Google pode ser consultado para estabelecer a conexão. Jogue em grupo só com quem você conhece.</p>
+<h2>Serviços de terceiros</h2>
+<p>O jogo carrega alguns arquivos de cdn.jsdelivr.net e unpkg.com. Esses serviços, assim como a hospedagem do site, podem registrar o endereço IP de quem acessa. Google e Facebook seguem as próprias políticas quando usados para entrar.</p>
+<h2>Formulário de contato</h2>
+<p>A mensagem, o nome e o e-mail são enviados por e-mail e não são gravados no banco do site. O endereço IP é usado de forma embaralhada, por tempo limitado, para barrar abusos.</p>
+<h2>Por quanto tempo e como apagar</h2>
+<p>Os dados ficam enquanto a conta existir. Você pode <a href="{% url 'perfil:excluir' %}">apagar a sua conta</a> a qualquer momento. Fica apenas um registro da remoção, com o número antigo da conta e um código derivado do e-mail. Cópias guardadas no seu navegador saem quando você limpa os dados do site.</p>
+<h2>Seus direitos</h2>
+<p>A Lei Geral de Proteção de Dados (Lei 13.709/2018) permite pedir acesso, correção e exclusão dos seus dados, entre outros direitos.</p>
+<h2>Fale com a gente</h2>
+{% if contato_email %}<p>Escreva para <a href="mailto:{{ contato_email }}">{{ contato_email }}</a>.</p>
+{% elif form_ativo %}<p>Use o <a href="{% url 'site_publico:sobre' %}#contato">formulário de contato</a>.</p>
+{% else %}<p>O canal de contato ainda não foi publicado.</p>{% endif %}
+{% endblock %}

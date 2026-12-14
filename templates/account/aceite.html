@@ -1,0 +1,16 @@
+{% extends "allauth/layouts/base.html" %}
+{% block head_title %}Aceite dos textos{% endblock %}
+{% block content %}
+<header class="cabeca">
+  <p class="marca">Horizonte do Conhecimento</p>
+  <h1>Antes de continuar</h1>
+  <p class="sub">Atualizamos as regras de uso e a política de privacidade. Seu progresso continua guardado.</p>
+</header>
+<form method="post" action="{% url 'conta_aceite' %}" class="formulario" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ destino }}">
+  {% for campo in form %}{% include "account/_campo.html" with campo=campo %}{% endfor %}
+  <button class="botao-principal" type="submit">Aceitar e continuar</button>
+</form>
+<p class="alternativa">Não quer aceitar? Você pode <a href="{% url 'perfil:excluir' %}">apagar a sua conta</a>.</p>
+{% endblock %}

@@ -2,6 +2,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
 
+from apps.contas.aceite import aceite
 from apps.contas.boas_vindas import boas_vindas
 from . import pwa
 
@@ -15,6 +16,7 @@ urlpatterns = [
     path(settings.GESTAO_URL + "admin/", admin.site.urls),
     path(settings.GESTAO_URL, include("apps.contas.urls")),  # painel de gestão de contas (só equipe)
     path("accounts/boas-vindas/", boas_vindas, name="conta_boas_vindas"),
+    path("accounts/aceite/", aceite, name="conta_aceite"),
     path("perfil/", include("apps.perfil.urls")),
     path("accounts/", include("allauth.urls")),
     path("jogo/", include("apps.hub.urls")),

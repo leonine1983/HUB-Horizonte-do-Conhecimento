@@ -7,7 +7,7 @@ from django.http import Http404, HttpResponse
 from django.urls import reverse
 from django.views.decorators.http import require_GET
 
-ROTAS_SITEMAP = ("site_publico:inicio", "site_publico:sobre")
+ROTAS_SITEMAP = ("site_publico:inicio", "site_publico:sobre", "site_publico:privacidade", "site_publico:regras")
 
 
 def _base():
