@@ -13,8 +13,14 @@ class PerfilForm(forms.ModelForm):
 
     class Meta:
         model = Perfil
-        fields = ["apelido", "biografia", "nascimento", "publico", "mostrar_foto"]
-        widgets = {"nascimento": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
+        # Minimização de dados (LGPD, art. 6º, III): a data de nascimento não é pedida,
+        # pois nada no portal a usa e há menores entre os jogadores.
+        fields = ["apelido", "biografia", "publico", "mostrar_foto"]
+        help_texts = {
+            "biografia": "Não escreva telefone, endereço, escola ou outros dados pessoais.",
+            "publico": "Qualquer pessoa com o seu link poderá ver apelido, nível e biografia.",
+            "mostrar_foto": "Só vale se o perfil for público.",
+        }
 
     def clean_nova_foto(self):
         f = self.cleaned_data.get("nova_foto")

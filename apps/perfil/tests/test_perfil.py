@@ -79,3 +79,15 @@ class MedalhasSemEmojiTests(TestCase):
         from django.template import Context, Template
         out = Template("{% load perfil_icones %}{{ d|sem_emoji }}").render(Context({"d": "Tenha 50.000 ⭐ depositadas no banco."}))
         self.assertEqual(out, "Tenha 50.000 estrelas depositadas no banco.")
+
+
+class MinimizacaoDeDadosTests(TestCase):
+    def test_formulario_nao_pede_data_de_nascimento(self):
+        from apps.perfil.forms import PerfilForm
+        self.assertNotIn("nascimento", PerfilForm().fields)
+
+    def test_formulario_orienta_sobre_dados_pessoais(self):
+        from apps.perfil.forms import PerfilForm
+        f = PerfilForm().fields
+        self.assertIn("dados pessoais", f["biografia"].help_text)
+        self.assertIn("link", f["publico"].help_text)
