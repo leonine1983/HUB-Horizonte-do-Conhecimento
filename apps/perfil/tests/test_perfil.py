@@ -91,3 +91,36 @@ class MinimizacaoDeDadosTests(TestCase):
         f = PerfilForm().fields
         self.assertIn("dados pessoais", f["biografia"].help_text)
         self.assertIn("link", f["publico"].help_text)
+
+
+class ExcluirContaTests(TestCase):
+    def setUp(self):
+        self.u = User.objects.create_user("bia", email="bia@exemplo.com")
+        self.client.force_login(self.u)
+        SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor="{}")
+        Perfil.objects.create(usuario=self.u, apelido="B")
+
+    def test_exige_login(self):
+        self.client.logout()
+        self.assertEqual(self.client.get("/perfil/excluir/").status_code, 302)
+
+    def test_confirmacao_errada_nao_apaga(self):
+        r = self.client.post("/perfil/excluir/", {"confirmacao": "outra"})
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(User.objects.filter(pk=self.u.pk).exists())
+
+    def test_apaga_conta_dados_e_registra_sem_email_legivel(self):
+        from apps.contas.models import RegistroRemocao
+        r = self.client.post("/perfil/excluir/", {"confirmacao": "bia"})
+        self.assertEqual(r.status_code, 302)
+        self.assertFalse(User.objects.filter(username="bia").exists())
+        self.assertFalse(Perfil.objects.exists() or SaveJogo.objects.exists())
+        reg = RegistroRemocao.objects.get()
+        self.assertNotIn("bia@exemplo.com", reg.email_hash)
+        self.assertEqual(self.client.get("/perfil/").status_code, 302)  # sessão encerrada
+
+    def test_equipe_nao_se_apaga_por_aqui(self):
+        self.u.is_staff = True
+        self.u.save()
+        self.client.post("/perfil/excluir/", {"confirmacao": "bia"})
+        self.assertTrue(User.objects.filter(pk=self.u.pk).exists())

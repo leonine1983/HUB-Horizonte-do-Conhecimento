@@ -1,8 +1,12 @@
 from django.contrib import messages
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
+from django.db import transaction
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
+from apps.contas.models import RegistroRemocao
+from apps.contas.views import _hash_email
 from .forms import PerfilForm
 from .models import Avatar, Perfil, registrar_marcos
 
@@ -54,3 +58,26 @@ def foto(request, codigo):
 @login_required
 def imagem_avatar(request, pk):
     return FileResponse(get_object_or_404(Avatar, pk=pk).imagem.open("rb"))
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def excluir_conta(request):
+    """A própria pessoa apaga a conta e os dados (LGPD, art. 18, VI). Contas da equipe usam a gestão."""
+    u, erro = request.user, ""
+    if u.is_staff or u.is_superuser:
+        messages.error(request, "Contas da equipe são removidas pela gestão.")
+        return redirect("perfil:meu")
+    if request.method == "POST":
+        if request.POST.get("confirmacao", "").strip() != u.get_username():
+            erro = "Digite o nome de usuário exatamente como aparece, para confirmar."
+        else:
+            with transaction.atomic():
+                RegistroRemocao.objects.create(removido_id=u.pk, email_hash=_hash_email(u.email), motivo="pedido da própria pessoa")
+                logout(request)
+                u.delete()  # apaga perfil, foto, saves, marcos e aceites em cascata
+            messages.success(request, "Sua conta e seus dados foram apagados.")
+            return redirect("/")
+    resposta = render(request, "perfil/excluir.html", {"erro": erro})
+    resposta["Cache-Control"] = "no-store"
+    return resposta
