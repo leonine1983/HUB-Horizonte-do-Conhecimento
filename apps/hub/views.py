@@ -15,6 +15,8 @@ from django.urls import reverse
 from django.utils.html import format_html, json_script
 from django.views.decorators.http import require_GET
 
+from apps.contas.aceite import exige_aceite
+
 from .saves import dados_do_usuario
 
 
@@ -44,6 +46,7 @@ def _entregar(request, caminho):
 
 @require_GET
 @login_required
+@exige_aceite
 def jogo(request):
     caminho = settings.JOGO_ORIGINAL_PATH
     if not caminho.is_file():
@@ -53,6 +56,7 @@ def jogo(request):
 
 @require_GET
 @login_required
+@exige_aceite
 def jogo_modular(request):
     """Versão modular (Onda 0 da M3): HTML esqueleto + arquivos em /static/jogo/.
 

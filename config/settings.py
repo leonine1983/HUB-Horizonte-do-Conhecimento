@@ -169,6 +169,8 @@ SOCIALACCOUNT_PROVIDERS = {
 # --- Contas próprias: versão do texto aceito no cadastro e painel de gestão ---
 # TROCAR esta versão sempre que o texto legal mudar. O texto atual é PROVISÓRIO (aguarda revisão do criador/jurídico).
 TERMOS_VERSAO = os.environ.get("DJANGO_TERMOS_VERSAO", "2026-12-13-provisoria")
+# Pede o aceite às contas que não aceitaram TERMOS_VERSAO. Ligar só depois de revisar os textos.
+EXIGIR_ACEITE = os.environ.get("DJANGO_EXIGIR_ACEITE", "0") == "1"
 # Caminho do painel (obscuridade não é segurança: o acesso real é por equipe + permissão).
 GESTAO_URL = os.environ.get("DJANGO_GESTAO_URL", "gestao").strip("/") + "/"
 

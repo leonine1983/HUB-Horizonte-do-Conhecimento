@@ -5,6 +5,7 @@ from django.db import transaction
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
+from apps.contas.aceite import exige_aceite
 from apps.contas.models import RegistroRemocao
 from apps.contas.views import _hash_email
 from .forms import PerfilForm
@@ -14,6 +15,7 @@ def _meu(request):
     return Perfil.objects.get_or_create(usuario=request.user)[0]
 
 @login_required
+@exige_aceite
 def meu_perfil(request):
     p = _meu(request)
     form = PerfilForm(request.POST or None, request.FILES or None, instance=p, initial={"nome": request.user.get_full_name()})
