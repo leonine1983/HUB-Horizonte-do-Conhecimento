@@ -56,3 +56,9 @@ class BackupTests(SimpleTestCase):
         (self.raiz / "senha").write_text("123")
         with self.assertRaises(SystemExit):
             self._criar()
+
+    def test_pasta_de_midia_ausente_falha(self):
+        shutil.rmtree(self.raiz / "media")
+        with self.assertRaises(SystemExit):
+            self._criar()
+        self.assertFalse(list((self.raiz / "bk").rglob("*.gpg")))

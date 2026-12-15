@@ -10,7 +10,13 @@
 5. Rodar uma vez (`systemctl start horizonte-backup`) e conferir o log.
 
 ## Restaurar
-`python tools/backup.py restaurar ARQUIVO PASTA_VAZIA`. Com o site parado, copie `db.sqlite3` e `media/` para os caminhos de produção.
+Num shell comum as variáveis do systemd não existem; carregue-as e use o Python do site (3.12 ou mais novo):
+```
+cd /srv/horizonte_conhecimento
+set -a; . /etc/horizonte.env; set +a
+.venv/bin/python tools/backup.py restaurar ARQUIVO PASTA_VAZIA
+```
+Com o site parado, copie `db.sqlite3` e `media/` para os caminhos de produção.
 Atenção: um backup antigo traz de volta contas apagadas depois dele. Antes de religar o site, apague-as de novo.
 
 ## Ainda falta

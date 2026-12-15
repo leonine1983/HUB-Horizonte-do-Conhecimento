@@ -32,6 +32,8 @@ def _podar(pasta: Path, manter: int):
 def criar(banco: Path, midia: Path, destino: Path, senha: Path, agora=None) -> Path:
     if not banco.is_file():
         raise SystemExit(f"Banco não encontrado: {banco}")
+    if not midia.is_dir():
+        raise SystemExit(f"Pasta de mídias não encontrada: {midia}. Corrija DJANGO_MEDIA_ROOT; sem isso o backup sairia sem as fotos.")
     if not senha.is_file() or len(senha.read_text().strip()) < 20:
         raise SystemExit("O arquivo da senha precisa existir e ter ao menos 20 caracteres.")
     agora = agora or datetime.now(timezone.utc)
@@ -51,8 +53,7 @@ def criar(banco: Path, midia: Path, destino: Path, senha: Path, agora=None) -> P
             alvo.close()
         with tarfile.open(pacote, "w:gz") as tar:
             tar.add(copia, "db.sqlite3")
-            if midia.is_dir():
-                tar.add(midia, "media")
+            tar.add(midia, "media")
         parcial = saida.with_suffix(".parcial")
         _gpg(senha, tmp, "--symmetric", "--cipher-algo", "AES256", "--output", str(parcial), str(pacote))
         parcial.replace(saida)
@@ -64,6 +65,8 @@ def criar(banco: Path, midia: Path, destino: Path, senha: Path, agora=None) -> P
 
 
 def restaurar(arquivo: Path, pasta: Path, senha: Path):
+    if not hasattr(tarfile, "data_filter"):
+        raise SystemExit("Restaurar exige Python 3.12 ou mais novo (extração segura do tarfile). Use o Python do .venv do site.")
     pasta.mkdir(parents=True, exist_ok=True)
     if any(pasta.iterdir()):
         raise SystemExit(f"A pasta de restauração precisa estar vazia: {pasta}")
