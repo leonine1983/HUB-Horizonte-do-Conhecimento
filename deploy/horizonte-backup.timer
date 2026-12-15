@@ -1,0 +1,11 @@
+# systemctl enable --now horizonte-backup.timer
+[Unit]
+Description=Backup diario do Horizonte do Conhecimento
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=30min
+
+[Install]
+WantedBy=timers.target
