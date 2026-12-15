@@ -100,6 +100,8 @@ Critérios de aceite: documentos refletem o código; nada apagado; hash do origi
 
 ## 9. Decisões abertas (perguntar ao criador; não presumir)
 
+> **Respondidas em 2026-12-15:** D1 = coop 5E/Bomba 5F viram especificação do protocolo v2; D2 = hospedagem atual aceita (não verificada); D3 = bloco injetado em `_entregar`, mais liberação de um domínio (a confirmar, ver `CHECKPOINT.md`). Abertas: D4, D5.
+
 - **D1 — Destino do protótipo coop 5E e da Arena Bomba 5F.** (a) manter como está até o servidor autoritativo existir e depois migrar; (b) usar o 5E como especificação do protocolo v2; (c) descontinuar. A autoridade do cliente é incompatível com recompensas verificadas.
 - **D2 — Hospedagem.** O servidor atual comporta Redis, PostgreSQL, ASGI, workers e processos de partida? Hoje o disco do SQLite e o backup ainda dependem da hospedagem.
 - **D3 — P-GAME.** Como integrar o adaptador sem alterar o original: bloco injetado em `_entregar`, ou ciclo aprovado de regeneração.

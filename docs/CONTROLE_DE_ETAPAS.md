@@ -129,4 +129,5 @@ Origem: PDF "Arquitetura multiplayer do HUB — plano de evolução". Regras e c
 - **Critérios de aceite:** documentos refletem o código (feito); nada apagado (feito); hash do original conferido (feito); `check` limpo e suíte registrada (213 OK, 1 pulado); PR aberto sem merge (ver `CHECKPOINT.md`).
 - **Riscos:** linhas do original citadas valem só para o hash atual; clone raso.
 - **Reversão:** `git revert` do commit (somente documentação).
-- **Próxima ação:** revisão do criador; responder D1–D3; iniciar a Etapa 1.
+- **Decisões D1–D3 respondidas em 2026-12-15** (ver `CHECKPOINT.md`); falta confirmar o domínio a liberar.
+- **Próxima ação:** revisão do PR; confirmar o domínio; iniciar a Etapa 1 (`feat/multiplayer-foundation`).
