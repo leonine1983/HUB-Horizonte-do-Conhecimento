@@ -160,3 +160,13 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - `manage.py test apps`: ver resultado no commit (3 testes novos em `apps/perfil/tests/test_barra.py`). APROVADO.
 - Visual em Chromium headless 1366×720 e 390×800 (jogo e perfil): APROVADO. Escape fecha a gaveta: APROVADO.
 - Celular real e saída pelo sidebar com fila de save pendente: NÃO EXECUTADO.
+
+---
+
+### T-MP-E0-01 — Linha de base da Etapa 0 do multiplayer (2026-12-15)
+- **Etapa:** MULTIPLAYER-E0. **Ambiente:** sessão da assistente, Python 3.13.18, Django 5.2.20, SQLite, `main` em `2940274`, clone raso.
+- **Procedimento:** `python manage.py check`; `python manage.py test`; `sha256sum jogo_original/HUB_ECO_E33_leve.html`; leitura do código (`config/`, `apps/`, `deploy/`) e busca por rede/laço no original.
+- **Esperado:** check limpo, suíte verde, hash igual ao travado em `JOGO_ORIGINAL_SHA256`.
+- **Observado:** check sem problemas; **213 testes OK (1 pulado) em 293,6 s**; hash `5caf5322e5514960dbdbc05daab05c3d3749a22446f664b95b84a0038078bf53` igual ao travado.
+- **Status:** APROVADO (automatizado). Nenhum código de runtime foi alterado nesta etapa.
+- **Não executado:** `makemigrations --check`, `check --deploy`, `pip-audit`, navegador/jogo, FPS, celular, Safari/iOS, servidor real, log do CI.

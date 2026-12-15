@@ -244,3 +244,23 @@ PR #7 (LEGAL-01): check `qualidade` = success; merge pendente. 201 testes OK na 
 ## BACKUP-01 (2026-12-14)
 PR #7/#8: conteúdo LEGAL na `main` (52cf03c), CI do #8 OK. Nesta branch `feat/backup`: mensagem do aceite (LEGAL-02b), `tools/backup.py`, timer systemd, `docs/BACKUP.md`, política cita backups e `TERMOS_VERSAO=2026-12-14-provisoria`. Falta: instalar no servidor, cópia externa, alerta, ensaio de restauração; confirmar se a hospedagem atual permite gpg e agendamento; revisar textos antes de ligar `DJANGO_EXIGIR_ACEITE`.
 **Retomada:** aplicar `backup-01.patch` sobre a `main`, testar, PR; não alterar `jogo_original/`; sem merge sem autorização.
+
+## MULTIPLAYER-E0 — auditoria e preparação (2026-12-15) — branch `feat/auditoria-arquitetura-multiplayer`
+**Pedido do criador:** preparar um prompt a partir do PDF "Arquitetura multiplayer do HUB — plano de evolução" e aplicá-lo seguindo o contexto do projeto.
+**Feito (somente documentação; nenhum código de runtime, dependência ou arquivo gerado alterado):**
+- `docs/PROMPT_MESTRE_MULTIPLAYER.md`: objetivo, regras permanentes, decisões, plano das 10 etapas (0–9), protocolo, decisões abertas D1–D5.
+- `docs/ARQUITETURA_MULTIPLAYER.md`: existente × planejado, sistemas do motor, lacunas, mapa de arquivos, ambiente local (especificação), riscos.
+- `docs/CONTROLE_DE_ETAPAS.md`: Trilha 3 (multiplayer) acrescentada. `docs/REGISTRO_TESTES.md`: T-MP-E0-01.
+**Achado que muda o plano (não está no PDF):** o jogo original já traz um protótipo cooperativo no cliente (`window.__coop5E`, protocolo v1, até 4 jogadores, WebSocket opcional ou `BroadcastChannel`), a Arena Bomba 5F (host eleito no cliente) e um transporte WebRTC manual (`TransportePostal`). Não há servidor para eles. Ver `ARQUITETURA_MULTIPLAYER.md` §2 e §5; decisão D1 é do criador.
+**Outros achados:** `deploy/nginx-horizonte.conf` não tem `Upgrade` (WebSocket falharia por ele); `config/seguranca.py` não lista `ws:`/`wss:` em `connect-src`; sem `CACHES`/Redis; `Perfil.nascimento` existe no modelo mas não é pedido.
+**Reconciliação documental (sem apagar histórico; o que vale é o código):**
+- §3 acima ("sem banco de dados de domínio") está superado: existem `SaveJogo`, `Perfil`, `Avatar`, `Marco`, `AceiteTermos`, `RegistroRemocao` (ver `docs/HUB.md`).
+- `README.md` diz que `/jogo/` é entregue byte a byte; hoje `_entregar` injeta o bloco da conta após `<head>` (o arquivo em disco continua imutável).
+- Cabeçalho deste arquivo cita a base `aab55b9`; a `main` está em `2940274` (merge do PR #10).
+- Contagem de testes: 144 (2026-12-08), 192 (PR #3), 201 (máquina do criador) e **213** nesta auditoria.
+- Seções duplicadas neste arquivo ("Atualização 2026-12-10 (noite)") e em `CONTROLE_DE_ETAPAS.md` ("Ciclo PUBLICAÇÃO-01"); mantidas, só sinalizadas.
+**Testes (ambiente desta sessão, Python 3.13.18, Django 5.2.20, SQLite):** `manage.py check` sem problemas; `manage.py test`: **213 testes OK (1 pulado), 293,6 s**; SHA-256 do original conferido (`5caf5322…8bf53`).
+**Não executado:** `makemigrations --check`, `check --deploy`, `pip-audit`, jogo em navegador, FPS/celular, Safari/iOS, `coop 5E` com servidor real, hospedagem real, log do CI da `main`. Clone raso (1 commit): histórico completo não inspecionado. Python da CI e do Dockerfile é 3.12; aqui foi 3.13.
+**Pendências do criador:** D1 (destino do `coop 5E`/Bomba 5F), D2 (hospedagem comporta Redis/PostgreSQL/ASGI?), D3 (P-GAME: como integrar o adaptador), D4 (região/capacidade), D5 (LGPD/menores); ativar a proteção da `main`; merge do PR (sem merge sem autorização).
+**Próxima ação exata:** o criador revisa o PR e responde D1–D3; então iniciar a Etapa 1 (`feat/multiplayer-foundation`): Channels + Redis + PostgreSQL, dois clientes autenticados conectados, testes de conexão/autenticação/autorização. Antes: conferir `git status`, rodar `check` e `test` (esperado: 213 OK, 1 pulado).
+**Prompt de retomada:** Continue o HUB (repo leonine1983/HUB-Horizonte-do-Conhecimento). Leia `docs/PROMPT_MESTRE_MULTIPLAYER.md`, `docs/ARQUITETURA_MULTIPLAYER.md`, `docs/CHECKPOINT.md` (seção MULTIPLAYER-E0) e `docs/CONTROLE_DE_ETAPAS.md` (Trilha 3). Confira `git status`, rode `manage.py check` e `manage.py test`. Não altere `jogo_original/`, `static/jogo/` nem `apps/hub/jogo_modular/`. Sem merge sem autorização. Etapa 0 em revisão; só inicie a Etapa 1 com D1–D3 respondidas.

@@ -10,6 +10,7 @@ Estado (verificado em 2026-12-08): `manage.py check` limpo e **144 testes OK**. 
 - `docs/REGISTRO_TESTES.md` — testes executados e não executados
 - `docs/FEEDBACK_EVOLUCAO.md` — ganhos por ciclo
 - `docs/SEGURANCA.md` — verificações de segurança e riscos abertos
+- `docs/PROMPT_MESTRE_MULTIPLAYER.md` e `docs/ARQUITETURA_MULTIPLAYER.md` — frente multiplayer (plano em 10 etapas e arquitetura; Etapa 0)
 - `docs/historico/` — checkpoints antigos (índice em `INDEX.md`); `MIGRACAO-STATUS.md` e `CHANGELOG.md` seguem na raiz
 
 ## Executar
