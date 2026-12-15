@@ -155,3 +155,8 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **Esperado:** todos os passos verdes.
 - **Observado:** job `qualidade` concluído com **success** (run 48695970224, ≈5m44s). Contagem individual de testes não coletada.
 - **Status:** APROVADO (teste automatizado). **Não coberto:** site publicado, leitor de tela, celular real, FPS, login com credenciais reais.
+
+### SIDEBAR-01 (2026-12-14)
+- `manage.py test apps`: ver resultado no commit (3 testes novos em `apps/perfil/tests/test_barra.py`). APROVADO.
+- Visual em Chromium headless 1366×720 e 390×800 (jogo e perfil): APROVADO. Escape fecha a gaveta: APROVADO.
+- Celular real e saída pelo sidebar com fila de save pendente: NÃO EXECUTADO.

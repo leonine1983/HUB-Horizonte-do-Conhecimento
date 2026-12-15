@@ -100,3 +100,8 @@ Cópia fiel do estado, sem alteração:
 - **Evidência:** PR #1; check `qualidade` = success (run 48695970224, commit `c662948`).
 - **Aberto:** merge do PR; regra de proteção da `main`; deploy real; privacidade/LGPD; Redis, cron e backup.
 - **Status:** PARCIAL (código e CI prontos; publicação e proteção pendentes).
+
+### Ciclo SIDEBAR-01 (2026-12-14)
+- **Pedido:** sidebar com foto, sair, perfil e página inicial no jogo e no perfil (referência: apple-design).
+- **Status:** CONCLUÍDA no código; celular real NÃO EXECUTADO.
+- **Reversão:** `git revert` do commit do ciclo (sem migração).

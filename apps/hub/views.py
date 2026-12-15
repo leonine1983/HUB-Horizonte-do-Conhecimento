@@ -10,12 +10,14 @@ from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, StreamingHttpResponse
 from django.middleware.csrf import get_token
+from django.template.loader import render_to_string
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.html import format_html, json_script
 from django.views.decorators.http import require_GET
 
 from apps.contas.aceite import exige_aceite
+from apps.perfil.barra import contexto_barra
 
 from .saves import dados_do_usuario
 
@@ -28,7 +30,9 @@ def _entregar(request, caminho):
     corte = m.end() if m else 0
     u = request.user
     cfg = {"usuario": u.pk, "nome": u.get_full_name() or u.email or u.get_username(), "csrf": get_token(request),
-           "url": reverse("hub:salvar"), "sair": reverse("account_logout"), "saves": dados_do_usuario(u)}
+           "url": reverse("hub:salvar"), "sair": reverse("account_logout"), "saves": dados_do_usuario(u),
+           "barra": {"html": render_to_string("perfil/_barra.html", {"barra": contexto_barra(request)}, request),
+                     "css": static("conta/barra.css"), "js": static("conta/barra.js")}}
     bloco = (json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
 
     def partes():
