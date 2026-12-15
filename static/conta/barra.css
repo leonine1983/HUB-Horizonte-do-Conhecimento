@@ -1,0 +1,37 @@
+/* Sidebar da conta. Material translúcido, um só destaque (ouro do menu do jogo), alvos de 44px. */
+.hz-barra{position:fixed;inset:0 auto 0 0;z-index:620;box-sizing:border-box;width:248px;display:flex;flex-direction:column;gap:20px;overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) 14px calc(env(safe-area-inset-bottom,0px) + 16px) calc(env(safe-area-inset-left,0px) + 14px);
+  background:rgba(9,17,31,.78);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border-right:1px solid rgba(255,255,255,.11);
+  color:#e8eef6;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;
+  transform:translateX(-100%);visibility:hidden;transition:transform .32s cubic-bezier(.32,.72,0,1),visibility 0s .32s}
+.hz-aberta .hz-barra{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.hz-barra .hz-jogador{display:grid;justify-items:center;gap:4px;padding:8px;border-radius:14px;color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere}
+.hz-foto{display:grid;place-items:center;width:72px;height:72px;margin-bottom:6px;border-radius:50%;border:2px solid #f0b865;background:#14233b;color:#f0b865;font-size:28px;font-weight:700;overflow:hidden}
+.hz-foto img,.hz-abrir img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hz-jogador strong{font-size:17px;letter-spacing:-.01em}.hz-jogador small{color:#a8bbd0;font-variant-numeric:tabular-nums}
+.hz-barra .hz-nav{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;border:0}
+.hz-barra .hz-item,.hz-barra button.hz-item{display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:0 14px;border:0;border-radius:10px;background:transparent;color:#e8eef6;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;text-decoration:none;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1),background-color .14s}
+.hz-barra .hz-item[aria-current=page]{background:rgba(240,184,101,.16);color:#ffd591}
+.hz-barra .hz-saida{margin:auto 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,.11)}
+.hz-barra .hz-saida button.hz-item{color:#ffa596}
+.hz-barra .hz-item:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.hz-barra .hz-item:hover,.hz-barra button.hz-item:hover,.hz-barra .hz-jogador:hover{background:rgba(255,255,255,.08)}.hz-barra .hz-item[aria-current=page]:hover{background:rgba(240,184,101,.22)}}
+.hz-barra :focus-visible,button.hz-abrir:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body button.hz-abrir.hz-abrir{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:calc(env(safe-area-inset-left,0px) + 8px);z-index:610;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;min-height:44px;padding:0;border:2px solid #f0b865;border-radius:50%;background:#14233b;color:#f0b865;font:700 18px system-ui;cursor:pointer}
+.hz-barra button.hz-fechar{position:absolute;top:calc(env(safe-area-inset-top,0px) + 8px);right:8px;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#a8bbd0;font:28px/1 system-ui;cursor:pointer}
+.hz-veu{position:fixed;inset:0;z-index:615;background:rgba(2,6,14,.6);opacity:0;pointer-events:none;transition:opacity .25s}
+.hz-aberta .hz-veu{opacity:1;pointer-events:auto}
+.hz-aberta .hz-barra{z-index:2147483001;background:rgba(9,17,31,.96)}
+.hz-aberta .hz-veu{z-index:2147483000}
+@media (min-width:1180px) and (min-height:520px){
+  .hz-barra{transform:none;visibility:visible;transition:none}
+  body button.hz-abrir.hz-abrir,.hz-barra button.hz-fechar,.hz-veu{display:none}
+  body.hz-com-barra:not(.hz-jogo){padding-left:248px}
+  .hz-aberta .hz-barra{background:rgba(9,17,31,.78)}
+  body.hz-jogo.ra-ativo #ra-menu{box-sizing:border-box;padding-left:248px}
+}
+/* No jogo: só existe no menu inicial; some durante a partida e quando um painel do menu está aberto. */
+body.hz-jogo:not(.ra-ativo) :is(.hz-barra,.hz-abrir,.hz-veu),body.hz-jogo:has(#ra-folha-fundo:not([hidden])) :is(.hz-barra,.hz-abrir,.hz-veu){display:none!important}
+body.hz-jogo.ra-ativo #hz-sair{display:none!important}
+@media (prefers-reduced-motion:reduce){.hz-barra,.hz-aberta .hz-barra{transition:opacity .2s,visibility 0s}.hz-barra .hz-item{transition:none}.hz-barra .hz-item:active{transform:none}}
+@media (prefers-reduced-transparency:reduce){.hz-barra{background:#09111f;backdrop-filter:none;-webkit-backdrop-filter:none}}

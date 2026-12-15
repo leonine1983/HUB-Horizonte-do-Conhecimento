@@ -1,0 +1,18 @@
+<button type="button" class="hz-abrir" data-hz-abrir aria-controls="hz-barra" aria-expanded="false" aria-label="Abrir menu da conta">{% if barra.foto %}<img src="{{ barra.foto }}" alt="">{% else %}<span aria-hidden="true">{{ barra.inicial }}</span>{% endif %}</button>
+<div class="hz-veu" data-hz-fechar></div>
+<aside class="hz-barra" id="hz-barra" aria-label="Sua conta">
+  <button type="button" class="hz-fechar" data-hz-fechar aria-label="Fechar menu">&times;</button>
+  <a class="hz-jogador" href="{% url 'perfil:meu' %}">
+    <span class="hz-foto">{% if barra.foto %}<img src="{{ barra.foto }}" alt="" width="72" height="72">{% else %}<span aria-hidden="true">{{ barra.inicial }}</span>{% endif %}</span>
+    <strong>{{ barra.nome }}</strong><small>Nível {{ barra.nivel }}</small>
+  </a>
+  <nav class="hz-nav" aria-label="Menu da conta">
+    <a class="hz-item" href="{% url 'site_publico:inicio' %}">Página inicial</a>
+    <a class="hz-item" href="{% url 'hub:jogo' %}"{% if barra.rota|slice:':3' == 'hub' %} aria-current="page"{% endif %}>Jogo</a>
+    <a class="hz-item" href="{% url 'perfil:meu' %}"{% if barra.rota == 'perfil:meu' %} aria-current="page"{% endif %}>Meu perfil</a>
+  </nav>
+  <form class="hz-saida" method="post" action="{% url 'account_logout' %}" data-hz-sair>
+    <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+    <button type="submit" class="hz-item">Sair</button>
+  </form>
+</aside>

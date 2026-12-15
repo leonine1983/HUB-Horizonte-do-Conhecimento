@@ -113,6 +113,16 @@
     b.style.cssText = 'position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:50%;transform:translateX(-50%);z-index:2147483646;min-height:32px;padding:4px 14px;background:#0b1020cc;color:#fff;border:1px solid #ffffff66;border-radius:16px;font:14px system-ui;cursor:pointer';
     b.addEventListener('click', function () { b.blur(); sair(); });
     document.body.appendChild(b);
+    // Sidebar do menu inicial (HTML pronto do servidor). Se o CSS falhar, não é inserido e o botão Sair continua.
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = cfg.barra.css;
+    css.onload = function () {
+      var caixa = document.createElement('div'); caixa.innerHTML = cfg.barra.html;
+      while (caixa.firstChild) document.body.appendChild(caixa.firstChild);
+      document.body.classList.add('hz-com-barra', 'hz-jogo');
+      var s = document.createElement('script'); s.src = cfg.barra.js; document.body.appendChild(s);
+      document.querySelector('[data-hz-sair]').addEventListener('submit', function (e) { e.preventDefault(); sair(); });
+    };
+    document.head.appendChild(css);
   });
   if (conflito) aviso('Carregamos o progresso mais novo da sua conta. Toque para recarregar.');
   window.addEventListener('online', function () { agendar(0); });

@@ -233,3 +233,9 @@ PR #7 (LEGAL-01): check `qualidade` = success; merge pendente. 201 testes OK na 
 **Testes:** contas, perfil, site_publico e hub (conta, jogo, entrega, pwa) nesta sessão; `test_modular` e `test_pwa_instalar` não rodados aqui.
 **Pendente:** revisar os textos antes de ligar; teste visual da tela de aceite.
 **Prompt de retomada:** Continue o HUB (repo leonine1983/HUB-Horizonte-do-Conhecimento). PR #7 (privacidade e regras, commit d0eff0a) com CI verde, aguardando merge do criador. LEGAL-02 (novo aceite, DJANGO_EXIGIR_ACEITE, desligado por padrão) está no legal-02.patch, sobre a branch feat/privacidade-e-regras: aplicar com git am na branch feat/novo-aceite, rodar manage.py test, push e PR; mesclar depois do #7. Não alterar jogo_original/; sem merge sem autorização.
+
+## Ciclo SIDEBAR-01 (2026-12-14) — branch `feat/sidebar-conta`
+- Sidebar da conta no menu inicial do jogo e nas páginas de perfil: foto, Página inicial, Jogo, Meu perfil, Sair.
+- HTML único: `apps/perfil/templates/perfil/_barra.html`; estilo e script em `static/conta/barra.{css,js}`; no jogo, inserido por `saves.js` (o HTML original não mudou).
+- No jogo aparece só com `body.ra-ativo`; na partida continua o botão Sair antigo. Fixo a partir de 1180×520; abaixo disso, gaveta.
+- Pendente: teste em celular real; revisão e merge.
