@@ -239,3 +239,8 @@ PR #7 (LEGAL-01): check `qualidade` = success; merge pendente. 201 testes OK na 
 - HTML único: `apps/perfil/templates/perfil/_barra.html`; estilo e script em `static/conta/barra.{css,js}`; no jogo, inserido por `saves.js` (o HTML original não mudou).
 - No jogo aparece só com `body.ra-ativo`; na partida continua o botão Sair antigo. Fixo a partir de 1180×520; abaixo disso, gaveta.
 - Pendente: teste em celular real; revisão e merge.
+**LEGAL-02b (2026-12-14):** branch enviada (56f5dd5). Fluxo login, aceite e perfil verificado no Chromium a 390 px; corrigida a mensagem de erro da tela de aceite (`legal-03.patch`). `test_pwa_instalar` 6 OK. PR #7 e PR da `feat/novo-aceite` pendentes.
+
+## BACKUP-01 (2026-12-14)
+PR #7/#8: conteúdo LEGAL na `main` (52cf03c), CI do #8 OK. Nesta branch `feat/backup`: mensagem do aceite (LEGAL-02b), `tools/backup.py`, timer systemd, `docs/BACKUP.md`, política cita backups e `TERMOS_VERSAO=2026-12-14-provisoria`. Falta: instalar no servidor, cópia externa, alerta, ensaio de restauração; confirmar se a hospedagem atual permite gpg e agendamento; revisar textos antes de ligar `DJANGO_EXIGIR_ACEITE`.
+**Retomada:** aplicar `backup-01.patch` sobre a `main`, testar, PR; não alterar `jogo_original/`; sem merge sem autorização.

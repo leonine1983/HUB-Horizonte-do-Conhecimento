@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Backup cifrado (AES-256, via gpg) do banco SQLite e das mídias. Só biblioteca padrão.
+
+Ambiente: DJANGO_DB_PATH, DJANGO_MEDIA_ROOT (os mesmos do site), HUB_BACKUP_DIR e HUB_BACKUP_SENHA_ARQUIVO.
+Uso:  python tools/backup.py                      cria o backup e aplica a retenção
+      python tools/backup.py restaurar ARQ PASTA  abre um backup numa pasta vazia (nunca sobre a produção)
+"""
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+import tarfile
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+DIARIOS, MENSAIS = 30, 12
+PADRAO = "hub-*.tar.gz.gpg"
+
+
+def _gpg(senha: Path, pasta_gpg: str, *args):
+    subprocess.run(["gpg", "--homedir", pasta_gpg, "--batch", "--yes", "--quiet", "--no-symkey-cache",
+                    "--pinentry-mode", "loopback", "--passphrase-file", str(senha), *args], check=True)
+
+
+def _podar(pasta: Path, manter: int):
+    for velho in sorted(pasta.glob(PADRAO))[:-manter]:
+        velho.unlink()
+
+
+def criar(banco: Path, midia: Path, destino: Path, senha: Path, agora=None) -> Path:
+    if not banco.is_file():
+        raise SystemExit(f"Banco não encontrado: {banco}")
+    if not midia.is_dir():
+        raise SystemExit(f"Pasta de mídias não encontrada: {midia}. Corrija DJANGO_MEDIA_ROOT; sem isso o backup sairia sem as fotos.")
+    if not senha.is_file() or len(senha.read_text().strip()) < 20:
+        raise SystemExit("O arquivo da senha precisa existir e ter ao menos 20 caracteres.")
+    agora = agora or datetime.now(timezone.utc)
+    diarios, mensais = destino / "diarios", destino / "mensais"
+    for pasta in (diarios, mensais):
+        pasta.mkdir(parents=True, exist_ok=True)
+    saida = diarios / f"hub-{agora:%Y%m%d-%H%M%S}.tar.gz.gpg"
+    with tempfile.TemporaryDirectory() as tmp:
+        copia, pacote = Path(tmp) / "db.sqlite3", Path(tmp) / "pacote.tar.gz"
+        origem, alvo = sqlite3.connect(banco), sqlite3.connect(copia)
+        try:
+            origem.backup(alvo)  # cópia consistente mesmo com o site em uso
+            if alvo.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                raise SystemExit("A cópia do banco falhou na verificação de integridade.")
+        finally:
+            origem.close()
+            alvo.close()
+        with tarfile.open(pacote, "w:gz") as tar:
+            tar.add(copia, "db.sqlite3")
+            tar.add(midia, "media")
+        parcial = saida.with_suffix(".parcial")
+        _gpg(senha, tmp, "--symmetric", "--cipher-algo", "AES256", "--output", str(parcial), str(pacote))
+        parcial.replace(saida)
+    if not list(mensais.glob(f"hub-{agora:%Y%m}*.tar.gz.gpg")):
+        shutil.copy2(saida, mensais / saida.name)
+    _podar(diarios, DIARIOS)
+    _podar(mensais, MENSAIS)
+    return saida
+
+
+def restaurar(arquivo: Path, pasta: Path, senha: Path):
+    if not hasattr(tarfile, "data_filter"):
+        raise SystemExit("Restaurar exige Python 3.12 ou mais novo (extração segura do tarfile). Use o Python do .venv do site.")
+    pasta.mkdir(parents=True, exist_ok=True)
+    if any(pasta.iterdir()):
+        raise SystemExit(f"A pasta de restauração precisa estar vazia: {pasta}")
+    with tempfile.TemporaryDirectory() as tmp:
+        pacote = Path(tmp) / "pacote.tar.gz"
+        _gpg(senha, tmp, "--decrypt", "--output", str(pacote), str(arquivo))
+        with tarfile.open(pacote) as tar:
+            tar.extractall(pasta, filter="data")
+
+
+def _env(nome: str) -> Path:
+    valor = os.environ.get(nome, "").strip()
+    if not valor:
+        raise SystemExit(f"Defina a variável {nome}.")
+    return Path(valor)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    senha = _env("HUB_BACKUP_SENHA_ARQUIVO")
+    if sys.argv[1:2] == ["restaurar"] and len(sys.argv) == 4:
+        restaurar(Path(sys.argv[2]), Path(sys.argv[3]), senha)
+        print("Restaurado em", sys.argv[3])
+    elif len(sys.argv) == 1:
+        print(criar(_env("DJANGO_DB_PATH"), _env("DJANGO_MEDIA_ROOT"), _env("HUB_BACKUP_DIR"), senha))
+    else:
+        raise SystemExit(__doc__)
