@@ -105,3 +105,36 @@ Cópia fiel do estado, sem alteração:
 - **Pedido:** sidebar com foto, sair, perfil e página inicial no jogo e no perfil (referência: apple-design).
 - **Status:** CONCLUÍDA no código; celular real NÃO EXECUTADO.
 - **Reversão:** `git revert` do commit do ciclo (sem migração).
+
+## G. Trilha 3 — Multiplayer (10 etapas, 0–9) — aberta em 2026-12-15
+Origem: PDF "Arquitetura multiplayer do HUB — plano de evolução". Regras e critérios em `docs/PROMPT_MESTRE_MULTIPLAYER.md`; arquitetura em `docs/ARQUITETURA_MULTIPLAYER.md`. Esta trilha usa os estados do protocolo de desenvolvimento contínuo (`NÃO INICIADA`, `EM PLANEJAMENTO`, `EM DESENVOLVIMENTO`, `EM TESTES`, `BLOQUEADA`, `CONCLUÍDA`). Não renumera as trilhas 1 e 2. Mapeia sobre M03/M05/M08 apenas depois de decisão do criador.
+
+| Etapa | Nome | Status | Dependências | Checkpoint / branch |
+|---|---|---|---|---|
+| 0 | Auditoria e preparação | **EM TESTES** (docs prontos; aguarda revisão do PR e D1–D3) | — | `CHECKPOINT.md` MULTIPLAYER-E0 · `feat/auditoria-arquitetura-multiplayer` |
+| 1 | Fundação técnica (Channels, Redis, PostgreSQL) | **EM TESTES** (código pronto; aguarda CI do PR, revisão e implantação) | 0 + D2 | `CHECKPOINT.md` MULTIPLAYER-E1 · `feat/multiplayer-foundation` |
+| 2 | Salas e grupos | NÃO INICIADA | 1 | `feat/multiplayer-lobbies` |
+| 3 | Primeira partida cooperativa (2–4) | NÃO INICIADA | 2 + D1, D3 | `feat/multiplayer-coop` |
+| 4 | Perfil e progressão verificada | NÃO INICIADA | 3 | `feat/profile-progression` |
+| 5 | Comunidade e chat (com moderação) | NÃO INICIADA | 4 + D5 | `feat/community` |
+| 6 | PWA e notificações push | NÃO INICIADA | 5 | `feat/push-replays` |
+| 7 | Replays e destaques | NÃO INICIADA | 3, 6 | `feat/push-replays` |
+| 8 | Voz e expansão de modos | NÃO INICIADA | 5, 7 + D5 | `feat/multiplayer-voz` |
+| 9 | Battle Royale "Último Explorador" (8–12) | NÃO INICIADA | 8 e coop estável | `feat/battle-royale` |
+
+### Etapa 0 (ficha)
+- **Objetivo:** auditar o estado real, reconciliar a documentação, definir a arquitetura e o ambiente, e registrar decisões abertas.
+- **Subetapas:** 0.1 auditoria (feita) · 0.2 mapa de sistemas do jogo e do `coop 5E` (feito) · 0.3 reconciliação documental (feita em nova seção) · 0.4 `ARQUITETURA_MULTIPLAYER.md` (feita) · 0.5 especificação do ambiente local (feita, não implementada) · 0.6 decisões D1–D5 (registradas, sem resposta).
+- **Sistemas afetados:** nenhum de runtime. Somente `docs/`.
+- **Critérios de aceite:** documentos refletem o código (feito); nada apagado (feito); hash do original conferido (feito); `check` limpo e suíte registrada (213 OK, 1 pulado); PR aberto sem merge (ver `CHECKPOINT.md`).
+- **Riscos:** linhas do original citadas valem só para o hash atual; clone raso.
+- **Reversão:** `git revert` do commit (somente documentação).
+- **Decisões D1–D3 respondidas em 2026-12-15** (ver `CHECKPOINT.md`); falta confirmar o domínio a liberar.
+- **Próxima ação:** revisão do PR; confirmar o domínio; iniciar a Etapa 1 (`feat/multiplayer-foundation`).
+
+### Etapa 1 (ficha)
+- **Objetivo:** Channels + Redis + PostgreSQL; dois clientes autenticados conectados; testes de conexão, autenticação e autorização.
+- **Subetapas:** 1.1 dependências e camada de canais (feita) · 1.2 ASGI, validação de origem e consumidor de diagnóstico (feita) · 1.3 `DATABASE_URL` opcional e PostgreSQL (feita; **migração de dados de produção NÃO feita**) · 1.4 nginx/compose/CI (escritos; **só validados por sintaxe, não implantados**) · 1.5 implantação no servidor e migração SQLite→PostgreSQL (**pendente, do criador/servidor**).
+- **Sistemas afetados:** `config/asgi.py`, `config/settings.py`, `apps/multiplayer/` (novo), `requirements.txt`, `deploy/`, `docker-compose.yml`, `.github/workflows/ci.yml`. Produção continua em Gunicorn/SQLite até a implantação.
+- **Critérios de aceite:** dois clientes autenticados conectados (feito, inclusive entre 2 processos); anônimo, origem estranha, conta inativa, sem aceite e mensagem inválida recusados (feito); SQLite e PostgreSQL passam (feito); sem perda de contas/saves/perfis (migração real **não executada**).
+- **Reversão:** `git revert`; sem `DATABASE_URL`/`REDIS_URL` nada muda no comportamento; o processo Daphne é independente do Gunicorn.

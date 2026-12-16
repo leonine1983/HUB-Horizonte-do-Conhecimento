@@ -160,3 +160,22 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - `manage.py test apps`: ver resultado no commit (3 testes novos em `apps/perfil/tests/test_barra.py`). APROVADO.
 - Visual em Chromium headless 1366×720 e 390×800 (jogo e perfil): APROVADO. Escape fecha a gaveta: APROVADO.
 - Celular real e saída pelo sidebar com fila de save pendente: NÃO EXECUTADO.
+
+---
+
+### T-MP-E0-01 — Linha de base da Etapa 0 do multiplayer (2026-12-15)
+- **Etapa:** MULTIPLAYER-E0. **Ambiente:** sessão da assistente, Python 3.13.18, Django 5.2.20, SQLite, `main` em `2940274`, clone raso.
+- **Procedimento:** `python manage.py check`; `python manage.py test`; `sha256sum jogo_original/HUB_ECO_E33_leve.html`; leitura do código (`config/`, `apps/`, `deploy/`) e busca por rede/laço no original.
+- **Esperado:** check limpo, suíte verde, hash igual ao travado em `JOGO_ORIGINAL_SHA256`.
+- **Observado:** check sem problemas; **213 testes OK (1 pulado) em 293,6 s**; hash `5caf5322e5514960dbdbc05daab05c3d3749a22446f664b95b84a0038078bf53` igual ao travado.
+- **Status:** APROVADO (automatizado). Nenhum código de runtime foi alterado nesta etapa.
+- **Não executado:** `makemigrations --check`, `check --deploy`, `pip-audit`, navegador/jogo, FPS, celular, Safari/iOS, servidor real, log do CI.
+
+---
+
+### T-MP-E1-01 — Fundação do multiplayer (2026-12-15)
+- **Etapa:** MULTIPLAYER-E1. **Ambiente:** sessão da assistente, Python 3.13.18, Django 5.2.20; PostgreSQL 16 e Redis locais temporários.
+- **Procedimento:** `manage.py test apps.multiplayer` (SQLite/memória e PostgreSQL/Redis); `manage.py test` completo nas duas configurações; dois processos Daphne + cliente `websockets` (ponta a ponta); `pip-audit -r requirements.txt`; `check`, `check --deploy`, `makemigrations --check`.
+- **Esperado:** dois autenticados conectam e se veem; anônimo e origem estranha recusados; suítes verdes.
+- **Observado:** 9/9 do app; **226 OK (1 pulado)** em SQLite e em PostgreSQL+Redis; ponta a ponta entre 2 processos OK; anônimo = HTTP 403; pip-audit sem vulnerabilidades; `check --deploy` com os mesmos 3 avisos de antes.
+- **Status:** APROVADO (automatizado, local). **Não executado:** servidor real, nginx real, `docker compose up`, CI do PR, navegador/celular, carga, reconexão, migração de dados de produção.
