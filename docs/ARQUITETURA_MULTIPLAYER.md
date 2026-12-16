@@ -101,7 +101,8 @@ O que **se aproveita**: valores iniciais (4 jogadores, 100 ms), representação 
 **Cliente:** o PDF sugere `game/multiplayer/`. No repositório, scripts do cliente injetados vivem em `static/conta/`; proponho `static/multiplayer/` (escrito à mão, **fora** de `static/jogo/`, que é gerado). A pasta final depende da decisão D3 e da convenção de geração.
 **Documentos:** `docs/ARQUITETURA_MULTIPLAYER.md` (este), `PROTOCOLO_MULTIPLAYER.md` e `SEGURANCA_MULTIPLAYER.md` (criados quando a Etapa 1/3 definir o contrato), `CHECKPOINT.md`, `CONTROLE_DE_ETAPAS.md`, `REGISTRO_TESTES.md` (existentes).
 
-## 7. Ambiente local reproduzível (especificação para a Etapa 1; **não implementado**)
+## 7. Ambiente local reproduzível (especificado na Etapa 0; **implementado em parte na Etapa 1**, ver `CHECKPOINT.md` MULTIPLAYER-E1)
+> Etapa 1: `REDIS_URL`, `DATABASE_URL`, ASGI com validação de origem e `DiagnosticoConsumer` existem e foram testados localmente com PostgreSQL 16 e Redis reais; nginx/compose/CI foram escritos mas não implantados. A lista abaixo continua sendo a especificação completa.
 
 - Serviços: PostgreSQL (versão LTS), Redis, processo ASGI (Daphne ou Uvicorn), além do web atual.
 - Variáveis (nomes, sem valores): `DATABASE_URL`, `REDIS_URL`, `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_DB_PATH` (continua para desenvolvimento).

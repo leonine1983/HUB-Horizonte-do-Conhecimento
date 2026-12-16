@@ -7,3 +7,34 @@ services:
     environment:
       GUNICORN_FORWARDED_ALLOW_IPS: "*"   # atrás do proxy do compose; restrinja ao IP/rede do proxy se possível
     ports: ["127.0.0.1:8000:8000"]
+
+  # --- Multiplayer (Etapa 1) --- só sobem com: docker compose --profile multiplayer up -d --build
+  # NÃO TESTADO nesta etapa (sem Docker no ambiente de desenvolvimento da sessão). Defina POSTGRES_PASSWORD no .env.
+  redis:
+    image: redis:7-alpine
+    profiles: ["multiplayer"]
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+  postgres:
+    image: postgres:16-alpine
+    profiles: ["multiplayer"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: horizonte
+      POSTGRES_USER: horizonte
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    volumes: ["pgdados:/var/lib/postgresql/data"]
+  horizonte-ws:
+    build: .
+    profiles: ["multiplayer"]
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgres://horizonte:${POSTGRES_PASSWORD:?}@postgres:5432/horizonte
+    command: ["daphne", "-b", "0.0.0.0", "-p", "8001", "config.asgi:application"]
+    ports: ["127.0.0.1:8001:8001"]
+    depends_on: [redis, postgres]
+
+volumes:
+  pgdados:

@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "apps.site_publico",
     "apps.contas",
     "apps.perfil",
+    "apps.multiplayer",
     "django.contrib.admin",
 ]
 
@@ -70,6 +71,26 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": {"ENGINE": "django.db.backends.sqlite3", "NAME": os.environ.get("DJANGO_DB_PATH") or BASE_DIR / "db.sqlite3"}
 }
+# Multiplayer (Etapa 1): DATABASE_URL (postgres://usuario:senha@host:porta/banco) troca o SQLite por PostgreSQL.
+# Sem DATABASE_URL nada muda (desenvolvimento e testes continuam em SQLite).
+_URL_BANCO = os.environ.get("DATABASE_URL", "")
+if _URL_BANCO:
+    from urllib.parse import unquote, urlparse
+    _u = urlparse(_URL_BANCO)
+    if _u.scheme not in ("postgres", "postgresql"):
+        raise RuntimeError("DATABASE_URL deve começar com postgres:// ou postgresql://")
+    DATABASES["default"] = {
+        "ENGINE": "django.db.backends.postgresql", "NAME": unquote(_u.path.lstrip("/")), "USER": unquote(_u.username or ""),
+        "PASSWORD": unquote(_u.password or ""), "HOST": _u.hostname or "", "PORT": str(_u.port or ""),
+        "CONN_MAX_AGE": int(os.environ.get("DJANGO_CONN_MAX_AGE", "60")), "CONN_HEALTH_CHECKS": True,
+    }
+
+# Multiplayer (Etapa 1): camada de canais. REDIS_URL liga o Redis; sem ele, camada em memória (um processo só: dev e testes).
+_URL_REDIS = os.environ.get("REDIS_URL", "")
+if _URL_REDIS:
+    CHANNEL_LAYERS = {"default": {"BACKEND": "channels_redis.core.RedisChannelLayer", "CONFIG": {"hosts": [_URL_REDIS]}}}
+else:
+    CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
 
 LANGUAGE_CODE = "pt-br"
 TIME_ZONE = "America/Sao_Paulo"

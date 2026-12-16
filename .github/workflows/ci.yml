@@ -23,6 +23,20 @@ jobs:
     timeout-minutes: 25
     env:
       DJANGO_SECRET_KEY: ci-chave-somente-para-testes-nao-usar-em-producao
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: horizonte
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
 
@@ -39,6 +53,12 @@ jobs:
 
       - name: Verificação do Django
         run: python manage.py check
+
+      - name: Multiplayer em PostgreSQL e Redis reais
+        env:
+          DATABASE_URL: postgres://postgres:ci@127.0.0.1:5432/horizonte
+          REDIS_URL: redis://127.0.0.1:6379/0
+        run: python manage.py test apps.multiplayer
 
       - name: Migrações em dia
         run: python manage.py makemigrations --check --dry-run
