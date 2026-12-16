@@ -16,7 +16,9 @@ if not DEBUG and SECRET_KEY.startswith("dev-inseguro"):
     raise RuntimeError("Defina DJANGO_SECRET_KEY em produção.")
 DOMINIO_PUBLICO = "horizonte-conhecimento.cauans.solutions.icu"  # um único domínio: usado no SEO
 DOMINIO_HOSPEDAGEM = "app-producao-hubhorizontedoco-zfex.hospedagemelastica.com.br"
-_PUBLICOS = (DOMINIO_PUBLICO, DOMINIO_HOSPEDAGEM)
+# Domínio liberado pelo criador (2026-12-15) para o multiplayer: hosts, CSRF e WebSocket (wss) na CSP do jogo.
+DOMINIO_MULTIPLAYER = "horizonte-conhecimento.cauans-solutions.icu"
+_PUBLICOS = (DOMINIO_PUBLICO, DOMINIO_HOSPEDAGEM, DOMINIO_MULTIPLAYER)
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(("localhost", "127.0.0.1", "testserver", *_PUBLICOS))).split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", ",".join(f"https://{h}" for h in _PUBLICOS)).split(",") if o]
 

@@ -244,3 +244,9 @@ PR #7 (LEGAL-01): check `qualidade` = success; merge pendente. 201 testes OK na 
 ## BACKUP-01 (2026-12-14)
 PR #7/#8: conteúdo LEGAL na `main` (52cf03c), CI do #8 OK. Nesta branch `feat/backup`: mensagem do aceite (LEGAL-02b), `tools/backup.py`, timer systemd, `docs/BACKUP.md`, política cita backups e `TERMOS_VERSAO=2026-12-14-provisoria`. Falta: instalar no servidor, cópia externa, alerta, ensaio de restauração; confirmar se a hospedagem atual permite gpg e agendamento; revisar textos antes de ligar `DJANGO_EXIGIR_ACEITE`.
 **Retomada:** aplicar `backup-01.patch` sobre a `main`, testar, PR; não alterar `jogo_original/`; sem merge sem autorização.
+
+## MULTIPLAYER-DOMINIO (2026-12-15) — branch `feat/dominio-multiplayer` (sobre a `main`)
+**Pedido do criador:** liberar `horizonte-conhecimento.cauans-solutions.icu` (com hífen; confirmado por ele como o domínio válido para o multiplayer). Não substitui `DOMINIO_PUBLICO` (SEO continua em `...cauans.solutions.icu`).
+**Feito:** `DOMINIO_MULTIPLAYER` em `config/settings.py` (entra em `ALLOWED_HOSTS` e `CSRF_TRUSTED_ORIGINS`); `wss://<domínio>` em `connect-src` da CSP do jogo (`config/seguranca.py`, original e modular; CSP do portal intacta). Teste: `apps/hub/tests/test_dominio_multiplayer.py`.
+**Testes:** `check` limpo; `makemigrations --check` sem mudanças; suíte completa **216 OK (1 pulado)**.
+**Não feito / não verificado:** a origem permitida nas conexões WebSocket (Etapa 1, com o Channels); DNS, certificado TLS e vhost do nginx para esse domínio (`deploy/nginx-horizonte.conf` ainda só cita o domínio com ponto e não tem `Upgrade`); `DJANGO_ALLOWED_HOSTS` e `DJANGO_CSRF_TRUSTED_ORIGINS` definidos no servidor **substituem** os padrões e precisam incluir o domínio novo.
