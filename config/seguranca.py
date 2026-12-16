@@ -19,9 +19,10 @@ def _politica(diretivas):
 # O jogo carrega do CDN (versões fixas) BufferGeometryUtils e onnxruntime-web (three/qrcode/jsqr têm cópia local). Medido em
 # docs/CSP-M8.md. Remover estes hosts = vendorizar esses arquivos (pendência M8/M9; ideal também com SRI).
 CDNS_JOGO = ["https://cdn.jsdelivr.net", "https://unpkg.com"]
+WS_MULTIPLAYER = [f"wss://{settings.DOMINIO_MULTIPLAYER}"]  # só o domínio liberado pelo criador; sem curinga
 _COMUM = {
     "default-src": ["'self'"], "style-src": ["'self'", "'unsafe-inline'"], "img-src": ["'self'", "data:", "blob:"],
-    "media-src": ["'self'", "data:", "blob:"], "font-src": ["'self'", "data:"], "connect-src": ["'self'", "data:", "blob:", *CDNS_JOGO],
+    "media-src": ["'self'", "data:", "blob:"], "font-src": ["'self'", "data:"], "connect-src": ["'self'", "data:", "blob:", *CDNS_JOGO, *WS_MULTIPLAYER],
     "worker-src": ["'self'", "blob:"], "object-src": ["'none'"], "base-uri": ["'self'"], "form-action": ["'self'"],
     "frame-ancestors": ["'none'"],
 }
