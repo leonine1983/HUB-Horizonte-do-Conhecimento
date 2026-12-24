@@ -179,3 +179,11 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **Esperado:** dois autenticados conectam e se veem; anônimo e origem estranha recusados; suítes verdes.
 - **Observado:** 9/9 do app; **226 OK (1 pulado)** em SQLite e em PostgreSQL+Redis; ponta a ponta entre 2 processos OK; anônimo = HTTP 403; pip-audit sem vulnerabilidades; `check --deploy` com os mesmos 3 avisos de antes.
 - **Status:** APROVADO (automatizado, local). **Não executado:** servidor real, nginx real, `docker compose up`, CI do PR, navegador/celular, carga, reconexão, migração de dados de produção.
+
+---
+
+### T-AUD-2026-12-24 — Auditoria de retomada
+- **Ambiente:** sessão da assistente, Linux, Python 3.13 sem Django, Node 22, Chromium (Playwright) com WebGL por software; `main` em `0f8cf10`.
+- **APROVADO:** SHA-256 do original; sintaxe de 121 `.py` e do JS de `static/conta` e `static/portal/js`; original e modular abertos por servidor estático, rede externa bloqueada (7 canvas, 82 scripts, 835 ids, sem erros de página; 404 nas 3 vozes opcionais); teste novo do proxy com stubs (falha na `main`, passa na correção, PR #14).
+- **Informativo:** passadas 6–11 continuam ausentes; CI `qualidade` do PR #13 = success.
+- **NÃO EXECUTADO:** suíte Django, `check --deploy`, `pip-audit`, `nginx -t`, produção, aparelhos reais, leitor de tela, jogabilidade.
