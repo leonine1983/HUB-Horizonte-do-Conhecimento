@@ -47,6 +47,8 @@
       headers: { 'Content-Type': 'application/json', 'X-CSRFToken': cfg.csrf }, body: corpo })
       .then(function (r) {
         if (r.status === 401 || r.status === 403 || r.status === 409) { parado = true; aviso('Sua sessão mudou ou expirou. Entre de novo para salvar na sua conta.'); }
+        // Recusa que se repetiria igual (formato ou tamanho): para de tentar e avisa; a fila continua no aparelho.
+        if (r.status === 400 || r.status === 413) { parado = true; aviso('Não conseguimos salvar na sua conta. O progresso novo está só neste aparelho. Toque para tentar de novo.'); }
         if (!r.ok) throw new Error(r.status);
         return r.json();
       })
@@ -66,6 +68,7 @@
     if (!document.body) return document.addEventListener('DOMContentLoaded', function () { aviso(texto); });
     var a = document.createElement('a');
     a.textContent = texto; a.href = location.href;
+    a.setAttribute('role', 'alert');
     a.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:2147483647;padding:12px;background:#fff3c4;color:#1b1b1b;font:16px system-ui;border-radius:8px;text-align:center';
     document.body.appendChild(a);
   }
