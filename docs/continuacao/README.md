@@ -10,7 +10,7 @@ Um arquivo por etapa. Comece pelo [checkpoint](../CHECKPOINT.md) e pelo [control
 | HUB-004 Backup com PostgreSQL | NÃO INICIADA | [HUB-004-backup-postgresql.md](HUB-004-backup-postgresql.md) |
 | HUB-005 Fechar a fundação do multiplayer (Etapa 1) | EM TESTES | [HUB-005-multiplayer-fundacao.md](HUB-005-multiplayer-fundacao.md) |
 | HUB-006 Salas, convites e presença (Etapa 2) | BLOQUEADA | [HUB-006-multiplayer-salas.md](HUB-006-multiplayer-salas.md) |
-| HUB-007 Robustez do salvamento | NÃO INICIADA | [HUB-007-saves-robustez.md](HUB-007-saves-robustez.md) |
+| HUB-007 Robustez do salvamento | EM TESTES | [HUB-007-saves-robustez.md](HUB-007-saves-robustez.md) |
 | HUB-008 Pendências de portal e perfil | NÃO INICIADA | [HUB-008-portal-perfil-conteudo.md](HUB-008-portal-perfil-conteudo.md) |
 | HUB-009 Modularização do jogo (migração M5) | REQUER DECISÃO | [HUB-009-jogo-modularizacao.md](HUB-009-jogo-modularizacao.md) |
 | HUB-010 Política de evolução do gameplay, mundo e NPCs | REQUER DECISÃO | [HUB-010-gameplay-politica.md](HUB-010-gameplay-politica.md) |

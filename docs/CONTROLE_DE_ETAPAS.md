@@ -6,7 +6,7 @@ Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTRO
 
 ## Progresso
 **11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
-Etapas abertas: 2 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 4 NÃO INICIADA · 1 EM ANÁLISE.
+Etapas abertas: 3 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 3 NÃO INICIADA · 1 EM ANÁLISE.
 
 ## Entregas concluídas (não reabrir)
 "Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
@@ -35,7 +35,7 @@ Etapas abertas: 2 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 4 NÃO INICIA
 | [HUB-004](continuacao/HUB-004-backup-postgresql.md) | Backup com PostgreSQL | Persistência e salvamento | NÃO INICIADA | Alta |
 | [HUB-005](continuacao/HUB-005-multiplayer-fundacao.md) | Fechar a fundação do multiplayer (Etapa 1) | Multiplayer | EM TESTES | Alta |
 | [HUB-006](continuacao/HUB-006-multiplayer-salas.md) | Salas, convites e presença (Etapa 2) | Multiplayer | BLOQUEADA | Média |
-| [HUB-007](continuacao/HUB-007-saves-robustez.md) | Robustez do salvamento | Persistência e salvamento | NÃO INICIADA | Alta |
+| [HUB-007](continuacao/HUB-007-saves-robustez.md) | Robustez do salvamento | Persistência e salvamento | EM TESTES | Alta |
 | [HUB-008](continuacao/HUB-008-portal-perfil-conteudo.md) | Pendências de portal e perfil | Portal, contas e perfis | NÃO INICIADA | Baixa |
 | [HUB-009](continuacao/HUB-009-jogo-modularizacao.md) | Modularização do jogo (migração M5) | Estrutura do jogo 3D | REQUER DECISÃO | Média |
 | [HUB-010](continuacao/HUB-010-gameplay-politica.md) | Política de evolução do gameplay, mundo e NPCs | Personagens, mundo, mecânicas e IA | REQUER DECISÃO | Média |
@@ -44,7 +44,7 @@ Etapas abertas: 2 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 4 NÃO INICIA
 | [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | REQUER DECISÃO | Crítica |
 
-**Ordem recomendada:** HUB-014 → HUB-001 (integrar) → HUB-007 → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
+**Ordem recomendada:** HUB-014 → integrar HUB-001 e HUB-007 (parte 1) → HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
 ## Fichas
 ### HUB-001 — Proxy aceita saves e foto de perfil
@@ -129,13 +129,13 @@ Etapas abertas: 2 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 4 NÃO INICIA
 | Campo | Descrição |
 |---|---|
 | Objetivo | Falha de envio nunca fica invisível para o jogador. |
-| Situação | **NÃO INICIADA** |
+| Situação | **EM TESTES** |
 | Prioridade | Alta |
-| Dependências | — |
-| Arquivos envolvidos | `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py` |
-| Critérios de aceite | Com 413 simulado, o aviso aparece e não há nova tentativa em laço. Fila local preservada. Saves normais inalterados. |
-| Testes | Teste Playwright novo em `testes_e2e/`. `python manage.py test apps.hub` → OK. |
-| Evidências | `test_conta` (4 testes) no CI; não há teste automatizado do `saves.js`. |
+| Dependências | HUB-014 (CI) |
+| Arquivos envolvidos | `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py` |
+| Critérios de aceite | PR #16 integrado. Disputa de criação não responde 500. Saves normais inalterados. |
+| Testes | `python testes_e2e/saves_recusa.py` → tudo OK. `python manage.py test apps.hub` → OK. |
+| Evidências | `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014). O script de navegador não roda no CI. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-007-saves-robustez.md) |
 
 ### HUB-008 — Pendências de portal e perfil

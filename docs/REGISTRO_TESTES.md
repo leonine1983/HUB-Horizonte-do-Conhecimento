@@ -188,3 +188,11 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **Informativo:** passadas 6–11 continuam ausentes; CI `qualidade` do PR #13 = success.
 - **CI (PRs #14 e #15):** suíte 227 e 226 OK (2 pulados); `check --deploy` sem falha; `pip-audit` **reprovado** (Pillow 13.0.0, CVE-2026-137940, HUB-014).
 - **NÃO EXECUTADO:** suíte Django local, `nginx -t`, produção, aparelhos reais, leitor de tela, jogabilidade.
+
+---
+
+### T-HUB007-2026-12-24 — Aviso de save recusado
+- **Procedimento:** `testes_e2e/saves_recusa.py` (Chromium, sem Django, respostas simuladas) antes e depois da mudança em `saves.js`; CI do PR #16.
+- **APROVADO:** 413 e 400 avisam, um único envio, fila preservada; 200 sem aviso; 500 segue tentando. CI: 226 testes OK (2 pulados).
+- **REPROVADO no CI:** `pip-audit` (Pillow 13.0.0, HUB-014).
+- **NÃO EXECUTADO:** servidor real, celular, leitor de tela.
