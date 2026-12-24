@@ -186,4 +186,5 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **Ambiente:** sessão da assistente, Linux, Python 3.13 sem Django, Node 22, Chromium (Playwright) com WebGL por software; `main` em `0f8cf10`.
 - **APROVADO:** SHA-256 do original; sintaxe de 121 `.py` e do JS de `static/conta` e `static/portal/js`; original e modular abertos por servidor estático, rede externa bloqueada (7 canvas, 82 scripts, 835 ids, sem erros de página; 404 nas 3 vozes opcionais); teste novo do proxy com stubs (falha na `main`, passa na correção, PR #14).
 - **Informativo:** passadas 6–11 continuam ausentes; CI `qualidade` do PR #13 = success.
-- **NÃO EXECUTADO:** suíte Django, `check --deploy`, `pip-audit`, `nginx -t`, produção, aparelhos reais, leitor de tela, jogabilidade.
+- **CI (PRs #14 e #15):** suíte 227 e 226 OK (2 pulados); `check --deploy` sem falha; `pip-audit` **reprovado** (Pillow 13.0.0, CVE-2026-137940, HUB-014).
+- **NÃO EXECUTADO:** suíte Django local, `nginx -t`, produção, aparelhos reais, leitor de tela, jogabilidade.

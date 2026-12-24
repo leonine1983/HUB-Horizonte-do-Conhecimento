@@ -9,16 +9,16 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 
 ## Estado comprovado
 - `main` em `0f8cf10` (merge do PR #13 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
-- CI `qualidade` do PR #13: success.
+- CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes).
 - Hash do original conferido em 2026-12-24.
 - Original e modular abrem no Chromium (GPU por software, sem rede externa) sem erros de página.
-- 11 entregas verificadas e 13 etapas abertas: [controle](CONTROLE_DE_ETAPAS.md).
+- 11 entregas verificadas e 14 etapas abertas: [controle](CONTROLE_DE_ETAPAS.md).
 
 ## Etapas
 - **Última concluída:** E10, fundação de código do multiplayer (PR #13). A etapa de fechamento segue aberta (HUB-005).
 - **Em andamento:** [HUB-001](continuacao/HUB-001-proxy-limite-upload.md), no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), sem merge.
 - **Último commit relacionado:** `a20a54c` (`fix/nginx-limite-upload`).
-- **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); documentação (PR de governança).
+- **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); documentação (PR #15).
 
 ## Testes desta auditoria
 | Verificação | Resultado |
@@ -27,12 +27,16 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 | Sintaxe de 121 arquivos `.py` e do JS de `static/conta` e `static/portal/js` | OK |
 | Abertura original e modular no Chromium | OK (7 canvas, 82 scripts, 835 ids) |
 | Teste novo do proxy, com stubs | falha na `main`, passa no PR #14 |
-| Suíte Django (226 testes contados no código) | **não executada** neste ambiente (sem Django); último registro: 226 OK, 1 pulado, em 2026-12-15 |
-| Produção, aparelhos reais, leitor de tela, `nginx -t`, `pip-audit` | não executados |
+| Suíte Django no CI, PR #15 (só documentação) | 226 testes OK, 2 pulados |
+| Suíte Django no CI, PR #14 | 227 testes OK, 2 pulados |
+| `pip-audit` no CI | **reprovado** (Pillow 13.0.0, CVE-2026-137940) |
+| Suíte Django local | não executada (sem Django neste ambiente) |
+| Produção, aparelhos reais, leitor de tela, `nginx -t` | não executados |
 
 ## Problemas conhecidos
 | Grau | Problema | Etapa |
 |---|---|---|
+| Crítico | CI reprova todo PR (CVE no Pillow) | HUB-014 |
 | Crítico | Ambiente publicado não verificado (DEBUG, disco, backup) | HUB-002 |
 | Crítico | Consentimento de menores declaratório; textos provisórios; biografia pública sem moderação | HUB-003 |
 | Alto | Nginx de exemplo recusa fotos e saves grandes (corrigido no PR #14) | HUB-001 |
@@ -43,10 +47,10 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 | Médio | e2e não autenticam | HUB-013 |
 
 ## Bloqueios e decisões do responsável
-Hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · como evoluir o gameplay (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
+Pillow: esperar a 13.1.0 ou exceção temporária (HUB-014) · hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · como evoluir o gameplay (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
 
 ## Próxima ação exata
-1. Conferir o CI do PR #14 e do PR de documentação; integrar com autorização.
+1. Resolver [HUB-014](continuacao/HUB-014-ci-pillow.md), reexecutar o CI dos PRs #14 e #15 e integrar com autorização.
 2. Iniciar **HUB-007**: aviso ao jogador quando o save for recusado. Arquivo: [HUB-007-saves-robustez.md](continuacao/HUB-007-saves-robustez.md).
 
 ## Como abrir um novo chat

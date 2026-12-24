@@ -3,7 +3,7 @@
 ## A. Identificação
 - **ID:** HUB-001 · **Frente:** Fundação e produção
 - **Objetivo:** O nginx de exemplo aceita todo envio que a aplicação aceita.
-- **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** —
+- **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
 - **Atualizado em:** 2026-12-24
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `a20a54c`
 
@@ -16,8 +16,8 @@ O nginx fica na frente do Gunicorn (e do Daphne em `/ws/`). Limites da aplicaç�
 - **Modificado:** Os dois arquivos acima, na branch `fix/nginx-limite-upload` (commit `a20a54c`).
 - **Decisões:** Um limite único no bloco `server`, sem duplicar `location` com cabeçalhos de proxy.
 - **Problemas:** Com `1m`, fotos comuns de celular e lotes grandes de save recebiam 413.
-- **Testes:** Lógica do teste com stubs, sem Django: falha com o arquivo da `main`, passa com o corrigido. Suíte Django: a cargo do CI do PR #14.
-- **Pendências:** Conferir o CI, revisar e integrar o PR; `nginx -t` e verificação no proxy realmente usado.
+- **Testes:** CI do PR #14 (2026-12-24): suíte 227 testes OK (2 pulados), incluindo o novo; o job `qualidade` falhou só na auditoria de dependências (HUB-014).
+- **Pendências:** CI verde (depende de HUB-014), revisar e integrar o PR; `nginx -t` e verificação no proxy realmente usado.
 
 ## D. Estado atual
 Correção publicada no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), **sem merge**. Enquanto o PR não entrar, a `main` continua com `1m`.
@@ -25,7 +25,7 @@ Correção publicada no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do
 **Arquivos:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py`
 
 ## E. Próxima tarefa
-1. Abrir o PR #14 e conferir o check `qualidade`. 2. Com autorização do responsável, fazer o merge. 3. No servidor, rodar `nginx -t`, recarregar e enviar uma foto de 3 MB. Se a hospedagem não usar este arquivo, configurar o limite equivalente no painel dela.
+1. Depois de HUB-014, reexecutar o check `qualidade` do PR #14. 2. Com autorização do responsável, fazer o merge. 3. No servidor, rodar `nginx -t`, recarregar e enviar uma foto de 3 MB. Se a hospedagem não usar este arquivo, configurar o limite equivalente no painel dela.
 
 ## F. Critérios de aceite
 - Check `qualidade` do PR #14 verde.
