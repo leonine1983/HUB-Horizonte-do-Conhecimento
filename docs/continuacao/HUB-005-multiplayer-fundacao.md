@@ -5,7 +5,7 @@
 - **Objetivo:** Fundação segura para exposição e validada no servidor.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-002 (implantação), HUB-004 (antes de migrar o banco)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `162c396` (merge do PR #16 na `main`)
+- **Commit de origem:** `24b6c78` (merge do PR #18 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -15,7 +15,7 @@ Channels em processo ASGI separado só para `/ws/`; HTTP continua no Gunicorn. R
 - **Implementado:** `DiagnosticoConsumer` em `/ws/multiplayer/diagnostico/` com sessão, origem, aceite, limite de 2 KB e protocolo `v:1`; Redis e PostgreSQL opcionais (PR #13).
 - **Modificado:** Nada nesta auditoria.
 - **Decisões:** D1: `coop 5E`/Arena Bomba 5F são especificação do protocolo v2. D2: hospedagem aceita os serviços (não verificado). D3: cliente entra pelo bloco injetado em `_entregar`.
-- **Problemas:** Todos entram no mesmo grupo (`mp_diagnostico`): qualquer conta autenticada vê o nome de usuário de quem conecta. Sem limite de conexões ou de mensagens. A conexão não é reavaliada após logout.
+- **Problemas:** Todos entram no mesmo grupo (`mp_diagnostico`): qualquer conta autenticada vê o nome de usuário de quem conecta. Sem limite de conexões ou de mensagens. A conexão não é reavaliada após logout. Por leitura, sem execução: no `docker-compose.yml`, só `horizonte-ws` recebe `DATABASE_URL`; se o `.env` não a definir, o site usa SQLite e o WebSocket usa PostgreSQL, e a sessão não seria reconhecida.
 - **Testes:** 9 testes em `apps/multiplayer` (CI roda com PostgreSQL e Redis). PR #13: `qualidade` = success.
 - **Pendências:** Restringir o diagnóstico; implantar; migrar dados; D4 (capacidade) e D5 (menores).
 

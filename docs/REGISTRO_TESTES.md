@@ -211,3 +211,11 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **REPROVADO (antes):** 2 testes novos com `IntegrityError`, CI do PR #18.
 - **APROVADO (depois):** CI `qualidade`, 229 testes, 2 pulados.
 - **PENDENTE:** concorrência real e PostgreSQL; merge.
+
+---
+
+### T-HUB004-2026-12-25 — Backup com PostgreSQL
+- **APROVADO:** local, contra PostgreSQL 16 real: backup, restauração em banco vazio, senha errada sem pacote, SQLite inalterado.
+- **REPROVADO (e corrigido):** no CI, dump feito com `pg_dump` 18 não restaurou num servidor 16.
+- **APROVADO:** CI `qualidade` do PR #19, 232 testes (3 pulados) e ensaio com usuários, saves e mídias.
+- **PENDENTE:** servidor real, cópia externa, merge. PR #18 (HUB-007) integrado em `24b6c78`.

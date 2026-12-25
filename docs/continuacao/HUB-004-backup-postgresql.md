@@ -3,34 +3,34 @@
 ## A. Identificação
 - **ID:** HUB-004 · **Frente:** Persistência e salvamento
 - **Objetivo:** O backup cobre o banco realmente em uso.
-- **Status:** NÃO INICIADA · **Prioridade:** Alta · **Dependências:** Necessária antes de usar `DATABASE_URL` em produção
+- **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** Necessária antes de usar `DATABASE_URL` em produção
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `162c396` (merge do PR #16 na `main`)
+- **Commit de origem:** `24b6c78` (merge do PR #18 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
 Desde a Etapa 1 do multiplayer, `DATABASE_URL` troca o SQLite por PostgreSQL. O backup é anterior a isso.
 
 ## C. Histórico
-- **Implementado:** Backup AES-256 (gpg) de SQLite e mídias, retenção 30/12, restauração em pasta vazia.
-- **Modificado:** Nada nesta auditoria.
-- **Decisões:** Só biblioteca padrão e ferramentas do sistema.
-- **Problemas:** `tools/backup.py` usa apenas `sqlite3`: com PostgreSQL, as contas e saves ficariam fora do backup.
-- **Testes:** `test_backup` (4 testes) no CI, só SQLite.
-- **Pendências:** Suporte a `pg_dump`; cópia externa; alerta de falha; ensaio de restauração.
+- **Implementado:** Com `DATABASE_URL`, o backup leva um `pg_dump` (`db.dump`) e as mídias; sem ela, o SQLite como antes. Ensaio de restauração no CI e restauração documentada.
+- **Modificado:** `tools/backup.py`, `apps/hub/tests/test_backup.py`, `docs/BACKUP.md`, `.github/workflows/ci.yml`, branch `feat/backup-postgresql`.
+- **Decisões:** Senha do banco só pelo ambiente. `pg_dump`/`pg_restore` na mesma versão principal do servidor.
+- **Problemas:** Um `pg_dump` mais novo que o servidor gera o backup sem erro, mas a restauração falha (visto no CI: cliente 18, servidor 16). O `postgres` do `docker-compose.yml` não publica porta, então um backup fora do compose não o alcança.
+- **Testes:** CI: 232 testes OK (3 pulados); no passo dedicado, o ensaio de usuários, saves e mídias restaurados passou com cliente e servidor 16.
+- **Pendências:** Integrar o PR #19; ensaio no servidor real; cópia externa; alerta de falha; arranjo com compose.
 
 ## D. Estado atual
-Função `criar()` recebe um caminho de arquivo SQLite; não lê `DATABASE_URL`.
+No [PR #19](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/19), **aguardando merge**. Não usado em produção.
 
 **Arquivos:** `tools/backup.py`, `apps/hub/tests/test_backup.py`, `docs/BACKUP.md`
 
 ## E. Próxima tarefa
-Em `tools/backup.py`, quando `DATABASE_URL` começar com `postgres`, gerar o dump com `pg_dump -Fc` (senha por `PGPASSWORD`, nunca na linha de comando) no lugar da cópia SQLite; falhar com mensagem clara se `pg_dump` não existir. Acrescentar teste no CI com o serviço PostgreSQL já existente e documentar a restauração.
+1. Com autorização, integrar o PR #19. 2. No servidor, rodar o backup e restaurar num banco vazio, conferindo a versão do `pg_dump`. 3. Definir cópia externa e alerta de falha (decisão do responsável).
 
 ## F. Critérios de aceite
-- Com `DATABASE_URL`, o pacote contém o dump e as mídias.
-- Sem `DATABASE_URL`, comportamento atual preservado.
-- Restauração do dump num banco vazio reproduz usuários e saves.
+- Com `DATABASE_URL`, o pacote contém o dump e as mídias (cumprido no PR #19).
+- Sem `DATABASE_URL`, comportamento preservado (suíte verde).
+- Restauração num banco vazio reproduz usuários e saves (cumprido no CI).
 
 ## G. Testes
 - `python manage.py test apps.hub.tests.test_backup` em SQLite e PostgreSQL → OK.

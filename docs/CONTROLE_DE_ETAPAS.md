@@ -1,12 +1,12 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `162c396` (merge do PR #16 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `24b6c78` (merge do PR #18 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
 ## Progresso
 **11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
-Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIADA · 1 EM ANÁLISE.
+Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 2 NÃO INICIADA · 1 EM ANÁLISE.
 
 ## Entregas concluídas (não reabrir)
 "Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
@@ -32,7 +32,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | [HUB-001](continuacao/HUB-001-proxy-limite-upload.md) | Proxy aceita saves e foto de perfil | Fundação e produção | EM TESTES | Alta |
 | [HUB-002](continuacao/HUB-002-producao.md) | Implantação e verificação em produção | Testes, documentação e produção | BLOQUEADA | Crítica |
 | [HUB-003](continuacao/HUB-003-privacidade-menores.md) | Privacidade de menores e LGPD | Segurança e LGPD | REQUER DECISÃO | Crítica |
-| [HUB-004](continuacao/HUB-004-backup-postgresql.md) | Backup com PostgreSQL | Persistência e salvamento | NÃO INICIADA | Alta |
+| [HUB-004](continuacao/HUB-004-backup-postgresql.md) | Backup com PostgreSQL | Persistência e salvamento | EM TESTES | Alta |
 | [HUB-005](continuacao/HUB-005-multiplayer-fundacao.md) | Fechar a fundação do multiplayer (Etapa 1) | Multiplayer | EM TESTES | Alta |
 | [HUB-006](continuacao/HUB-006-multiplayer-salas.md) | Salas, convites e presença (Etapa 2) | Multiplayer | BLOQUEADA | Média |
 | [HUB-007](continuacao/HUB-007-saves-robustez.md) | Robustez do salvamento | Persistência e salvamento | EM TESTES | Alta |
@@ -44,7 +44,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
-**Ordem recomendada:** HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
+**Ordem recomendada:** HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
 ## Fichas
 ### HUB-001 — Proxy aceita saves e foto de perfil
@@ -90,13 +90,13 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | Campo | Descrição |
 |---|---|
 | Objetivo | O backup cobre o banco realmente em uso. |
-| Situação | **NÃO INICIADA** |
+| Situação | **EM TESTES** |
 | Prioridade | Alta |
 | Dependências | Necessária antes de usar `DATABASE_URL` em produção |
 | Arquivos envolvidos | `tools/backup.py`, `apps/hub/tests/test_backup.py`, `docs/BACKUP.md` |
-| Critérios de aceite | Com `DATABASE_URL`, o pacote contém o dump e as mídias. Sem `DATABASE_URL`, comportamento atual preservado. Restauração do dump num banco vazio reproduz usuários e saves. |
+| Critérios de aceite | Com `DATABASE_URL`, o pacote contém o dump e as mídias (cumprido no PR #19). Sem `DATABASE_URL`, comportamento preservado (suíte verde). Restauração num banco vazio reproduz usuários e saves (cumprido no CI). |
 | Testes | `python manage.py test apps.hub.tests.test_backup` em SQLite e PostgreSQL → OK. |
-| Evidências | `test_backup` (4 testes) no CI, só SQLite. |
+| Evidências | CI: 232 testes OK (3 pulados); no passo dedicado, o ensaio de usuários, saves e mídias restaurados passou com cliente e servidor 16. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-004-backup-postgresql.md) |
 
 ### HUB-005 — Fechar a fundação do multiplayer (Etapa 1)
@@ -133,7 +133,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | Prioridade | Alta |
 | Dependências | HUB-014 (CI) |
 | Arquivos envolvidos | `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py` |
-| Critérios de aceite | PR #16 integrado (cumprido). Disputa de criação não responde 500 (cumprido no PR #18; falta o merge). Saves normais inalterados (suíte verde). |
+| Critérios de aceite | PR #16 integrado (cumprido). Disputa de criação não responde 500 (cumprido; PR #18 integrado). Saves normais inalterados (suíte verde). |
 | Testes | `python testes_e2e/saves_recusa.py` → tudo OK. `python manage.py test apps.hub` → OK. |
 | Evidências | Parte 2: os 2 testes novos falharam com `IntegrityError` antes da correção; depois, CI com 229 testes OK (2 pulados). A disputa é simulada no SQLite; não houve concorrência real nem PostgreSQL. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-007-saves-robustez.md) |
