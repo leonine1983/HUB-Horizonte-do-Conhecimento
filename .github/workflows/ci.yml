@@ -90,4 +90,7 @@ jobs:
       - name: Auditoria de dependências
         run: |
           pip install pip-audit
-          pip-audit -r requirements.txt
+          # EXCEÇÃO TEMPORÁRIA (autorizada em 2026-12-25, etapa HUB-014): CVE-2026-137940 (Pillow ImageMath),
+          # sem versão corrigida publicada. Remover quando o Pillow 13.1.0 sair (prevista para 2027-01-02)
+          # e passar requirements.txt para pillow>=13.1,<14.
+          pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
