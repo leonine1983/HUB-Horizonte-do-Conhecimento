@@ -204,3 +204,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **PENDENTE:** merge; remover a exceção quando o Pillow 13.1.0 for publicado.
 - **2026-12-25, após o merge (autorizado) do PR #17 (`3a32cf3`):** CI `qualidade` APROVADO na `main` e nos PRs #14, #15 e #16. O item "merge" acima está concluído.
 - **2026-12-25:** PRs #14 (`a8f9f39`) e #16 (`162c396`) integrados com autorização. **PENDENTE:** validação no servidor publicado e em celular.
+
+---
+
+### T-HUB007-P2-2026-12-25 — Criação simultânea do mesmo save
+- **REPROVADO (antes):** 2 testes novos com `IntegrityError`, CI do PR #18.
+- **APROVADO (depois):** CI `qualidade`, 229 testes, 2 pulados.
+- **PENDENTE:** concorrência real e PostgreSQL; merge.

@@ -16,7 +16,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 
 ## Etapas
 - **Última concluída:** E10, fundação de código do multiplayer (PR #13). A etapa de fechamento segue aberta (HUB-005).
-- **Em andamento:** [HUB-001](continuacao/HUB-001-proxy-limite-upload.md), no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), e [HUB-007](continuacao/HUB-007-saves-robustez.md), no PR #16; ambos integrados em 2026-12-25, com validação no servidor (e parte 2 da HUB-007) pendente.
+- **Em andamento:** [HUB-001](continuacao/HUB-001-proxy-limite-upload.md), no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), e [HUB-007](continuacao/HUB-007-saves-robustez.md). PRs #14 e #16 integrados em 2026-12-25; parte 2 da HUB-007 no PR #18, aguardando merge; validação no servidor pendente.
 - **Último commit relacionado:** `164a3e7` (`fix/saves-aviso-recusa`).
 - **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); `static/conta/saves.js`, `testes_e2e/saves_recusa.py` (PR #16); `.github/workflows/ci.yml` (PR #17); documentação (PR #15).
 
@@ -55,7 +55,7 @@ hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou 
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. Continuar **HUB-007**, parte 2 (criação simultânea da mesma chave). Arquivo: [HUB-007-saves-robustez.md](continuacao/HUB-007-saves-robustez.md).
+2. Integrar o PR #18 (HUB-007, parte 2) e seguir para **HUB-004** (backup cobrindo PostgreSQL).
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:

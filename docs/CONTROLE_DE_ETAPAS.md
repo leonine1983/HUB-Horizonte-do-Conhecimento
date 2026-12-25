@@ -44,7 +44,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
-**Ordem recomendada:** HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
+**Ordem recomendada:** HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
 ## Fichas
 ### HUB-001 — Proxy aceita saves e foto de perfil
@@ -133,9 +133,9 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | Prioridade | Alta |
 | Dependências | HUB-014 (CI) |
 | Arquivos envolvidos | `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py` |
-| Critérios de aceite | PR #16 integrado (cumprido em 2026-12-25). Disputa de criação não responde 500. Saves normais inalterados. |
+| Critérios de aceite | PR #16 integrado (cumprido). Disputa de criação não responde 500 (cumprido no PR #18; falta o merge). Saves normais inalterados (suíte verde). |
 | Testes | `python testes_e2e/saves_recusa.py` → tudo OK. `python manage.py test apps.hub` → OK. |
-| Evidências | `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014); verde em 2026-12-25 após a exceção. O script de navegador não roda no CI. |
+| Evidências | Parte 2: os 2 testes novos falharam com `IntegrityError` antes da correção; depois, CI com 229 testes OK (2 pulados). A disputa é simulada no SQLite; não houve concorrência real nem PostgreSQL. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-007-saves-robustez.md) |
 
 ### HUB-008 — Pendências de portal e perfil
