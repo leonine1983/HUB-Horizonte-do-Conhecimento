@@ -1,6 +1,6 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `74fdf8c` (merge do PR #21 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `d666f9c` (merge do PR #22 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
@@ -81,7 +81,7 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA �
 | Prioridade | Crítica |
 | Dependências | Revisão jurídica; SMTP para o vínculo com responsável |
 | Arquivos envolvidos | `docs/PRIVACIDADE-MENORES.md`, `apps/perfil/`, `apps/contas/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html` |
-| Critérios de aceite | Regras registradas (cumprido). Perfil público sem biografia e foto (cumprido no PR; falta o merge). Vínculo com responsável antes de perfil público e modos em grupo. Textos revisados por advogado e `DJANGO_EXIGIR_ACEITE=1`. |
+| Critérios de aceite | Regras registradas (cumprido). Perfil público sem biografia e foto (cumprido). Denúncia e contato publicados (cumprido no PR; falta o merge). Vínculo com responsável antes de perfil público e modos em grupo. Textos revisados por advogado e `DJANGO_EXIGIR_ACEITE=1`. |
 | Testes | `python manage.py test apps.contas apps.perfil apps.site_publico` → OK. Conta sem aceite é levada a `/accounts/aceite/`. |
 | Evidências | `apps/contas`, `apps/perfil` e `test_legal` rodam no CI. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-003-privacidade-menores.md) |

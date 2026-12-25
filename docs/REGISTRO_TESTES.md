@@ -231,3 +231,9 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 ### T-HUB003-R2-2026-12-25 — Perfil público sem biografia e foto
 - Visitante e outra conta não veem biografia nem foto (404): ver o CI `qualidade` do PR.
 - **PENDENTE:** conferência visual em navegador e servidor real.
+
+---
+
+### T-HUB003-R6R8-2026-12-25 — Denúncia, ocultação e contato
+- Ver o CI `qualidade` do PR (testes e `makemigrations --check`). PR #22 (R2) integrado em `d666f9c`.
+- **PENDENTE:** `migrate` e conferência visual no servidor; tela do admin não testada.

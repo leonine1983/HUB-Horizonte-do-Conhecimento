@@ -29,6 +29,8 @@ class Perfil(models.Model):
     avatar = models.ForeignKey(Avatar, models.SET_NULL, null=True, blank=True)
     publico = models.BooleanField("perfil público", default=False)
     mostrar_foto = models.BooleanField("mostrar minha foto no perfil público", default=False)
+    # HUB-003, R6: só a equipe altera; o dono não consegue reexibir um perfil ocultado.
+    oculto_pela_equipe = models.BooleanField("oculto pela equipe", default=False)
     # Progressão: lida do save da conta; nunca entra em formulário.
     @cached_property
     def progresso(self):

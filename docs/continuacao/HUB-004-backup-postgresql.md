@@ -5,7 +5,7 @@
 - **Objetivo:** O backup cobre o banco realmente em uso.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** Necessária antes de usar `DATABASE_URL` em produção
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `74fdf8c` (merge do PR #21 na `main`)
+- **Commit de origem:** `d666f9c` (merge do PR #22 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

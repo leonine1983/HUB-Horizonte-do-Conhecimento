@@ -149,6 +149,9 @@ CONTATO = {
 }
 # Quem RECEBE as mensagens do formulário. Vazio = formulário desativado (nada é enviado nem guardado).
 CONTATO_DESTINO = ler_email(os.environ.get("DJANGO_CONTATO_DESTINO", "")) or CONTATO["email"]
+# Contato público sobre dados e denúncias (HUB-003, R6 e R8), informado pelo responsável em 2026-12-25.
+# Separado de CONTATO para não ligar o formulário, que depende de SMTP.
+PRIVACIDADE_EMAIL = ler_email(os.environ.get("DJANGO_PRIVACIDADE_EMAIL", "cauans.technology@gmail.com"))
 # Atrás do nginx (X-Forwarded-For) o IP real é o ÚLTIMO item da lista; sem proxy confiável usa-se REMOTE_ADDR.
 CONTATO_PROXY_CONFIAVEL = os.environ.get("DJANGO_TRUST_PROXY", os.environ.get("DJANGO_HTTPS", "0")) == "1"
 CONTATO_LIMITE_POR_IP = int(os.environ.get("DJANGO_CONTATO_LIMITE_IP", "5"))  # tentativas por hora, por IP (guardado só como hash)
