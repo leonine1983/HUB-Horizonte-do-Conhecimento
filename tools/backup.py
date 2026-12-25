@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Backup cifrado (AES-256, via gpg) do banco SQLite e das mídias. Só biblioteca padrão.
+"""Backup cifrado (AES-256, via gpg) do banco (SQLite ou PostgreSQL) e das mídias. Só biblioteca padrão.
 
-Ambiente: DJANGO_DB_PATH, DJANGO_MEDIA_ROOT (os mesmos do site), HUB_BACKUP_DIR e HUB_BACKUP_SENHA_ARQUIVO.
+Ambiente: DJANGO_MEDIA_ROOT e DATABASE_URL ou DJANGO_DB_PATH (os mesmos do site), HUB_BACKUP_DIR e
+HUB_BACKUP_SENHA_ARQUIVO. Com DATABASE_URL o pacote leva db.dump (pg_dump -Fc); sem ela, db.sqlite3.
 Uso:  python tools/backup.py                      cria o backup e aplica a retenção
       python tools/backup.py restaurar ARQ PASTA  abre um backup numa pasta vazia (nunca sobre a produção)
 """
@@ -14,6 +15,7 @@ import tarfile
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 DIARIOS, MENSAIS = 30, 12
 PADRAO = "hub-*.tar.gz.gpg"
@@ -29,8 +31,46 @@ def _podar(pasta: Path, manter: int):
         velho.unlink()
 
 
-def criar(banco: Path, midia: Path, destino: Path, senha: Path, agora=None) -> Path:
-    if not banco.is_file():
+def _ambiente_pg(url: str) -> dict:
+    """Variáveis do libpq a partir da DATABASE_URL, lida como em config/settings.py.
+
+    A senha vai pelo ambiente: na linha de comando ela apareceria na lista de processos.
+    """
+    u = urlparse(url)
+    if u.scheme not in ("postgres", "postgresql"):
+        raise SystemExit("DATABASE_URL deve começar com postgres:// ou postgresql://")
+    partes = {"PGDATABASE": unquote(u.path.lstrip("/")), "PGUSER": unquote(u.username or ""),
+              "PGPASSWORD": unquote(u.password or ""), "PGHOST": u.hostname or "", "PGPORT": str(u.port or "")}
+    if not partes["PGDATABASE"]:
+        raise SystemExit("A DATABASE_URL não informa o nome do banco.")
+    return {**os.environ, **{k: v for k, v in partes.items() if v}}
+
+
+def _dump_postgres(url: str, saida: Path):
+    ambiente = _ambiente_pg(url)
+    for programa in ("pg_dump", "pg_restore"):
+        if not shutil.which(programa):
+            raise SystemExit(f"{programa} não encontrado. Instale o cliente do PostgreSQL (versão igual ou maior que a do servidor).")
+    if subprocess.run(["pg_dump", "--format=custom", "--no-password", "--file", str(saida)], env=ambiente).returncode:
+        raise SystemExit("O pg_dump falhou (mensagem acima). Nenhum backup foi criado.")
+    if subprocess.run(["pg_restore", "--list", str(saida)], stdout=subprocess.DEVNULL).returncode:
+        raise SystemExit("O dump gerado não pôde ser lido pelo pg_restore. Nenhum backup foi criado.")
+
+
+def _copiar_sqlite(banco: Path, copia: Path):
+    origem, alvo = sqlite3.connect(banco), sqlite3.connect(copia)
+    try:
+        origem.backup(alvo)  # cópia consistente mesmo com o site em uso
+        if alvo.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+            raise SystemExit("A cópia do banco falhou na verificação de integridade.")
+    finally:
+        origem.close()
+        alvo.close()
+
+
+def criar(banco, midia: Path, destino: Path, senha: Path, agora=None, url: str = "") -> Path:
+    """Com `url` (DATABASE_URL) o banco é o PostgreSQL e `banco` é ignorado."""
+    if not url and not banco.is_file():
         raise SystemExit(f"Banco não encontrado: {banco}")
     if not midia.is_dir():
         raise SystemExit(f"Pasta de mídias não encontrada: {midia}. Corrija DJANGO_MEDIA_ROOT; sem isso o backup sairia sem as fotos.")
@@ -42,17 +82,14 @@ def criar(banco: Path, midia: Path, destino: Path, senha: Path, agora=None) -> P
         pasta.mkdir(parents=True, exist_ok=True)
     saida = diarios / f"hub-{agora:%Y%m%d-%H%M%S}.tar.gz.gpg"
     with tempfile.TemporaryDirectory() as tmp:
-        copia, pacote = Path(tmp) / "db.sqlite3", Path(tmp) / "pacote.tar.gz"
-        origem, alvo = sqlite3.connect(banco), sqlite3.connect(copia)
-        try:
-            origem.backup(alvo)  # cópia consistente mesmo com o site em uso
-            if alvo.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
-                raise SystemExit("A cópia do banco falhou na verificação de integridade.")
-        finally:
-            origem.close()
-            alvo.close()
+        nome = "db.dump" if url else "db.sqlite3"
+        copia, pacote = Path(tmp) / nome, Path(tmp) / "pacote.tar.gz"
+        if url:
+            _dump_postgres(url, copia)
+        else:
+            _copiar_sqlite(banco, copia)
         with tarfile.open(pacote, "w:gz") as tar:
-            tar.add(copia, "db.sqlite3")
+            tar.add(copia, nome)
             tar.add(midia, "media")
         parcial = saida.with_suffix(".parcial")
         _gpg(senha, tmp, "--symmetric", "--cipher-algo", "AES256", "--output", str(parcial), str(pacote))
@@ -91,6 +128,8 @@ if __name__ == "__main__":
         restaurar(Path(sys.argv[2]), Path(sys.argv[3]), senha)
         print("Restaurado em", sys.argv[3])
     elif len(sys.argv) == 1:
-        print(criar(_env("DJANGO_DB_PATH"), _env("DJANGO_MEDIA_ROOT"), _env("HUB_BACKUP_DIR"), senha))
+        url = os.environ.get("DATABASE_URL", "").strip()
+        banco = None if url else _env("DJANGO_DB_PATH")
+        print(criar(banco, _env("DJANGO_MEDIA_ROOT"), _env("HUB_BACKUP_DIR"), senha, url=url))
     else:
         raise SystemExit(__doc__)
