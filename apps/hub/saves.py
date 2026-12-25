@@ -1,6 +1,6 @@
 import json
 
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
@@ -11,6 +11,25 @@ MAX_CORPO, MAX_TOTAL, MAX_CHAVES = 6_000_000, 6_000_000, 200
 
 def dados_do_usuario(usuario):
     return {s.chave: [s.valor, s.versao, s.origem] for s in SaveJogo.objects.filter(usuario=usuario)}
+
+
+def _gravar(usuario, s, chave, valor, base, origem):
+    """Aplica a regra de versão a uma chave. Devolve o registro gravado, ou None em caso de conflito."""
+    s = s or SaveJogo(usuario=usuario, chave=chave)
+    if s.versao != base and s.origem != origem and s.valor != valor:
+        return None
+    novo = s.pk is None
+    s.valor, s.origem, s.versao = valor, origem, s.versao + 1
+    try:
+        with transaction.atomic():  # savepoint: a falha não invalida a transação externa
+            s.save()
+    except IntegrityError:
+        # Outra requisição criou a mesma chave depois da leitura: a regra vale sobre o registro dela.
+        atual = SaveJogo.objects.select_for_update().filter(usuario=usuario, chave=chave).first() if novo else None
+        if atual is None:
+            raise
+        return _gravar(usuario, atual, chave, valor, base, origem)
+    return s
 
 
 @require_POST
@@ -37,12 +56,10 @@ def salvar(request):
         if len(finais) > MAX_CHAVES or sum(finais.values()) > MAX_TOTAL:
             return JsonResponse({"erro": "cota"}, status=413)
         for chave, valor, base in itens:
-            s = atuais.get(chave) or SaveJogo(usuario=request.user, chave=chave)
-            if s.versao != base and s.origem != origem and s.valor != valor:
+            s = _gravar(request.user, atuais.get(chave), chave, valor, base, origem)
+            if s is None:
                 conflitos.append(chave)
                 continue
-            s.valor, s.origem, s.versao = valor, origem, s.versao + 1
-            s.save()
             atuais[chave] = s
             versoes[chave] = s.versao
     return JsonResponse({"versoes": versoes, "conflitos": conflitos})
