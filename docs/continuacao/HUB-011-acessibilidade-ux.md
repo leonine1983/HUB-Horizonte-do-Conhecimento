@@ -5,7 +5,7 @@
 - **Objetivo:** Avançar rumo à WCAG 2.2 AA com testes manuais.
 - **Status:** EM ANÁLISE · **Prioridade:** Alta · **Dependências:** Testadores com leitor de tela; HUB-010 para mudanças dentro do jogo
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `281e559` (merge do PR #20 na `main`)
+- **Commit de origem:** `74fdf8c` (merge do PR #21 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

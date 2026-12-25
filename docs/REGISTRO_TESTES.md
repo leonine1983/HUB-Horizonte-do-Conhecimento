@@ -225,3 +225,9 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 ### T-HUB005-2026-12-25 — Diagnóstico só para a equipe
 - Conta comum recusada com 4403 e sem anúncio de presença: ver o CI `qualidade` do PR (`apps.multiplayer`, PostgreSQL e Redis).
 - **PENDENTE:** `wss://` em servidor real. PR #19 (HUB-004) integrado em `d72ff9e`.
+
+---
+
+### T-HUB003-R2-2026-12-25 — Perfil público sem biografia e foto
+- Visitante e outra conta não veem biografia nem foto (404): ver o CI `qualidade` do PR.
+- **PENDENTE:** conferência visual em navegador e servidor real.

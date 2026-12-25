@@ -15,11 +15,10 @@ class PerfilForm(forms.ModelForm):
         model = Perfil
         # Minimização de dados (LGPD, art. 6º, III): a data de nascimento não é pedida,
         # pois nada no portal a usa e há menores entre os jogadores.
-        fields = ["apelido", "biografia", "publico", "mostrar_foto"]
+        fields = ["apelido", "biografia", "publico"]
         help_texts = {
-            "biografia": "Não escreva telefone, endereço, escola ou outros dados pessoais.",
-            "publico": "Qualquer pessoa com o seu link poderá ver apelido, nível e biografia.",
-            "mostrar_foto": "Só vale se o perfil for público.",
+            "biografia": "Só você vê. Mesmo assim, não escreva telefone, endereço, escola ou outros dados pessoais.",
+            "publico": "Qualquer pessoa com o seu link poderá ver só o apelido e o nível. Não use o seu nome no apelido.",
         }
 
     def clean_nova_foto(self):

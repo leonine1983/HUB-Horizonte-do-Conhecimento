@@ -8,7 +8,7 @@ Plataforma educacional (10 a 15 anos): jogo 3D em Three.js r185, portal Django 5
 Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`main`).
 
 ## Estado comprovado
-- `main` em `281e559` (merge do PR #20 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
+- `main` em `74fdf8c` (merge do PR #21 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
 - CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes). Em 2026-12-25, com a exceção do PR #17 na `main`, passou na `main` e nos PRs #14–#16.
 - Hash do original conferido em 2026-12-25.
 - Original e modular abrem no Chromium (GPU por software, sem rede externa) sem erros de página.
@@ -55,7 +55,7 @@ hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou 
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. **HUB-003**, regra R2: perfil público sem biografia e foto. A implantação (HUB-002) foi adiada pelo responsável.
+2. **HUB-003**: integrar o PR da regra R2 e seguir para R6 e R8 (denúncia e e-mail de contato).
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:
