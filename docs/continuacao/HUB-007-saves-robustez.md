@@ -20,7 +20,7 @@ HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a
 - **Pendências:** Integrar o PR #16; testar em servidor real e celular; concorrência (parte 2).
 
 ## D. Estado atual
-Parte 1 no [PR #16](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/16), **sem merge**. Parte 2 não iniciada.
+Parte 1 no [PR #16](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/16), **integrado** em 2026-12-25. Parte 2 não iniciada.
 
 **Arquivos:** `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py`
 

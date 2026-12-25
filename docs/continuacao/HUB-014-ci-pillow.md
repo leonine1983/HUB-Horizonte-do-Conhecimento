@@ -3,7 +3,7 @@
 ## A. Identificação
 - **ID:** HUB-014 · **Frente:** Testes, documentação e produção
 - **Objetivo:** O job `qualidade` volta a passar sem perder a porta de segurança.
-- **Status:** EM TESTES · **Prioridade:** Crítica · **Dependências:** Merge do PR #17; retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02)
+- **Status:** EM TESTES · **Prioridade:** Crítica · **Dependências:** Retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02)
 - **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `85ad7e9`
 
@@ -13,22 +13,22 @@ O último passo do CI é `pip-audit -r requirements.txt`. O Pillow processa as f
 
 ## C. Histórico
 - **Implementado:** Exceção temporária `--ignore-vuln CVE-2026-137940`, autorizada pelo responsável em 2026-12-25.
-- **Modificado:** `.github/workflows/ci.yml`, branch `ci/excecao-temporaria-pillow` (`85ad7e9`).
+- **Modificado:** `.github/workflows/ci.yml`, branch `ci/excecao-temporaria-pillow` (`85ad7e9`); integrada à `main` em `3a32cf3`.
 - **Decisões:** Ignorar só essa CVE, com prazo de remoção. Não foi achado uso de `ImageMath` em `apps/`, `tools/` ou `config/`.
 - **Problemas:** `pillow 13.0.0` tem a CVE-2026-137940; a correção está na 13.1.0.
-- **Testes:** CI do PR #17: `qualidade` success.
-- **Pendências:** Integrar o PR #17; reexecutar o CI dos PRs #14, #15 e #16; remover a exceção quando a 13.1.0 sair.
+- **Testes:** CI `qualidade` success no PR #17, na `main` (`3a32cf3`) e nos PRs #14, #15 e #16 reabertos.
+- **Pendências:** Remover a exceção quando a 13.1.0 sair.
 
 ## D. Estado atual
-Exceção no [PR #17](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/17), **sem merge**.
+Exceção no [PR #17](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/17), **integrado** em 2026-12-25.
 
 **Arquivos:** `requirements.txt`, `.github/workflows/ci.yml`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR #17 primeiro e reexecutar o CI dos demais. 2. A partir de 2027-01-02, confirmar a 13.1.0 no PyPI e, em PR próprio, usar `pillow>=13.1,<14` e remover o `--ignore-vuln` e o comentário.
+1. A partir de 2027-01-02, confirmar a 13.1.0 no PyPI e, em PR próprio, usar `pillow>=13.1,<14` e remover o `--ignore-vuln` e o comentário.
 
 ## F. Critérios de aceite
-- PR #17 integrado e CI dos PRs #14–#16 verde.
+- PR #17 integrado e CI dos PRs #14–#16 verde (cumprido em 2026-12-25).
 - Exceção removida com o Pillow 13.1.0.
 - `pip-audit` passa sem exceções.
 

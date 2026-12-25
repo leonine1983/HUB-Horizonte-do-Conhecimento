@@ -9,7 +9,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 
 ## Estado comprovado
 - `main` em `0f8cf10` (merge do PR #13 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
-- CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes).
+- CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes). Em 2026-12-25, com a exceção do PR #17 na `main`, passou na `main` e nos PRs #14–#16.
 - Hash do original conferido em 2026-12-25.
 - Original e modular abrem no Chromium (GPU por software, sem rede externa) sem erros de página.
 - 11 entregas verificadas e 14 etapas abertas: [controle](CONTROLE_DE_ETAPAS.md).
@@ -30,7 +30,8 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 | Suíte Django no CI, PR #15 (só documentação) | 226 testes OK, 2 pulados |
 | Suíte Django no CI, PR #14 | 227 testes OK, 2 pulados |
 | CI do PR #17 (exceção temporária) | `qualidade` success |
-| CI do PR #16 | 226 testes OK, 2 pulados |
+| CI na `main` e nos PRs #14–#16 após o merge do #17 | `qualidade` success |
+| CI do PR #16 (antes da exceção) | 226 testes OK, 2 pulados |
 | `saves_recusa.py` (Chromium, respostas simuladas) | falha antes, passa depois |
 | `pip-audit` no CI | **reprovado** (Pillow 13.0.0, CVE-2026-137940) |
 | Suíte Django local | não executada (sem Django neste ambiente) |
@@ -39,7 +40,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 ## Problemas conhecidos
 | Grau | Problema | Etapa |
 |---|---|---|
-| Crítico | CI reprova PRs (CVE no Pillow); exceção temporária no PR #17, ainda sem merge | HUB-014 |
+| Crítico | Auditoria ignora temporariamente uma CVE do Pillow (PR #17 integrado); remover com a 13.1.0 | HUB-014 |
 | Crítico | Ambiente publicado não verificado (DEBUG, disco, backup) | HUB-002 |
 | Crítico | Consentimento de menores declaratório; textos provisórios; biografia pública sem moderação | HUB-003 |
 | Alto | Nginx de exemplo recusa fotos e saves grandes (corrigido no PR #14) | HUB-001 |
@@ -53,7 +54,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · como evoluir o gameplay (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
 
 ## Próxima ação exata
-1. Com autorização, integrar o PR #17, reexecutar o CI dos PRs #14, #15 e #16 e integrá-los ([HUB-014](continuacao/HUB-014-ci-pillow.md)).
+1. Com autorização, integrar os PRs #14, #15 e #16 (CI verde).
 2. Continuar **HUB-007**, parte 2 (criação simultânea da mesma chave). Arquivo: [HUB-007-saves-robustez.md](continuacao/HUB-007-saves-robustez.md).
 
 ## Como abrir um novo chat

@@ -44,7 +44,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
-**Ordem recomendada:** HUB-014 (integrar o PR #17) → integrar HUB-001 e HUB-007 (parte 1) → HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
+**Ordem recomendada:** integrar HUB-001 e HUB-007 (parte 1) → HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
 ## Fichas
 ### HUB-001 — Proxy aceita saves e foto de perfil
@@ -222,9 +222,9 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | Objetivo | O job `qualidade` volta a passar sem perder a porta de segurança. |
 | Situação | **EM TESTES** |
 | Prioridade | Crítica |
-| Dependências | Merge do PR #17; retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02) |
+| Dependências | Retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02) |
 | Arquivos envolvidos | `requirements.txt`, `.github/workflows/ci.yml` |
-| Critérios de aceite | PR #17 integrado e CI dos PRs #14–#16 verde. Exceção removida com o Pillow 13.1.0. `pip-audit` passa sem exceções. |
+| Critérios de aceite | PR #17 integrado e CI dos PRs #14–#16 verde (cumprido em 2026-12-25). Exceção removida com o Pillow 13.1.0. `pip-audit` passa sem exceções. |
 | Testes | CI completo; envio de foto em `/perfil/` coberto por `apps.perfil`. |
-| Evidências | CI do PR #17: `qualidade` success. |
+| Evidências | CI `qualidade` success no PR #17, na `main` (`3a32cf3`) e nos PRs #14, #15 e #16 reabertos. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-014-ci-pillow.md) |

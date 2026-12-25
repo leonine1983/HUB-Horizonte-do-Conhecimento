@@ -20,7 +20,7 @@ O nginx fica na frente do Gunicorn (e do Daphne em `/ws/`). Limites da aplicaç�
 - **Pendências:** CI verde (depende de HUB-014), revisar e integrar o PR; `nginx -t` e verificação no proxy realmente usado.
 
 ## D. Estado atual
-Correção publicada no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), **sem merge**. Enquanto o PR não entrar, a `main` continua com `1m`.
+Correção publicada no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), **integrado** em 2026-12-25. Enquanto o PR não entrar, a `main` continua com `1m`.
 
 **Arquivos:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py`
 
