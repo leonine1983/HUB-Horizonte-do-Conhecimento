@@ -6,7 +6,7 @@ Um arquivo por etapa. Comece pelo [checkpoint](../CHECKPOINT.md) e pelo [control
 |---|---|---|
 | HUB-001 Proxy aceita saves e foto de perfil | EM TESTES | [HUB-001-proxy-limite-upload.md](HUB-001-proxy-limite-upload.md) |
 | HUB-002 Implantação e verificação em produção | BLOQUEADA | [HUB-002-producao.md](HUB-002-producao.md) |
-| HUB-003 Privacidade de menores e LGPD | REQUER DECISÃO | [HUB-003-privacidade-menores.md](HUB-003-privacidade-menores.md) |
+| HUB-003 Privacidade de menores e LGPD | EM ANÁLISE | [HUB-003-privacidade-menores.md](HUB-003-privacidade-menores.md) |
 | HUB-004 Backup com PostgreSQL | EM TESTES | [HUB-004-backup-postgresql.md](HUB-004-backup-postgresql.md) |
 | HUB-005 Fechar a fundação do multiplayer (Etapa 1) | EM TESTES | [HUB-005-multiplayer-fundacao.md](HUB-005-multiplayer-fundacao.md) |
 | HUB-006 Salas, convites e presença (Etapa 2) | BLOQUEADA | [HUB-006-multiplayer-salas.md](HUB-006-multiplayer-salas.md) |

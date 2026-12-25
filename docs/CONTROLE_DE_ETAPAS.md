@@ -1,12 +1,12 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `d72ff9e` (merge do PR #19 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `281e559` (merge do PR #20 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
 ## Progresso
 **11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
-Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 2 NÃO INICIADA · 1 EM ANÁLISE.
+Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA · 2 REQUER DECISÃO.
 
 ## Entregas concluídas (não reabrir)
 "Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
@@ -31,7 +31,7 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 2 NÃO INICIA
 |---|---|---|---|---|
 | [HUB-001](continuacao/HUB-001-proxy-limite-upload.md) | Proxy aceita saves e foto de perfil | Fundação e produção | EM TESTES | Alta |
 | [HUB-002](continuacao/HUB-002-producao.md) | Implantação e verificação em produção | Testes, documentação e produção | BLOQUEADA | Crítica |
-| [HUB-003](continuacao/HUB-003-privacidade-menores.md) | Privacidade de menores e LGPD | Segurança e LGPD | REQUER DECISÃO | Crítica |
+| [HUB-003](continuacao/HUB-003-privacidade-menores.md) | Privacidade de menores e LGPD | Segurança e LGPD | EM ANÁLISE | Crítica |
 | [HUB-004](continuacao/HUB-004-backup-postgresql.md) | Backup com PostgreSQL | Persistência e salvamento | EM TESTES | Alta |
 | [HUB-005](continuacao/HUB-005-multiplayer-fundacao.md) | Fechar a fundação do multiplayer (Etapa 1) | Multiplayer | EM TESTES | Alta |
 | [HUB-006](continuacao/HUB-006-multiplayer-salas.md) | Salas, convites e presença (Etapa 2) | Multiplayer | BLOQUEADA | Média |
@@ -77,11 +77,11 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 2 NÃO INICIA
 | Campo | Descrição |
 |---|---|
 | Objetivo | Textos revisados e controles adequados ao público de 10 a 15 anos. |
-| Situação | **REQUER DECISÃO** |
+| Situação | **EM ANÁLISE** |
 | Prioridade | Crítica |
-| Dependências | Revisão do responsável e jurídica |
-| Arquivos envolvidos | `apps/contas/`, `apps/perfil/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html`, `config/settings.py` |
-| Critérios de aceite | Decisões (a)–(c) registradas neste arquivo. Textos aprovados e versionados. `DJANGO_EXIGIR_ACEITE=1` em produção. Perfil público conforme a decisão, com teste. |
+| Dependências | Revisão jurídica; SMTP para o vínculo com responsável |
+| Arquivos envolvidos | `docs/PRIVACIDADE-MENORES.md`, `apps/perfil/`, `apps/contas/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html` |
+| Critérios de aceite | Regras registradas (cumprido). Perfil público só com apelido, nível e avatar. Vínculo com responsável antes de perfil público e modos em grupo. Textos revisados por advogado e `DJANGO_EXIGIR_ACEITE=1`. |
 | Testes | `python manage.py test apps.contas apps.perfil apps.site_publico` → OK. Conta sem aceite é levada a `/accounts/aceite/`. |
 | Evidências | `apps/contas`, `apps/perfil` e `test_legal` rodam no CI. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-003-privacidade-menores.md) |

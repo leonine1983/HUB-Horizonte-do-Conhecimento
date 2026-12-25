@@ -5,7 +5,7 @@
 - **Objetivo:** Salas com código/convite, presença com expiração e lobby em tempo real.
 - **Status:** BLOQUEADA · **Prioridade:** Média · **Dependências:** HUB-005 concluída; HUB-003 para qualquer recurso social
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`)
+- **Commit de origem:** `281e559` (merge do PR #20 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

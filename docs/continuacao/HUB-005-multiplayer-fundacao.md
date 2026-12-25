@@ -5,7 +5,7 @@
 - **Objetivo:** Fundação segura para exposição e validada no servidor.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-002 (implantação), HUB-004 (antes de migrar o banco)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`)
+- **Commit de origem:** `281e559` (merge do PR #20 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -20,12 +20,12 @@ Channels em processo ASGI separado só para `/ws/`; HTTP continua no Gunicorn. R
 - **Pendências:** Implantar e testar `wss://` real; migrar dados; D4 (capacidade) e D5 (menores).
 
 ## D. Estado atual
-Restrição à equipe em PR próprio (`fix/diagnostico-so-equipe`), aguardando merge; implantação não comprovada.
+Restrição à equipe integrada (PR #20); implantação adiada.
 
 **Arquivos:** `apps/multiplayer/`, `config/asgi.py`, `config/settings.py`, `deploy/nginx-horizonte.conf`, `docker-compose.yml`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR da restrição. 2. Na implantação (HUB-002), conectar duas contas da equipe por `wss://`.
+Na implantação (HUB-002), conectar duas contas da equipe por `wss://`.
 
 ## F. Critérios de aceite
 - Conta comum não conecta no diagnóstico (coberto por teste).
