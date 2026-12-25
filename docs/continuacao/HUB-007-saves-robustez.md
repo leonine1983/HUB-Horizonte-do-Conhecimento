@@ -5,7 +5,7 @@
 - **Objetivo:** Falha de envio nunca fica invisível para o jogador.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `164a3e7`
+- **Commit de origem:** `162c396` (merge do PR #16 na `main`); última alteração da etapa: `164a3e7`
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -16,8 +16,8 @@ HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a
 - **Modificado:** `static/conta/saves.js` e `testes_e2e/saves_recusa.py`, branch `fix/saves-aviso-recusa` (`164a3e7`).
 - **Decisões:** Em conflito vence o servidor. 400/413 não são repetidos; outros erros (ex.: 500) continuam em nova tentativa. O save não serve para ranking ou prêmio.
 - **Problemas:** Por leitura, sem reprodução: duas criações simultâneas da mesma chave podem gerar `IntegrityError` (500). O aviso fixo no topo cobre o botão Sair até a página ser recarregada.
-- **Testes:** `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014). O script de navegador não roda no CI.
-- **Pendências:** Integrar o PR #16; testar em servidor real e celular; concorrência (parte 2).
+- **Testes:** `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014); verde em 2026-12-25 após a exceção. O script de navegador não roda no CI.
+- **Pendências:** Testar em servidor real e celular; concorrência (parte 2).
 
 ## D. Estado atual
 Parte 1 no [PR #16](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/16), **integrado** em 2026-12-25. Parte 2 não iniciada.
@@ -28,7 +28,7 @@ Parte 1 no [PR #16](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento
 Parte 2, em PR próprio: em `apps/hub/saves.py`, tratar a criação simultânea da mesma chave (capturar `IntegrityError`, reler com `select_for_update` e aplicar a regra de versão), com teste que reproduza a disputa antes da correção.
 
 ## F. Critérios de aceite
-- PR #16 integrado.
+- PR #16 integrado (cumprido em 2026-12-25).
 - Disputa de criação não responde 500.
 - Saves normais inalterados.
 

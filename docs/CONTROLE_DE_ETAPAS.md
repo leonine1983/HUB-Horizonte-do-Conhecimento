@@ -1,6 +1,6 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `0f8cf10` (merge do PR #13 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `162c396` (merge do PR #16 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
@@ -44,7 +44,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
-**Ordem recomendada:** integrar HUB-001 e HUB-007 (parte 1) → HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
+**Ordem recomendada:** HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
 ## Fichas
 ### HUB-001 — Proxy aceita saves e foto de perfil
@@ -55,7 +55,7 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | Prioridade | Alta |
 | Dependências | HUB-014 (CI) |
 | Arquivos envolvidos | `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` |
-| Critérios de aceite | Check `qualidade` do PR #14 verde. PR integrado à `main`. Foto de 3 MB enviada com sucesso no ambiente publicado. |
+| Critérios de aceite | Check `qualidade` do PR #14 verde (cumprido em 2026-12-25). PR integrado à `main` (cumprido em 2026-12-25). Foto de 3 MB enviada com sucesso no ambiente publicado. |
 | Testes | `python manage.py test apps.hub.tests.test_deploy` → 1 teste OK. `nginx -t` no servidor → sintaxe OK. Envio de foto de 3 MB em `/perfil/` → "Perfil salvo." |
 | Evidências | CI do PR #14 (2026-12-24): suíte 227 testes OK (2 pulados), incluindo o novo; o job `qualidade` falhou só na auditoria de dependências (HUB-014). |
 | Próxima ação | [seção E do prompt](continuacao/HUB-001-proxy-limite-upload.md) |
@@ -133,9 +133,9 @@ Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIA
 | Prioridade | Alta |
 | Dependências | HUB-014 (CI) |
 | Arquivos envolvidos | `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py` |
-| Critérios de aceite | PR #16 integrado. Disputa de criação não responde 500. Saves normais inalterados. |
+| Critérios de aceite | PR #16 integrado (cumprido em 2026-12-25). Disputa de criação não responde 500. Saves normais inalterados. |
 | Testes | `python testes_e2e/saves_recusa.py` → tudo OK. `python manage.py test apps.hub` → OK. |
-| Evidências | `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014). O script de navegador não roda no CI. |
+| Evidências | `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014); verde em 2026-12-25 após a exceção. O script de navegador não roda no CI. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-007-saves-robustez.md) |
 
 ### HUB-008 — Pendências de portal e perfil

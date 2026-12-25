@@ -5,7 +5,7 @@
 - **Objetivo:** Textos revisados e controles adequados ao público de 10 a 15 anos.
 - **Status:** REQUER DECISÃO · **Prioridade:** Crítica · **Dependências:** Revisão do responsável e jurídica
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
+- **Commit de origem:** `162c396` (merge do PR #16 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

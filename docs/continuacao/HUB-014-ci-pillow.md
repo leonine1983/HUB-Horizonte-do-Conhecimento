@@ -5,7 +5,7 @@
 - **Objetivo:** O job `qualidade` volta a passar sem perder a porta de segurança.
 - **Status:** EM TESTES · **Prioridade:** Crítica · **Dependências:** Retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `85ad7e9`
+- **Commit de origem:** `162c396` (merge do PR #16 na `main`); última alteração da etapa: `85ad7e9`
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

@@ -5,7 +5,7 @@
 - **Objetivo:** O nginx de exemplo aceita todo envio que a aplicação aceita.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `a20a54c`
+- **Commit de origem:** `162c396` (merge do PR #16 na `main`); última alteração da etapa: `a20a54c`
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -20,16 +20,16 @@ O nginx fica na frente do Gunicorn (e do Daphne em `/ws/`). Limites da aplicaç�
 - **Pendências:** CI verde (depende de HUB-014), revisar e integrar o PR; `nginx -t` e verificação no proxy realmente usado.
 
 ## D. Estado atual
-Correção publicada no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), **integrado** em 2026-12-25. Enquanto o PR não entrar, a `main` continua com `1m`.
+Correção publicada no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), **integrado** em 2026-12-25. O servidor publicado não foi verificado.
 
 **Arquivos:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py`
 
 ## E. Próxima tarefa
-1. Depois de HUB-014, reexecutar o check `qualidade` do PR #14. 2. Com autorização do responsável, fazer o merge. 3. No servidor, rodar `nginx -t`, recarregar e enviar uma foto de 3 MB. Se a hospedagem não usar este arquivo, configurar o limite equivalente no painel dela.
+No servidor, rodar `nginx -t`, recarregar e enviar uma foto de 3 MB. Se a hospedagem não usar este arquivo, configurar o limite equivalente no painel dela.
 
 ## F. Critérios de aceite
-- Check `qualidade` do PR #14 verde.
-- PR integrado à `main`.
+- Check `qualidade` do PR #14 verde (cumprido em 2026-12-25).
+- PR integrado à `main` (cumprido em 2026-12-25).
 - Foto de 3 MB enviada com sucesso no ambiente publicado.
 
 ## G. Testes

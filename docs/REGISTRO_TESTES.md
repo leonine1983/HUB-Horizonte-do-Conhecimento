@@ -203,3 +203,4 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **APROVADO:** CI `qualidade` do PR #17 com `--ignore-vuln CVE-2026-137940` (autorizado pelo responsável).
 - **PENDENTE:** merge; remover a exceção quando o Pillow 13.1.0 for publicado.
 - **2026-12-25, após o merge (autorizado) do PR #17 (`3a32cf3`):** CI `qualidade` APROVADO na `main` e nos PRs #14, #15 e #16. O item "merge" acima está concluído.
+- **2026-12-25:** PRs #14 (`a8f9f39`) e #16 (`162c396`) integrados com autorização. **PENDENTE:** validação no servidor publicado e em celular.
