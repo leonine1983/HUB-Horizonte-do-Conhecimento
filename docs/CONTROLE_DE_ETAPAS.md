@@ -1,140 +1,230 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Registro cumulativo. Atualizado em **2026-12-08**. Não apagar histórico: se uma etapa for reaberta, registrar motivo, impacto, correção e testes repetidos.
-Status permitidos: PENDENTE · EM ANÁLISE · EM EXECUÇÃO · BLOQUEADA · CONCLUÍDA · NÃO APLICÁVEL (acrescentado aqui: PARCIAL, para o que foi feito só em parte).
+Painel oficial. Atualizado em **2026-12-25**, base `162c396` (merge do PR #16 na `main`).
+Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
+Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
-> O projeto já tinha três trilhas numeradas por conta própria. Este documento **não renumera nada**: ele mapeia as trilhas existentes sobre as 10 macroetapas globais da skill. O mapeamento é um julgamento deste ciclo e pode ser corrigido pelo criador.
+## Progresso
+**11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
+Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIADA · 1 EM ANÁLISE.
 
-## A. As 10 macroetapas globais
+## Entregas concluídas (não reabrir)
+"Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
 
-| ID | Macroetapa | Status | Base (trilha / evidência) |
-|---|---|---|---|
-| M01 | Diagnóstico e inventário | **CONCLUÍDA** | Migração E1 (`docs/etapa01/*`: auditoria, inventário, mapa de dependências); Home E1 (`docs/imersivo/ETAPA-01-AUDITORIA.md`); reauditoria de estado em 2026-12-08 |
-| M02 | Arquitetura e preparação | **CONCLUÍDA** | Migração E2 (projeto Django), `docs/imersivo/ETAPA-02-ARQUITETURA.md`, preparo de deploy (`Dockerfile`, `deploy/`, `docs/DEPLOY.md`) |
-| M03 | Núcleo funcional | **PARCIAL** | Onda 0 e núcleo (E3, E5) concluídos; **modularização E6 em andamento** (cortes 1–15 + 5 passadas de lotes); portal Home/Sobre funcionais |
-| M04 | Interações e gameplay | **PENDENTE (sem escopo autorizado)** | Nenhuma mudança de gameplay no repositório; o jogo original é imutável. Depende de P-GAME |
-| M05 | Conteúdo, mundos e progressão | **PARCIAL** | Conteúdo do **portal** feito (Home E5–E7: reinos, personagens, chefes, aventuras, progressão). Conteúdo **do jogo**: nenhum trabalho novo |
-| M06 | Interface e experiência | **PARCIAL** | Home/Sobre (E3–E8) concluídas; contraste/movimento reduzido auditados **estaticamente**; **foco por teclado e menu 992–1920 px validados em Chromium (2026-12-08)**; leitor de tela real pendente |
-| M07 | Desempenho e compatibilidade | **PARCIAL** | Medição de rede do boot (v37); **peso real da Home medido em 2026-12-08** (≈2,2 MB, sem compressão; `/sobre/` ≈39 KB); **sem** medição em GPU/celular reais nem FPS |
-| M08 | Integração global e regressão | **PARCIAL** | Paridade original×modular **OK em 2026-12-08** (`docs/PARIDADE-ETAPA10.json`); 144 testes Django OK; e2e de estado do jogo não reexecutados |
-| M09 | Testes e validação | **PARCIAL** | **144 testes Django + 48/48 da Home + paridade + `check --deploy` + `pip-audit` em 2026-12-08**; leitor de tela, GPU/celular reais e servidor real **não executados** |
-| M10 | Consolidação e continuidade | **EM EXECUÇÃO** | Documentos consolidados; `docs/SEGURANCA.md` criado; commits enviados ao GitHub em 2026-12-09 (ver `CHECKPOINT.md` §9) |
-
-## B. Trilha 1 — Migração Django e modularização (14 etapas, `MIGRACAO-STATUS.md`)
-
-| Nº | Cód. | Etapa | Status | Observação |
-|---|---|---|---|---|
-| 1 | M1 | Auditoria completa | CONCLUÍDA | `docs/etapa01/` |
-| 2 | M2 | Estrutura Django | CONCLUÍDA | `/jogo/` byte a byte |
-| 3 | M3 | Extração de arquivos (Onda 0) | CONCLUÍDA | `static/jogo/` gerado |
-| 4 | P1 | Portal: base e Home | CONCLUÍDA | refeita em P1b e 4c; depois substituída pela Home imersiva |
-| 5 | M4 | Núcleo e inicialização | CONCLUÍDA | `bootstrap.js`, registro de módulos |
-| 6 | M5 | Modularização funcional | **EM EXECUÇÃO (pausada)** | corte 16 em diante; passadas 6–11 ausentes (decisão v36: não refazer) |
-| 7 | M6 | Carregamento progressivo | ver nota | v37 diz "Etapa 7 fechada por medição" |
-| 8 | P2 | Seções e páginas do portal | ver nota | coberto na prática pela Home imersiva E8 (`/sobre/`) |
-| 9 | P3 | SEO técnico | ver nota | coberto na prática por Home E9 (parcial) |
-| 10 | M7 | Otimização | PENDENTE | |
-| 11 | M8 | Segurança e backend | PARCIAL | CSP enforce e settings validados localmente; sem models de jogador/progresso; deploy real pendente |
-| 12 | P4 | Admin e blog | PENDENTE | |
-| 13 | M9 | Testes completos | PENDENTE | |
-| 14 | M10 | Entrega | PENDENTE | |
-
-**Nota (divergência):** a numeração da tabela original não coincide com a dos checkpoints v36/v37. Itens "ver nota" **não foram reclassificados** por falta de evidência inequívoca; decisão pendente do criador (P-NUM).
-
-## C. Trilha 2 — Home imersiva (10 etapas, `docs/imersivo/CONTROLE-ETAPAS.md`)
-Cópia fiel do estado, sem alteração:
-
-| Nº | Etapa | Status |
+| # | Entrega | Evidência |
 |---|---|---|
-| 1 | Auditoria da página atual | CONCLUÍDA |
-| 2 | Arquitetura da nova experiência | CONCLUÍDA |
-| 3 | Identidade visual clara e luminosa | CONCLUÍDA |
-| 4 | Hero 3D e carrossel | CONCLUÍDA |
-| 5 | História, fragmentos e mapa dos reinos | CONCLUÍDA |
-| 6 | Personagens, aventuras e mecânicas | CONCLUÍDA |
-| 7 | Aprendizagem, BNCC e Reino das Letras | CONCLUÍDA |
-| 8 | Página Sobre e contatos | CONCLUÍDA (sem PNGs; sem Chromium na ocasião) |
-| 9 | SEO, acessibilidade e otimização | **PARCIAL (avançada em 2026-12-08)** — Chromium obtido via npm; capturas, menu, foco e peso medidos; 1 defeito de menu corrigido. Faltam: leitor de tela real, peso com compressão de produção, contraste do título sobre o 3D, og:image PNG/JPG |
-| 10 | Testes, revisão e entrega | **PARCIAL (HOME-E10, 2026-12-08)** — automatizado completo; faltam aparelhos/servidor/leitor de tela reais |
+| E01 | Django servindo o jogo original com login e bloco de conta | `test_jogo`, `test_entrega` · CI do PR #13 |
+| E02 | Versão modular gerada (migração M1–M4 e cortes já feitos da M5) | `test_modular` · abertura no Chromium em 2026-12-24 |
+| E03 | Portal: Home imersiva, Sobre, contato, SEO | `test_home`, `test_sobre`, `test_seo` |
+| E04 | PWA `/instalar/` e `/quest/` | `test_pwa`, `test_pwa_instalar` |
+| E05 | Contas: cadastro, login, aceite, gestão | `apps/contas/tests*.py`, `test_login` |
+| E06 | Saves por conta | `test_conta` (cobertura pequena: ver HUB-007) |
+| E07 | Perfil: edição, avatares, conquistas, estatísticas, jornada, exclusão | `apps/perfil/tests/` |
+| E08 | Páginas de privacidade e regras (texto provisório) | `test_legal` |
+| E09 | Script de backup para SQLite (não instalado) | `test_backup` |
+| E10 | Fundação do multiplayer: consumidor de diagnóstico (não implantado) | `test_diagnostico` |
+| E11 | CI `qualidade` configurado | passou no PR #13; hoje bloqueado: ver HUB-014 |
 
-## D. Etapa atual (ficha)
-- **ID:** CONSOLIDAÇÃO-DOC-01 (M10, subetapa documental).
-- **Objetivo:** unificar a memória de continuidade segundo a skill, sem alterar código do jogo nem do portal.
-- **Prompt de origem:** "A" (opção A do diagnóstico de 2026-12-08).
-- **Ganho esperado:** qualquer chat novo retoma sem depender de ~20 checkpoints dispersos. Ganho **não medido** além de organização.
-- **Sistemas afetados:** nenhum sistema de runtime. Apenas documentação e posição de arquivos `.md`.
-- **Arquivos afetados:** `docs/CHECKPOINT.md`, `docs/CONTROLE_DE_ETAPAS.md`, `docs/REGISTRO_TESTES.md`, `docs/FEEDBACK_EVOLUCAO.md`, `docs/historico/INDEX.md`, `README.md`, topo de `MIGRACAO-STATUS.md`; `git mv` de 18 arquivos `.md` da raiz para `docs/historico/`.
-- **Riscos:** referências textuais a caminhos antigos dentro de documentos históricos (mitigado pelo `INDEX.md`). Nenhum teste referencia esses arquivos (verificado por `grep`).
-- **Critérios de aceitação:** (1) documentos existem e refletem o código; (2) suíte Django continua verde; (3) nada foi apagado; (4) hash do original intacto.
-- **Reversão:** `git revert` do commit do ciclo.
-- **Status:** ver `REGISTRO_TESTES.md` (reexecução pós-movimentação) e `CHECKPOINT.md` §9 para commit/push.
-- **Próxima ação:** aguardar autorização do criador (B, P-DEPLOY ou C).
+## Etapas abertas
 
-## E. Ciclo seguinte — HOME-E9-FECHAMENTO (2026-12-08, opção B)
-- **Autorização:** "Continue" após a consolidação; interpretado como opção B (fechar Etapa 9 da Home).
-- **Obstáculo resolvido:** sem Chromium → `@sparticuz/chromium` 158 (pacote npm) + `playwright-core`; WebGL2 funcional (software). Aviso: render por software **não** representa GPU/FPS reais.
-- **Sistemas afetados:** apenas `static/portal/css/imersivo.css` (menu do portal). Jogo, CSP, Django e testes intocados.
-- **Critérios:** (1) 0 erros de console e 0 HTTP ≥400 em `/` e `/sobre/` (desktop e móvel); (2) menu sem quebra de linha em 1089–1920 px e hambúrguer ≤1088 px; (3) foco visível por teclado; (4) suíte Django verde.
-- **Status:** critérios 1–3 APROVADOS por medição; 4 ver `REGISTRO_TESTES.md`. Etapa 9 da Home permanece PARCIAL (itens não verificáveis aqui).
-- **Reversão:** `git revert` do commit do ciclo (só CSS + docs + PNGs).
-
-## F. Ciclo HOME-E10 (2026-12-08, "Continue" após a E9)
-- **Objetivo:** executar a parte automatizável da Etapa 10 da Home: suíte completa, e2e da Home no Django real, paridade do jogo, revisão de segurança, peso comprimido e contraste da Hero.
-- **Sistemas afetados:** somente ferramental de teste (`tools/testar_home_imersiva.py`, `testes_e2e/paridade_jogo.mjs`) e documentação. **Nenhum código de runtime.**
-- **Critérios e resultado:** (1) 48/48 da Home → APROVADO; (2) paridade → APROVADO após BUG-E10-01; (3) `check --deploy` sem erros → APROVADO COM RESSALVA (2 avisos HSTS conscientes); (4) `pip-audit` limpo → APROVADO; (5) suíte Django completa → ver `REGISTRO_TESTES.md` §7.1; (6) contraste → ACHADO aberto.
-- **Status:** Etapa 10 da Home **PARCIAL**; Etapa 9 da Home **PARCIAL** (mesmos itens humanos/aparelho + decisão de design).
-- **Reversão:** `git revert` do commit do ciclo.
-
----
-
-### Ciclo PUBLICAÇÃO-01 (2026-12-10) — M10 em execução
-- **Entregue:** correção de `DOMINIO_PUBLICO`, og:image 1200×630, login social (django-allauth), CI de qualidade.
-- **Evidência:** PR #1; check `qualidade` = success (run 48695970224, commit `c662948`).
-- **Aberto:** merge do PR; regra de proteção da `main`; deploy real; privacidade/LGPD; Redis, cron e backup.
-- **Status:** PARCIAL (código e CI prontos; publicação e proteção pendentes).
-
----
-
-### Ciclo PUBLICAÇÃO-01 (2026-12-10) — M10 em execução
-- **Entregue:** correção de `DOMINIO_PUBLICO`, og:image 1200×630, login social (django-allauth), CI de qualidade.
-- **Evidência:** PR #1; check `qualidade` = success (run 48695970224, commit `c662948`).
-- **Aberto:** merge do PR; regra de proteção da `main`; deploy real; privacidade/LGPD; Redis, cron e backup.
-- **Status:** PARCIAL (código e CI prontos; publicação e proteção pendentes).
-
-### Ciclo SIDEBAR-01 (2026-12-14)
-- **Pedido:** sidebar com foto, sair, perfil e página inicial no jogo e no perfil (referência: apple-design).
-- **Status:** CONCLUÍDA no código; celular real NÃO EXECUTADO.
-- **Reversão:** `git revert` do commit do ciclo (sem migração).
-
-## G. Trilha 3 — Multiplayer (10 etapas, 0–9) — aberta em 2026-12-15
-Origem: PDF "Arquitetura multiplayer do HUB — plano de evolução". Regras e critérios em `docs/PROMPT_MESTRE_MULTIPLAYER.md`; arquitetura em `docs/ARQUITETURA_MULTIPLAYER.md`. Esta trilha usa os estados do protocolo de desenvolvimento contínuo (`NÃO INICIADA`, `EM PLANEJAMENTO`, `EM DESENVOLVIMENTO`, `EM TESTES`, `BLOQUEADA`, `CONCLUÍDA`). Não renumera as trilhas 1 e 2. Mapeia sobre M03/M05/M08 apenas depois de decisão do criador.
-
-| Etapa | Nome | Status | Dependências | Checkpoint / branch |
+| ID | Etapa | Frente | Situação | Prioridade |
 |---|---|---|---|---|
-| 0 | Auditoria e preparação | **EM TESTES** (docs prontos; aguarda revisão do PR e D1–D3) | — | `CHECKPOINT.md` MULTIPLAYER-E0 · `feat/auditoria-arquitetura-multiplayer` |
-| 1 | Fundação técnica (Channels, Redis, PostgreSQL) | **EM TESTES** (código pronto; aguarda CI do PR, revisão e implantação) | 0 + D2 | `CHECKPOINT.md` MULTIPLAYER-E1 · `feat/multiplayer-foundation` |
-| 2 | Salas e grupos | NÃO INICIADA | 1 | `feat/multiplayer-lobbies` |
-| 3 | Primeira partida cooperativa (2–4) | NÃO INICIADA | 2 + D1, D3 | `feat/multiplayer-coop` |
-| 4 | Perfil e progressão verificada | NÃO INICIADA | 3 | `feat/profile-progression` |
-| 5 | Comunidade e chat (com moderação) | NÃO INICIADA | 4 + D5 | `feat/community` |
-| 6 | PWA e notificações push | NÃO INICIADA | 5 | `feat/push-replays` |
-| 7 | Replays e destaques | NÃO INICIADA | 3, 6 | `feat/push-replays` |
-| 8 | Voz e expansão de modos | NÃO INICIADA | 5, 7 + D5 | `feat/multiplayer-voz` |
-| 9 | Battle Royale "Último Explorador" (8–12) | NÃO INICIADA | 8 e coop estável | `feat/battle-royale` |
+| [HUB-001](continuacao/HUB-001-proxy-limite-upload.md) | Proxy aceita saves e foto de perfil | Fundação e produção | EM TESTES | Alta |
+| [HUB-002](continuacao/HUB-002-producao.md) | Implantação e verificação em produção | Testes, documentação e produção | BLOQUEADA | Crítica |
+| [HUB-003](continuacao/HUB-003-privacidade-menores.md) | Privacidade de menores e LGPD | Segurança e LGPD | REQUER DECISÃO | Crítica |
+| [HUB-004](continuacao/HUB-004-backup-postgresql.md) | Backup com PostgreSQL | Persistência e salvamento | NÃO INICIADA | Alta |
+| [HUB-005](continuacao/HUB-005-multiplayer-fundacao.md) | Fechar a fundação do multiplayer (Etapa 1) | Multiplayer | EM TESTES | Alta |
+| [HUB-006](continuacao/HUB-006-multiplayer-salas.md) | Salas, convites e presença (Etapa 2) | Multiplayer | BLOQUEADA | Média |
+| [HUB-007](continuacao/HUB-007-saves-robustez.md) | Robustez do salvamento | Persistência e salvamento | EM TESTES | Alta |
+| [HUB-008](continuacao/HUB-008-portal-perfil-conteudo.md) | Pendências de portal e perfil | Portal, contas e perfis | NÃO INICIADA | Baixa |
+| [HUB-009](continuacao/HUB-009-jogo-modularizacao.md) | Modularização do jogo (migração M5) | Estrutura do jogo 3D | REQUER DECISÃO | Média |
+| [HUB-010](continuacao/HUB-010-gameplay-politica.md) | Política de evolução do gameplay, mundo e NPCs | Personagens, mundo, mecânicas e IA | REQUER DECISÃO | Média |
+| [HUB-011](continuacao/HUB-011-acessibilidade-ux.md) | Acessibilidade e UX | Interface, UX e acessibilidade | EM ANÁLISE | Alta |
+| [HUB-012](continuacao/HUB-012-desempenho-dispositivos.md) | Desempenho em aparelhos reais | Desempenho e compatibilidade | BLOQUEADA | Alta |
+| [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
+| [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
-### Etapa 0 (ficha)
-- **Objetivo:** auditar o estado real, reconciliar a documentação, definir a arquitetura e o ambiente, e registrar decisões abertas.
-- **Subetapas:** 0.1 auditoria (feita) · 0.2 mapa de sistemas do jogo e do `coop 5E` (feito) · 0.3 reconciliação documental (feita em nova seção) · 0.4 `ARQUITETURA_MULTIPLAYER.md` (feita) · 0.5 especificação do ambiente local (feita, não implementada) · 0.6 decisões D1–D5 (registradas, sem resposta).
-- **Sistemas afetados:** nenhum de runtime. Somente `docs/`.
-- **Critérios de aceite:** documentos refletem o código (feito); nada apagado (feito); hash do original conferido (feito); `check` limpo e suíte registrada (213 OK, 1 pulado); PR aberto sem merge (ver `CHECKPOINT.md`).
-- **Riscos:** linhas do original citadas valem só para o hash atual; clone raso.
-- **Reversão:** `git revert` do commit (somente documentação).
-- **Decisões D1–D3 respondidas em 2026-12-15** (ver `CHECKPOINT.md`); falta confirmar o domínio a liberar.
-- **Próxima ação:** revisão do PR; confirmar o domínio; iniciar a Etapa 1 (`feat/multiplayer-foundation`).
+**Ordem recomendada:** HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
-### Etapa 1 (ficha)
-- **Objetivo:** Channels + Redis + PostgreSQL; dois clientes autenticados conectados; testes de conexão, autenticação e autorização.
-- **Subetapas:** 1.1 dependências e camada de canais (feita) · 1.2 ASGI, validação de origem e consumidor de diagnóstico (feita) · 1.3 `DATABASE_URL` opcional e PostgreSQL (feita; **migração de dados de produção NÃO feita**) · 1.4 nginx/compose/CI (escritos; **só validados por sintaxe, não implantados**) · 1.5 implantação no servidor e migração SQLite→PostgreSQL (**pendente, do criador/servidor**).
-- **Sistemas afetados:** `config/asgi.py`, `config/settings.py`, `apps/multiplayer/` (novo), `requirements.txt`, `deploy/`, `docker-compose.yml`, `.github/workflows/ci.yml`. Produção continua em Gunicorn/SQLite até a implantação.
-- **Critérios de aceite:** dois clientes autenticados conectados (feito, inclusive entre 2 processos); anônimo, origem estranha, conta inativa, sem aceite e mensagem inválida recusados (feito); SQLite e PostgreSQL passam (feito); sem perda de contas/saves/perfis (migração real **não executada**).
-- **Reversão:** `git revert`; sem `DATABASE_URL`/`REDIS_URL` nada muda no comportamento; o processo Daphne é independente do Gunicorn.
+## Fichas
+### HUB-001 — Proxy aceita saves e foto de perfil
+| Campo | Descrição |
+|---|---|
+| Objetivo | O nginx de exemplo aceita todo envio que a aplicação aceita. |
+| Situação | **EM TESTES** |
+| Prioridade | Alta |
+| Dependências | HUB-014 (CI) |
+| Arquivos envolvidos | `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` |
+| Critérios de aceite | Check `qualidade` do PR #14 verde (cumprido em 2026-12-25). PR integrado à `main` (cumprido em 2026-12-25). Foto de 3 MB enviada com sucesso no ambiente publicado. |
+| Testes | `python manage.py test apps.hub.tests.test_deploy` → 1 teste OK. `nginx -t` no servidor → sintaxe OK. Envio de foto de 3 MB em `/perfil/` → "Perfil salvo." |
+| Evidências | CI do PR #14 (2026-12-24): suíte 227 testes OK (2 pulados), incluindo o novo; o job `qualidade` falhou só na auditoria de dependências (HUB-014). |
+| Próxima ação | [seção E do prompt](continuacao/HUB-001-proxy-limite-upload.md) |
+
+### HUB-002 — Implantação e verificação em produção
+| Campo | Descrição |
+|---|---|
+| Objetivo | Saber e comprovar o que está rodando no ambiente publicado. |
+| Situação | **BLOQUEADA** |
+| Prioridade | Crítica |
+| Dependências | Acesso ao servidor ou painel da hospedagem (responsável) |
+| Arquivos envolvidos | `deploy/`, `docs/DEPLOY.md`, `Dockerfile`, `Procfile`, `.github/workflows/ci.yml` |
+| Critérios de aceite | `DJANGO_DEBUG=0` e HTTPS comprovados por cabeçalhos. Conta e save sobrevivem a um novo deploy. Backup executado e restaurado numa pasta vazia. Regra de proteção da `main` exigindo `qualidade`. |
+| Testes | `curl -sI https://<domínio>/` → HSTS e sem página de erro de debug. Criar conta, salvar, reimplantar, entrar de novo → save presente. |
+| Evidências | CI do PR #13: `qualidade` = success. O site publicado **não** foi acessado nesta auditoria. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-002-producao.md) |
+
+### HUB-003 — Privacidade de menores e LGPD
+| Campo | Descrição |
+|---|---|
+| Objetivo | Textos revisados e controles adequados ao público de 10 a 15 anos. |
+| Situação | **REQUER DECISÃO** |
+| Prioridade | Crítica |
+| Dependências | Revisão do responsável e jurídica |
+| Arquivos envolvidos | `apps/contas/`, `apps/perfil/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html`, `config/settings.py` |
+| Critérios de aceite | Decisões (a)–(c) registradas neste arquivo. Textos aprovados e versionados. `DJANGO_EXIGIR_ACEITE=1` em produção. Perfil público conforme a decisão, com teste. |
+| Testes | `python manage.py test apps.contas apps.perfil apps.site_publico` → OK. Conta sem aceite é levada a `/accounts/aceite/`. |
+| Evidências | `apps/contas`, `apps/perfil` e `test_legal` rodam no CI. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-003-privacidade-menores.md) |
+
+### HUB-004 — Backup com PostgreSQL
+| Campo | Descrição |
+|---|---|
+| Objetivo | O backup cobre o banco realmente em uso. |
+| Situação | **NÃO INICIADA** |
+| Prioridade | Alta |
+| Dependências | Necessária antes de usar `DATABASE_URL` em produção |
+| Arquivos envolvidos | `tools/backup.py`, `apps/hub/tests/test_backup.py`, `docs/BACKUP.md` |
+| Critérios de aceite | Com `DATABASE_URL`, o pacote contém o dump e as mídias. Sem `DATABASE_URL`, comportamento atual preservado. Restauração do dump num banco vazio reproduz usuários e saves. |
+| Testes | `python manage.py test apps.hub.tests.test_backup` em SQLite e PostgreSQL → OK. |
+| Evidências | `test_backup` (4 testes) no CI, só SQLite. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-004-backup-postgresql.md) |
+
+### HUB-005 — Fechar a fundação do multiplayer (Etapa 1)
+| Campo | Descrição |
+|---|---|
+| Objetivo | Fundação segura para exposição e validada no servidor. |
+| Situação | **EM TESTES** |
+| Prioridade | Alta |
+| Dependências | HUB-002 (implantação), HUB-004 (antes de migrar o banco) |
+| Arquivos envolvidos | `apps/multiplayer/`, `config/asgi.py`, `config/settings.py`, `deploy/nginx-horizonte.conf`, `docker-compose.yml` |
+| Critérios de aceite | Conta comum não recebe presença de outras contas pelo diagnóstico. Handshake `wss://` real com duas contas autorizadas. Dados preservados se houver migração para PostgreSQL. |
+| Testes | `python manage.py test apps.multiplayer` com e sem `REDIS_URL`/`DATABASE_URL` → OK. Dois navegadores no domínio `…cauans-solutions.icu`. |
+| Evidências | 9 testes em `apps/multiplayer` (CI roda com PostgreSQL e Redis). PR #13: `qualidade` = success. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-005-multiplayer-fundacao.md) |
+
+### HUB-006 — Salas, convites e presença (Etapa 2)
+| Campo | Descrição |
+|---|---|
+| Objetivo | Salas com código/convite, presença com expiração e lobby em tempo real. |
+| Situação | **BLOQUEADA** |
+| Prioridade | Média |
+| Dependências | HUB-005 concluída; HUB-003 para qualquer recurso social |
+| Arquivos envolvidos | `apps/multiplayer/` (modelos, consumidor, rotas); branch prevista `feat/multiplayer-lobbies` |
+| Critérios de aceite | Critérios da Etapa 2 do prompt mestre: tipos de sala, convite com expiração e aceite único, presença, transferência de liderança. Isolamento entre salas testado. |
+| Testes | Testes de consumidor para autorização, isolamento, expiração e reconexão. |
+| Evidências | Nenhum. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-006-multiplayer-salas.md) |
+
+### HUB-007 — Robustez do salvamento
+| Campo | Descrição |
+|---|---|
+| Objetivo | Falha de envio nunca fica invisível para o jogador. |
+| Situação | **EM TESTES** |
+| Prioridade | Alta |
+| Dependências | HUB-014 (CI) |
+| Arquivos envolvidos | `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py` |
+| Critérios de aceite | PR #16 integrado (cumprido em 2026-12-25). Disputa de criação não responde 500. Saves normais inalterados. |
+| Testes | `python testes_e2e/saves_recusa.py` → tudo OK. `python manage.py test apps.hub` → OK. |
+| Evidências | `saves_recusa.py`: falha antes, passa depois (413, 400, 200, 500). CI do PR #16: 226 testes OK (2 pulados); `pip-audit` reprovado (HUB-014); verde em 2026-12-25 após a exceção. O script de navegador não roda no CI. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-007-saves-robustez.md) |
+
+### HUB-008 — Pendências de portal e perfil
+| Campo | Descrição |
+|---|---|
+| Objetivo | Completar o que foi listado e não entregue. |
+| Situação | **NÃO INICIADA** |
+| Prioridade | Baixa |
+| Dependências | Conteúdo do responsável; HUB-003 para vitrine pública |
+| Arquivos envolvidos | `apps/perfil/`, `apps/site_publico/conteudo.py`, `static/portal/` |
+| Critérios de aceite | Sem 404 de favicon em `/` e `/sobre/`. Cada novo item do perfil com teste. |
+| Testes | `python manage.py test apps.site_publico apps.perfil` → OK. |
+| Evidências | Testes do site público e do perfil no CI. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-008-portal-perfil-conteudo.md) |
+
+### HUB-009 — Modularização do jogo (migração M5)
+| Campo | Descrição |
+|---|---|
+| Objetivo | Reduzir o módulo principal sem perder paridade. |
+| Situação | **REQUER DECISÃO** |
+| Prioridade | Média |
+| Dependências | Autorização para o corte 16; HUB-013 para testes de estado |
+| Arquivos envolvidos | `tools/gerar_jogo_modular.py`, `apps/hub/tests/test_modular.py`; gerados: `static/jogo/`, `apps/hub/jogo_modular/` |
+| Critérios de aceite | Decisão registrada. Se houver corte: paridade original × modular e `test_modular` verdes. |
+| Testes | `python manage.py test apps.hub.tests.test_modular`. `testes_e2e/paridade_jogo.mjs` (precisa de HUB-013 por causa do login). |
+| Evidências | Em 2026-12-24, Chromium com GPU por software e rede externa bloqueada: original e modular abriram com 7 canvas, 82 scripts, 835 ids e sem erros de página; 404 só nas 3 vozes opcionais. Não testa jogabilidade. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-009-jogo-modularizacao.md) |
+
+### HUB-010 — Política de evolução do gameplay, mundo e NPCs
+| Campo | Descrição |
+|---|---|
+| Objetivo | Definir como o jogo pode evoluir sem violar a imutabilidade do original. |
+| Situação | **REQUER DECISÃO** |
+| Prioridade | Média |
+| Dependências | Decisão do responsável (P-GAME) |
+| Arquivos envolvidos | `jogo_original/` (somente leitura), `apps/hub/views.py::_entregar`, `tools/gerar_jogo_modular.py` |
+| Critérios de aceite | Opção registrada aqui e no controle. Piloto com critérios e plano de reversão aprovados. |
+| Testes | Hash do original conferido; testes de entrega e do jogo. |
+| Evidências | Ver HUB-009 (abertura do jogo). |
+| Próxima ação | [seção E do prompt](continuacao/HUB-010-gameplay-politica.md) |
+
+### HUB-011 — Acessibilidade e UX
+| Campo | Descrição |
+|---|---|
+| Objetivo | Avançar rumo à WCAG 2.2 AA com testes manuais. |
+| Situação | **EM ANÁLISE** |
+| Prioridade | Alta |
+| Dependências | Testadores com leitor de tela; HUB-010 para mudanças dentro do jogo |
+| Arquivos envolvidos | `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md` |
+| Critérios de aceite | Relatório por tela com achados classificados. Sem violações graves nas telas de conta. |
+| Testes | axe-core + navegação só por teclado; teste manual com NVDA ou TalkBack. |
+| Evidências | Nenhum novo nesta auditoria. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-011-acessibilidade-ux.md) |
+
+### HUB-012 — Desempenho em aparelhos reais
+| Campo | Descrição |
+|---|---|
+| Objetivo | Medir antes de otimizar, em hardware do público. |
+| Situação | **BLOQUEADA** |
+| Prioridade | Alta |
+| Dependências | Android de entrada e computador com GPU integrada |
+| Arquivos envolvidos | `testes_e2e/`, `docs/REGISTRO_TESTES.md` |
+| Critérios de aceite | Medições de pelo menos um Android de entrada e um PC com GPU integrada. Metas definidas a partir delas. |
+| Testes | Roteiro manual acima; opcional: inspeção remota do Chrome. |
+| Evidências | Nenhum em aparelho. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-012-desempenho-dispositivos.md) |
+
+### HUB-013 — Testes de navegador compatíveis com login
+| Campo | Descrição |
+|---|---|
+| Objetivo | Os e2e do jogo voltam a ser executáveis. |
+| Situação | **NÃO INICIADA** |
+| Prioridade | Média |
+| Dependências | — |
+| Arquivos envolvidos | `testes_e2e/`, `tools/`, `README.md` |
+| Critérios de aceite | Paridade roda contra `runserver` com login e passa. README com o passo a passo. |
+| Testes | `node paridade_jogo.mjs …` → sem diferenças além de `HUB_MODULOS`. |
+| Evidências | Não executados. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-013-testes-e2e-documentacao.md) |
+
+### HUB-014 — Destravar o CI: vulnerabilidade no Pillow
+| Campo | Descrição |
+|---|---|
+| Objetivo | O job `qualidade` volta a passar sem perder a porta de segurança. |
+| Situação | **EM TESTES** |
+| Prioridade | Crítica |
+| Dependências | Retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02) |
+| Arquivos envolvidos | `requirements.txt`, `.github/workflows/ci.yml` |
+| Critérios de aceite | PR #17 integrado e CI dos PRs #14–#16 verde (cumprido em 2026-12-25). Exceção removida com o Pillow 13.1.0. `pip-audit` passa sem exceções. |
+| Testes | CI completo; envio de foto em `/perfil/` coberto por `apps.perfil`. |
+| Evidências | CI `qualidade` success no PR #17, na `main` (`3a32cf3`) e nos PRs #14, #15 e #16 reabertos. |
+| Próxima ação | [seção E do prompt](continuacao/HUB-014-ci-pillow.md) |

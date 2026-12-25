@@ -11,3 +11,6 @@ Arquivos movidos da raiz do repositório em 2026-12-08 (`git mv`, histórico pre
 | CHECKPOINT-IMERSIVO-ETAPA-04 … 09-PARCIAL.md | Home imersiva | Etapas 4–9 (07, 08 e 09 também existem idênticos em `docs/imersivo/`) |
 
 Documentos vivos que continuam na raiz: `README.md`, `CHANGELOG.md`, `MIGRACAO-STATUS.md`.
+
+## Movidos em 2026-12-24 (governança de continuidade)
+- `CHECKPOINT-ate-2026-12-15.md` e `CONTROLE_DE_ETAPAS-ate-2026-12-15.md`: conteúdo integral dos antigos `docs/CHECKPOINT.md` e `docs/CONTROLE_DE_ETAPAS.md`. Os caminhos citados dentro deles são os da época.

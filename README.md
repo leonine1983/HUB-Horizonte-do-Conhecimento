@@ -1,17 +1,16 @@
 # Horizonte do Conhecimento — projeto Django
 
-Estado (verificado em 2026-12-08): `manage.py check` limpo e **144 testes OK**. Portal imersivo (`/`, `/sobre/`) com Home imersiva etapas 1–8 concluídas e 9 parcial; `/jogo/` serve o HTML original byte a byte; `/jogo-modular/` serve a versão modular gerada (modularização na Etapa 6, pausada). Detalhes em `docs/CHECKPOINT.md`.
-
-**2026-12-12:** o jogo exige login e os saves são por conta. Ver `docs/HUB.md`.
+Portal (`/`, `/sobre/`), jogo com login (`/jogo/`, original, e `/jogo-modular/`, gerado), contas, perfil, saves por conta e fundação do multiplayer (`/ws/`, ainda não implantada). Estado atual em `docs/CHECKPOINT.md`.
 
 ## Documentação de continuidade (comece aqui)
-- `docs/CHECKPOINT.md` — estado real, pendências, prompt de retomada
-- `docs/CONTROLE_DE_ETAPAS.md` — 10 macroetapas + trilhas existentes
-- `docs/REGISTRO_TESTES.md` — testes executados e não executados
-- `docs/FEEDBACK_EVOLUCAO.md` — ganhos por ciclo
-- `docs/SEGURANCA.md` — verificações de segurança e riscos abertos
-- `docs/PROMPT_MESTRE_MULTIPLAYER.md` e `docs/ARQUITETURA_MULTIPLAYER.md` — frente multiplayer (plano em 10 etapas e arquitetura; Etapa 0)
-- `docs/historico/` — checkpoints antigos (índice em `INDEX.md`); `MIGRACAO-STATUS.md` e `CHANGELOG.md` seguem na raiz
+- `docs/CHECKPOINT.md` — estado comprovado e próxima ação
+- `docs/CONTROLE_DE_ETAPAS.md` — painel de entregas e etapas (HUB-001…)
+- `docs/continuacao/` — um prompt de retomada por etapa
+- `docs/REGISTRO_TESTES.md` · `docs/SEGURANCA.md` · `docs/FEEDBACK_EVOLUCAO.md`
+- `docs/PROMPT_MESTRE_MULTIPLAYER.md` e `docs/ARQUITETURA_MULTIPLAYER.md` — frente multiplayer
+- `docs/historico/` — registros anteriores (índice em `INDEX.md`)
+
+**Atenção:** o jogo exige login; os comandos de paridade e carga abaixo ainda não autenticam (etapa HUB-013).
 
 ## Executar
 ```

@@ -27,3 +27,11 @@ A skill pede `.env.example`. Neste repositório o equivalente é **`deploy/env.e
 - CDNs no jogo: duas dependências de `BufferGeometryUtils` falham sem rede (R11); vendorizar elimina chamadas externas.
 - Dependências JS do e2e (`testes_e2e/package.json`): `npm i` reportou 0 vulnerabilidades em 2026-12-08.
 - HSTS: começar com 3600 s e subir só após dias sem problema.
+
+## 5. Revisão de 2026-12-24 (por leitura de código)
+As seções 1–4 são de 2026-12-08 e a frase "não há models de jogador/login" está **superada**.
+- Diagnóstico WebSocket envia nomes de usuário a todas as contas conectadas (HUB-005).
+- Perfil público opcional exibe biografia livre sem moderação (HUB-003).
+- `tools/backup.py` não cobre PostgreSQL (HUB-004).
+- Nenhum limite próprio de tentativas configurado para `/gestao/admin/`; o cache é local por processo (HUB-002).
+- `DJANGO_DEBUG` tem padrão `1`; conferir no servidor (HUB-002).

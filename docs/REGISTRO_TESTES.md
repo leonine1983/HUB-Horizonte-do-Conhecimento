@@ -179,3 +179,28 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **Esperado:** dois autenticados conectam e se veem; anônimo e origem estranha recusados; suítes verdes.
 - **Observado:** 9/9 do app; **226 OK (1 pulado)** em SQLite e em PostgreSQL+Redis; ponta a ponta entre 2 processos OK; anônimo = HTTP 403; pip-audit sem vulnerabilidades; `check --deploy` com os mesmos 3 avisos de antes.
 - **Status:** APROVADO (automatizado, local). **Não executado:** servidor real, nginx real, `docker compose up`, CI do PR, navegador/celular, carga, reconexão, migração de dados de produção.
+
+---
+
+### T-AUD-2026-12-24 — Auditoria de retomada
+- **Ambiente:** sessão da assistente, Linux, Python 3.13 sem Django, Node 22, Chromium (Playwright) com WebGL por software; `main` em `0f8cf10`.
+- **APROVADO:** SHA-256 do original; sintaxe de 121 `.py` e do JS de `static/conta` e `static/portal/js`; original e modular abertos por servidor estático, rede externa bloqueada (7 canvas, 82 scripts, 835 ids, sem erros de página; 404 nas 3 vozes opcionais); teste novo do proxy com stubs (falha na `main`, passa na correção, PR #14).
+- **Informativo:** passadas 6–11 continuam ausentes; CI `qualidade` do PR #13 = success.
+- **CI (PRs #14 e #15):** suíte 227 e 226 OK (2 pulados); `check --deploy` sem falha; `pip-audit` **reprovado** (Pillow 13.0.0, CVE-2026-137940, HUB-014).
+- **NÃO EXECUTADO:** suíte Django local, `nginx -t`, produção, aparelhos reais, leitor de tela, jogabilidade.
+
+---
+
+### T-HUB007-2026-12-24 — Aviso de save recusado
+- **Procedimento:** `testes_e2e/saves_recusa.py` (Chromium, sem Django, respostas simuladas) antes e depois da mudança em `saves.js`; CI do PR #16.
+- **APROVADO:** 413 e 400 avisam, um único envio, fila preservada; 200 sem aviso; 500 segue tentando. CI: 226 testes OK (2 pulados).
+- **REPROVADO no CI:** `pip-audit` (Pillow 13.0.0, HUB-014).
+- **NÃO EXECUTADO:** servidor real, celular, leitor de tela.
+
+---
+
+### T-HUB014-2026-12-25 — Exceção temporária de auditoria
+- **APROVADO:** CI `qualidade` do PR #17 com `--ignore-vuln CVE-2026-137940` (autorizado pelo responsável).
+- **PENDENTE:** merge; remover a exceção quando o Pillow 13.1.0 for publicado.
+- **2026-12-25, após o merge (autorizado) do PR #17 (`3a32cf3`):** CI `qualidade` APROVADO na `main` e nos PRs #14, #15 e #16. O item "merge" acima está concluído.
+- **2026-12-25:** PRs #14 (`a8f9f39`) e #16 (`162c396`) integrados com autorização. **PENDENTE:** validação no servidor publicado e em celular.
