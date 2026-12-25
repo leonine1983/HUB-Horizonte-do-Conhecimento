@@ -50,7 +50,7 @@ def _dump_postgres(url: str, saida: Path):
     ambiente = _ambiente_pg(url)
     for programa in ("pg_dump", "pg_restore"):
         if not shutil.which(programa):
-            raise SystemExit(f"{programa} não encontrado. Instale o cliente do PostgreSQL (versão igual ou maior que a do servidor).")
+            raise SystemExit(f"{programa} não encontrado. Instale o cliente do PostgreSQL (mesma versão principal do servidor).")
     if subprocess.run(["pg_dump", "--format=custom", "--no-password", "--file", str(saida)], env=ambiente).returncode:
         raise SystemExit("O pg_dump falhou (mensagem acima). Nenhum backup foi criado.")
     if subprocess.run(["pg_restore", "--list", str(saida)], stdout=subprocess.DEVNULL).returncode:

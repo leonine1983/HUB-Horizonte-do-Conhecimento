@@ -63,7 +63,11 @@ jobs:
       - name: Backup e restauração em PostgreSQL real
         env:
           DATABASE_URL: postgres://postgres:ci@127.0.0.1:5432/horizonte
-        run: python manage.py test apps.hub.tests.test_backup -v 2
+        run: |
+          # O cliente precisa ter a mesma versão principal do servidor (16); um pg_dump mais novo gera dump que o 16 não restaura.
+          export PATH="/usr/lib/postgresql/16/bin:$PATH"
+          pg_dump --version
+          python manage.py test apps.hub.tests.test_backup -v 2
 
       - name: Migrações em dia
         run: python manage.py makemigrations --check --dry-run

@@ -9,7 +9,7 @@
 4. Copiar os dois arquivos `deploy/horizonte-backup.*` para `/etc/systemd/system/` e ativar o `.timer`.
 5. Rodar uma vez (`systemctl start horizonte-backup`) e conferir o log.
 
-Com PostgreSQL, o servidor precisa de `pg_dump` e `pg_restore` (pacote do cliente, versão igual ou maior que a do banco) e precisa alcançar o banco pela rede.
+Com PostgreSQL, o servidor precisa de `pg_dump` e `pg_restore` da **mesma versão principal** do banco (ex.: cliente 16 para servidor 16) e precisa alcançar o banco pela rede. Um `pg_dump` mais novo cria o backup sem erro, mas a restauração no servidor antigo falha (`unrecognized configuration parameter`).
 No `docker-compose.yml` atual o serviço `postgres` não publica porta, então o backup rodando fora do compose **não o alcança**; esse arranjo ainda não é coberto.
 
 ## Restaurar
