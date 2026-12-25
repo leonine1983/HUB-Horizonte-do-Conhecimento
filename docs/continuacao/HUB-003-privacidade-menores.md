@@ -5,31 +5,32 @@
 - **Objetivo:** Textos revisados e controles adequados ao público de 10 a 15 anos.
 - **Status:** EM ANÁLISE · **Prioridade:** Crítica · **Dependências:** Revisão jurídica; SMTP para o vínculo com responsável
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `74fdf8c` (merge do PR #21 na `main`)
+- **Commit de origem:** `d666f9c` (merge do PR #22 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
 Há aceite versionado (`AceiteTermos`), exclusão da própria conta (`/perfil/excluir/`), perfil privado por padrão e páginas legais marcadas como provisórias (`TERMOS_VERSAO`).
 
 ## C. Histórico
-- **Implementado:** Regras R1–R8 definidas; R2 implementada: biografia e foto deixaram de ser públicas.
-- **Modificado:** `docs/PRIVACIDADE-MENORES.md`, `apps/perfil/`, `privacidade.html`.
+- **Implementado:** Regras R1–R8 definidas; R2, R6 (denúncia e ocultação) e R8 (contato) implementadas.
+- **Modificado:** `docs/PRIVACIDADE-MENORES.md`, `apps/perfil/` (migração `0003`), `config/settings.py`, `privacidade.html`.
 - **Decisões:** Em 2026-12-25 o responsável delegou a definição à equipe técnica. Ver R1–R8.
-- **Problemas:** Apelido público é texto livre, sem moderação nem denúncia. Modos em grupo do original conectam aparelhos diretamente. Textos provisórios. Fiscalização de aferição de idade a partir de 2027-03-18.
+- **Problemas:** Denúncia depende de o visitante ter e-mail no aparelho. Modos em grupo do original conectam aparelhos diretamente. Textos provisórios. Fiscalização de aferição de idade a partir de 2027-03-18.
 - **Testes:** `apps/contas`, `apps/perfil` e `test_legal` rodam no CI.
-- **Pendências:** R6, R8, R3, R7, avatar no perfil público; revisão jurídica.
+- **Pendências:** R3 (depende de SMTP), R7, avatar no perfil público; revisão jurídica.
 
 ## D. Estado atual
-R2 em PR próprio (`fix/perfil-publico-sem-bio-foto`), aguardando merge.
+R2 integrada (PR #22). R6 e R8 em PR próprio, aguardando merge.
 
 **Arquivos:** `docs/PRIVACIDADE-MENORES.md`, `apps/perfil/`, `apps/contas/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR da R2. 2. R6 e R8: botão de denúncia no perfil público e e-mail de contato (o responsável precisa informar o endereço).
+1. Com autorização, integrar o PR de R6 e R8; no servidor, rodar `migrate`. 2. R7 (retenção) ou R3 quando houver SMTP.
 
 ## F. Critérios de aceite
 - Regras registradas (cumprido).
-- Perfil público sem biografia e foto (cumprido no PR; falta o merge).
+- Perfil público sem biografia e foto (cumprido).
+- Denúncia e contato publicados (cumprido no PR; falta o merge).
 - Vínculo com responsável antes de perfil público e modos em grupo.
 - Textos revisados por advogado e `DJANGO_EXIGIR_ACEITE=1`.
 

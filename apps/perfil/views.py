@@ -1,3 +1,6 @@
+from urllib.parse import quote
+
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
@@ -42,12 +45,16 @@ def escolher_avatar(request, pk):
 
 def _visivel(request, codigo):
     p = get_object_or_404(Perfil, codigo=codigo)
-    if p.usuario != request.user and not p.publico:
+    if p.usuario != request.user and (not p.publico or p.oculto_pela_equipe):
         raise Http404
     return p
 
 def publico(request, codigo):
-    return render(request, "perfil/publico.html", {"p": _visivel(request, codigo)})
+    p = _visivel(request, codigo)
+    denuncia = ""
+    if settings.PRIVACIDADE_EMAIL and p.usuario != request.user:
+        denuncia = f"mailto:{settings.PRIVACIDADE_EMAIL}?subject={quote(f'Denúncia do perfil {p.codigo}')}"
+    return render(request, "perfil/publico.html", {"p": p, "denuncia": denuncia})
 
 def foto(request, codigo):
     p = _visivel(request, codigo)

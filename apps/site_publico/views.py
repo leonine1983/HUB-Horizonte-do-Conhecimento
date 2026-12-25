@@ -134,7 +134,7 @@ def _legal(request, template, titulo):
     """Páginas de texto legal. A versão exibida é a mesma gravada no aceite do cadastro."""
     return render(request, template, {
         "menu": _menu(), "autor": conteudo.AUTOR, "titulo": titulo, "versao": settings.TERMOS_VERSAO,
-        "contato_email": settings.CONTATO["email"], "form_ativo": bool(settings.CONTATO_DESTINO),
+        "contato_email": settings.CONTATO["email"] or settings.PRIVACIDADE_EMAIL, "form_ativo": bool(settings.CONTATO_DESTINO),
     })
 
 

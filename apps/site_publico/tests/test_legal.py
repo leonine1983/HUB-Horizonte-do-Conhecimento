@@ -14,7 +14,7 @@ class PaginasLegaisTests(TestCase):
         self.assertContains(r, 'href="/privacidade/"')
         self.assertContains(r, 'href="/regras/"')
 
-    @override_settings(CONTATO={"email": "", "telefone": "", "redes": []}, CONTATO_DESTINO="")
+    @override_settings(CONTATO={"email": "", "telefone": "", "redes": []}, CONTATO_DESTINO="", PRIVACIDADE_EMAIL="")
     def test_nao_inventa_contato(self):
         r = self.client.get("/privacidade/")
         self.assertContains(r, "ainda não foi publicado")

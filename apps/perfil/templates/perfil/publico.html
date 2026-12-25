@@ -1,1 +1,1 @@
-{% extends "perfil/base.html" %}{% block corpo %}<header><div><h1>{{ p.apelido|default:"Jogador" }}</h1><p>Nível {{ p.nivel }}</p></div></header>{% endblock %}
+{% extends "perfil/base.html" %}{% block corpo %}<header><div><h1>{{ p.apelido|default:"Jogador" }}</h1><p>Nível {{ p.nivel }}</p></div></header>{% if denuncia %}<p><a href="{{ denuncia }}">Denunciar este perfil</a> (abre o seu e-mail)</p>{% endif %}{% endblock %}

@@ -58,6 +58,21 @@ class PerfilTests(TestCase):
             self.assertNotContains(r, foto)
             self.assertEqual(self.client.get(foto).status_code, 404)
 
+    def test_denuncia_e_ocultacao_pela_equipe(self):
+        self.client.post("/perfil/", {"apelido": "Aninha", "publico": "on"})
+        p = Perfil.objects.get()
+        url = f"/perfil/{p.codigo}/"
+        self.assertNotContains(self.client.get(url), "Denunciar")  # a dona não denuncia a si mesma
+        self.client.logout()
+        with override_settings(PRIVACIDADE_EMAIL="equipe@exemplo.org"):
+            self.assertContains(self.client.get(url), f"mailto:equipe@exemplo.org?subject=Den%C3%BAncia%20do%20perfil%20{p.codigo}")
+        Perfil.objects.update(oculto_pela_equipe=True)
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.client.force_login(self.u)
+        self.client.post("/perfil/", {"publico": "on"})  # salvar de novo não reexibe
+        self.assertTrue(Perfil.objects.get().oculto_pela_equipe)
+        self.assertContains(self.client.get("/perfil/"), "ocultado pela equipe")
+
     def test_formulario_nao_oferece_foto_publica(self):
         from apps.perfil.forms import PerfilForm
         self.assertNotIn("mostrar_foto", PerfilForm().fields)
