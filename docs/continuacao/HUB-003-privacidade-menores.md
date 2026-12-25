@@ -3,35 +3,35 @@
 ## A. Identificação
 - **ID:** HUB-003 · **Frente:** Segurança e LGPD
 - **Objetivo:** Textos revisados e controles adequados ao público de 10 a 15 anos.
-- **Status:** REQUER DECISÃO · **Prioridade:** Crítica · **Dependências:** Revisão do responsável e jurídica
+- **Status:** EM ANÁLISE · **Prioridade:** Crítica · **Dependências:** Revisão jurídica; SMTP para o vínculo com responsável
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`)
+- **Commit de origem:** `281e559` (merge do PR #20 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
 Há aceite versionado (`AceiteTermos`), exclusão da própria conta (`/perfil/excluir/`), perfil privado por padrão e páginas legais marcadas como provisórias (`TERMOS_VERSAO`).
 
 ## C. Histórico
-- **Implementado:** Políticas publicadas, novo aceite (`DJANGO_EXIGIR_ACEITE`, desligado), exclusão de conta, foto recodificada sem EXIF, data de nascimento não pedida.
-- **Modificado:** Nada nesta auditoria.
-- **Decisões:** Consentimento do responsável é hoje só declaratório (caixa de aceite).
-- **Problemas:** Perfil público (opcional) mostra apelido e biografia livre a qualquer pessoa com o link, sem moderação nem denúncia. Textos provisórios. Exigência de aceite desligada.
+- **Implementado:** Regras R1–R8 definidas em `docs/PRIVACIDADE-MENORES.md`, considerando o ECA Digital.
+- **Modificado:** `docs/PRIVACIDADE-MENORES.md`.
+- **Decisões:** Em 2026-12-25 o responsável delegou a definição à equipe técnica. Ver R1–R8.
+- **Problemas:** Perfil público mostra biografia livre e foto opcional. Modos em grupo do original conectam aparelhos diretamente. Textos provisórios. Fiscalização de aferição de idade a partir de 2027-03-18.
 - **Testes:** `apps/contas`, `apps/perfil` e `test_legal` rodam no CI.
-- **Pendências:** Base legal e consentimento (art. 14 da LGPD); canal de contato; prazos de retenção de backups e logs; destino da biografia pública.
+- **Pendências:** Implementar R2, R6, R8, R3 e R7; revisão jurídica.
 
 ## D. Estado atual
-Implementação técnica presente; decisões legais e de produto em aberto.
+Regras decididas; implementação não iniciada.
 
-**Arquivos:** `apps/contas/`, `apps/perfil/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html`, `config/settings.py`
+**Arquivos:** `docs/PRIVACIDADE-MENORES.md`, `apps/perfil/`, `apps/contas/`, `apps/site_publico/templates/site_publico/{privacidade,regras}.html`
 
 ## E. Próxima tarefa
-O responsável responde: (a) a biografia pública continua, é restrita ou sai; (b) como o consentimento do responsável será obtido; (c) quem revisa os textos. Depois, implementar em PR próprio e trocar `TERMOS_VERSAO`.
+Implementar R2 em PR próprio: em `apps/perfil`, o perfil público deixa de exibir biografia e foto, com teste.
 
 ## F. Critérios de aceite
-- Decisões (a)–(c) registradas neste arquivo.
-- Textos aprovados e versionados.
-- `DJANGO_EXIGIR_ACEITE=1` em produção.
-- Perfil público conforme a decisão, com teste.
+- Regras registradas (cumprido).
+- Perfil público só com apelido, nível e avatar.
+- Vínculo com responsável antes de perfil público e modos em grupo.
+- Textos revisados por advogado e `DJANGO_EXIGIR_ACEITE=1`.
 
 ## G. Testes
 - `python manage.py test apps.contas apps.perfil apps.site_publico` → OK.

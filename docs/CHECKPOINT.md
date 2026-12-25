@@ -8,7 +8,7 @@ Plataforma educacional (10 a 15 anos): jogo 3D em Three.js r185, portal Django 5
 Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`main`).
 
 ## Estado comprovado
-- `main` em `d72ff9e` (merge do PR #19 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
+- `main` em `281e559` (merge do PR #20 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
 - CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes). Em 2026-12-25, com a exceção do PR #17 na `main`, passou na `main` e nos PRs #14–#16.
 - Hash do original conferido em 2026-12-25.
 - Original e modular abrem no Chromium (GPU por software, sem rede externa) sem erros de página.
@@ -16,7 +16,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 
 ## Etapas
 - **Última concluída:** E10, fundação de código do multiplayer (PR #13). A etapa de fechamento segue aberta (HUB-005).
-- **Em andamento:** [HUB-001](continuacao/HUB-001-proxy-limite-upload.md), no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), e [HUB-007](continuacao/HUB-007-saves-robustez.md). PRs #14 e #16 integrados em 2026-12-25; PR #18 (parte 2 da HUB-007) integrado; HUB-004 integrada (PR #19); HUB-005 com PR aguardando merge; validação no servidor pendente.
+- **Em andamento:** [HUB-001](continuacao/HUB-001-proxy-limite-upload.md), no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), e [HUB-007](continuacao/HUB-007-saves-robustez.md). PRs #14 e #16 integrados em 2026-12-25; PR #18 (parte 2 da HUB-007) integrado; HUB-004 integrada (PR #19); HUB-005 integrada (PR #20); regras de proteção de menores definidas; validação no servidor pendente.
 - **Último commit relacionado:** `164a3e7` (`fix/saves-aviso-recusa`).
 - **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); `static/conta/saves.js`, `testes_e2e/saves_recusa.py` (PR #16); `.github/workflows/ci.yml` (PR #17); documentação (PR #15).
 
@@ -55,7 +55,7 @@ hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou 
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. Com autorização, integrar o PR da [HUB-005](continuacao/HUB-005-multiplayer-fundacao.md). A HUB-006 (salas) depende da implantação e das decisões sobre menores.
+2. **HUB-003**, regra R2: perfil público sem biografia e foto. A implantação (HUB-002) foi adiada pelo responsável.
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:

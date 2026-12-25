@@ -5,7 +5,7 @@
 - **Objetivo:** O nginx de exemplo aceita todo envio que a aplicação aceita.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`); última alteração da etapa: `a20a54c`
+- **Commit de origem:** `281e559` (merge do PR #20 na `main`); última alteração da etapa: `a20a54c`
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

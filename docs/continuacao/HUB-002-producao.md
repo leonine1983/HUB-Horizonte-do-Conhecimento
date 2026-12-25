@@ -5,7 +5,7 @@
 - **Objetivo:** Saber e comprovar o que está rodando no ambiente publicado.
 - **Status:** BLOQUEADA · **Prioridade:** Crítica · **Dependências:** Acesso ao servidor ou painel da hospedagem (responsável)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`)
+- **Commit de origem:** `281e559` (merge do PR #20 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -17,7 +17,7 @@ Há duas hipóteses de implantação no repositório (VPS com systemd/nginx e Do
 - **Decisões:** HSTS começa em 3600 s; CSP começa em `report-only`.
 - **Problemas:** `DJANGO_DEBUG` vale `1` se não for definido (o `Dockerfile` define `0`). Proteção da `main` registrada como não ativada. `docs/DEPLOY.md` ainda diz que o projeto não usa banco.
 - **Testes:** CI do PR #13: `qualidade` = success. O site publicado **não** foi acessado nesta auditoria.
-- **Pendências:** DEBUG/HTTPS/cabeçalhos no servidor; disco persistente (`DJANGO_DB_PATH`, `DJANGO_MEDIA_ROOT`); `migrate`; credenciais OAuth; SMTP; backup agendado; proteção da `main`; CSP em `enforce`.
+- **Pendências:** Adiada pelo responsável em 2026-12-25 ("deixar para depois").
 
 ## D. Estado atual
 Sem evidência de como o ambiente publicado está configurado.
