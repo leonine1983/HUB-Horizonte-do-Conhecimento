@@ -4,7 +4,7 @@
 - **ID:** HUB-004 · **Frente:** Persistência e salvamento
 - **Objetivo:** O backup cobre o banco realmente em uso.
 - **Status:** NÃO INICIADA · **Prioridade:** Alta · **Dependências:** Necessária antes de usar `DATABASE_URL` em produção
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

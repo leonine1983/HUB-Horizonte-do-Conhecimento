@@ -4,7 +4,7 @@
 - **ID:** HUB-010 · **Frente:** Personagens, mundo, mecânicas e IA
 - **Objetivo:** Definir como o jogo pode evoluir sem violar a imutabilidade do original.
 - **Status:** REQUER DECISÃO · **Prioridade:** Média · **Dependências:** Decisão do responsável (P-GAME)
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

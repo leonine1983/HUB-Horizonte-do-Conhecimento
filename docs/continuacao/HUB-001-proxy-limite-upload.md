@@ -4,7 +4,7 @@
 - **ID:** HUB-001 · **Frente:** Fundação e produção
 - **Objetivo:** O nginx de exemplo aceita todo envio que a aplicação aceita.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `a20a54c`
 
 ## B. Contexto

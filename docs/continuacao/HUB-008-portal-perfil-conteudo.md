@@ -4,7 +4,7 @@
 - **ID:** HUB-008 · **Frente:** Portal, contas e perfis
 - **Objetivo:** Completar o que foi listado e não entregue.
 - **Status:** NÃO INICIADA · **Prioridade:** Baixa · **Dependências:** Conteúdo do responsável; HUB-003 para vitrine pública
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

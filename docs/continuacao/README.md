@@ -17,4 +17,4 @@ Um arquivo por etapa. Comece pelo [checkpoint](../CHECKPOINT.md) e pelo [control
 | HUB-011 Acessibilidade e UX | EM ANÁLISE | [HUB-011-acessibilidade-ux.md](HUB-011-acessibilidade-ux.md) |
 | HUB-012 Desempenho em aparelhos reais | BLOQUEADA | [HUB-012-desempenho-dispositivos.md](HUB-012-desempenho-dispositivos.md) |
 | HUB-013 Testes de navegador compatíveis com login | NÃO INICIADA | [HUB-013-testes-e2e-documentacao.md](HUB-013-testes-e2e-documentacao.md) |
-| HUB-014 Destravar o CI: vulnerabilidade no Pillow | REQUER DECISÃO | [HUB-014-ci-pillow.md](HUB-014-ci-pillow.md) |
+| HUB-014 Destravar o CI: vulnerabilidade no Pillow | EM TESTES | [HUB-014-ci-pillow.md](HUB-014-ci-pillow.md) |

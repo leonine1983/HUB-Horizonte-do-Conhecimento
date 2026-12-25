@@ -4,7 +4,7 @@
 - **ID:** HUB-007 · **Frente:** Persistência e salvamento
 - **Objetivo:** Falha de envio nunca fica invisível para o jogador.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`); última alteração da etapa: `164a3e7`
 
 ## B. Contexto

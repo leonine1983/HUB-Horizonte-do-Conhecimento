@@ -4,7 +4,7 @@
 - **ID:** HUB-009 · **Frente:** Estrutura do jogo 3D
 - **Objetivo:** Reduzir o módulo principal sem perder paridade.
 - **Status:** REQUER DECISÃO · **Prioridade:** Média · **Dependências:** Autorização para o corte 16; HUB-013 para testes de estado
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

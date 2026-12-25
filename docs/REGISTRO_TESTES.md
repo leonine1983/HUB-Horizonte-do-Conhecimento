@@ -196,3 +196,9 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **APROVADO:** 413 e 400 avisam, um único envio, fila preservada; 200 sem aviso; 500 segue tentando. CI: 226 testes OK (2 pulados).
 - **REPROVADO no CI:** `pip-audit` (Pillow 13.0.0, HUB-014).
 - **NÃO EXECUTADO:** servidor real, celular, leitor de tela.
+
+---
+
+### T-HUB014-2026-12-25 — Exceção temporária de auditoria
+- **APROVADO:** CI `qualidade` do PR #17 com `--ignore-vuln CVE-2026-137940` (autorizado pelo responsável).
+- **PENDENTE:** merge; remover a exceção quando o Pillow 13.1.0 for publicado.

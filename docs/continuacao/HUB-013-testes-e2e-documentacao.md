@@ -4,7 +4,7 @@
 - **ID:** HUB-013 · **Frente:** Testes, documentação e produção
 - **Objetivo:** Os e2e do jogo voltam a ser executáveis.
 - **Status:** NÃO INICIADA · **Prioridade:** Média · **Dependências:** —
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

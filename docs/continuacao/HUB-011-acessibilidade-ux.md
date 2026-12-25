@@ -4,7 +4,7 @@
 - **ID:** HUB-011 · **Frente:** Interface, UX e acessibilidade
 - **Objetivo:** Avançar rumo à WCAG 2.2 AA com testes manuais.
 - **Status:** EM ANÁLISE · **Prioridade:** Alta · **Dependências:** Testadores com leitor de tela; HUB-010 para mudanças dentro do jogo
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

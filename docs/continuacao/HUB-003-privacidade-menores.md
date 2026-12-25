@@ -4,7 +4,7 @@
 - **ID:** HUB-003 · **Frente:** Segurança e LGPD
 - **Objetivo:** Textos revisados e controles adequados ao público de 10 a 15 anos.
 - **Status:** REQUER DECISÃO · **Prioridade:** Crítica · **Dependências:** Revisão do responsável e jurídica
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

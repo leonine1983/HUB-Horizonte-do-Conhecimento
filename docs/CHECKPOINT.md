@@ -1,6 +1,6 @@
 # CHECKPOINT — HUB · Horizonte do Conhecimento
 
-Retomada rápida. Atualizado em **2026-12-24**. Em conflito, vale o código.
+Retomada rápida. Atualizado em **2026-12-25**. Em conflito, vale o código.
 Histórico completo anterior: [historico/CHECKPOINT-ate-2026-12-15.md](historico/CHECKPOINT-ate-2026-12-15.md) (seções como MULTIPLAYER-E1 estão lá).
 
 ## Projeto
@@ -10,7 +10,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 ## Estado comprovado
 - `main` em `0f8cf10` (merge do PR #13 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
 - CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes).
-- Hash do original conferido em 2026-12-24.
+- Hash do original conferido em 2026-12-25.
 - Original e modular abrem no Chromium (GPU por software, sem rede externa) sem erros de página.
 - 11 entregas verificadas e 14 etapas abertas: [controle](CONTROLE_DE_ETAPAS.md).
 
@@ -18,7 +18,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 - **Última concluída:** E10, fundação de código do multiplayer (PR #13). A etapa de fechamento segue aberta (HUB-005).
 - **Em andamento:** [HUB-001](continuacao/HUB-001-proxy-limite-upload.md), no [PR #14](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/14), e [HUB-007](continuacao/HUB-007-saves-robustez.md), no PR #16; ambos sem merge.
 - **Último commit relacionado:** `164a3e7` (`fix/saves-aviso-recusa`).
-- **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); `static/conta/saves.js`, `testes_e2e/saves_recusa.py` (PR #16); documentação (PR #15).
+- **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); `static/conta/saves.js`, `testes_e2e/saves_recusa.py` (PR #16); `.github/workflows/ci.yml` (PR #17); documentação (PR #15).
 
 ## Testes desta auditoria
 | Verificação | Resultado |
@@ -29,6 +29,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 | Teste novo do proxy, com stubs | falha na `main`, passa no PR #14 |
 | Suíte Django no CI, PR #15 (só documentação) | 226 testes OK, 2 pulados |
 | Suíte Django no CI, PR #14 | 227 testes OK, 2 pulados |
+| CI do PR #17 (exceção temporária) | `qualidade` success |
 | CI do PR #16 | 226 testes OK, 2 pulados |
 | `saves_recusa.py` (Chromium, respostas simuladas) | falha antes, passa depois |
 | `pip-audit` no CI | **reprovado** (Pillow 13.0.0, CVE-2026-137940) |
@@ -38,7 +39,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 ## Problemas conhecidos
 | Grau | Problema | Etapa |
 |---|---|---|
-| Crítico | CI reprova todo PR (CVE no Pillow) | HUB-014 |
+| Crítico | CI reprova PRs (CVE no Pillow); exceção temporária no PR #17, ainda sem merge | HUB-014 |
 | Crítico | Ambiente publicado não verificado (DEBUG, disco, backup) | HUB-002 |
 | Crítico | Consentimento de menores declaratório; textos provisórios; biografia pública sem moderação | HUB-003 |
 | Alto | Nginx de exemplo recusa fotos e saves grandes (corrigido no PR #14) | HUB-001 |
@@ -49,10 +50,10 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 | Médio | e2e não autenticam | HUB-013 |
 
 ## Bloqueios e decisões do responsável
-Pillow: esperar a 13.1.0 ou exceção temporária (HUB-014) · hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · como evoluir o gameplay (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
+hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · como evoluir o gameplay (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
 
 ## Próxima ação exata
-1. Resolver [HUB-014](continuacao/HUB-014-ci-pillow.md), reexecutar o CI dos PRs #14, #15 e #16 e integrar com autorização.
+1. Com autorização, integrar o PR #17, reexecutar o CI dos PRs #14, #15 e #16 e integrá-los ([HUB-014](continuacao/HUB-014-ci-pillow.md)).
 2. Continuar **HUB-007**, parte 2 (criação simultânea da mesma chave). Arquivo: [HUB-007-saves-robustez.md](continuacao/HUB-007-saves-robustez.md).
 
 ## Como abrir um novo chat

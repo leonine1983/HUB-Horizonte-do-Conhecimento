@@ -1,12 +1,12 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-24**, base `0f8cf10` (merge do PR #13 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `0f8cf10` (merge do PR #13 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
 ## Progresso
 **11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
-Etapas abertas: 3 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 3 NÃO INICIADA · 1 EM ANÁLISE.
+Etapas abertas: 4 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 3 NÃO INICIADA · 1 EM ANÁLISE.
 
 ## Entregas concluídas (não reabrir)
 "Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
@@ -42,9 +42,9 @@ Etapas abertas: 3 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 3 NÃO INICIA
 | [HUB-011](continuacao/HUB-011-acessibilidade-ux.md) | Acessibilidade e UX | Interface, UX e acessibilidade | EM ANÁLISE | Alta |
 | [HUB-012](continuacao/HUB-012-desempenho-dispositivos.md) | Desempenho em aparelhos reais | Desempenho e compatibilidade | BLOQUEADA | Alta |
 | [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
-| [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | REQUER DECISÃO | Crítica |
+| [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
-**Ordem recomendada:** HUB-014 → integrar HUB-001 e HUB-007 (parte 1) → HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
+**Ordem recomendada:** HUB-014 (integrar o PR #17) → integrar HUB-001 e HUB-007 (parte 1) → HUB-007 (parte 2) → HUB-004 → HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
 
 ## Fichas
 ### HUB-001 — Proxy aceita saves e foto de perfil
@@ -220,11 +220,11 @@ Etapas abertas: 3 EM TESTES · 3 BLOQUEADA · 4 REQUER DECISÃO · 3 NÃO INICIA
 | Campo | Descrição |
 |---|---|
 | Objetivo | O job `qualidade` volta a passar sem perder a porta de segurança. |
-| Situação | **REQUER DECISÃO** |
+| Situação | **EM TESTES** |
 | Prioridade | Crítica |
-| Dependências | Pillow 13.1.0 (prevista para 2027-01-02) ou decisão do responsável |
+| Dependências | Merge do PR #17; retirada da exceção depende do Pillow 13.1.0 (prevista para 2027-01-02) |
 | Arquivos envolvidos | `requirements.txt`, `.github/workflows/ci.yml` |
-| Critérios de aceite | `pip-audit` passa no CI. Nenhuma exceção permanente no workflow. PRs #14 e #15 reexecutados e verdes. |
+| Critérios de aceite | PR #17 integrado e CI dos PRs #14–#16 verde. Exceção removida com o Pillow 13.1.0. `pip-audit` passa sem exceções. |
 | Testes | CI completo; envio de foto em `/perfil/` coberto por `apps.perfil`. |
-| Evidências | Runs 51680107035 (PR #14) e 51680373193 (PR #15): testes verdes, `pip-audit` reprovado. |
+| Evidências | CI do PR #17: `qualidade` success. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-014-ci-pillow.md) |

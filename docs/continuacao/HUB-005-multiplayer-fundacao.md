@@ -4,7 +4,7 @@
 - **ID:** HUB-005 · **Frente:** Multiplayer
 - **Objetivo:** Fundação segura para exposição e validada no servidor.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-002 (implantação), HUB-004 (antes de migrar o banco)
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

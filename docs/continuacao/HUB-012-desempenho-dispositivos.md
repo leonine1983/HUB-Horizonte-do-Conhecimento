@@ -4,7 +4,7 @@
 - **ID:** HUB-012 · **Frente:** Desempenho e compatibilidade
 - **Objetivo:** Medir antes de otimizar, em hardware do público.
 - **Status:** BLOQUEADA · **Prioridade:** Alta · **Dependências:** Android de entrada e computador com GPU integrada
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto

@@ -4,7 +4,7 @@
 - **ID:** HUB-002 · **Frente:** Testes, documentação e produção
 - **Objetivo:** Saber e comprovar o que está rodando no ambiente publicado.
 - **Status:** BLOQUEADA · **Prioridade:** Crítica · **Dependências:** Acesso ao servidor ou painel da hospedagem (responsável)
-- **Atualizado em:** 2026-12-24
+- **Atualizado em:** 2026-12-25
 - **Commit de origem:** `0f8cf10` (merge do PR #13 na `main`)
 
 ## B. Contexto
