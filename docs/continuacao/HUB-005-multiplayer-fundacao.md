@@ -5,31 +5,31 @@
 - **Objetivo:** Fundação segura para exposição e validada no servidor.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-002 (implantação), HUB-004 (antes de migrar o banco)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `24b6c78` (merge do PR #18 na `main`)
+- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
 Channels em processo ASGI separado só para `/ws/`; HTTP continua no Gunicorn. Regras em `docs/PROMPT_MESTRE_MULTIPLAYER.md` e `docs/ARQUITETURA_MULTIPLAYER.md`.
 
 ## C. Histórico
-- **Implementado:** `DiagnosticoConsumer` em `/ws/multiplayer/diagnostico/` com sessão, origem, aceite, limite de 2 KB e protocolo `v:1`; Redis e PostgreSQL opcionais (PR #13).
+- **Implementado:** `DiagnosticoConsumer` em `/ws/multiplayer/diagnostico/` com sessão, origem, limite de 2 KB e protocolo `v:1`, restrito à equipe; Redis e PostgreSQL opcionais.
 - **Modificado:** Nada nesta auditoria.
-- **Decisões:** D1: `coop 5E`/Arena Bomba 5F são especificação do protocolo v2. D2: hospedagem aceita os serviços (não verificado). D3: cliente entra pelo bloco injetado em `_entregar`.
-- **Problemas:** Todos entram no mesmo grupo (`mp_diagnostico`): qualquer conta autenticada vê o nome de usuário de quem conecta. Sem limite de conexões ou de mensagens. A conexão não é reavaliada após logout. Por leitura, sem execução: no `docker-compose.yml`, só `horizonte-ws` recebe `DATABASE_URL`; se o `.env` não a definir, o site usa SQLite e o WebSocket usa PostgreSQL, e a sessão não seria reconhecida.
+- **Decisões:** D1: `coop 5E`/Arena Bomba 5F são especificação do protocolo v2. D2: hospedagem aceita os serviços (não verificado). D3: cliente entra pelo bloco injetado em `_entregar`. Em 2026-12-25 o responsável decidiu: diagnóstico só para contas `is_staff`.
+- **Problemas:** Sem limite de conexões ou de mensagens. A conexão não é reavaliada após logout. Por leitura, sem execução: no `docker-compose.yml`, só `horizonte-ws` recebe `DATABASE_URL`; se o `.env` não a definir, o site usa SQLite e o WebSocket usa PostgreSQL, e a sessão não seria reconhecida.
 - **Testes:** 9 testes em `apps/multiplayer` (CI roda com PostgreSQL e Redis). PR #13: `qualidade` = success.
-- **Pendências:** Restringir o diagnóstico; implantar; migrar dados; D4 (capacidade) e D5 (menores).
+- **Pendências:** Implantar e testar `wss://` real; migrar dados; D4 (capacidade) e D5 (menores).
 
 ## D. Estado atual
-Código na `main`; implantação não comprovada.
+Restrição à equipe em PR próprio (`fix/diagnostico-so-equipe`), aguardando merge; implantação não comprovada.
 
 **Arquivos:** `apps/multiplayer/`, `config/asgi.py`, `config/settings.py`, `deploy/nginx-horizonte.conf`, `docker-compose.yml`
 
 ## E. Próxima tarefa
-Antes de expor `/ws/` em produção: restringir `DiagnosticoConsumer.connect` a `usuario.is_staff` (fechar com 4403 para os demais), ajustando os testes. Confirmar essa restrição com o responsável, porque muda o critério "dois jogadores" da Etapa 1.
+1. Com autorização, integrar o PR da restrição. 2. Na implantação (HUB-002), conectar duas contas da equipe por `wss://`.
 
 ## F. Critérios de aceite
-- Conta comum não recebe presença de outras contas pelo diagnóstico.
-- Handshake `wss://` real com duas contas autorizadas.
+- Conta comum não conecta no diagnóstico (coberto por teste).
+- Handshake `wss://` real com duas contas da equipe.
 - Dados preservados se houver migração para PostgreSQL.
 
 ## G. Testes

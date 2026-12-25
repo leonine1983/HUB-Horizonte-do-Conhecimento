@@ -1,6 +1,6 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `24b6c78` (merge do PR #18 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `d72ff9e` (merge do PR #19 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
@@ -107,7 +107,7 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 3 REQUER DECISÃO · 2 NÃO INICIA
 | Prioridade | Alta |
 | Dependências | HUB-002 (implantação), HUB-004 (antes de migrar o banco) |
 | Arquivos envolvidos | `apps/multiplayer/`, `config/asgi.py`, `config/settings.py`, `deploy/nginx-horizonte.conf`, `docker-compose.yml` |
-| Critérios de aceite | Conta comum não recebe presença de outras contas pelo diagnóstico. Handshake `wss://` real com duas contas autorizadas. Dados preservados se houver migração para PostgreSQL. |
+| Critérios de aceite | Conta comum não conecta no diagnóstico (coberto por teste). Handshake `wss://` real com duas contas da equipe. Dados preservados se houver migração para PostgreSQL. |
 | Testes | `python manage.py test apps.multiplayer` com e sem `REDIS_URL`/`DATABASE_URL` → OK. Dois navegadores no domínio `…cauans-solutions.icu`. |
 | Evidências | 9 testes em `apps/multiplayer` (CI roda com PostgreSQL e Redis). PR #13: `qualidade` = success. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-005-multiplayer-fundacao.md) |

@@ -1,26 +1,17 @@
 """Consumidor de diagnóstico da Etapa 1: prova conexão, autenticação e autorização.
 
-Não carrega estado de jogo. O protocolo versionado (campo ``v``) das partidas é definido na Etapa 3.
-Códigos de fechamento: 4401 sem login, 4403 conta sem o aceite da versão atual dos termos,
+Restrito à equipe (``is_staff``): a presença mostra o nome de usuário de quem conecta, e o público
+inclui crianças. Não carrega estado de jogo. O protocolo versionado (campo ``v``) das partidas é
+definido na Etapa 3. Códigos de fechamento: 4401 sem login, 4403 conta fora da equipe,
 4400 mensagem inválida (não JSON, grande demais ou tipo desconhecido).
 """
 import json
 
-from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncWebsocketConsumer
-from django.conf import settings
 
 VERSAO_PROTOCOLO = 1
 TAMANHO_MAXIMO = 2048  # bytes por mensagem recebida
 GRUPO = "mp_diagnostico"
-
-
-@database_sync_to_async
-def _tem_aceite(usuario):
-    """Mesma regra de apps.contas.aceite.exige_aceite (equipe isenta; desligada sem DJANGO_EXIGIR_ACEITE)."""
-    if not settings.EXIGIR_ACEITE or usuario.is_staff:
-        return True
-    return usuario.aceites.filter(versao=settings.TERMOS_VERSAO).exists()
 
 
 class DiagnosticoConsumer(AsyncWebsocketConsumer):
@@ -29,7 +20,7 @@ class DiagnosticoConsumer(AsyncWebsocketConsumer):
         if usuario is None or not usuario.is_authenticated or not usuario.is_active:
             await self.close(code=4401)
             return
-        if not await _tem_aceite(usuario):
+        if not usuario.is_staff:
             await self.close(code=4403)
             return
         self.usuario_id = usuario.pk

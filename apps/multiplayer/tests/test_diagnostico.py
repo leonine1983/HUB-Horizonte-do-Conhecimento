@@ -1,4 +1,4 @@
-"""Etapa 1: dois clientes autenticados conectados; anônimo, origem estranha, sem aceite e mensagem inválida recusados.
+"""Etapa 1: duas contas da equipe conectadas; anônimo, conta comum, origem estranha e mensagem inválida recusados.
 
 Passa pelo ``config.asgi.application`` inteiro (origem, sessão e roteamento), não só pelo consumidor.
 """
@@ -8,7 +8,7 @@ from asgiref.sync import sync_to_async
 from channels.testing import WebsocketCommunicator
 from django.conf import settings
 from django.contrib.auth import get_user_model
-from django.test import Client, TransactionTestCase, override_settings
+from django.test import Client, TransactionTestCase
 
 from config.asgi import application
 
@@ -16,6 +16,7 @@ CAMINHO = "/ws/multiplayer/diagnostico/"
 
 
 def _criar_usuario(nome, **extra):
+    extra.setdefault("is_staff", True)
     return get_user_model().objects.create_user(username=nome, password="x" * 12, **extra)
 
 
@@ -101,7 +102,7 @@ class DiagnosticoTest(TransactionTestCase):
     async def test_mensagem_invalida_fecha_a_conexao(self):
         for ruim in ("isto nao e json", json.dumps({"v": 2, "tipo": "ping"}), json.dumps({"v": 1, "tipo": "x"}),
                      json.dumps([1, 2]), json.dumps({"v": 1, "tipo": "ping", "lixo": "a" * 3000})):
-            usuario = await sync_to_async(get_user_model().objects.get_or_create)(username="ana")
+            usuario = await sync_to_async(get_user_model().objects.get_or_create)(username="ana", defaults={"is_staff": True})
             c = await _comunicador(usuario[0])
             ok, _ = await c.connect()
             self.assertTrue(ok)
@@ -115,20 +116,18 @@ class DiagnosticoTest(TransactionTestCase):
             self.assertEqual(saida["type"], "websocket.close")
             self.assertEqual(saida["code"], 4400)
 
-    @override_settings(EXIGIR_ACEITE=True)
-    async def test_exige_aceite_quando_ligado(self):
-        sem = await sync_to_async(_criar_usuario)("sem_aceite")
-        c = await _comunicador(sem)
-        ok, codigo = await c.connect()
-        self.assertFalse(ok)
-        self.assertEqual(codigo, 4403)
-
-    @override_settings(EXIGIR_ACEITE=True)
-    async def test_equipe_e_isenta_do_aceite(self):
-        equipe = await sync_to_async(_criar_usuario)("equipe", is_staff=True)
-        c = await _comunicador(equipe)
-        ok, _ = await c.connect()
+    async def test_conta_comum_e_recusada_e_nao_recebe_presenca(self):
+        equipe = await sync_to_async(_criar_usuario)("equipe")
+        comum = await sync_to_async(_criar_usuario)("aluno", is_staff=False)
+        e = await _comunicador(equipe)
+        c = await _comunicador(comum)
         try:
-            self.assertTrue(ok)
+            self.assertTrue((await e.connect())[0])
+            await _receber(e)  # boas_vindas
+            await _receber(e)  # entrou (a própria)
+            ok, codigo = await c.connect()
+            self.assertFalse(ok)
+            self.assertEqual(codigo, 4403)
+            self.assertTrue(await e.receive_nothing(timeout=0.5))  # a tentativa não é anunciada
         finally:
-            await c.disconnect()
+            await e.disconnect()
