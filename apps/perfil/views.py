@@ -51,7 +51,7 @@ def publico(request, codigo):
 
 def foto(request, codigo):
     p = _visivel(request, codigo)
-    if not p.foto or (p.usuario != request.user and not p.mostrar_foto):
+    if not p.foto or p.usuario != request.user:  # HUB-003, R2: a foto nunca é pública
         raise Http404
     r = FileResponse(p.foto.open("rb"), content_type="image/webp")
     r["Cache-Control"] = "private, no-store"

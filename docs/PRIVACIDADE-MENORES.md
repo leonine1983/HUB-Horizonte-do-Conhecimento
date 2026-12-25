@@ -16,7 +16,7 @@ Do guia da ANPD foi lida só a primeira parte; o restante precisa ser conferido 
 | # | Regra | Motivo | No código hoje |
 |---|---|---|---|
 | R1 | Toda conta fora da equipe é tratada como de criança: proteção máxima por padrão. Não se pede data de nascimento nem documento. | ECA Digital, art. 7º; minimização | Parcial (perfil privado por padrão; data não é pedida) |
-| R2 | O perfil público mostra só apelido, nível e avatar do catálogo. **Biografia e foto deixam de ser públicas.** | Texto e imagem livres identificam a criança e não há moderação | Não: exibe biografia e, se marcado, foto |
+| R2 | O perfil público mostra só apelido, nível e avatar do catálogo. **Biografia e foto deixam de ser públicas.** | Texto e imagem livres identificam a criança e não há moderação | Sim para biografia e foto. O avatar ainda não aparece no perfil público |
 | R3 | Perfil público e modos em grupo só funcionam com um **responsável vinculado**, que confirma por um link no e-mail dele. Sem vínculo, o jogo individual e o save continuam. | Arts. 21 e 24 do ECA Digital; art. 14 da LGPD | Não. Depende de envio de e-mail (SMTP) |
 | R4 | Sem chat aberto, voz ou mensagens privadas. No multiplayer futuro: frases e gestos prontos, salas só por convite, sem lista pública de jogadores. | Art. 21 | Sim no servidor (não existe chat) |
 | R5 | Sem anúncios, perfilamento, venda de dados ou itens aleatórios pagos. | Arts. 20 e 22 | Sim: não encontrei anúncios nem pagamentos |
@@ -28,7 +28,7 @@ Do guia da ANPD foi lida só a primeira parte; o restante precisa ser conferido 
 - **Modos em grupo do jogo original:** conectam os aparelhos diretamente e usam um servidor STUN de terceiro, o que pode expor o endereço de rede. Aplicar R3 a eles muda o comportamento do jogo e **precisa de autorização própria** (HUB-010). O arquivo original não será alterado.
 - **Entrada com Google e Facebook:** esses serviços têm idade mínima própria (em geral 13 anos) e o HUB mira a partir de 10. O cadastro próprio deve ser sempre uma alternativa.
 - **Arquivos carregados de CDNs** expõem o IP a terceiros; hospedar no próprio domínio quando possível.
-- **Publicar antes de R2 e R3:** o perfil público já é opcional hoje. Recomenda-se aplicar R2 antes de abrir o site a alunos.
+- **R3 ainda não existe:** o perfil público segue opcional, mostrando apelido (texto livre) e nível.
 
 ## 4. Para a revisão jurídica
 1. O art. 24 (vínculo de menores de 16 anos a um responsável) está no capítulo de redes sociais, mas o caput lido menciona fornecedores em geral. Aqui adotamos a leitura mais protetiva (R3).
@@ -37,7 +37,7 @@ Do guia da ANPD foi lida só a primeira parte; o restante precisa ser conferido 
 4. Uso em escolas: contas geridas pela instituição, com base legal própria.
 
 ## 5. Plano de implementação (um PR por item)
-1. **R2** — perfil público sem biografia e foto, com teste. Não depende de nada.
+1. ~~**R2** — perfil público sem biografia e foto, com teste.~~ Feito em 2026-12-25.
 2. **R6 e R8** — denúncia no perfil público e e-mail de contato.
 3. **R3** — vínculo com responsável (exige SMTP; depende da implantação).
 4. **Textos** — atualizar privacidade e regras, revisão jurídica, trocar `TERMOS_VERSAO` e ligar `DJANGO_EXIGIR_ACEITE=1`.

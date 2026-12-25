@@ -41,6 +41,27 @@ class PerfilTests(TestCase):
         self.assertEqual(self.client.get(f"/perfil/{p.codigo}/").status_code, 200)
         self.assertEqual(self.client.get(f"/perfil/{p.codigo}/foto/").status_code, 404)
 
+    def test_perfil_publico_nao_mostra_biografia_nem_foto(self):
+        self.client.post("/perfil/", {"apelido": "Aninha", "biografia": "moro na rua tal", "publico": "on", "nova_foto": self.img()})
+        Perfil.objects.update(mostrar_foto=True)  # marcado antes desta regra: não vale mais
+        p = Perfil.objects.get()
+        url, foto = f"/perfil/{p.codigo}/", f"/perfil/{p.codigo}/foto/"
+        self.assertEqual(self.client.get(foto).status_code, 200)  # a dona continua vendo
+        visitante = User.objects.create_user("bia")
+        for quem in (None, visitante):
+            self.client.logout()
+            if quem:
+                self.client.force_login(quem)
+            r = self.client.get(url)
+            self.assertContains(r, "Aninha")
+            self.assertNotContains(r, "moro na rua tal")
+            self.assertNotContains(r, foto)
+            self.assertEqual(self.client.get(foto).status_code, 404)
+
+    def test_formulario_nao_oferece_foto_publica(self):
+        from apps.perfil.forms import PerfilForm
+        self.assertNotIn("mostrar_foto", PerfilForm().fields)
+
     def test_progresso_vem_do_save_da_propria_conta(self):
         outro = User.objects.create_user("bia")
         SaveJogo.objects.create(usuario=outro, chave="zonas_conhecimento_save_v2", valor='{"nivel": 50}')
