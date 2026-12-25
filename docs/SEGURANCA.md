@@ -30,7 +30,7 @@ A skill pede `.env.example`. Neste repositório o equivalente é **`deploy/env.e
 
 ## 5. Revisão de 2026-12-24 (por leitura de código)
 As seções 1–4 são de 2026-12-08 e a frase "não há models de jogador/login" está **superada**.
-- Diagnóstico WebSocket envia nomes de usuário a todas as contas conectadas (HUB-005).
+- ~~Diagnóstico WebSocket envia nomes de usuário a todas as contas conectadas (HUB-005).~~ Corrigido em 2026-12-25: o canal aceita só contas da equipe (`is_staff`).
 - Perfil público opcional exibe biografia livre sem moderação (HUB-003).
 - `tools/backup.py` não cobre PostgreSQL (HUB-004).
 - Nenhum limite próprio de tentativas configurado para `/gestao/admin/`; o cache é local por processo (HUB-002).

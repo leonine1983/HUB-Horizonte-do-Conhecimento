@@ -5,7 +5,7 @@
 - **Objetivo:** O backup cobre o banco realmente em uso.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** Necessária antes de usar `DATABASE_URL` em produção
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `24b6c78` (merge do PR #18 na `main`)
+- **Commit de origem:** `d72ff9e` (merge do PR #19 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -17,15 +17,15 @@ Desde a Etapa 1 do multiplayer, `DATABASE_URL` troca o SQLite por PostgreSQL. O 
 - **Decisões:** Senha do banco só pelo ambiente. `pg_dump`/`pg_restore` na mesma versão principal do servidor.
 - **Problemas:** Um `pg_dump` mais novo que o servidor gera o backup sem erro, mas a restauração falha (visto no CI: cliente 18, servidor 16). O `postgres` do `docker-compose.yml` não publica porta, então um backup fora do compose não o alcança.
 - **Testes:** CI: 232 testes OK (3 pulados); no passo dedicado, o ensaio de usuários, saves e mídias restaurados passou com cliente e servidor 16.
-- **Pendências:** Integrar o PR #19; ensaio no servidor real; cópia externa; alerta de falha; arranjo com compose.
+- **Pendências:** Ensaio no servidor real; cópia externa; alerta de falha; arranjo com compose.
 
 ## D. Estado atual
-No [PR #19](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/19), **aguardando merge**. Não usado em produção.
+Integrado à `main` (PR #19). Não usado em produção.
 
 **Arquivos:** `tools/backup.py`, `apps/hub/tests/test_backup.py`, `docs/BACKUP.md`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR #19. 2. No servidor, rodar o backup e restaurar num banco vazio, conferindo a versão do `pg_dump`. 3. Definir cópia externa e alerta de falha (decisão do responsável).
+1. No servidor, rodar o backup e restaurar num banco vazio, conferindo a versão do `pg_dump`. 2. Definir cópia externa e alerta de falha (decisão do responsável).
 
 ## F. Critérios de aceite
 - Com `DATABASE_URL`, o pacote contém o dump e as mídias (cumprido no PR #19).

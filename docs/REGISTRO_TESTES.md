@@ -219,3 +219,9 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **REPROVADO (e corrigido):** no CI, dump feito com `pg_dump` 18 não restaurou num servidor 16.
 - **APROVADO:** CI `qualidade` do PR #19, 232 testes (3 pulados) e ensaio com usuários, saves e mídias.
 - **PENDENTE:** servidor real, cópia externa, merge. PR #18 (HUB-007) integrado em `24b6c78`.
+
+---
+
+### T-HUB005-2026-12-25 — Diagnóstico só para a equipe
+- Conta comum recusada com 4403 e sem anúncio de presença: ver o CI `qualidade` do PR (`apps.multiplayer`, PostgreSQL e Redis).
+- **PENDENTE:** `wss://` em servidor real. PR #19 (HUB-004) integrado em `d72ff9e`.
