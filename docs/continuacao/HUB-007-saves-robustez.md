@@ -5,7 +5,7 @@
 - **Objetivo:** Falha de envio nunca fica invisível para o jogador.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `162c396` (merge do PR #16 na `main`); última alteração da etapa: `a50abc3`
+- **Commit de origem:** `24b6c78` (merge do PR #18 na `main`); última alteração da etapa: `a50abc3`
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -17,19 +17,19 @@ HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a
 - **Decisões:** Em conflito vence o servidor. 400/413 não são repetidos; outros erros (ex.: 500) continuam em nova tentativa. O save não serve para ranking ou prêmio.
 - **Problemas:** Aviso fixo no topo cobre o botão Sair até recarregar. Por leitura, sem reprodução: no SQLite, duas gravações concorrentes podem dar `database is locked` (500; o cliente tenta de novo).
 - **Testes:** Parte 2: os 2 testes novos falharam com `IntegrityError` antes da correção; depois, CI com 229 testes OK (2 pulados). A disputa é simulada no SQLite; não houve concorrência real nem PostgreSQL.
-- **Pendências:** Integrar o PR #18; testar em servidor real e celular.
+- **Pendências:** Testar em servidor real e celular.
 
 ## D. Estado atual
-Parte 1 integrada (PR #16). Parte 2 no [PR #18](https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento/pull/18), **aguardando merge**.
+Partes 1 e 2 integradas (PRs #16 e #18). Falta validar no servidor e em celular.
 
 **Arquivos:** `static/conta/saves.js` (escrito à mão), `apps/hub/saves.py`, `apps/hub/tests/test_conta.py`, `testes_e2e/saves_recusa.py`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR #18. 2. No servidor, num celular, forçar um save recusado e conferir o aviso e o botão Sair.
+No servidor, num celular, forçar um save recusado e conferir o aviso e o botão Sair.
 
 ## F. Critérios de aceite
 - PR #16 integrado (cumprido).
-- Disputa de criação não responde 500 (cumprido no PR #18; falta o merge).
+- Disputa de criação não responde 500 (cumprido; PR #18 integrado).
 - Saves normais inalterados (suíte verde).
 
 ## G. Testes
