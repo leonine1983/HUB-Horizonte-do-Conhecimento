@@ -64,9 +64,14 @@ jobs:
         env:
           DATABASE_URL: postgres://postgres:ci@127.0.0.1:5432/horizonte
         run: |
-          # O cliente precisa ter a mesma versão principal do servidor (16); um pg_dump mais novo gera dump que o 16 não restaura.
-          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
-          export PATH="/usr/lib/postgresql/16/bin:$PATH"
+          # O cliente precisa ter a mesma versão principal do servidor (16); um pg_dump mais novo gera dump que o 16
+          # não restaura. O runner só traz um cliente mais novo, então usamos o da imagem postgres:16.
+          mkdir -p "$RUNNER_TEMP/pg16"
+          for p in pg_dump pg_restore; do
+            printf '#!/bin/sh\nexec docker run --rm --network host --user "$(id -u):$(id -g)" -v /tmp:/tmp -e PGHOST -e PGPORT -e PGUSER -e PGPASSWORD -e PGDATABASE postgres:16 %s "$@"\n' "$p" > "$RUNNER_TEMP/pg16/$p"
+            chmod +x "$RUNNER_TEMP/pg16/$p"
+          done
+          export PATH="$RUNNER_TEMP/pg16:$PATH"
           pg_dump --version
           python manage.py test apps.hub.tests.test_backup -v 2
 
