@@ -65,6 +65,7 @@ jobs:
           DATABASE_URL: postgres://postgres:ci@127.0.0.1:5432/horizonte
         run: |
           # O cliente precisa ter a mesma versão principal do servidor (16); um pg_dump mais novo gera dump que o 16 não restaura.
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
           export PATH="/usr/lib/postgresql/16/bin:$PATH"
           pg_dump --version
           python manage.py test apps.hub.tests.test_backup -v 2
