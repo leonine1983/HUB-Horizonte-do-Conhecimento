@@ -113,7 +113,7 @@ jobs:
   # HUB-013: navegador real, com login. Separado de "qualidade" para não atrasar nem esconder os testes Django.
   navegador:
     name: navegador
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # o Playwright usado aqui ainda não instala o Chromium no 26.04
     timeout-minutes: 20
     env:
       DJANGO_SECRET_KEY: ci-chave-somente-para-testes-nao-usar-em-producao
