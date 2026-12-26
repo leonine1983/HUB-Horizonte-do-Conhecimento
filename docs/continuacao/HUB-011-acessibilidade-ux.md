@@ -5,7 +5,7 @@
 - **Objetivo:** Avançar rumo à WCAG 2.2 AA com testes manuais.
 - **Status:** EM ANÁLISE · **Prioridade:** Alta · **Dependências:** Testadores com leitor de tela; HUB-010 para mudanças dentro do jogo
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `6b5e4e0` (merge do PR #23 na `main`)
+- **Commit de origem:** `2b8c172` (merge do PR #25 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
@@ -13,9 +13,9 @@ O portal teve verificações de teclado, movimento reduzido e contraste (ver `do
 
 ## C. Histórico
 - **Implementado:** Foco visível, menu por teclado, redução de movimento, contraste da Hero mitigado.
-- **Modificado:** Nada nesta auditoria.
+- **Modificado:** Nada no código. Teste de zoom feito e descartado em 2026-12-25.
 - **Decisões:** Pontuação automática não declara conformidade.
-- **Problemas:** O viewport do jogo usa `user-scalable=no, maximum-scale=1.0` (linha 42 do original), o que impede zoom (WCAG 1.4.4). Leitor de tela nunca testado. Contraste da Hero ainda com 3–5 % dos pixels do título abaixo de 3:1 em desktop (medição de 2026-12-09).
+- **Problemas:** O jogo impede zoom (WCAG 1.4.4) por mais de um motivo: a meta `user-scalable=no`, `touch-action: pan-y/none` em menus e telas, e cancelamento de `touchmove` em retrato. Em Chromium com celular emulado, trocar a meta na entrega não bastou, mesmo anulando o `touch-action` por CSS; a causa restante não foi identificada. Leitor de tela nunca testado. Contraste da Hero ainda com 3–5 % dos pixels do título abaixo de 3:1 em desktop (medição de 2026-12-09).
 - **Testes:** Nenhum novo nesta auditoria.
 - **Pendências:** NVDA/TalkBack; zoom no jogo; teclado nas telas do jogo; telas de conta e perfil.
 
@@ -25,7 +25,7 @@ Portal parcialmente auditado; jogo não auditado.
 **Arquivos:** `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md`
 
 ## E. Próxima tarefa
-Auditar com axe-core e teclado as telas `/accounts/login/`, `/accounts/signup/`, `/accounts/aceite/` e `/perfil/`, registrando cada achado em `docs/ACESSIBILIDADE-P1.md`. O zoom do jogo depende de HUB-010.
+1. Auditar com axe-core e teclado as telas de login, cadastro, aceite e perfil, registrando em `docs/ACESSIBILIDADE-P1.md`. 2. Zoom no jogo: só depois de HUB-010; investigar o bloqueio restante em aparelho real e considerar um controle de tamanho de texto nos menus em vez do zoom do navegador.
 
 ## F. Critérios de aceite
 - Relatório por tela com achados classificados.

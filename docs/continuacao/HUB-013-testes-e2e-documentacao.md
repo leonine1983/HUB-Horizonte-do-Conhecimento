@@ -5,7 +5,7 @@
 - **Objetivo:** Os e2e do jogo voltam a ser executáveis.
 - **Status:** NÃO INICIADA · **Prioridade:** Média · **Dependências:** —
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `6b5e4e0` (merge do PR #23 na `main`)
+- **Commit de origem:** `2b8c172` (merge do PR #25 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
