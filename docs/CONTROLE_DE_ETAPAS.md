@@ -1,12 +1,12 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `2b8c172` (merge do PR #25 na `main`).
+Painel oficial. Atualizado em **2026-12-26**, base `8c69ef4` (merge do PR #27 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
 ## Progresso
 **11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
-Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA · 2 REQUER DECISÃO.
+Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 1 EM DESENVOLVIMENTO · 2 REQUER DECISÃO.
 
 ## Entregas concluídas (não reabrir)
 "Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
@@ -36,12 +36,12 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA �
 | [HUB-005](continuacao/HUB-005-multiplayer-fundacao.md) | Fechar a fundação do multiplayer (Etapa 1) | Multiplayer | EM TESTES | Alta |
 | [HUB-006](continuacao/HUB-006-multiplayer-salas.md) | Salas, convites e presença (Etapa 2) | Multiplayer | BLOQUEADA | Média |
 | [HUB-007](continuacao/HUB-007-saves-robustez.md) | Robustez do salvamento | Persistência e salvamento | EM TESTES | Alta |
-| [HUB-008](continuacao/HUB-008-portal-perfil-conteudo.md) | Pendências de portal e perfil | Portal, contas e perfis | NÃO INICIADA | Baixa |
+| [HUB-008](continuacao/HUB-008-portal-perfil-conteudo.md) | Pendências de portal e perfil | Portal, contas e perfis | EM DESENVOLVIMENTO | Baixa |
 | [HUB-009](continuacao/HUB-009-jogo-modularizacao.md) | Modularização do jogo (migração M5) | Estrutura do jogo 3D | REQUER DECISÃO | Média |
 | [HUB-010](continuacao/HUB-010-gameplay-politica.md) | Política de evolução do gameplay, mundo e NPCs | Personagens, mundo, mecânicas e IA | REQUER DECISÃO | Média |
 | [HUB-011](continuacao/HUB-011-acessibilidade-ux.md) | Acessibilidade e UX | Interface, UX e acessibilidade | EM ANÁLISE | Alta |
 | [HUB-012](continuacao/HUB-012-desempenho-dispositivos.md) | Desempenho em aparelhos reais | Desempenho e compatibilidade | BLOQUEADA | Alta |
-| [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | NÃO INICIADA | Média |
+| [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | EM TESTES | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
 **Ordem recomendada:** HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
@@ -142,7 +142,7 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA �
 | Campo | Descrição |
 |---|---|
 | Objetivo | Completar o que foi listado e não entregue. |
-| Situação | **NÃO INICIADA** |
+| Situação | **EM DESENVOLVIMENTO** |
 | Prioridade | Baixa |
 | Dependências | Conteúdo do responsável; HUB-003 para vitrine pública |
 | Arquivos envolvidos | `apps/perfil/`, `apps/site_publico/conteudo.py`, `static/portal/` |
@@ -187,7 +187,7 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA �
 | Arquivos envolvidos | `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md` |
 | Critérios de aceite | Relatório por tela com achados classificados. Sem violações graves nas telas de conta. |
 | Testes | axe-core + navegação só por teclado; teste manual com NVDA ou TalkBack. |
-| Evidências | Nenhum novo nesta auditoria. |
+| Evidências | CI: 239 testes OK. No navegador (PR #29): sem rolagem horizontal a 360 px, atalho por teclado funcionando, sem erros de JS. Aparência não conferida por uma pessoa; sem leitor de tela. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-011-acessibilidade-ux.md) |
 
 ### HUB-012 — Desempenho em aparelhos reais
@@ -207,13 +207,13 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA �
 | Campo | Descrição |
 |---|---|
 | Objetivo | Os e2e do jogo voltam a ser executáveis. |
-| Situação | **NÃO INICIADA** |
+| Situação | **EM TESTES** |
 | Prioridade | Média |
 | Dependências | — |
 | Arquivos envolvidos | `testes_e2e/`, `tools/`, `README.md` |
-| Critérios de aceite | Paridade roda contra `runserver` com login e passa. README com o passo a passo. |
+| Critérios de aceite | Paridade roda com login e passa (cumprido no CI). README com o passo a passo (cumprido). |
 | Testes | `node paridade_jogo.mjs …` → sem diferenças além de `HUB_MODULOS`. |
-| Evidências | Não executados. |
+| Evidências | CI: paridade original x modular OK com login; telas de conta e perfil OK em desktop e 360 px. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-013-testes-e2e-documentacao.md) |
 
 ### HUB-014 — Destravar o CI: vulnerabilidade no Pillow

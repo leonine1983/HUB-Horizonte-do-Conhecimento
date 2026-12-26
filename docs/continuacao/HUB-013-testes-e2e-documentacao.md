@@ -3,33 +3,33 @@
 ## A. Identificação
 - **ID:** HUB-013 · **Frente:** Testes, documentação e produção
 - **Objetivo:** Os e2e do jogo voltam a ser executáveis.
-- **Status:** NÃO INICIADA · **Prioridade:** Média · **Dependências:** —
-- **Atualizado em:** 2026-12-25
-- **Commit de origem:** `2b8c172` (merge do PR #25 na `main`)
+- **Status:** EM TESTES · **Prioridade:** Média · **Dependências:** —
+- **Atualizado em:** 2026-12-26
+- **Commit de origem:** `8c69ef4` (merge do PR #27 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
 Desde 2026-12-12 o jogo exige login; os scripts são anteriores.
 
 ## C. Histórico
-- **Implementado:** Scripts de paridade e de estado do jogo.
-- **Modificado:** Nada nesta auditoria.
+- **Implementado:** Paridade aceita `HUB_SESSIONID`; `telas_conta.py`; job `navegador` no CI.
+- **Modificado:** `testes_e2e/{paridade_jogo.mjs,sessao_teste.py,telas_conta.py}`, `.github/workflows/ci.yml`, `README.md`.
 - **Decisões:** —
-- **Problemas:** Nenhum script em `testes_e2e/` ou `tools/*.py` autentica; o comando de paridade do README cai na tela de login.
-- **Testes:** Não executados.
-- **Pendências:** Login de teste, reexecução, README.
+- **Problemas:** Os demais scripts (carga, capturas, estados) ainda não autenticam. No jogo, `BufferGeometryUtils` não carrega nos dois (aviso `Failed to resolve`), e a mesclagem de geometria da vila fica desativada.
+- **Testes:** CI: paridade original x modular OK com login; telas de conta e perfil OK em desktop e 360 px.
+- **Pendências:** Demais scripts; conferir as capturas do CI.
 
 ## D. Estado atual
-Pendência já registrada em `docs/HUB.md`.
+No PR #29, aguardando merge.
 
 **Arquivos:** `testes_e2e/`, `tools/`, `README.md`
 
 ## E. Próxima tarefa
-Fazer `testes_e2e/paridade_jogo.mjs` aceitar o cookie de sessão por variável de ambiente `HUB_SESSIONID`, documentando no README como criar o usuário de teste local. Depois repetir nos demais, um grupo por PR.
+1. Com autorização, integrar o PR #29. 2. Adaptar o teste de carga com o mesmo cookie.
 
 ## F. Critérios de aceite
-- Paridade roda contra `runserver` com login e passa.
-- README com o passo a passo.
+- Paridade roda com login e passa (cumprido no CI).
+- README com o passo a passo (cumprido).
 
 ## G. Testes
 - `node paridade_jogo.mjs …` → sem diferenças além de `HUB_MODULOS`.

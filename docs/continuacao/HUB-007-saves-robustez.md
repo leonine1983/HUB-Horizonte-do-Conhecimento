@@ -4,8 +4,8 @@
 - **ID:** HUB-007 · **Frente:** Persistência e salvamento
 - **Objetivo:** Falha de envio nunca fica invisível para o jogador.
 - **Status:** EM TESTES · **Prioridade:** Alta · **Dependências:** HUB-014 (CI)
-- **Atualizado em:** 2026-12-25
-- **Commit de origem:** `2b8c172` (merge do PR #25 na `main`); última alteração da etapa: `a50abc3`
+- **Atualizado em:** 2026-12-26
+- **Commit de origem:** `8c69ef4` (merge do PR #27 na `main`); última alteração da etapa: `a50abc3`
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

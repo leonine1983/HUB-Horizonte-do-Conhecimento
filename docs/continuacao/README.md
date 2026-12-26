@@ -11,10 +11,10 @@ Um arquivo por etapa. Comece pelo [checkpoint](../CHECKPOINT.md) e pelo [control
 | HUB-005 Fechar a fundação do multiplayer (Etapa 1) | EM TESTES | [HUB-005-multiplayer-fundacao.md](HUB-005-multiplayer-fundacao.md) |
 | HUB-006 Salas, convites e presença (Etapa 2) | BLOQUEADA | [HUB-006-multiplayer-salas.md](HUB-006-multiplayer-salas.md) |
 | HUB-007 Robustez do salvamento | EM TESTES | [HUB-007-saves-robustez.md](HUB-007-saves-robustez.md) |
-| HUB-008 Pendências de portal e perfil | NÃO INICIADA | [HUB-008-portal-perfil-conteudo.md](HUB-008-portal-perfil-conteudo.md) |
+| HUB-008 Pendências de portal e perfil | EM DESENVOLVIMENTO | [HUB-008-portal-perfil-conteudo.md](HUB-008-portal-perfil-conteudo.md) |
 | HUB-009 Modularização do jogo (migração M5) | REQUER DECISÃO | [HUB-009-jogo-modularizacao.md](HUB-009-jogo-modularizacao.md) |
 | HUB-010 Política de evolução do gameplay, mundo e NPCs | REQUER DECISÃO | [HUB-010-gameplay-politica.md](HUB-010-gameplay-politica.md) |
 | HUB-011 Acessibilidade e UX | EM ANÁLISE | [HUB-011-acessibilidade-ux.md](HUB-011-acessibilidade-ux.md) |
 | HUB-012 Desempenho em aparelhos reais | BLOQUEADA | [HUB-012-desempenho-dispositivos.md](HUB-012-desempenho-dispositivos.md) |
-| HUB-013 Testes de navegador compatíveis com login | NÃO INICIADA | [HUB-013-testes-e2e-documentacao.md](HUB-013-testes-e2e-documentacao.md) |
+| HUB-013 Testes de navegador compatíveis com login | EM TESTES | [HUB-013-testes-e2e-documentacao.md](HUB-013-testes-e2e-documentacao.md) |
 | HUB-014 Destravar o CI: vulnerabilidade no Pillow | EM TESTES | [HUB-014-ci-pillow.md](HUB-014-ci-pillow.md) |
