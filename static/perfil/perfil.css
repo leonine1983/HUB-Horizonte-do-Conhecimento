@@ -27,7 +27,7 @@ dd{font-variant-numeric:tabular-nums}
 .formulario{display:grid;gap:1rem;max-width:36rem}
 .formulario p{margin:0;display:grid;gap:.35rem}
 .formulario label{font-weight:600}
-.formulario input:not([type=checkbox]):not([type=range]):not([type=file]),.formulario textarea{min-height:2.9rem;border:1px solid #3a3f75;border-radius:.65rem;background:#0f1230;color:#eef0ff}
+.formulario input:not([type=checkbox]):not([type=range]):not([type=file]),.formulario textarea{min-height:2.9rem;border:1px solid #6f7ab0;border-radius:.65rem;background:#0f1230;color:#eef0ff}
 .formulario textarea{min-height:8rem;resize:vertical}
 .formulario input:focus,.formulario textarea:focus{border-color:#ffd27a}
 .formulario input[type=date]{color-scheme:dark}
@@ -46,3 +46,7 @@ button:disabled{cursor:default}
 @media (hover:hover) and (pointer:fine){button:not(:disabled):hover,.botao:hover{background:#ffe0a1}}
 nav a{display:inline-flex;align-items:center;min-height:44px}
 @media (prefers-reduced-motion:reduce){button,.botao{transition:none}button:not(:disabled):active,.botao:active{transform:none}html{scroll-behavior:auto}}
+
+/* HUB-011: atalho por teclado para pular o menu lateral. */
+.pular{position:absolute;left:-999rem;z-index:10000;padding:.6rem 1rem;border-radius:.5rem;background:#ffd27a;color:#171a36;font-weight:700}
+.pular:focus{left:.5rem;top:.5rem}

@@ -17,7 +17,7 @@ h1{margin:0 0 .5rem;font-size:2rem;line-height:1.15}
 .botao-social svg{width:1.4rem;height:1.4rem;flex:none}
 .botao-social small{margin-left:.25rem;padding:.1rem .5rem;border-radius:999px;background:rgba(0,0,0,.12);font-size:.72rem;font-weight:600;letter-spacing:.03em}
 .botao-social.google{background:#fff;color:#1f1f1f}
-.botao-social.facebook{background:#1877f2;color:#fff}
+.botao-social.facebook{background:#1668d9;color:#fff}
 .botao-social:not(.desativado):hover{transform:translateY(-1px);box-shadow:0 .5rem 1.25rem rgba(0,0,0,.35);filter:brightness(1.03)}
 .botao-social:not(.desativado):active{transform:none}
 .botao-social.desativado{opacity:.5;cursor:not-allowed;border-style:dashed;border-color:rgba(255,255,255,.35)}
@@ -38,7 +38,7 @@ body.gestao{place-items:start center}
 .cartao.largo{width:min(66rem,100%)}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .busca{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
-.busca input[type=search]{flex:1 1 16rem;min-height:2.75rem;padding:.55rem .8rem;border:1px solid var(--borda);border-radius:.6rem;background:rgba(8,11,28,.7);color:var(--texto);font:inherit}
+.busca input[type=search]{flex:1 1 16rem;min-height:2.75rem;padding:.55rem .8rem;border:1px solid #6f7ab0;border-radius:.6rem;background:rgba(8,11,28,.7);color:var(--texto);font:inherit}
 .tabela-rolavel{overflow-x:auto;border:1px solid var(--borda);border-radius:.75rem}
 .tabela{width:100%;border-collapse:collapse;font-size:.92rem}
 .tabela th,.tabela td{padding:.65rem .8rem;text-align:left;border-bottom:1px solid var(--borda);white-space:nowrap}
@@ -50,8 +50,8 @@ a.remover{color:#ffb4b4;font-weight:600}
 .alerta{margin:0 0 1.25rem;padding:.9rem 1rem;border:1px solid #ff8a8a;border-radius:.7rem;background:rgba(255,100,100,.08)}
 .alerta p{margin:.3rem 0}
 .acoes{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
-button.perigo{background:#d64545;color:#fff}
-button.perigo:hover{background:#b93434}
+button.perigo{background:#c23a3a;color:#fff}
+button.perigo:hover{background:#a82f2f}
 .aviso.error{border-color:#ff8a8a}
 .aviso.success{border-color:#7fd69a}
 code{padding:.1rem .4rem;border-radius:.3rem;background:rgba(255,255,255,.1)}
@@ -67,7 +67,7 @@ code{padding:.1rem .4rem;border-radius:.3rem;background:rgba(255,255,255,.1)}
 /* Formulários de entrada e cadastro */
 .formulario{display:grid;gap:1rem}
 .campo label{display:block;margin-bottom:.35rem;font-weight:600}
-.campo input:not([type=checkbox]){width:100%;min-height:2.9rem;padding:.6rem .85rem;border:1px solid var(--borda);border-radius:.65rem;background:rgba(8,11,28,.7);color:var(--texto);font:inherit}
+.campo input:not([type=checkbox]){width:100%;min-height:2.9rem;padding:.6rem .85rem;border:1px solid #6f7ab0;border-radius:.65rem;background:rgba(8,11,28,.7);color:var(--texto);font:inherit}
 .campo input:not([type=checkbox])::placeholder{color:#7c85ad}
 .campo input:not([type=checkbox]):focus{border-color:var(--ouro)}
 .campo .ajuda{margin-top:.4rem;font-size:.85rem;color:var(--suave)}
@@ -82,7 +82,7 @@ div.erro p{margin:.2rem 0}
 .campo.aceite-campo{display:flex;gap:.75rem;align-items:flex-start;flex-wrap:wrap}
 .campo.aceite-campo input[type=checkbox]{flex:none;width:1.4rem;height:1.4rem;margin-top:.2rem;accent-color:var(--ouro)}
 .campo.aceite-campo label{flex:1 1 0;margin:0;font-weight:400;font-size:.92rem;color:var(--suave)}
-.campo.aceite-campo .erro{flex-basis:100%}
+.campo.aceite-campo>div{flex-basis:100%}
 .lembrar{display:flex;gap:.5rem;align-items:center;color:var(--suave);font-size:.92rem}
 .botao-principal{width:100%;min-height:3rem;font-size:1rem}
 .botao-principal:hover{background:var(--ouro-escuro)}

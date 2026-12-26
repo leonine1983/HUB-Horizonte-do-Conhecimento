@@ -1,14 +1,14 @@
-{% if campo.widget_type == "checkbox" and campo.name == "aceite" %}
+{% load conta %}{% if campo.widget_type == "checkbox" and campo.name == "aceite" %}
 <div class="campo aceite-campo{% if campo.errors %} com-erro{% endif %}">
-  {{ campo }}
+  {{ campo|com_descricao }}
   <label for="{{ campo.id_for_label }}">{{ rotulo|default:campo.label }}</label>
-  {% for e in campo.errors %}<p class="erro" role="alert">{{ e }}</p>{% endfor %}
+  {% if campo.errors %}<div id="{{ campo.auto_id }}_erro">{% for e in campo.errors %}<p class="erro" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}
 </div>
 {% else %}
 <div class="campo{% if campo.errors %} com-erro{% endif %}">
   <label for="{{ campo.id_for_label }}">{{ rotulo|default:campo.label }}</label>
-  {{ campo }}
-  {% if campo.help_text %}<div class="ajuda">{{ campo.help_text }}</div>{% endif %}
-  {% for e in campo.errors %}<p class="erro" role="alert">{{ e }}</p>{% endfor %}
+  {{ campo|com_descricao }}
+  {% if campo.help_text %}<div class="ajuda" id="{{ campo.auto_id }}_helptext">{{ campo.help_text }}</div>{% endif %}
+  {% if campo.errors %}<div id="{{ campo.auto_id }}_erro">{% for e in campo.errors %}<p class="erro" role="alert">{{ e }}</p>{% endfor %}</div>{% endif %}
 </div>
 {% endif %}
