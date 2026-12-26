@@ -9,6 +9,7 @@ import unittest
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.templatetags.static import static
 from django.test import SimpleTestCase, TestCase
 
 from apps.hub.importmap import conteudo_importmap
@@ -228,7 +229,7 @@ class JogoModularTests(TestCase):
         r = self.client.get("/jogo-modular/")
         self.assertEqual(r.status_code, 200)
         corpo = b"".join(r.streaming_content)
-        corpo, n = re.subn(re.escape(f'<script type="importmap">{conteudo_importmap()}</script>'.encode()) + rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", corpo, count=1, flags=re.S)
+        corpo, n = re.subn(re.escape(f'<script type="importmap">{conteudo_importmap()}</script><script src="{static("conta/desempenho.js")}"></script>'.encode()) + rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", corpo, count=1, flags=re.S)
         self.assertEqual(n, 1)
         self.assertEqual(sha(corpo), self.manifesto["html"]["sha256"])
         self.assertEqual(self.client.post("/jogo-modular/").status_code, 405)

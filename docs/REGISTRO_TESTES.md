@@ -281,3 +281,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - Depois disso, maiores grupos: montagem da vila (756), criaturas carregadas por proximidade (560), flores (394), árvores (304).
 - **Correção:** o número de "20 mil chamadas por quadro" registrado antes não se confirmou nesta medição.
 - **NÃO MEDIDO:** FPS, GPU real, celular, passada de sombra.
+
+---
+
+### T-HUB010-2026-12-26-C — Transmissão desligada (autorizado pelo responsável)
+- **APROVADO** (Chromium local, mesma cena antes e depois): lago e Lumi com aparência quase idêntica; no enquadramento do lago, 708 para 379 desenhos. Com o script da entrega, nenhum material com transmissão.
+- **Achado anterior à mudança:** no ponto do lago (-38, 40) há terreno por cima dele; para fotografá-lo foi preciso ocultar o terreno em memória. Não alterado.
+- **NÃO EXECUTADO:** versão modular no navegador com o script (ver paridade no CI), FPS, aparelho real.

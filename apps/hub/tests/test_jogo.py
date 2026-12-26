@@ -3,6 +3,7 @@ import re
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.templatetags.static import static
 from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
@@ -29,8 +30,8 @@ class JogoOriginalTests(TestCase):
     def test_resposta_identica_byte_a_byte(self):
         r = self.client.get("/jogo/")
         html = b"".join(r.streaming_content)
-        html, n = re.subn(re.escape(f'<script type="importmap">{conteudo_importmap()}</script>'.encode()) + rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", html, count=1, flags=re.S)
-        self.assertEqual(n, 1)  # só o mapa de importação e o bloco da conta são acrescentados
+        html, n = re.subn(re.escape(f'<script type="importmap">{conteudo_importmap()}</script><script src="{static("conta/desempenho.js")}"></script>'.encode()) + rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", html, count=1, flags=re.S)
+        self.assertEqual(n, 1)  # só o mapa de importação, desempenho.js e o bloco da conta são acrescentados
         self.assertEqual(hashlib.sha256(html).hexdigest(), settings.JOGO_ORIGINAL_SHA256)
 
     def test_apenas_get(self):
