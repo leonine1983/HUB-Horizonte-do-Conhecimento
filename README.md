@@ -10,7 +10,7 @@ Portal (`/`, `/sobre/`), jogo com login (`/jogo/`, original, e `/jogo-modular/`,
 - `docs/PROMPT_MESTRE_MULTIPLAYER.md` e `docs/ARQUITETURA_MULTIPLAYER.md` — frente multiplayer
 - `docs/historico/` — registros anteriores (índice em `INDEX.md`)
 
-**Atenção:** o jogo exige login; os comandos de paridade e carga abaixo ainda não autenticam (etapa HUB-013).
+**Atenção:** o jogo exige login. A paridade aceita a sessão em `HUB_SESSIONID` (abaixo); o teste de carga e os demais scripts ainda não autenticam (etapa HUB-013).
 
 ## Executar
 ```
@@ -29,6 +29,8 @@ Não edite `static/jogo/` nem `jogo_modular/` à mão: são gerados (hash no `ma
 
 ## Paridade original x modular (Chromium)
 ```
+# na raiz, com o runserver ligado: cria a conta local teste_e2e e imprime o cookie (só com DEBUG)
+export HUB_SESSIONID=$(python manage.py shell --no-imports < testes_e2e/sessao_teste.py)
 cd testes_e2e && npm i && node paridade_jogo.mjs http://127.0.0.1:8000/jogo/ http://127.0.0.1:8000/jogo-modular/ ../apps/hub/jogo_modular/manifesto.json
 ```
 
