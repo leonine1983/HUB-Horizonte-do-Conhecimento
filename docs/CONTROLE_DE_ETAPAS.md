@@ -1,6 +1,6 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `2b8c172` (merge do PR #25 na `main`).
+Painel oficial. Atualizado em **2026-12-26**, base `8c69ef4` (merge do PR #27 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 
@@ -187,7 +187,7 @@ Etapas abertas: 5 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 NÃO INICIADA �
 | Arquivos envolvidos | `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md` |
 | Critérios de aceite | Relatório por tela com achados classificados. Sem violações graves nas telas de conta. |
 | Testes | axe-core + navegação só por teclado; teste manual com NVDA ou TalkBack. |
-| Evidências | Nenhum novo nesta auditoria. |
+| Evidências | CI: 239 testes OK (3 pulados). Contraste calculado. Sem axe-core, navegador ou leitor de tela. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-011-acessibilidade-ux.md) |
 
 ### HUB-012 — Desempenho em aparelhos reais

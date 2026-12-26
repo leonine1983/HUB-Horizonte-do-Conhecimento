@@ -250,3 +250,9 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - Chromium, celular emulado, pinça com dois toques (método validado em página simples: 4,4x liberado, 1x bloqueado).
 - **REPROVADO:** trocar a meta `viewport` na entrega não liberou o zoom em retrato nem paisagem, inclusive com `touch-action: auto` forçado. Nada foi integrado.
 - PRs #24 e #25 integrados (`2b8c172`).
+
+---
+
+### T-HUB011-CONTA-2026-12-26 — Acessibilidade de conta e perfil
+- **APROVADO:** CI `qualidade` do PR #27, 239 testes (3 pulados). PRs #26 e #27 integrados.
+- **NÃO EXECUTADO:** axe-core, navegador, teclado, leitor de tela.

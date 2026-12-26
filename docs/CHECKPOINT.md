@@ -1,6 +1,6 @@
 # CHECKPOINT — HUB · Horizonte do Conhecimento
 
-Retomada rápida. Atualizado em **2026-12-25**. Em conflito, vale o código.
+Retomada rápida. Atualizado em **2026-12-26**. Em conflito, vale o código.
 Histórico completo anterior: [historico/CHECKPOINT-ate-2026-12-15.md](historico/CHECKPOINT-ate-2026-12-15.md) (seções como MULTIPLAYER-E1 estão lá).
 
 ## Projeto
@@ -8,9 +8,9 @@ Plataforma educacional (10 a 15 anos): jogo 3D em Three.js r185, portal Django 5
 Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`main`).
 
 ## Estado comprovado
-- `main` em `2b8c172` (merge do PR #25 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
+- `main` em `8c69ef4` (merge do PR #27 na `main`). Último marco: **Etapa 1 do multiplayer** (fundação), em teste: não implantada.
 - CI: `qualidade` passou no PR #13; **falha em 2026-12-24** nos PRs #14 e #15, só na auditoria do Pillow (testes verdes). Em 2026-12-25, com a exceção do PR #17 na `main`, passou na `main` e nos PRs #14–#16.
-- Hash do original conferido em 2026-12-25.
+- Hash do original conferido em 2026-12-26.
 - Original e modular abrem no Chromium (GPU por software, sem rede externa) sem erros de página.
 - 11 entregas verificadas e 14 etapas abertas: [controle](CONTROLE_DE_ETAPAS.md).
 
@@ -55,7 +55,7 @@ hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou 
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. **HUB-011**: auditar as telas de conta e perfil. O zoom do jogo não se resolve só na entrega (ver a etapa). No servidor: `migrate` e teste de denúncia.
+2. Publicar no servidor (HUB-002): `migrate`, limite do Nginx, SMTP e teste de denúncia. Conferir no navegador as telas de conta e perfil (HUB-011).
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:

@@ -4,28 +4,28 @@
 - **ID:** HUB-011 · **Frente:** Interface, UX e acessibilidade
 - **Objetivo:** Avançar rumo à WCAG 2.2 AA com testes manuais.
 - **Status:** EM ANÁLISE · **Prioridade:** Alta · **Dependências:** Testadores com leitor de tela; HUB-010 para mudanças dentro do jogo
-- **Atualizado em:** 2026-12-25
-- **Commit de origem:** `2b8c172` (merge do PR #25 na `main`)
+- **Atualizado em:** 2026-12-26
+- **Commit de origem:** `8c69ef4` (merge do PR #27 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
 O portal teve verificações de teclado, movimento reduzido e contraste (ver `docs/REGISTRO_TESTES.md`).
 
 ## C. Histórico
-- **Implementado:** Foco visível, menu por teclado, redução de movimento, contraste da Hero mitigado.
-- **Modificado:** Nada no código. Teste de zoom feito e descartado em 2026-12-25.
+- **Implementado:** Telas de conta e perfil: ajuda e erro ligados aos campos, contraste de bordas e botões, atalho para o conteúdo, nomes da barra de progresso e dos botões de avatar (PR #27).
+- **Modificado:** `templates/account/_campo.html`, `apps/site_publico/templatetags/conta.py`, `static/portal/css/conta.css`, `static/perfil/perfil.css`, `apps/perfil/templates/perfil/`, `apps/contas/tests_acessibilidade.py`.
 - **Decisões:** Pontuação automática não declara conformidade.
 - **Problemas:** O jogo impede zoom (WCAG 1.4.4) por mais de um motivo: a meta `user-scalable=no`, `touch-action: pan-y/none` em menus e telas, e cancelamento de `touchmove` em retrato. Em Chromium com celular emulado, trocar a meta na entrega não bastou, mesmo anulando o `touch-action` por CSS; a causa restante não foi identificada. Leitor de tela nunca testado. Contraste da Hero ainda com 3–5 % dos pixels do título abaixo de 3:1 em desktop (medição de 2026-12-09).
-- **Testes:** Nenhum novo nesta auditoria.
-- **Pendências:** NVDA/TalkBack; zoom no jogo; teclado nas telas do jogo; telas de conta e perfil.
+- **Testes:** CI: 239 testes OK (3 pulados). Contraste calculado. Sem axe-core, navegador ou leitor de tela.
+- **Pendências:** Conferência visual e por teclado, NVDA/TalkBack, zoom a 200 %, menu lateral; zoom no jogo.
 
 ## D. Estado atual
-Portal parcialmente auditado; jogo não auditado.
+Correções de conta e perfil integradas; sem verificação em navegador.
 
 **Arquivos:** `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md`
 
 ## E. Próxima tarefa
-1. Auditar com axe-core e teclado as telas de login, cadastro, aceite e perfil, registrando em `docs/ACESSIBILIDADE-P1.md`. 2. Zoom no jogo: só depois de HUB-010; investigar o bloqueio restante em aparelho real e considerar um controle de tamanho de texto nos menus em vez do zoom do navegador.
+1. Conferir as telas de login, cadastro e perfil no navegador e só por teclado. 2. Zoom no jogo: depende de HUB-010.
 
 ## F. Critérios de aceite
 - Relatório por tela com achados classificados.
