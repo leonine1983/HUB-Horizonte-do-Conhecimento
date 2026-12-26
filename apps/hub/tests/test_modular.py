@@ -11,6 +11,8 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import SimpleTestCase, TestCase
 
+from apps.hub.importmap import conteudo_importmap
+
 PASTA_HTML = settings.BASE_DIR / "apps" / "hub" / "jogo_modular"
 PASTA_STATIC = settings.BASE_DIR / "static" / "jogo"
 
@@ -226,7 +228,8 @@ class JogoModularTests(TestCase):
         r = self.client.get("/jogo-modular/")
         self.assertEqual(r.status_code, 200)
         corpo = b"".join(r.streaming_content)
-        corpo = re.sub(rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", corpo, count=1, flags=re.S)
+        corpo, n = re.subn(re.escape(f'<script type="importmap">{conteudo_importmap()}</script>'.encode()) + rb'<script id="hz-conta" type="application/json">.*?</script><script src="[^"]*"></script>', b"", corpo, count=1, flags=re.S)
+        self.assertEqual(n, 1)
         self.assertEqual(sha(corpo), self.manifesto["html"]["sha256"])
         self.assertEqual(self.client.post("/jogo-modular/").status_code, 405)
 
