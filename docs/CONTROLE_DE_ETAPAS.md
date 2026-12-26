@@ -1,6 +1,6 @@
 # CONTROLE DE ETAPAS — HUB · Horizonte do Conhecimento
 
-Painel oficial. Atualizado em **2026-12-25**, base `6b5e4e0` (merge do PR #23 na `main`).
+Painel oficial. Atualizado em **2026-12-25**, base `2b8c172` (merge do PR #25 na `main`).
 Estados: NÃO INICIADA · EM ANÁLISE · EM DESENVOLVIMENTO · EM TESTES · CONCLUÍDA · BLOQUEADA · REQUER DECISÃO.
 Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md](historico/CONTROLE_DE_ETAPAS-ate-2026-12-15.md).
 

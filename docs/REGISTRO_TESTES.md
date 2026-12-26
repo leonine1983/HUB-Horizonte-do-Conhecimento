@@ -243,3 +243,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 ### T-HUB003-R7-2026-12-25 — Relatório de contas inativas
 - Ver o CI `qualidade` do PR. PR #23 integrado em `6b5e4e0`; a `main` passou na 2ª tentativa (teste instável do formulário, corrigido em PR próprio).
 - **PENDENTE:** execução no banco real; aviso e remoção não implementados.
+
+---
+
+### T-HUB011-ZOOM-2026-12-25 — Zoom no jogo
+- Chromium, celular emulado, pinça com dois toques (método validado em página simples: 4,4x liberado, 1x bloqueado).
+- **REPROVADO:** trocar a meta `viewport` na entrega não liberou o zoom em retrato nem paisagem, inclusive com `touch-action: auto` forçado. Nada foi integrado.
+- PRs #24 e #25 integrados (`2b8c172`).
