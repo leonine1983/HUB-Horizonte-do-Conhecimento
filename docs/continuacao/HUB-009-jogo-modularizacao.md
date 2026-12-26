@@ -5,7 +5,7 @@
 - **Objetivo:** Reduzir o módulo principal sem perder paridade.
 - **Status:** REQUER DECISÃO · **Prioridade:** Média · **Dependências:** Autorização para o corte 16; HUB-013 para testes de estado
 - **Atualizado em:** 2026-12-25
-- **Commit de origem:** `d666f9c` (merge do PR #22 na `main`)
+- **Commit de origem:** `6b5e4e0` (merge do PR #23 na `main`)
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.

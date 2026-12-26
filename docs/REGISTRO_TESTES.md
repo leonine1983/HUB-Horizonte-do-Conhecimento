@@ -237,3 +237,9 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 ### T-HUB003-R6R8-2026-12-25 — Denúncia, ocultação e contato
 - Ver o CI `qualidade` do PR (testes e `makemigrations --check`). PR #22 (R2) integrado em `d666f9c`.
 - **PENDENTE:** `migrate` e conferência visual no servidor; tela do admin não testada.
+
+---
+
+### T-HUB003-R7-2026-12-25 — Relatório de contas inativas
+- Ver o CI `qualidade` do PR. PR #23 integrado em `6b5e4e0`; a `main` passou na 2ª tentativa (teste instável do formulário, corrigido em PR próprio).
+- **PENDENTE:** execução no banco real; aviso e remoção não implementados.
