@@ -20,12 +20,12 @@ Personagens, mundo, missões, combate e criaturas estão dentro do arquivo origi
 - **Pendências:** Ganho de desempenho não medido de forma confiável; porta e colisão não testadas jogando.
 
 ## D. Estado atual
-Correção integrada (PR #31). Desenho medido; redução proposta aguarda decisão.
+Correção integrada (PR #31). Desenho medido; desligar a transmissão foi autorizado e está no PR #33.
 
 **Arquivos:** `jogo_original/` (somente leitura), `apps/hub/views.py::_entregar`, `tools/gerar_jogo_modular.py`
 
 ## E. Próxima tarefa
-1. Responsável decide se desliga a transmissão do lago e da Lumi (muda um pouco a aparência; aplicável na entrega). 2. Entrar e sair de uma casa num aparelho real. 3. Depois, avaliar instâncias para as peças repetidas da vila.
+1. Com autorização, integrar o PR #33. 2. Entrar e sair de uma casa num aparelho real. 3. Depois, avaliar instâncias para as peças repetidas da vila.
 
 ## F. Critérios de aceite
 - Opção registrada aqui e no controle (cumprido).
