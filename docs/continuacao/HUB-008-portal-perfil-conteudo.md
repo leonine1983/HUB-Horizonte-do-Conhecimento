@@ -20,7 +20,7 @@ Portal (`/`, `/sobre/`) e perfil (`/perfil/`) funcionam e têm testes.
 - **Pendências:** Galeria, vitrine e abas do perfil; modelos 3D de Aurion e dos 10 regentes; confirmar se Musguito é Tobias; contatos, missão e visão.
 
 ## D. Estado atual
-Favicon no PR #30, aguardando merge.
+Favicon integrado (PR #30).
 
 **Arquivos:** `apps/perfil/`, `apps/site_publico/conteudo.py`, `static/portal/`
 

@@ -90,7 +90,10 @@ const out = {
   audio, vendor,
 };
 console.log(JSON.stringify(out, null, 1));
-const ok = !out.difGlobais.soNoOriginal.length && !out.difGlobais.soNoModular.length &&
+// HUB-010: a mesclagem das casas precisa carregar nas duas versões (o aviso indica que o mapa de importação falhou).
+const vilaSemMesclagem = [...A.erros, ...B.erros].filter((e) => e.includes("[Otimização Vila]"));
+if (vilaSemMesclagem.length) console.log("HUB-010 FALHOU:", vilaSemMesclagem);
+const ok = !vilaSemMesclagem.length && !out.difGlobais.soNoOriginal.length && !out.difGlobais.soNoModular.length &&
   !out.difErros.soNoModular.length && B.status === 200 && B.scripts === A.scripts && B.canvas === A.canvas &&
   B.three === A.three && audio.every((a) => a.status === 200 && a.duracao_s > 0);
 console.log(ok ? "PARIDADE: OK" : "PARIDADE: FALHOU");

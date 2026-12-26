@@ -263,3 +263,11 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **REPROVADO e corrigido:** Playwright não instala Chromium no runner Ubuntu 26.04; job fixado em 24.04.
 - **APROVADO:** paridade original x modular OK; `telas_conta.py` sem falhas (PR #29).
 - **Achado:** `BufferGeometryUtils` não carrega no original nem no modular.
+
+---
+
+### T-HUB010-2026-12-26 — Mesclagem de geometria das casas
+- **Causa confirmada** (Chromium local): `Failed to resolve module specifier "three"`.
+- **APROVADO** (Chromium local, WebGL por software, servidor de teste que imita a entrega): aviso ausente; 168 mesclagens no original e no modular; modular com CSP estrita sem bloqueio de script; aparência das casas igual nas capturas; original inalterado.
+- **INCONCLUSIVO:** ganho de desempenho. A variação entre medições (18 a 21 mil chamadas de desenho por quadro) é maior que o ganho esperado.
+- **NÃO EXECUTADO:** entrar e sair de casa, colisão jogando, aparelho real. Django e paridade: ver CI do PR.

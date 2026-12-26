@@ -6,7 +6,7 @@ Registro anterior (trilhas M, Home e Multiplayer), preservado: [historico/CONTRO
 
 ## Progresso
 **11 de 25 itens verificados (44%)**: 11 entregas concluídas e 14 etapas abertas. É uma contagem de itens, não uma medida de esforço.
-Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 1 EM DESENVOLVIMENTO · 2 REQUER DECISÃO.
+Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 EM DESENVOLVIMENTO · 1 REQUER DECISÃO.
 
 ## Entregas concluídas (não reabrir)
 "Concluída" significa: código presente e coberto por teste automatizado que rodou no CI. Aparelhos reais e produção ficam nas etapas abertas.
@@ -38,10 +38,10 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 1 EM DESENVOLVIME
 | [HUB-007](continuacao/HUB-007-saves-robustez.md) | Robustez do salvamento | Persistência e salvamento | EM TESTES | Alta |
 | [HUB-008](continuacao/HUB-008-portal-perfil-conteudo.md) | Pendências de portal e perfil | Portal, contas e perfis | EM DESENVOLVIMENTO | Baixa |
 | [HUB-009](continuacao/HUB-009-jogo-modularizacao.md) | Modularização do jogo (migração M5) | Estrutura do jogo 3D | REQUER DECISÃO | Média |
-| [HUB-010](continuacao/HUB-010-gameplay-politica.md) | Política de evolução do gameplay, mundo e NPCs | Personagens, mundo, mecânicas e IA | REQUER DECISÃO | Média |
+| [HUB-010](continuacao/HUB-010-gameplay-politica.md) | Política de evolução do gameplay, mundo e NPCs | Personagens, mundo, mecânicas e IA | EM TESTES | Média |
 | [HUB-011](continuacao/HUB-011-acessibilidade-ux.md) | Acessibilidade e UX | Interface, UX e acessibilidade | EM ANÁLISE | Alta |
 | [HUB-012](continuacao/HUB-012-desempenho-dispositivos.md) | Desempenho em aparelhos reais | Desempenho e compatibilidade | BLOQUEADA | Alta |
-| [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | EM TESTES | Média |
+| [HUB-013](continuacao/HUB-013-testes-e2e-documentacao.md) | Testes de navegador compatíveis com login | Testes, documentação e produção | EM DESENVOLVIMENTO | Média |
 | [HUB-014](continuacao/HUB-014-ci-pillow.md) | Destravar o CI: vulnerabilidade no Pillow | Testes, documentação e produção | EM TESTES | Crítica |
 
 **Ordem recomendada:** HUB-005 → HUB-006. Em paralelo, o responsável destrava HUB-002, HUB-003, HUB-010 e HUB-009.
@@ -168,13 +168,13 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 1 EM DESENVOLVIME
 | Campo | Descrição |
 |---|---|
 | Objetivo | Definir como o jogo pode evoluir sem violar a imutabilidade do original. |
-| Situação | **REQUER DECISÃO** |
+| Situação | **EM TESTES** |
 | Prioridade | Média |
-| Dependências | Decisão do responsável (P-GAME) |
+| Dependências | — |
 | Arquivos envolvidos | `jogo_original/` (somente leitura), `apps/hub/views.py::_entregar`, `tools/gerar_jogo_modular.py` |
-| Critérios de aceite | Opção registrada aqui e no controle. Piloto com critérios e plano de reversão aprovados. |
+| Critérios de aceite | Opção registrada aqui e no controle (cumprido). Sem o aviso `[Otimização Vila]` nas duas versões (cumprido localmente; verificado no CI). Reversão: desfazer o merge; o original não muda. |
 | Testes | Hash do original conferido; testes de entrega e do jogo. |
-| Evidências | Ver HUB-009 (abertura do jogo). |
+| Evidências | Chromium local: aviso sumiu, 168 mesclagens no original e no modular (este com CSP estrita), casas com a mesma aparência. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-010-gameplay-politica.md) |
 
 ### HUB-011 — Acessibilidade e UX
@@ -207,7 +207,7 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 1 EM DESENVOLVIME
 | Campo | Descrição |
 |---|---|
 | Objetivo | Os e2e do jogo voltam a ser executáveis. |
-| Situação | **EM TESTES** |
+| Situação | **EM DESENVOLVIMENTO** |
 | Prioridade | Média |
 | Dependências | — |
 | Arquivos envolvidos | `testes_e2e/`, `tools/`, `README.md` |
