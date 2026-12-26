@@ -3,7 +3,7 @@
 ## A. Identificação
 - **ID:** HUB-010 · **Frente:** Personagens, mundo, mecânicas e IA
 - **Objetivo:** Definir como o jogo pode evoluir sem violar a imutabilidade do original.
-- **Status:** REQUER DECISÃO · **Prioridade:** Média · **Dependências:** Decisão do responsável (P-GAME)
+- **Status:** EM TESTES · **Prioridade:** Média · **Dependências:** —
 - **Atualizado em:** 2026-12-26
 - **Commit de origem:** `8c69ef4` (merge do PR #27 na `main`)
 
@@ -12,24 +12,25 @@ HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a
 Personagens, mundo, missões, combate e criaturas estão dentro do arquivo original. O repositório não registra nenhuma mudança de gameplay.
 
 ## C. Histórico
-- **Implementado:** Somente leitura dos sistemas (ver `docs/ARQUITETURA_MULTIPLAYER.md` §2).
-- **Modificado:** Nada.
-- **Decisões:** Para o multiplayer, a integração é por bloco injetado (D3). Para gameplay não há decisão.
-- **Problemas:** Sem essa decisão, nenhuma melhoria de jogo pode começar.
-- **Testes:** Ver HUB-009 (abertura do jogo).
-- **Pendências:** Escolher o caminho e a primeira melhoria.
+- **Implementado:** Primeira correção técnica: a mesclagem de geometria das casas passou a carregar (mapa de importação injetado na entrega).
+- **Modificado:** `apps/hub/{importmap.py,views.py}`, `static/conta/three-ponte.js`, `config/seguranca.py`, `apps/hub/tests/test_importmap.py`, `testes_e2e/paridade_jogo.mjs`.
+- **Decisões:** Responsável autorizou em 2026-12-26 só a opção A: correções técnicas sem mudar a forma de jogar, aplicadas na entrega (`_entregar`). O original não muda. Mudanças de jogo seguem sem autorização.
+- **Problemas:** Causa da falha: o BufferGeometryUtils do CDN importa `three` sem mapa de importação. Achado: cerca de 20 mil chamadas de desenho por quadro numa vista aérea (Chromium por software), risco para aparelhos modestos.
+- **Testes:** Chromium local: aviso sumiu, 168 mesclagens no original e no modular (este com CSP estrita), casas com a mesma aparência.
+- **Pendências:** Ganho de desempenho não medido de forma confiável; porta e colisão não testadas jogando.
 
 ## D. Estado atual
-Sem escopo autorizado.
+Correção em PR, aguardando merge.
 
 **Arquivos:** `jogo_original/` (somente leitura), `apps/hub/views.py::_entregar`, `tools/gerar_jogo_modular.py`
 
 ## E. Próxima tarefa
-O responsável escolhe: (A) módulos novos injetados por `_entregar`; (B) alterações aplicadas pelo gerador, só na versão modular; (C) nova versão do original com novo hash. Depois indica uma melhoria pequena para piloto.
+1. Com autorização, integrar o PR. 2. Entrar e sair de uma casa num aparelho real. 3. Para mais desempenho, medir de onde vêm as chamadas de desenho antes de propor mudança.
 
 ## F. Critérios de aceite
-- Opção registrada aqui e no controle.
-- Piloto com critérios e plano de reversão aprovados.
+- Opção registrada aqui e no controle (cumprido).
+- Sem o aviso `[Otimização Vila]` nas duas versões (cumprido localmente; verificado no CI).
+- Reversão: desfazer o merge; o original não muda.
 
 ## G. Testes
 - Hash do original conferido; testes de entrega e do jogo.

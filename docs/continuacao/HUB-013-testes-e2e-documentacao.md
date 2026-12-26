@@ -3,7 +3,7 @@
 ## A. Identificação
 - **ID:** HUB-013 · **Frente:** Testes, documentação e produção
 - **Objetivo:** Os e2e do jogo voltam a ser executáveis.
-- **Status:** EM TESTES · **Prioridade:** Média · **Dependências:** —
+- **Status:** EM DESENVOLVIMENTO · **Prioridade:** Média · **Dependências:** —
 - **Atualizado em:** 2026-12-26
 - **Commit de origem:** `8c69ef4` (merge do PR #27 na `main`)
 
@@ -15,17 +15,17 @@ Desde 2026-12-12 o jogo exige login; os scripts são anteriores.
 - **Implementado:** Paridade aceita `HUB_SESSIONID`; `telas_conta.py`; job `navegador` no CI.
 - **Modificado:** `testes_e2e/{paridade_jogo.mjs,sessao_teste.py,telas_conta.py}`, `.github/workflows/ci.yml`, `README.md`.
 - **Decisões:** —
-- **Problemas:** Os demais scripts (carga, capturas, estados) ainda não autenticam. No jogo, `BufferGeometryUtils` não carrega nos dois (aviso `Failed to resolve`), e a mesclagem de geometria da vila fica desativada.
+- **Problemas:** Os demais scripts (carga, capturas, estados) ainda não autenticam. A falha do `BufferGeometryUtils` é tratada na HUB-010.
 - **Testes:** CI: paridade original x modular OK com login; telas de conta e perfil OK em desktop e 360 px.
 - **Pendências:** Demais scripts; conferir as capturas do CI.
 
 ## D. Estado atual
-No PR #29, aguardando merge.
+Login nos testes integrado (PR #29).
 
 **Arquivos:** `testes_e2e/`, `tools/`, `README.md`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR #29. 2. Adaptar o teste de carga com o mesmo cookie.
+Adaptar o teste de carga com o mesmo cookie.
 
 ## F. Critérios de aceite
 - Paridade roda com login e passa (cumprido no CI).

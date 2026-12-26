@@ -42,20 +42,18 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 |---|---|---|
 | Crítico | Auditoria ignora temporariamente uma CVE do Pillow (PR #17 integrado); remover com a 13.1.0 | HUB-014 |
 | Crítico | Ambiente publicado não verificado (DEBUG, disco, backup) | HUB-002 |
-| Crítico | Consentimento de menores declaratório; textos provisórios; biografia pública sem moderação | HUB-003 |
+| Crítico | Consentimento de menores declaratório; textos provisórios | HUB-003 |
 | Alto | Nginx de exemplo recusa fotos e saves grandes (corrigido no PR #14) | HUB-001 |
-| Alto | Backup ignora PostgreSQL | HUB-004 |
-| Alto | Diagnóstico do multiplayer revela nomes de usuário a qualquer conta logada | HUB-005 |
 | Alto | Falha 413/400 ao salvar não avisa o jogador (corrigido no PR #16) | HUB-007 |
 | Médio | Jogo bloqueia zoom | HUB-011 |
-| Médio | e2e não autenticam | HUB-013 |
+| Médio | Parte dos e2e ainda não autentica | HUB-013 |
 
 ## Bloqueios e decisões do responsável
-hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · como evoluir o gameplay (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
+hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou encerrar a modularização (HUB-009) · quais mudanças de jogo além de correções técnicas (HUB-010) · aparelhos de teste (HUB-012) · merge dos PRs.
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. Integrar os PRs #29 (HUB-013) e #30 (HUB-008). A publicação no servidor (HUB-002) foi adiada pelo responsável.
+2. Com autorização, integrar o PR da correção da vila (HUB-010). A publicação no servidor (HUB-002) foi adiada pelo responsável.
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:

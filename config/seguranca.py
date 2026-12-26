@@ -11,6 +11,8 @@ from html.parser import HTMLParser
 
 from django.conf import settings
 
+from apps.hub.importmap import conteudo_importmap
+
 
 def _politica(diretivas):
     return "; ".join(f"{k} {' '.join(v)}".strip() for k, v in diretivas.items())
@@ -58,6 +60,10 @@ class _ScriptsInline(HTMLParser):
             self.atual = None
 
 
+def hash_script(texto):
+    return f"'sha256-{base64.b64encode(hashlib.sha256(texto.encode()).digest()).decode()}'"
+
+
 _CACHE_HASHES = {}
 
 
@@ -67,7 +73,7 @@ def hashes_scripts_inline(html: bytes):
     if chave not in _CACHE_HASHES:
         p = _ScriptsInline()
         p.feed(html.decode("utf-8", "replace"))
-        _CACHE_HASHES[chave] = [f"'sha256-{base64.b64encode(hashlib.sha256(t.encode()).digest()).decode()}'" for t in p.textos if t.strip()]
+        _CACHE_HASHES[chave] = [hash_script(t) for t in p.textos if t.strip()]
     return _CACHE_HASHES[chave]
 
 
@@ -83,7 +89,9 @@ class SegurancaMiddleware:
         if request.path.startswith("/jogo-modular/"):
             # A view entrega o arquivo em streaming (FileResponse): o hash vem do próprio arquivo, sem consumir a resposta.
             caminho = settings.BASE_DIR / "apps" / "hub" / "jogo_modular" / "index.html"
-            pol = csp_modular(hashes_scripts_inline(caminho.read_bytes()) if caminho.is_file() else [])
+            hashes = hashes_scripts_inline(caminho.read_bytes()) if caminho.is_file() else []
+            # O mapa de importação é injetado na entrega (apps/hub/views.py), então não está no arquivo.
+            pol = csp_modular([*hashes, hash_script(conteudo_importmap())])
         elif request.path.startswith("/jogo/"):
             pol = CSP_ORIGINAL
         else:

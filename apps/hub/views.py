@@ -14,11 +14,13 @@ from django.template.loader import render_to_string
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.html import format_html, json_script
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_GET
 
 from apps.contas.aceite import exige_aceite
 from apps.perfil.barra import contexto_barra
 
+from .importmap import conteudo_importmap
 from .saves import dados_do_usuario
 
 
@@ -33,7 +35,9 @@ def _entregar(request, caminho):
            "url": reverse("hub:salvar"), "sair": reverse("account_logout"), "saves": dados_do_usuario(u),
            "barra": {"html": render_to_string("perfil/_barra.html", {"barra": contexto_barra(request)}, request),
                      "css": static("conta/barra.css"), "js": static("conta/barra.js")}}
-    bloco = (json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
+    # O mapa de importação precisa vir antes de qualquer módulo.
+    bloco = (format_html('<script type="importmap">{}</script>', mark_safe(conteudo_importmap()))
+             + json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
 
     def partes():
         with arquivo:
