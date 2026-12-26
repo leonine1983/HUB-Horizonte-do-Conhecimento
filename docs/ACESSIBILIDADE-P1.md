@@ -24,3 +24,17 @@ Legenda: **A** = provado por teste automático (Django ou Chromium) · **M** = c
 | 18 | Zoom 200 % / reflow | M | não executado nesta etapa |
 | 19 | (P1b) Miniaturas com `aria-label` "Cena n de N: título" e `aria-current`; setas com `aria-label`; deslizar no toque | A | `portal_home.py` |
 | 20 | (P1b) Alvos de toque ≥ 44 px (setas, miniaturas, Jogar do cabeçalho) | A | `portal_home.py` |
+
+## Telas de conta e perfil (HUB-011, 2026-12-26)
+
+Revisão por leitura do código e cálculo de contraste. **Sem axe-core, navegador ou leitor de tela**, então não é declaração de conformidade.
+
+| Achado | Critério | Situação |
+|---|---|---|
+| Campo apontava para um texto de ajuda inexistente; erro não associado ao campo | 1.3.1, 3.3.1 | Corrigido, com teste |
+| Bordas de campos a 1,5–1,9:1 | 1.4.11 | Corrigido (4,1–4,6:1) |
+| Botões "Entrar com Facebook" (4,23:1) e de remover (4,38:1) | 1.4.3 | Cores escurecidas; o do Facebook segue o tom da marca, mais escuro |
+| Perfil sem atalho para pular o menu | 2.4.1 | Corrigido |
+| Barra de conquistas sem nome; botões de avatar iguais | 4.1.2, 2.4.6 | Corrigido |
+
+**Pendente:** conferir no navegador, navegar só por teclado, NVDA/TalkBack, zoom a 200 % e o menu lateral.
