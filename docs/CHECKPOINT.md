@@ -53,7 +53,7 @@ hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou 
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. Com autorização, integrar o PR da correção da vila (HUB-010). A publicação no servidor (HUB-002) foi adiada pelo responsável.
+2. Decidir sobre a transmissão do lago e da Lumi (HUB-010). A publicação no servidor (HUB-002) foi adiada pelo responsável.
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:

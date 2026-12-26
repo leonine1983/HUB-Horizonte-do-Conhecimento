@@ -15,17 +15,17 @@ Personagens, mundo, missões, combate e criaturas estão dentro do arquivo origi
 - **Implementado:** Primeira correção técnica: a mesclagem de geometria das casas passou a carregar (mapa de importação injetado na entrega).
 - **Modificado:** `apps/hub/{importmap.py,views.py}`, `static/conta/three-ponte.js`, `config/seguranca.py`, `apps/hub/tests/test_importmap.py`, `testes_e2e/paridade_jogo.mjs`.
 - **Decisões:** Responsável autorizou em 2026-12-26 só a opção A: correções técnicas sem mudar a forma de jogar, aplicadas na entrega (`_entregar`). O original não muda. Mudanças de jogo seguem sem autorização.
-- **Problemas:** Causa da falha: o BufferGeometryUtils do CDN importa `three` sem mapa de importação. Achado: cerca de 20 mil chamadas de desenho por quadro numa vista aérea (Chromium por software), risco para aparelhos modestos.
+- **Problemas:** Causa da falha: o BufferGeometryUtils do CDN importa `three` sem mapa de importação. Achado (medição em `docs/REGISTRO_TESTES.md`): dois materiais com `transmission` (lago e Lumi) fazem a cena ser desenhada duas vezes.
 - **Testes:** Chromium local: aviso sumiu, 168 mesclagens no original e no modular (este com CSP estrita), casas com a mesma aparência.
 - **Pendências:** Ganho de desempenho não medido de forma confiável; porta e colisão não testadas jogando.
 
 ## D. Estado atual
-Correção em PR, aguardando merge.
+Correção integrada (PR #31). Desenho medido; redução proposta aguarda decisão.
 
 **Arquivos:** `jogo_original/` (somente leitura), `apps/hub/views.py::_entregar`, `tools/gerar_jogo_modular.py`
 
 ## E. Próxima tarefa
-1. Com autorização, integrar o PR. 2. Entrar e sair de uma casa num aparelho real. 3. Para mais desempenho, medir de onde vêm as chamadas de desenho antes de propor mudança.
+1. Responsável decide se desliga a transmissão do lago e da Lumi (muda um pouco a aparência; aplicável na entrega). 2. Entrar e sair de uma casa num aparelho real. 3. Depois, avaliar instâncias para as peças repetidas da vila.
 
 ## F. Critérios de aceite
 - Opção registrada aqui e no controle (cumprido).
