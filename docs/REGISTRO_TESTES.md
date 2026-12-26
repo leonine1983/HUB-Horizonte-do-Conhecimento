@@ -256,3 +256,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 ### T-HUB011-CONTA-2026-12-26 — Acessibilidade de conta e perfil
 - **APROVADO:** CI `qualidade` do PR #27, 239 testes (3 pulados). PRs #26 e #27 integrados.
 - **NÃO EXECUTADO:** axe-core, navegador, teclado, leitor de tela.
+
+---
+
+### T-HUB013-2026-12-26 — Navegador com login
+- **REPROVADO e corrigido:** Playwright não instala Chromium no runner Ubuntu 26.04; job fixado em 24.04.
+- **APROVADO:** paridade original x modular OK; `telas_conta.py` sem falhas (PR #29).
+- **Achado:** `BufferGeometryUtils` não carrega no original nem no modular.

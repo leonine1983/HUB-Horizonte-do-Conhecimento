@@ -16,7 +16,7 @@ O portal teve verificações de teclado, movimento reduzido e contraste (ver `do
 - **Modificado:** `templates/account/_campo.html`, `apps/site_publico/templatetags/conta.py`, `static/portal/css/conta.css`, `static/perfil/perfil.css`, `apps/perfil/templates/perfil/`, `apps/contas/tests_acessibilidade.py`.
 - **Decisões:** Pontuação automática não declara conformidade.
 - **Problemas:** O jogo impede zoom (WCAG 1.4.4) por mais de um motivo: a meta `user-scalable=no`, `touch-action: pan-y/none` em menus e telas, e cancelamento de `touchmove` em retrato. Em Chromium com celular emulado, trocar a meta na entrega não bastou, mesmo anulando o `touch-action` por CSS; a causa restante não foi identificada. Leitor de tela nunca testado. Contraste da Hero ainda com 3–5 % dos pixels do título abaixo de 3:1 em desktop (medição de 2026-12-09).
-- **Testes:** CI: 239 testes OK (3 pulados). Contraste calculado. Sem axe-core, navegador ou leitor de tela.
+- **Testes:** CI: 239 testes OK. No navegador (PR #29): sem rolagem horizontal a 360 px, atalho por teclado funcionando, sem erros de JS. Aparência não conferida por uma pessoa; sem leitor de tela.
 - **Pendências:** Conferência visual e por teclado, NVDA/TalkBack, zoom a 200 %, menu lateral; zoom no jogo.
 
 ## D. Estado atual

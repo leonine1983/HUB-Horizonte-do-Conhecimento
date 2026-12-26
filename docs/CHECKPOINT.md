@@ -55,7 +55,7 @@ hospedagem e acesso (HUB-002) · privacidade de menores (HUB-003) · retomar ou 
 
 ## Próxima ação exata
 1. No servidor publicado, validar o limite do proxy (HUB-001) e o aviso de save recusado num celular (HUB-007).
-2. Publicar no servidor (HUB-002): `migrate`, limite do Nginx, SMTP e teste de denúncia. Conferir no navegador as telas de conta e perfil (HUB-011).
+2. Integrar os PRs #29 (HUB-013) e #30 (HUB-008). A publicação no servidor (HUB-002) foi adiada pelo responsável.
 
 ## Como abrir um novo chat
 Copie a seção I do prompt da etapa ([índice](continuacao/README.md)). Comandos iniciais:

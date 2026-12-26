@@ -3,7 +3,7 @@
 ## A. Identificação
 - **ID:** HUB-008 · **Frente:** Portal, contas e perfis
 - **Objetivo:** Completar o que foi listado e não entregue.
-- **Status:** NÃO INICIADA · **Prioridade:** Baixa · **Dependências:** Conteúdo do responsável; HUB-003 para vitrine pública
+- **Status:** EM DESENVOLVIMENTO · **Prioridade:** Baixa · **Dependências:** Conteúdo do responsável; HUB-003 para vitrine pública
 - **Atualizado em:** 2026-12-26
 - **Commit de origem:** `8c69ef4` (merge do PR #27 na `main`)
 
@@ -12,7 +12,7 @@ HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a
 Portal (`/`, `/sobre/`) e perfil (`/perfil/`) funcionam e têm testes.
 
 ## C. Histórico
-- **Implementado:** Home imersiva, Sobre, SEO, og:image, perfil com conquistas, estatísticas e jornada.
+- **Implementado:** Ícone declarado em portal, conta e perfil.
 - **Modificado:** Nada nesta auditoria.
 - **Decisões:** Tema crepúsculo, ícones Lucide, sem emoji.
 - **Problemas:** `/favicon.ico` registrado como 404.
@@ -20,12 +20,12 @@ Portal (`/`, `/sobre/`) e perfil (`/perfil/`) funcionam e têm testes.
 - **Pendências:** Galeria, vitrine e abas do perfil; modelos 3D de Aurion e dos 10 regentes; confirmar se Musguito é Tobias; contatos, missão e visão.
 
 ## D. Estado atual
-Itens pendentes não têm código.
+Favicon no PR #30, aguardando merge.
 
 **Arquivos:** `apps/perfil/`, `apps/site_publico/conteudo.py`, `static/portal/`
 
 ## E. Próxima tarefa
-Primeiro item sem dependência: servir um favicon (arquivo em `static/portal/img/` e `<link rel="icon">` em `templates/base_portal.html` e `base_imersivo.html`).
+Galeria, vitrine e abas do perfil, modelos 3D e textos dependem de conteúdo e decisão do responsável.
 
 ## F. Critérios de aceite
 - Sem 404 de favicon em `/` e `/sobre/`.
