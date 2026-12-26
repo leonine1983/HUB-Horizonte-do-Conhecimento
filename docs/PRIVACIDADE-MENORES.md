@@ -21,7 +21,7 @@ Do guia da ANPD foi lida só a primeira parte; o restante precisa ser conferido 
 | R4 | Sem chat aberto, voz ou mensagens privadas. No multiplayer futuro: frases e gestos prontos, salas só por convite, sem lista pública de jogadores. | Art. 21 | Sim no servidor (não existe chat) |
 | R5 | Sem anúncios, perfilamento, venda de dados ou itens aleatórios pagos. | Arts. 20 e 22 | Sim: não encontrei anúncios nem pagamentos |
 | R6 | Todo conteúdo visível a outras pessoas tem um botão de denúncia; a equipe responde e pode ocultar de imediato. | Arts. 28 a 30 | Parcial: denúncia no perfil público (por e-mail) e ocultação no admin |
-| R7 | Retenção: registros de acesso por 6 meses; backups com dados de conta apagada por até 12 meses; contas sem uso por 24 meses são avisadas e removidas. | Necessidade; Marco Civil, art. 15 | Só o prazo de backup |
+| R7 | Retenção: registros de acesso por 6 meses; backups com dados de conta apagada por até 12 meses; contas sem uso por 24 meses são avisadas e removidas. | Necessidade; Marco Civil, art. 15 | Parcial: prazo de backup e listagem de contas inativas (`contas_inativas`). Sem aviso nem remoção |
 | R8 | O criador é o controlador e publica um e-mail de contato para titulares e responsáveis. | LGPD, arts. 9º e 41 | Sim: e-mail publicado na página de privacidade |
 
 ## 3. Riscos abertos
@@ -41,4 +41,4 @@ Do guia da ANPD foi lida só a primeira parte; o restante precisa ser conferido 
 2. ~~**R6 e R8** — denúncia no perfil público e e-mail de contato.~~ Feito em 2026-12-25. A equipe precisa acompanhar essa caixa de e-mail.
 3. **R3** — vínculo com responsável (exige SMTP; depende da implantação).
 4. **Textos** — atualizar privacidade e regras, revisão jurídica, trocar `TERMOS_VERSAO` e ligar `DJANGO_EXIGIR_ACEITE=1`.
-5. **R7** — rotinas de retenção.
+5. **R7** — rotinas de retenção. Feito só o relatório `python manage.py contas_inativas` (não apaga nada). Faltam o aviso prévio (SMTP), a remoção com aprovação e o prazo dos registros de acesso no servidor.
