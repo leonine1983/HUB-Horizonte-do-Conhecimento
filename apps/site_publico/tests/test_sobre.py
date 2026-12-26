@@ -176,8 +176,10 @@ class FormularioTests(Base):
                 self.assertEqual(r.status_code, 400); self.assertIn(msg, r.content.decode()); self.assertEqual(len(mail.outbox), 0)
 
     def test_token_rapido_e_reaproveitado_para_nao_recomecar_o_tempo(self):
-        tok = token_com_idade(1)
-        r = self.client.post(self.url, {**VALIDO, "t": tok, "empresa_site": ""})
+        # Relógio parado: num runner lento o token de 1 s chegava a 3 s e o envio era aceito (302).
+        with mock.patch("time.time", return_value=time.time()):
+            tok = token_com_idade(1)
+            r = self.client.post(self.url, {**VALIDO, "t": tok, "empresa_site": ""})
         self.assertIn(f'name="t" value="{tok}"', r.content.decode())
 
     def test_csrf_e_exigido(self):
