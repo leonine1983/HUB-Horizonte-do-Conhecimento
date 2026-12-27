@@ -288,3 +288,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **APROVADO** (Chromium local, mesma cena antes e depois): lago e Lumi com aparência quase idêntica; no enquadramento do lago, 708 para 379 desenhos. Com o script da entrega, nenhum material com transmissão.
 - **Achado anterior à mudança:** no ponto do lago (-38, 40) há terreno por cima dele; para fotografá-lo foi preciso ocultar o terreno em memória. Não alterado.
 - **NÃO EXECUTADO:** versão modular no navegador com o script (ver paridade no CI), FPS, aparelho real.
+
+---
+
+### T-HUB011-2026-12-26-B — Conta e perfil no navegador (PR #34)
+- **APROVADO** (CI, Chromium): axe-core 4.10.2 com regras WCAG A/AA, percurso por Tab (todos os controles alcançados, com destaque visível) e refluxo a 320 px, em 7 situações, desktop e celular: 0 falhas.
+- O detector é autotestado numa página defeituosa (imagem sem texto, botão sem destaque, conteúdo largo).
+- **NÃO EXECUTADO:** leitor de tela, avaliação visual por pessoa, operação dos controles por Enter/setas/Esc, portal público. Isto não é declaração de conformidade WCAG 2.2 AA.
