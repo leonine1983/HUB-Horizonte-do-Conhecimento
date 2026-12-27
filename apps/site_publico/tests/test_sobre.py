@@ -64,7 +64,7 @@ class PaginaSemConfiguracaoTests(Base):
 
     def test_menu_marca_pagina_atual_e_mantem_jogo(self):
         self.assertIn('data-secao="sobre" aria-current="page"', self.html)
-        self.assertIn('href="/jogo/"', self.html)
+        self.assertIn('href="/jogo-modular/"', self.html)
         self.assertIn('href="/#aprendizagem"', self.html)  # "Ver exemplos na aventura" leva à Home
 
     def test_sem_cache_e_csp_estrita(self):

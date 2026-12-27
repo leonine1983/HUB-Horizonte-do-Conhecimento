@@ -17,8 +17,8 @@ class HomeImersivaTests(TestCase):
         self.assertEqual(checar_html(self.html), [])
 
     def test_acesso_ao_jogo_preservado(self):
-        self.assertIn(f'href="{reverse("hub:jogo")}"', self.html)
-        self.assertEqual(reverse("hub:jogo"), "/jogo/")
+        self.assertIn(f'href="{reverse("jogo_modular")}"', self.html)
+        self.assertEqual(reverse("jogo_modular"), "/jogo-modular/")
 
     def test_menu_e_ctas_so_apontam_para_secoes_prontas(self):
         for m in conteudo.MENU:

@@ -1,6 +1,6 @@
 # Horizonte do Conhecimento — projeto Django
 
-Portal (`/`, `/sobre/`), jogo com login (`/jogo/`, original, e `/jogo-modular/`, gerado), contas, perfil, saves por conta e fundação do multiplayer (`/ws/`, ainda não implantada). Estado atual em `docs/CHECKPOINT.md`.
+Portal (`/`, `/sobre/`), jogo com login (os botões abrem `/jogo-modular/`, gerado; `/jogo/` serve o original), contas, perfil, saves por conta e fundação do multiplayer (`/ws/`, ainda não implantada). Estado atual em `docs/CHECKPOINT.md`.
 
 ## Documentação de continuidade (comece aqui)
 - `docs/CHECKPOINT.md` — estado comprovado e próxima ação
@@ -10,7 +10,7 @@ Portal (`/`, `/sobre/`), jogo com login (`/jogo/`, original, e `/jogo-modular/`,
 - `docs/PROMPT_MESTRE_MULTIPLAYER.md` e `docs/ARQUITETURA_MULTIPLAYER.md` — frente multiplayer
 - `docs/historico/` — registros anteriores (índice em `INDEX.md`)
 
-**Atenção:** o jogo exige login. A paridade aceita a sessão em `HUB_SESSIONID` (abaixo); o teste de carga e os demais scripts ainda não autenticam (etapa HUB-013).
+**Atenção:** o jogo exige login. A paridade e o teste de carga aceitam a sessão em `HUB_SESSIONID` (abaixo); os demais scripts ainda não autenticam (etapa HUB-013).
 
 ## Executar
 ```
@@ -42,9 +42,10 @@ node capturar_jogo.mjs http://127.0.0.1:8000/jogo-modular/ saida.png   # captura
 
 ## Teste de carga no Chromium
 ```
+export HUB_SESSIONID=$(python manage.py shell --no-imports < testes_e2e/sessao_teste.py)
 cd testes_e2e && npm i && node carga_jogo.mjs http://127.0.0.1:8000/jogo/
 ```
-Saída esperada: status 200, 82 scripts (1 módulo), THREE r185, 7 canvas. Mensagens conhecidas e pré-existentes: 2 CDNs de `BufferGeometryUtils` (sem rede) e 3 HEAD 404 em `audio/voices/...` (vozes locais opcionais).
+Informa o tempo até poder jogar, os bytes baixados, os maiores arquivos e os erros. Os 404 de `audio/voices/` (vozes opcionais) são ignorados.
 
 ## Estrutura
 - `config/` settings, urls, wsgi/asgi
