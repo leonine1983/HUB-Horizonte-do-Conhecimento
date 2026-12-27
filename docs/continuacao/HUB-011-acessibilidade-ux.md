@@ -16,16 +16,16 @@ O portal teve verificações de teclado, movimento reduzido e contraste (ver `do
 - **Modificado:** `templates/account/_campo.html`, `apps/site_publico/templatetags/conta.py`, `static/portal/css/conta.css`, `static/perfil/perfil.css`, `apps/perfil/templates/perfil/`, `apps/contas/tests_acessibilidade.py`.
 - **Decisões:** Pontuação automática não declara conformidade.
 - **Problemas:** O jogo impede zoom (WCAG 1.4.4) por mais de um motivo: a meta `user-scalable=no`, `touch-action: pan-y/none` em menus e telas, e cancelamento de `touchmove` em retrato. Em Chromium com celular emulado, trocar a meta na entrega não bastou, mesmo anulando o `touch-action` por CSS; a causa restante não foi identificada. Leitor de tela nunca testado. Contraste da Hero ainda com 3–5 % dos pixels do título abaixo de 3:1 em desktop (medição de 2026-12-09).
-- **Testes:** CI (PR #34): axe-core 4.10.2 (regras A e AA), percurso por Tab e refluxo a 320 px sem falhas em login, cadastro (com e sem erros), redefinição de senha, perfil, aceite e saída, em desktop e celular. Aparência não conferida por uma pessoa; sem leitor de tela.
-- **Pendências:** Conferência visual, NVDA/TalkBack, uso dos controles por teclado (Enter, setas, Esc), demais telas do portal; zoom no jogo.
+- **Testes:** CI (PR #34): axe-core 4.10.2 (regras A e AA), percurso por Tab e refluxo a 320 px sem falhas em login, cadastro (com e sem erros), redefinição de senha, perfil, aceite e saída, em desktop e celular. Portal público (início, sobre, privacidade, regras, instalar, quest) incluído no PR #35; corrigido o título que causava rolagem lateral a 320 px em `/instalar/` e `/quest/`. Aparência não conferida por uma pessoa; sem leitor de tela.
+- **Pendências:** Conferência visual, NVDA/TalkBack, uso dos controles por teclado (Enter, setas, Esc), menu móvel aberto; zoom no jogo.
 
 ## D. Estado atual
-Telas de conta e perfil verificadas por ferramenta no CI; falta o teste por pessoas.
+Conta, perfil e portal verificados por ferramenta no CI; falta o teste por pessoas.
 
 **Arquivos:** `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md`
 
 ## E. Próxima tarefa
-1. Testar login, cadastro e perfil com NVDA ou TalkBack. 2. Estender `testes_e2e/acessibilidade.py` ao portal. 3. Zoom no jogo: depende de HUB-010.
+1. Testar login, cadastro e perfil com NVDA ou TalkBack. 2. Testar o menu móvel aberto por teclado e leitor de tela. 3. Zoom no jogo: depende de HUB-010.
 
 ## F. Critérios de aceite
 - Relatório por tela com achados classificados.
