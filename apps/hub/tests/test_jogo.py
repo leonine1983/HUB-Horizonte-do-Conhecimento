@@ -43,7 +43,7 @@ class JogoOriginalTests(TestCase):
 
     def test_sons_do_jogo_sao_entregues(self):
         for base in ("/jogo/", "/jogo-modular/"):
-            for nome in ("jogador_nado_entrada", "jogador_nado_saida", "jogador_nado_bracada", "planta_carnivora_ataque"):
+            for nome in ("jogador_nado_entrada", "jogador_nado_saida", "jogador_nado_bracada", "planta_carnivora_ataque", "jogador_pulo"):
                 r = self.client.get(f"{base}assets/audio/{nome}.mp3")
                 self.assertRedirects(r, static(f"sons/{nome}.mp3"), fetch_redirect_response=False)
             self.assertEqual(self.client.get(f"{base}assets/audio/nao_existe.mp3").status_code, 404)

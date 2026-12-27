@@ -8,5 +8,9 @@
 
 O site entrega `static/sons/` em `/jogo/assets/audio/` e `/jogo-modular/assets/audio/`, onde o jogo procura.
 
+## Quando o jogo não tem ponto para o arquivo
+O ajuste vai na lista `AJUSTES` de `tools/gerar_jogo_modular.py` (só a versão modular), com autorização. O original não muda.
+`jogador_pulo` foi ligado assim: em `/jogo/` o pulo continua com o som sintetizado.
+
 ## Pendentes
-- `jogador_pulo.mp3`: o jogo toca o pulo por síntese, direto no código, sem ponto para um arquivo. Ligar exige autorização para mudar o jogo.
+Nenhum.
