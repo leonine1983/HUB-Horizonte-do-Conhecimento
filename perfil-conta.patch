@@ -1,0 +1,663 @@
+From ee74288b2ed5e3434f0892d572874722ddeae9b2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 12 Dec 2026 23:04:52 +0000
+Subject: [PATCH 1/2] feat(perfil): identidade, foto, avatares e privacidade
+
+---
+ .gitignore                                |  1 +
+ apps/perfil/__init__.py                   |  0
+ apps/perfil/admin.py                      |  3 ++
+ apps/perfil/apps.py                       |  5 ++
+ apps/perfil/forms.py                      | 42 +++++++++++++++
+ apps/perfil/migrations/0001_initial.py    | 44 +++++++++++++++
+ apps/perfil/migrations/__init__.py        |  0
+ apps/perfil/models.py                     | 65 +++++++++++++++++++++++
+ apps/perfil/templates/perfil/base.html    |  1 +
+ apps/perfil/templates/perfil/meu.html     |  8 +++
+ apps/perfil/templates/perfil/publico.html |  1 +
+ apps/perfil/tests/__init__.py             |  0
+ apps/perfil/tests/test_perfil.py          | 49 +++++++++++++++++
+ apps/perfil/urls.py                       | 10 ++++
+ apps/perfil/views.py                      | 55 +++++++++++++++++++
+ config/settings.py                        |  3 ++
+ config/urls.py                            |  3 ++
+ docs/CHECKPOINT.md                        | 10 ++++
+ requirements.txt                          |  1 +
+ static/perfil/perfil.css                  |  6 +++
+ static/perfil/perfil.js                   | 17 ++++++
+ templates/base_imersivo.html              |  3 +-
+ 22 files changed, 326 insertions(+), 1 deletion(-)
+ create mode 100644 apps/perfil/__init__.py
+ create mode 100644 apps/perfil/admin.py
+ create mode 100644 apps/perfil/apps.py
+ create mode 100644 apps/perfil/forms.py
+ create mode 100644 apps/perfil/migrations/0001_initial.py
+ create mode 100644 apps/perfil/migrations/__init__.py
+ create mode 100644 apps/perfil/models.py
+ create mode 100644 apps/perfil/templates/perfil/base.html
+ create mode 100644 apps/perfil/templates/perfil/meu.html
+ create mode 100644 apps/perfil/templates/perfil/publico.html
+ create mode 100644 apps/perfil/tests/__init__.py
+ create mode 100644 apps/perfil/tests/test_perfil.py
+ create mode 100644 apps/perfil/urls.py
+ create mode 100644 apps/perfil/views.py
+ create mode 100644 static/perfil/perfil.css
+ create mode 100644 static/perfil/perfil.js
+
+diff --git a/.gitignore b/.gitignore
+index cfef0bb..7a6354a 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -14,3 +14,4 @@ node_modules/
+ .DS_Store
+ Thumbs.db
+ *.zip
++media/
+diff --git a/apps/perfil/__init__.py b/apps/perfil/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/perfil/admin.py b/apps/perfil/admin.py
+new file mode 100644
+index 0000000..f1628e8
+--- /dev/null
++++ b/apps/perfil/admin.py
+@@ -0,0 +1,3 @@
++from django.contrib import admin
++from .models import Avatar
++admin.site.register(Avatar)
+diff --git a/apps/perfil/apps.py b/apps/perfil/apps.py
+new file mode 100644
+index 0000000..b01e3a0
+--- /dev/null
++++ b/apps/perfil/apps.py
+@@ -0,0 +1,5 @@
++from django.apps import AppConfig
++
++class PerfilConfig(AppConfig):
++    name = "apps.perfil"
++    default_auto_field = "django.db.models.BigAutoField"
+diff --git a/apps/perfil/forms.py b/apps/perfil/forms.py
+new file mode 100644
+index 0000000..8d28008
+--- /dev/null
++++ b/apps/perfil/forms.py
+@@ -0,0 +1,42 @@
++import io, uuid
++from django import forms
++from django.core.files.base import ContentFile
++from PIL import Image, ImageOps
++from .models import Perfil
++
++class PerfilForm(forms.ModelForm):
++    nome = forms.CharField(label="Nome completo", max_length=150, required=False)
++    nova_foto = forms.ImageField(label="Nova foto (JPG, PNG ou WebP, até 5 MB)", required=False)
++    pos_x = forms.IntegerField(label="Recorte: horizontal", min_value=0, max_value=100, initial=50, required=False, widget=forms.NumberInput(attrs={"type": "range"}))
++    pos_y = forms.IntegerField(label="Recorte: vertical", min_value=0, max_value=100, initial=50, required=False, widget=forms.NumberInput(attrs={"type": "range"}))
++    remover_foto = forms.BooleanField(label="Remover foto atual", required=False)
++
++    class Meta:
++        model = Perfil
++        fields = ["apelido", "biografia", "nascimento", "publico", "mostrar_foto"]
++        widgets = {"nascimento": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")}
++
++    def clean_nova_foto(self):
++        f = self.cleaned_data.get("nova_foto")
++        if f and (f.size > 5 * 1024 * 1024 or f.image.format not in {"JPEG", "PNG", "WEBP"}):
++            raise forms.ValidationError("Envie JPG, PNG ou WebP de até 5 MB.")
++        return f
++
++    def save(self):
++        p, d = super().save(commit=False), self.cleaned_data
++        antiga = p.foto.name
++        if d.get("remover_foto"):
++            p.foto = ""
++        if f := d.get("nova_foto"):
++            f.seek(0)
++            img = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
++            centro = tuple((50 if d.get(k) is None else d[k]) / 100 for k in ("pos_x", "pos_y"))
++            out = io.BytesIO()
++            ImageOps.fit(img, (512, 512), centering=centro).save(out, "WEBP")  # recodifica e remove EXIF
++            p.foto.save(f"{uuid.uuid4().hex}.webp", ContentFile(out.getvalue()), save=False)
++        p.save()
++        if antiga and antiga != p.foto.name:
++            p.foto.storage.delete(antiga)
++        p.usuario.first_name, p.usuario.last_name = d["nome"][:150], ""
++        p.usuario.save(update_fields=["first_name", "last_name"])
++        return p
+diff --git a/apps/perfil/migrations/0001_initial.py b/apps/perfil/migrations/0001_initial.py
+new file mode 100644
+index 0000000..204efd7
+--- /dev/null
++++ b/apps/perfil/migrations/0001_initial.py
+@@ -0,0 +1,44 @@
++# Generated by Django 5.2.20 on 2026-12-12 23:12
++
++import django.db.models.deletion
++import uuid
++from django.conf import settings
++from django.db import migrations, models
++
++
++class Migration(migrations.Migration):
++
++    initial = True
++
++    dependencies = [
++        migrations.swappable_dependency(settings.AUTH_USER_MODEL),
++    ]
++
++    operations = [
++        migrations.CreateModel(
++            name='Avatar',
++            fields=[
++                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
++                ('nome', models.CharField(max_length=60)),
++                ('categoria', models.CharField(choices=[('Guerreiros', 'Guerreiros'), ('Magos', 'Magos'), ('Arqueiros', 'Arqueiros'), ('Exploradores', 'Exploradores'), ('Especiais', 'Especiais'), ('Lendários', 'Lendários')], max_length=20)),
++                ('imagem', models.ImageField(upload_to='avatares/')),
++                ('nivel_necessario', models.PositiveIntegerField(default=1)),
++                ('ativo', models.BooleanField(default=True)),
++            ],
++        ),
++        migrations.CreateModel(
++            name='Perfil',
++            fields=[
++                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
++                ('codigo', models.UUIDField(default=uuid.uuid4, editable=False, unique=True)),
++                ('apelido', models.CharField(blank=True, max_length=30)),
++                ('biografia', models.TextField(blank=True, max_length=300)),
++                ('nascimento', models.DateField(blank=True, null=True, verbose_name='data de nascimento')),
++                ('foto', models.ImageField(blank=True, upload_to='fotos/')),
++                ('publico', models.BooleanField(default=False, verbose_name='perfil público')),
++                ('mostrar_foto', models.BooleanField(default=False, verbose_name='mostrar minha foto no perfil público')),
++                ('avatar', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, to='perfil.avatar')),
++                ('usuario', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='perfil', to=settings.AUTH_USER_MODEL)),
++            ],
++        ),
++    ]
+diff --git a/apps/perfil/migrations/__init__.py b/apps/perfil/migrations/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/perfil/models.py b/apps/perfil/models.py
+new file mode 100644
+index 0000000..75a705a
+--- /dev/null
++++ b/apps/perfil/models.py
+@@ -0,0 +1,65 @@
++import json
++import uuid
++from django.conf import settings
++from django.db import models
++from django.db.models.signals import post_delete
++from django.dispatch import receiver
++from django.utils.functional import cached_property
++from apps.hub.models import SaveJogo
++
++class Avatar(models.Model):
++    CATEGORIAS = [(c, c) for c in ("Guerreiros", "Magos", "Arqueiros", "Exploradores", "Especiais", "Lendários")]
++    nome = models.CharField(max_length=60)
++    categoria = models.CharField(max_length=20, choices=CATEGORIAS)
++    imagem = models.ImageField(upload_to="avatares/")
++    nivel_necessario = models.PositiveIntegerField(default=1)
++    ativo = models.BooleanField(default=True)
++
++    def __str__(self):
++        return self.nome
++
++class Perfil(models.Model):
++    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, models.CASCADE, related_name="perfil")
++    codigo = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
++    apelido = models.CharField(max_length=30, blank=True)
++    biografia = models.TextField(max_length=300, blank=True)
++    nascimento = models.DateField("data de nascimento", null=True, blank=True)
++    foto = models.ImageField(upload_to="fotos/", blank=True)
++    avatar = models.ForeignKey(Avatar, models.SET_NULL, null=True, blank=True)
++    publico = models.BooleanField("perfil público", default=False)
++    mostrar_foto = models.BooleanField("mostrar minha foto no perfil público", default=False)
++    # Progressão: lida do save da conta; nunca entra em formulário.
++    @cached_property
++    def progresso(self):
++        s = SaveJogo.objects.filter(usuario=self.usuario, chave="zonas_conhecimento_save_v2").first()
++        try:
++            d = json.loads(s.valor)
++            return d if isinstance(d, dict) else {}
++        except (AttributeError, TypeError, ValueError):
++            return {}
++
++    def _num(self, chave, padrao=0):
++        v = self.progresso.get(chave)
++        return int(v) if isinstance(v, (int, float)) and 0 <= v < 10**12 else padrao
++
++    @property
++    def nivel(self):
++        return self._num("nivel", 1)
++
++    @property
++    def xp(self):
++        return self._num("xp")
++
++    @property
++    def estrelas(self):
++        return self._num("estrelas")
++
++    @property
++    def conquistas(self):
++        c = self.progresso.get("conquistasDesbloqueadas")
++        return len(c) if isinstance(c, (list, dict)) else 0
++
++@receiver(post_delete, sender=Perfil)
++def apagar_foto(sender, instance, **kwargs):
++    if instance.foto:
++        instance.foto.delete(save=False)
+diff --git a/apps/perfil/templates/perfil/base.html b/apps/perfil/templates/perfil/base.html
+new file mode 100644
+index 0000000..a4e30ad
+--- /dev/null
++++ b/apps/perfil/templates/perfil/base.html
+@@ -0,0 +1 @@
++{% load static %}<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Perfil do jogador</title><link rel="stylesheet" href="{% static 'perfil/perfil.css' %}"></head><body><main><a href="/">Voltar ao portal</a>{% for m in messages %}<p role="status">{{ m }}</p>{% endfor %}{% block corpo %}{% endblock %}</main></body></html>
+diff --git a/apps/perfil/templates/perfil/meu.html b/apps/perfil/templates/perfil/meu.html
+new file mode 100644
+index 0000000..4681564
+--- /dev/null
++++ b/apps/perfil/templates/perfil/meu.html
+@@ -0,0 +1,8 @@
++{% extends "perfil/base.html" %}{% load static %}{% block corpo %}
++<header>
++{% if p.foto %}<img class="retrato" src="{% url 'perfil:foto' p.codigo %}" alt="Sua foto">{% elif p.avatar %}<img class="retrato" src="{% url 'perfil:avatar_imagem' p.avatar.pk %}" alt="{{ p.avatar }}">{% else %}<span class="retrato"></span>{% endif %}
++<div><h1>{{ p.apelido|default:"Jogador sem apelido" }}</h1><p>{{ request.user.get_full_name }}</p><p>Nível {{ p.nivel }}, {{ p.xp }} XP. No portal desde {{ request.user.date_joined|date:"d/m/Y" }}.</p>{% if p.progresso %}<p>{{ p.estrelas }} estrelas e {{ p.conquistas }} conquistas no seu jogo salvo.</p>{% else %}<p>Jogue e salve para ver seu progresso aqui.</p>{% endif %}{% if p.publico %}<a href="{% url 'perfil:publico' p.codigo %}">Ver perfil público</a>{% endif %}</div></header>
++<h2>Editar perfil</h2>
++<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<canvas id="previa" width="160" height="160" hidden aria-hidden="true"></canvas><button>Salvar perfil</button></form>
++<h2>Avatares</h2><ul>{% for a in avatares %}<li{% if p.nivel < a.nivel_necessario %} class="bloqueado"{% endif %}><img src="{% url 'perfil:avatar_imagem' a.pk %}" alt=""><strong>{{ a.nome }}</strong><small>{{ a.categoria }}</small>{% if p.nivel < a.nivel_necessario %}<span>Requer nível {{ a.nivel_necessario }}</span>{% else %}<form method="post" action="{% url 'perfil:avatar' a.pk %}">{% csrf_token %}<button{% if p.avatar == a %} disabled>Em uso{% else %}>Usar avatar{% endif %}</button></form>{% endif %}</li>{% empty %}<li>Nenhum avatar cadastrado ainda.</li>{% endfor %}</ul>
++<script src="{% static 'perfil/perfil.js' %}"></script>{% endblock %}
+diff --git a/apps/perfil/templates/perfil/publico.html b/apps/perfil/templates/perfil/publico.html
+new file mode 100644
+index 0000000..adf2a98
+--- /dev/null
++++ b/apps/perfil/templates/perfil/publico.html
+@@ -0,0 +1 @@
++{% extends "perfil/base.html" %}{% block corpo %}<header>{% if p.foto and p.mostrar_foto %}<img class="retrato" src="{% url 'perfil:foto' p.codigo %}" alt="Foto do jogador">{% endif %}<div><h1>{{ p.apelido|default:"Jogador" }}</h1><p>Nível {{ p.nivel }}</p><p>{{ p.biografia }}</p></div></header>{% endblock %}
+diff --git a/apps/perfil/tests/__init__.py b/apps/perfil/tests/__init__.py
+new file mode 100644
+index 0000000..e69de29
+diff --git a/apps/perfil/tests/test_perfil.py b/apps/perfil/tests/test_perfil.py
+new file mode 100644
+index 0000000..1eb5a11
+--- /dev/null
++++ b/apps/perfil/tests/test_perfil.py
+@@ -0,0 +1,49 @@
++import io, tempfile
++from django.contrib.auth.models import User
++from django.core.files.uploadedfile import SimpleUploadedFile
++from django.test import TestCase, override_settings
++from PIL import Image
++from apps.hub.models import SaveJogo
++from apps.perfil.models import Avatar, Perfil
++
++@override_settings(MEDIA_ROOT=tempfile.mkdtemp())
++class PerfilTests(TestCase):
++    def setUp(self):
++        self.u = User.objects.create_user("ana")
++        self.client.force_login(self.u)
++
++    def img(self):
++        b = io.BytesIO()
++        Image.new("RGB", (800, 600)).save(b, "PNG")
++        return SimpleUploadedFile("a.png", b.getvalue(), "image/png")
++
++    def test_exige_login(self):
++        self.client.logout()
++        self.assertEqual(self.client.get("/perfil/").status_code, 302)
++
++    def test_edita_recorta_e_nao_altera_progressao(self):
++        r = self.client.post("/perfil/", {"apelido": "Aninha", "nova_foto": self.img(), "nivel": 99, "xp": 999})
++        self.assertEqual(r.status_code, 302)
++        p = Perfil.objects.get(usuario=self.u)
++        self.assertEqual((p.apelido, p.nivel, p.xp, p.foto.width, p.foto.height), ("Aninha", 1, 0, 512, 512))
++
++    def test_avatar_bloqueado(self):
++        a = Avatar.objects.create(nome="M", categoria="Magos", imagem=self.img(), nivel_necessario=5)
++        self.client.post(f"/perfil/avatar/{a.pk}/")
++        self.assertIsNone(Perfil.objects.get(usuario=self.u).avatar)
++
++    def test_privacidade(self):
++        self.client.post("/perfil/", {"nova_foto": self.img()})
++        p = Perfil.objects.get()
++        self.client.logout()
++        self.assertEqual(self.client.get(f"/perfil/{p.codigo}/").status_code, 404)
++        Perfil.objects.update(publico=True)
++        self.assertEqual(self.client.get(f"/perfil/{p.codigo}/").status_code, 200)
++        self.assertEqual(self.client.get(f"/perfil/{p.codigo}/foto/").status_code, 404)
++
++    def test_progresso_vem_do_save_da_propria_conta(self):
++        outro = User.objects.create_user("bia")
++        SaveJogo.objects.create(usuario=outro, chave="zonas_conhecimento_save_v2", valor='{"nivel": 50}')
++        SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"nivel": 7, "xp": 120}')
++        r = self.client.get("/perfil/")
++        self.assertContains(r, "Nível 7, 120 XP")
+diff --git a/apps/perfil/urls.py b/apps/perfil/urls.py
+new file mode 100644
+index 0000000..2bb50f6
+--- /dev/null
++++ b/apps/perfil/urls.py
+@@ -0,0 +1,10 @@
++from django.urls import path
++from . import views
++app_name = "perfil"
++urlpatterns = [
++    path("", views.meu_perfil, name="meu"),
++    path("avatar/<int:pk>/", views.escolher_avatar, name="avatar"),
++    path("avatar/<int:pk>/imagem/", views.imagem_avatar, name="avatar_imagem"),
++    path("<uuid:codigo>/", views.publico, name="publico"),
++    path("<uuid:codigo>/foto/", views.foto, name="foto"),
++]
+diff --git a/apps/perfil/views.py b/apps/perfil/views.py
+new file mode 100644
+index 0000000..1e7f1c9
+--- /dev/null
++++ b/apps/perfil/views.py
+@@ -0,0 +1,55 @@
++from django.contrib import messages
++from django.contrib.auth.decorators import login_required
++from django.http import FileResponse, Http404
++from django.shortcuts import get_object_or_404, redirect, render
++from django.views.decorators.http import require_POST
++from .forms import PerfilForm
++from .models import Avatar, Perfil
++
++def _meu(request):
++    return Perfil.objects.get_or_create(usuario=request.user)[0]
++
++@login_required
++def meu_perfil(request):
++    p = _meu(request)
++    form = PerfilForm(request.POST or None, request.FILES or None, instance=p, initial={"nome": request.user.get_full_name()})
++    if request.method == "POST" and form.is_valid():
++        form.save()
++        messages.success(request, "Perfil salvo.")
++        return redirect("perfil:meu")
++    p = _meu(request)
++    return render(request, "perfil/meu.html", {"p": p, "form": form, "avatares": Avatar.objects.filter(ativo=True).order_by("categoria", "nivel_necessario")})
++
++@login_required
++@require_POST
++def escolher_avatar(request, pk):
++    p = _meu(request)
++    a = get_object_or_404(Avatar, pk=pk, ativo=True)
++    if p.nivel < a.nivel_necessario:
++        messages.error(request, f"Este avatar exige o nível {a.nivel_necessario}.")
++    else:
++        p.avatar = a
++        p.save(update_fields=["avatar"])
++        messages.success(request, "Avatar escolhido.")
++    return redirect("perfil:meu")
++
++def _visivel(request, codigo):
++    p = get_object_or_404(Perfil, codigo=codigo)
++    if p.usuario != request.user and not p.publico:
++        raise Http404
++    return p
++
++def publico(request, codigo):
++    return render(request, "perfil/publico.html", {"p": _visivel(request, codigo)})
++
++def foto(request, codigo):
++    p = _visivel(request, codigo)
++    if not p.foto or (p.usuario != request.user and not p.mostrar_foto):
++        raise Http404
++    r = FileResponse(p.foto.open("rb"), content_type="image/webp")
++    r["Cache-Control"] = "private, no-store"
++    return r
++
++@login_required
++def imagem_avatar(request, pk):
++    return FileResponse(get_object_or_404(Avatar, pk=pk).imagem.open("rb"))
+diff --git a/config/settings.py b/config/settings.py
+index c2aefe5..6bebf6f 100644
+--- a/config/settings.py
++++ b/config/settings.py
+@@ -34,6 +34,8 @@ INSTALLED_APPS = [
+     "apps.hub",
+     "apps.site_publico",
+     "apps.contas",
++    "apps.perfil",
++    "django.contrib.admin",
+ ]
+ 
+ MIDDLEWARE = [
+@@ -72,6 +74,7 @@ TIME_ZONE = "America/Sao_Paulo"
+ USE_I18N = True
+ USE_TZ = True
+ 
++MEDIA_ROOT = os.environ.get("DJANGO_MEDIA_ROOT") or BASE_DIR / "media"  # privado: servido só por views
+ STATIC_URL = "static/"
+ STATICFILES_DIRS = [BASE_DIR / "static"]
+ STATIC_ROOT = BASE_DIR / "staticfiles"
+diff --git a/config/urls.py b/config/urls.py
+index d8c0d25..dcea1ce 100644
+--- a/config/urls.py
++++ b/config/urls.py
+@@ -1,4 +1,5 @@
+ from django.conf import settings
++from django.contrib import admin
+ from django.urls import include, path
+ 
+ from apps.contas.boas_vindas import boas_vindas
+@@ -11,8 +12,10 @@ urlpatterns = [
+     path("manifest-horizonte.webmanifest", pwa.manifesto, name="pwa_manifesto"),
+     path("sw-horizonte.js", pwa.service_worker, name="pwa_sw"),
+     path(".well-known/assetlinks.json", pwa.assetlinks, name="pwa_assetlinks"),
++    path(settings.GESTAO_URL + "admin/", admin.site.urls),
+     path(settings.GESTAO_URL, include("apps.contas.urls")),  # painel de gestão de contas (só equipe)
+     path("accounts/boas-vindas/", boas_vindas, name="conta_boas_vindas"),
++    path("perfil/", include("apps.perfil.urls")),
+     path("accounts/", include("allauth.urls")),
+     path("jogo/", include("apps.hub.urls")),
+     path("jogo-modular/", include("apps.hub.urls_modular")),
+diff --git a/docs/CHECKPOINT.md b/docs/CHECKPOINT.md
+index 4d6d53c..f8122d8 100644
+--- a/docs/CHECKPOINT.md
++++ b/docs/CHECKPOINT.md
+@@ -189,3 +189,13 @@ axe-core 4.10.3 + Chromium headless; `/` e `/sobre/`, 1366×768 e 390×844.
+ **Decisão 1 do criador (main protegida):** workflow criado; **falta ativar a regra** em Settings → Branches (PR obrigatório + check `qualidade`).
+ **Ainda não feito:** merge do PR #1; publicação no servidor (`pip install -r requirements.txt`, `migrate`, disco persistente para o SQLite via `DJANGO_DB_PATH`, credenciais Google/Facebook); privacidade e consentimento (LGPD, art. 14); Redis, cron e backup (decisões 2–4); teste do site publicado depois do deploy.
+ **Próxima ação exata:** (1) fazer o merge do PR #1 quando este commit de documentação também estiver verde; (2) ativar a proteção da `main`; (3) publicar e retestar o site (canonical, og:image, `/accounts/login/`).
++
++## PERFIL-01 (2026-12-12) — branch `feat/perfil-jogador`
++**Feito:** app `apps/perfil` (`/perfil/`): edição, foto com recorte 512px WebP sem EXIF, avatares com bloqueio por nível (cadastro em `/admin/`), perfil público opcional. 151 testes OK (1 pulado). Jogo original intocado.
++**Não feito:** conquistas, galeria, estatísticas, gráficos, jornada, vitrine, abas, molduras por nível; teste visual/mobile; CSP em enforce; push.
++**Atenção:** produção precisa de volume persistente gravável em `DJANGO_MEDIA_ROOT` e `createsuperuser`; revisar proteção do `/admin/` (rate limit).
++**Próxima ação (prompt de retomada):** "Continue o HUB, repositório leonine1983/HUB-Horizonte-do-Conhecimento, branch feat/perfil-jogador (se não estiver no remoto, aplicarei o patch perfil-01). Leia docs/CHECKPOINT.md, seção PERFIL-01. Implemente PERFIL-02: como o progresso do jogo vive só no navegador, proponha como o servidor vai receber e validar eventos sem confiar no cliente e sem alterar jogo_original sem minha autorização. Depois, conquistas, estatísticas e jornada apenas com dados reais, com testes. Não refaça o PERFIL-01."
++
++### PERFIL-01b (2026-12-12)
++Perfil rebaseado sobre `origin/login-completo` (branch `feat/perfil-jogador`). Nível, XP, estrelas e conquistas vêm do `SaveJogo` da conta; foto apagada junto com a conta; `/admin/` sob `GESTAO_URL`. O save é gravado pelo navegador, portanto pode ser adulterado: não usar para ranking ou prêmios sem validação no servidor. Substitui o patch perfil-01 e a ação "PERFIL-02" sobre receber eventos.
++**Próximo:** nomes das conquistas, jornada, estatísticas e galeria; teste visual no celular.
+diff --git a/requirements.txt b/requirements.txt
+index 1deb81f..e4c7234 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -2,3 +2,4 @@ Django>=5.2,<5.3
+ whitenoise[brotli]>=6.9,<7
+ django-allauth[socialaccount]>=65,<66
+ gunicorn>=22,<24
++pillow>=11,<13
+diff --git a/static/perfil/perfil.css b/static/perfil/perfil.css
+new file mode 100644
+index 0000000..65702ef
+--- /dev/null
++++ b/static/perfil/perfil.css
+@@ -0,0 +1,6 @@
++body{margin:0;background:#171a36;color:#eef0ff;font:16px/1.5 system-ui,sans-serif}main{max-width:52rem;margin:auto;padding:1rem}a{color:#ffd27a}
++header{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding:1.5rem 0}h1{margin:0;font:700 2rem Georgia,serif}
++.retrato{width:10rem;height:10rem;border-radius:50%;border:6px double #ffd27a;object-fit:cover;background:#282d5c}
++input:not([type=checkbox]),textarea{display:block;box-sizing:border-box;width:100%;padding:.6rem;font:inherit}
++button{min-height:44px;padding:0 1.2rem;background:#ffd27a;color:#171a36;border:0;border-radius:8px;font-weight:700}button:disabled{opacity:.6}
++ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}li{display:grid;gap:.3rem;justify-items:center;text-align:center}li img{width:6rem;height:6rem;object-fit:cover;border-radius:50%}.bloqueado img{filter:brightness(.15)}
+diff --git a/static/perfil/perfil.js b/static/perfil/perfil.js
+new file mode 100644
+index 0000000..6a204bb
+--- /dev/null
++++ b/static/perfil/perfil.js
+@@ -0,0 +1,17 @@
++const $ = (id) => document.getElementById(id);
++const img = new Image(), c = $("previa");
++function desenhar() {
++  if (!img.width) return;
++  const l = Math.min(img.width, img.height);
++  c.getContext("2d").drawImage(img, (img.width - l) * $("id_pos_x").value / 100, (img.height - l) * $("id_pos_y").value / 100, l, l, 0, 0, 160, 160);
++  c.hidden = false;
++}
++img.onload = desenhar;
++$("id_nova_foto").addEventListener("change", (e) => {
++  const f = e.target.files[0];
++  if (!f) return;
++  const r = new FileReader(); // data: URL, compatível com a CSP
++  r.onload = () => { img.src = r.result; };
++  r.readAsDataURL(f);
++});
++["id_pos_x", "id_pos_y"].forEach((i) => $(i).addEventListener("input", desenhar));
+diff --git a/templates/base_imersivo.html b/templates/base_imersivo.html
+index 7aade13..e48eabf 100644
+--- a/templates/base_imersivo.html
++++ b/templates/base_imersivo.html
+@@ -40,6 +40,7 @@
+       <ul class="menu">
+         {% for m in menu %}<li><a href="{% if m.pagina %}{% url m.pagina %}{% elif m.alvo == 'inicio' %}{% url 'site_publico:inicio' %}{% else %}{% url 'site_publico:inicio' %}#{{ m.alvo }}{% endif %}" data-secao="{{ m.alvo }}"{% if m.alvo == pagina_atual %} aria-current="page"{% endif %}>{{ m.rotulo }}</a></li>{% endfor %}
+         <li class="menu__jogar"><a class="botao botao--mini" href="{% if user.is_authenticated %}{% url 'hub:jogo' %}{% else %}{% url 'account_login' %}?next={% url 'hub:jogo' %}{% endif %}" data-portal>Jogar agora</a></li>
++        {% if user.is_authenticated %}<li><a href="{% url 'perfil:meu' %}">Meu perfil</a></li>{% endif %}
+       </ul>
+     </nav>
+   </div>
+@@ -50,7 +51,7 @@
+ <footer class="pe" id="rodape">
+   <div class="contorno pe__grade">
+     <section class="pe__bloco pe__marca" aria-labelledby="pe-sobre">
+-      <p><a href="{% url 'account_login' %}">Minha conta</a></p>
++      <p><a href="{% if user.is_authenticated %}{% url 'perfil:meu' %}{% else %}{% url 'account_login' %}{% endif %}">Minha conta</a></p>
+       <h2 class="pe__titulo" id="pe-sobre">Horizonte do Conhecimento</h2>
+       <p>Um universo de aventura, criatividade e aprendizagem, para explorar direto no navegador.</p>
+     </section>
+-- 
+2.43.0
+
+
+From 730fa23e47ff603d80fded1f75dcfaca816e83a4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 13 Dec 2026 02:43:26 +0000
+Subject: [PATCH 2/2] feat(perfil): conquistas da conta com medalhas
+
+---
+ apps/perfil/catalogo.py               | 20 ++++++++++++++++++++
+ apps/perfil/models.py                 | 10 ++++++++--
+ apps/perfil/templates/perfil/meu.html |  2 ++
+ apps/perfil/tests/test_perfil.py      |  6 ++++++
+ docs/CHECKPOINT.md                    |  4 ++++
+ static/perfil/perfil.css              |  1 +
+ 6 files changed, 41 insertions(+), 2 deletions(-)
+ create mode 100644 apps/perfil/catalogo.py
+
+diff --git a/apps/perfil/catalogo.py b/apps/perfil/catalogo.py
+new file mode 100644
+index 0000000..9b09498
+--- /dev/null
++++ b/apps/perfil/catalogo.py
+@@ -0,0 +1,20 @@
++"""Catálogo de conquistas lido do próprio jogo (somente leitura), sem cópia para manter."""
++import re
++from functools import lru_cache
++from django.conf import settings
++
++ITEM = re.compile(r"\w+: \{\s*nome: '([^'\n]+)', emoji: '([^'\n]+)',\s*descricao: '([^'\n]+)'")
++CHAVE = re.compile(r"^  (\w+): \{", re.M)
++
++@lru_cache
++def conquistas():
++    texto = (settings.BASE_DIR / "jogo_original" / "HUB_ECO_E33_leve.html").read_text(encoding="utf-8")
++    bloco = texto.split("const CONQUISTAS = {", 1)[1].split("\n};", 1)[0]
++    inicios = list(CHAVE.finditer(bloco))
++    itens = []
++    for i, m in enumerate(inicios):
++        fim = inicios[i + 1].start() if i + 1 < len(inicios) else len(bloco)
++        d = ITEM.search(bloco[m.start():fim])
++        if d:
++            itens.append({"id": m[1], "nome": d[1], "emoji": d[2], "descricao": d[3]})
++    return tuple(itens)
+diff --git a/apps/perfil/models.py b/apps/perfil/models.py
+index 75a705a..de09474 100644
+--- a/apps/perfil/models.py
++++ b/apps/perfil/models.py
+@@ -6,6 +6,7 @@ from django.db.models.signals import post_delete
+ from django.dispatch import receiver
+ from django.utils.functional import cached_property
+ from apps.hub.models import SaveJogo
++from . import catalogo
+ 
+ class Avatar(models.Model):
+     CATEGORIAS = [(c, c) for c in ("Guerreiros", "Magos", "Arqueiros", "Exploradores", "Especiais", "Lendários")]
+@@ -55,9 +56,14 @@ class Perfil(models.Model):
+         return self._num("estrelas")
+ 
+     @property
+-    def conquistas(self):
++    def medalhas(self):
+         c = self.progresso.get("conquistasDesbloqueadas")
+-        return len(c) if isinstance(c, (list, dict)) else 0
++        feitas = {x for x in c if isinstance(x, str)} if isinstance(c, list) else set()
++        return [{**item, "feita": item["id"] in feitas} for item in catalogo.conquistas()]
++
++    @property
++    def conquistas(self):
++        return sum(m["feita"] for m in self.medalhas)
+ 
+ @receiver(post_delete, sender=Perfil)
+ def apagar_foto(sender, instance, **kwargs):
+diff --git a/apps/perfil/templates/perfil/meu.html b/apps/perfil/templates/perfil/meu.html
+index 4681564..91a390b 100644
+--- a/apps/perfil/templates/perfil/meu.html
++++ b/apps/perfil/templates/perfil/meu.html
+@@ -2,6 +2,8 @@
+ <header>
+ {% if p.foto %}<img class="retrato" src="{% url 'perfil:foto' p.codigo %}" alt="Sua foto">{% elif p.avatar %}<img class="retrato" src="{% url 'perfil:avatar_imagem' p.avatar.pk %}" alt="{{ p.avatar }}">{% else %}<span class="retrato"></span>{% endif %}
+ <div><h1>{{ p.apelido|default:"Jogador sem apelido" }}</h1><p>{{ request.user.get_full_name }}</p><p>Nível {{ p.nivel }}, {{ p.xp }} XP. No portal desde {{ request.user.date_joined|date:"d/m/Y" }}.</p>{% if p.progresso %}<p>{{ p.estrelas }} estrelas e {{ p.conquistas }} conquistas no seu jogo salvo.</p>{% else %}<p>Jogue e salve para ver seu progresso aqui.</p>{% endif %}{% if p.publico %}<a href="{% url 'perfil:publico' p.codigo %}">Ver perfil público</a>{% endif %}</div></header>
++<h2>Conquistas</h2><p>{{ p.conquistas }} de {{ p.medalhas|length }} <progress value="{{ p.conquistas }}" max="{{ p.medalhas|length }}"></progress></p>
++<ul>{% for m in p.medalhas %}<li{% if not m.feita %} class="bloqueado"{% endif %}><span class="medalha" aria-hidden="true">{{ m.emoji }}</span><strong>{{ m.nome }}</strong><small>{{ m.descricao }}</small><span>{% if m.feita %}Desbloqueada{% else %}Bloqueada{% endif %}</span></li>{% endfor %}</ul>
+ <h2>Editar perfil</h2>
+ <form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_p }}<canvas id="previa" width="160" height="160" hidden aria-hidden="true"></canvas><button>Salvar perfil</button></form>
+ <h2>Avatares</h2><ul>{% for a in avatares %}<li{% if p.nivel < a.nivel_necessario %} class="bloqueado"{% endif %}><img src="{% url 'perfil:avatar_imagem' a.pk %}" alt=""><strong>{{ a.nome }}</strong><small>{{ a.categoria }}</small>{% if p.nivel < a.nivel_necessario %}<span>Requer nível {{ a.nivel_necessario }}</span>{% else %}<form method="post" action="{% url 'perfil:avatar' a.pk %}">{% csrf_token %}<button{% if p.avatar == a %} disabled>Em uso{% else %}>Usar avatar{% endif %}</button></form>{% endif %}</li>{% empty %}<li>Nenhum avatar cadastrado ainda.</li>{% endfor %}</ul>
+diff --git a/apps/perfil/tests/test_perfil.py b/apps/perfil/tests/test_perfil.py
+index 1eb5a11..57e1d12 100644
+--- a/apps/perfil/tests/test_perfil.py
++++ b/apps/perfil/tests/test_perfil.py
+@@ -47,3 +47,9 @@ class PerfilTests(TestCase):
+         SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"nivel": 7, "xp": 120}')
+         r = self.client.get("/perfil/")
+         self.assertContains(r, "Nível 7, 120 XP")
++
++    def test_conquistas_do_save(self):
++        SaveJogo.objects.create(usuario=self.u, chave="zonas_conhecimento_save_v2", valor='{"conquistasDesbloqueadas": ["primeiros_passos", "inventada"]}')
++        p = Perfil.objects.create(usuario=self.u)
++        self.assertEqual([m["id"] for m in p.medalhas if m["feita"]], ["primeiros_passos"])
++        self.assertContains(self.client.get("/perfil/"), "Primeiros Passos")
+diff --git a/docs/CHECKPOINT.md b/docs/CHECKPOINT.md
+index f8122d8..7ec410e 100644
+--- a/docs/CHECKPOINT.md
++++ b/docs/CHECKPOINT.md
+@@ -199,3 +199,7 @@ axe-core 4.10.3 + Chromium headless; `/` e `/sobre/`, 1366×768 e 390×844.
+ ### PERFIL-01b (2026-12-12)
+ Perfil rebaseado sobre `origin/login-completo` (branch `feat/perfil-jogador`). Nível, XP, estrelas e conquistas vêm do `SaveJogo` da conta; foto apagada junto com a conta; `/admin/` sob `GESTAO_URL`. O save é gravado pelo navegador, portanto pode ser adulterado: não usar para ranking ou prêmios sem validação no servidor. Substitui o patch perfil-01 e a ação "PERFIL-02" sobre receber eventos.
+ **Próximo:** nomes das conquistas, jornada, estatísticas e galeria; teste visual no celular.
++
++### PERFIL-02 (2026-12-12)
++Conquistas com nome, emoji, descrição e bloqueio, lidas do catálogo do jogo original (somente leitura) e do save da conta. Sem data de desbloqueio (o perfil não a lê). **Push pendente: o usuário pediu para enviar na próxima atualização.**
++**Próximo:** estatísticas, jornada, galeria, vitrine, teste no celular.
+diff --git a/static/perfil/perfil.css b/static/perfil/perfil.css
+index 65702ef..0c1490f 100644
+--- a/static/perfil/perfil.css
++++ b/static/perfil/perfil.css
+@@ -4,3 +4,4 @@ header{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;padding:1.5rem
+ input:not([type=checkbox]),textarea{display:block;box-sizing:border-box;width:100%;padding:.6rem;font:inherit}
+ button{min-height:44px;padding:0 1.2rem;background:#ffd27a;color:#171a36;border:0;border-radius:8px;font-weight:700}button:disabled{opacity:.6}
+ ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}li{display:grid;gap:.3rem;justify-items:center;text-align:center}li img{width:6rem;height:6rem;object-fit:cover;border-radius:50%}.bloqueado img{filter:brightness(.15)}
++.medalha{font-size:3rem}.bloqueado .medalha{filter:brightness(0) invert(.35)}progress{width:100%;max-width:20rem}
+-- 
+2.43.0
+
