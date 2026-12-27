@@ -11,6 +11,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import Http404, StreamingHttpResponse
 from django.middleware.csrf import get_token
 from django.template.loader import render_to_string
+from django.shortcuts import redirect
 from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.html import format_html, json_script
@@ -54,6 +55,14 @@ def _entregar(request, caminho):
     r["Cache-Control"] = "private, no-store"
     r["X-Content-Type-Options"] = "nosniff"
     return r
+
+
+@require_GET
+def audio(request, nome):
+    """O jogo procura os sons em assets/audio/<id>.mp3, ao lado do endereço dele; os arquivos ficam em static/sons/."""
+    if not (settings.BASE_DIR / "static" / "sons" / f"{nome}.mp3").is_file():
+        raise Http404("Som ainda não enviado.")
+    return redirect(static(f"sons/{nome}.mp3"))
 
 
 @require_GET
