@@ -53,6 +53,13 @@ def conferir(pg, nome):
     faltam = pg.evaluate("v => [...document.querySelectorAll('[data-tab]')].filter(e => !v.includes(+e.dataset.tab))"
                          ".map(e => e.tagName + ' ' + (e.id || e.name || e.textContent.trim().slice(0, 30)))", list(vistos))
     problemas += [f"teclado: Tab não alcança {x}" for x in faltam]
+    # WCAG 1.4.10 (refluxo): a 320 px de largura não pode haver rolagem horizontal.
+    antes = pg.viewport_size
+    pg.set_viewport_size({"width": 320, "height": antes["height"]})
+    largura = pg.evaluate("document.documentElement.scrollWidth")
+    if largura > 320:
+        problemas.append(f"refluxo: {largura} px de conteúdo numa tela de 320 px")
+    pg.set_viewport_size(antes)
     problemas = list(dict.fromkeys(problemas))
     print(("FALHA" if problemas else "OK   "), nome, f"({total} controles)")
     for x in problemas:
@@ -62,6 +69,16 @@ def conferir(pg, nome):
 
 with sync_playwright() as p:
     nav = p.chromium.launch()
+    # Autoteste: numa página defeituosa o detector precisa acusar os três tipos de problema.
+    pg = nav.new_page()
+    pg.set_content('<html lang="pt-br"><title>x</title><main><h1>x</h1><img src="data:,"><div style="width:600px">x</div>'
+                   '<button style="outline:none;box-shadow:none">sem foco</button></main>')
+    conferir(pg, "autoteste (as falhas abaixo são esperadas)")
+    for tipo in ("axe: image-alt", "teclado: foco sem destaque", "refluxo:"):
+        if not any(tipo in f for f in falhas):
+            sys.exit(f"Autoteste: o detector não acusou '{tipo}'.")
+    falhas.clear()
+    pg.close()
     for aparelho, largura, altura in (("desktop", 1280, 800), ("celular", 360, 740)):
         for logado, telas in ((False, ANONIMO), (True, LOGADO)):
             for caminho in telas:
