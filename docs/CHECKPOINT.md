@@ -20,7 +20,8 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 - **Último commit relacionado:** `164a3e7` (`fix/saves-aviso-recusa`).
 - **Arquivos modificados:** `deploy/nginx-horizonte.conf`, `apps/hub/tests/test_deploy.py` (PR #14); `static/conta/saves.js`, `testes_e2e/saves_recusa.py` (PR #16); `.github/workflows/ci.yml` (PR #17); documentação (PR #15).
 
-- **2026-12-27:** [HUB-015](continuacao/HUB-015-fase-voo-no-rio.md), fase de teste "Voo no Rio", no ramo `fase/voo-no-rio`, aguardando teste e autorização para integrar.
+- **2026-12-27:** [HUB-015](continuacao/HUB-015-fase-voo-no-rio.md), fase de teste "Voo no Rio", integrada no PR #38 (`cddd831`); servidor não atualizado.
+- **2026-12-27:** sons novos entram por `audio/audio/` e vão para `static/sons/` (ver [audio/README.md](../audio/README.md)).
 
 ## Testes desta auditoria
 | Verificação | Resultado |

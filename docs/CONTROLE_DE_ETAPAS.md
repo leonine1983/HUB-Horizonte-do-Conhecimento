@@ -235,7 +235,7 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 EM DESENVOLVIME
 | Objetivo | Fase de voo de asa-delta sobre um rio, com o personagem do jogo, só no endereço de teste (`?fase=rio`). |
 | Situação | **EM TESTES** |
 | Prioridade | Média |
-| Dependências | Autorização do responsável para integrar e, depois, para ligar a fase ao mundo |
+| Dependências | Integrada (PR #38, 2026-12-27); autorização para ligar a fase ao mundo |
 | Arquivos envolvidos | `static/conta/fase-rio.js`, `apps/hub/views.py`, `apps/hub/tests/test_jogo.py`, `testes_e2e/fase_rio.py` |
 | Critérios de aceite | Sem o parâmetro nada muda; original imutável; usa o personagem e a aparência do jogo; sai e devolve o jogo como estava. |
 | Testes | Suíte Django; `testes_e2e/fase_rio.py` no original e no modular (fora do CI). |
