@@ -38,7 +38,10 @@ def _entregar(request, caminho):
     # O mapa de importação precisa vir antes de qualquer módulo; desempenho.js, antes do jogo criar materiais.
     bloco = (format_html('<script type="importmap">{}</script>', mark_safe(conteudo_importmap()))
              + format_html('<script src="{}"></script>', static("conta/desempenho.js"))
-             + json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
+             + json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js")))
+    if request.GET.get("fase") == "rio":  # fase de teste: só com o endereço próprio
+        bloco += format_html('<script src="{}"></script>', static("conta/fase-rio.js"))
+    bloco = bloco.encode()
 
     def partes():
         with arquivo:
