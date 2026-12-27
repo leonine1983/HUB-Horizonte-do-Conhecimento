@@ -187,7 +187,7 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 EM DESENVOLVIME
 | Arquivos envolvidos | `templates/`, `static/portal/`, `static/conta/`, `docs/ACESSIBILIDADE-P1.md` |
 | Critérios de aceite | Relatório por tela com achados classificados. Sem violações graves nas telas de conta. |
 | Testes | axe-core + navegação só por teclado; teste manual com NVDA ou TalkBack. |
-| Evidências | CI (PR #34): axe-core 4.10.2 (regras A e AA), percurso por Tab e refluxo a 320 px sem falhas em login, cadastro (com e sem erros), redefinição de senha, perfil, aceite e saída, em desktop e celular. Aparência não conferida por uma pessoa; sem leitor de tela. |
+| Evidências | CI (PR #34): axe-core 4.10.2 (regras A e AA), percurso por Tab e refluxo a 320 px sem falhas em login, cadastro (com e sem erros), redefinição de senha, perfil, aceite e saída, em desktop e celular. Portal público (início, sobre, privacidade, regras, instalar, quest) incluído no PR #35; corrigido o título que causava rolagem lateral a 320 px em `/instalar/` e `/quest/`. Aparência não conferida por uma pessoa; sem leitor de tela. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-011-acessibilidade-ux.md) |
 
 ### HUB-012 — Desempenho em aparelhos reais

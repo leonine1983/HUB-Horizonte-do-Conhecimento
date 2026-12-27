@@ -1,4 +1,4 @@
-"""HUB-011: axe-core (WCAG A/AA) e percurso só por teclado nas telas de conta e perfil.
+"""HUB-011: axe-core (WCAG A/AA) e percurso só por teclado nas telas de conta, perfil e portal público.
 
 Uso: HUB_SESSIONID=<cookie> AXE_JS=<caminho do axe.min.js> python testes_e2e/acessibilidade.py http://127.0.0.1:8000
 Ferramenta automática não comprova conformidade: falta o teste manual com leitor de tela.
@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 base = sys.argv[1].rstrip("/")
 sessao, axe = os.environ["HUB_SESSIONID"], os.environ["AXE_JS"]
 falhas = []
-ANONIMO = ("/accounts/login/", "/accounts/signup/", "/accounts/password/reset/")
+ANONIMO = ("/", "/sobre/", "/privacidade/", "/regras/", "/instalar/", "/quest/",
+           "/accounts/login/", "/accounts/signup/", "/accounts/password/reset/")
 LOGADO = ("/perfil/", "/accounts/aceite/", "/accounts/logout/")
 
 AXE = """async () => (await axe.run(document, {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}))

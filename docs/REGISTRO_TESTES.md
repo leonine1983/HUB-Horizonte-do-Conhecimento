@@ -295,3 +295,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **APROVADO** (CI, Chromium): axe-core 4.10.2 com regras WCAG A/AA, percurso por Tab (todos os controles alcançados, com destaque visível) e refluxo a 320 px, em 7 situações, desktop e celular: 0 falhas.
 - O detector é autotestado numa página defeituosa (imagem sem texto, botão sem destaque, conteúdo largo).
 - **NÃO EXECUTADO:** leitor de tela, avaliação visual por pessoa, operação dos controles por Enter/setas/Esc, portal público. Isto não é declaração de conformidade WCAG 2.2 AA.
+
+---
+
+### T-HUB011-2026-12-26-C — Portal público (PR #35)
+- **REPROVADO e corrigido:** `/instalar/` e `/quest/` tinham 383 px de conteúdo numa tela de 320 px (título ao lado do ícone). O cabeçalho agora quebra a linha.
+- **APROVADO na primeira rodada do CI:** `/`, `/sobre/`, `/privacidade/`, `/regras/` (axe A/AA, Tab, refluxo), desktop e celular. O resultado das páginas corrigidas está no CI do PR.
+- **NÃO EXECUTADO:** menu móvel aberto, leitor de tela, avaliação visual do portal por pessoa.

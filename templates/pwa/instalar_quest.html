@@ -21,7 +21,9 @@ h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .4rem}
 h2{font-size:1.25rem;margin:0 0 .5rem}
 p{margin:.4rem 0}
 .mut{color:var(--mut)}
-.topo{display:flex;gap:1rem;align-items:center}
+.topo{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.topo>div{flex:1 1 16rem;min-width:0}
+h1{overflow-wrap:anywhere}
 .topo img{width:72px;height:72px;border-radius:16px}
 .grade{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1.2rem}
 @media(min-width:48rem){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.grande{grid-column:1/-1}}
