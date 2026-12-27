@@ -29,6 +29,16 @@ LIMPAR_ANTIGO = ("    logDiagnostico = [{ hora: new Date().toLocaleTimeString('p
                  "    _logDiagnosticoPendenteSalvar = true;\n")
 
 
+def principal_sem_ajustes():
+    """modulo-principal.js com os ajustes autorizados desfeitos: as provas de reconstrução do original seguem valendo."""
+    texto = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+    ajustes = json.loads((settings.BASE_DIR / "apps" / "hub" / "jogo_modular" / "manifesto.json").read_text(encoding="utf-8"))["ajustes"]
+    for a in ajustes:
+        assert texto.count(a["novo"]) == 1, a["nome"]
+        texto = texto.replace(a["novo"], a["antigo"])
+    return texto
+
+
 def trecho_log():
     t = (PASTA_STATIC / "js" / "modulos" / "log-diagnostico.js").read_text(encoding="utf-8")
     ini = t.index("//>>> TRECHO ORIGINAL\n") + len("//>>> TRECHO ORIGINAL\n")
@@ -201,7 +211,7 @@ class JogoModularTests(TestCase):
         self.assertEqual(sha(self.html.encode("utf-8")), self.manifesto["html"]["sha256"])
 
     def test_modulo_sem_data_urls_de_audio_e_com_patches(self):
-        modulo = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        modulo = principal_sem_ajustes()
         # sem nenhum áudio embutido em Base64 (regex; nunca imprimir o módulo inteiro numa falha)
         self.assertIsNone(re.search(r"data:audio/[a-z]+;base64,[A-Za-z0-9+/=]{100}", modulo))
         self.assertEqual(modulo.count("[M3 Onda 0]"), 2)
@@ -243,7 +253,7 @@ class NucleoTests(SimpleTestCase):
         super().setUpClass()
         cls.manifesto = json.loads((PASTA_HTML / "manifesto.json").read_text(encoding="utf-8"))
         cls.nucleo = cls.manifesto["nucleo"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.carregador = (PASTA_STATIC / "js" / "nucleo" / "carregador-three.js").read_text(encoding="utf-8")
 
     def test_prefixo_movido_e_identico_ao_original(self):
@@ -335,7 +345,7 @@ class Onda1Corte1LogDiagnosticoTests(SimpleTestCase):
         super().setUpClass()
         cls.manifesto = json.loads((PASTA_HTML / "manifesto.json").read_text(encoding="utf-8"))
         cls.corte = cls.manifesto["onda1"]["cortes"][0]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "log-diagnostico.js").read_text(encoding="utf-8")
         cls.bootstrap = (PASTA_STATIC / "js" / "nucleo" / "bootstrap.js").read_text(encoding="utf-8")
 
@@ -395,7 +405,7 @@ class Onda1Corte2EstadoPadraoTests(SimpleTestCase):
         m = json.loads((PASTA_HTML / "manifesto.json").read_text(encoding="utf-8"))
         cls.corte = m["onda1"]["cortes"][1]
         cls.nucleo = m["nucleo"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "estado-padrao.js").read_text(encoding="utf-8")
 
     def test_manifesto_e_arquivo(self):
@@ -440,7 +450,7 @@ class Onda1Corte3EstadoJogadorTests(SimpleTestCase):
         m = json.loads((PASTA_HTML / "manifesto.json").read_text(encoding="utf-8"))
         cls.corte = m["onda1"]["cortes"][2]
         cls.nucleo = m["nucleo"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "estado-jogador.js").read_text(encoding="utf-8")
 
     def test_manifesto_e_trechos(self):
@@ -493,7 +503,7 @@ class Onda1Cortes4e5CenaToastTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.cortes = {c["nome"]: c for c in cortes_manifesto()}
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.toast = (PASTA_STATIC / "js" / "modulos" / "toast.js").read_text(encoding="utf-8")
         cls.cena = (PASTA_STATIC / "js" / "modulos" / "cena-base.js").read_text(encoding="utf-8")
 
@@ -539,7 +549,7 @@ class Onda1Cortes6e7InteriorAvatarTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.cortes = {c["nome"]: c for c in cortes_manifesto()}
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.interior = (PASTA_STATIC / "js" / "modulos" / "estado-interior.js").read_text(encoding="utf-8")
         cls.avatar = (PASTA_STATIC / "js" / "modulos" / "avatar-grupo.js").read_text(encoding="utf-8")
 
@@ -599,7 +609,7 @@ class Onda1Cortes8e9MundoDinamicaEntidadesTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.cortes = {c["nome"]: c for c in cortes_manifesto()}
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.mundo = (PASTA_STATIC / "js" / "modulos" / "mundo-dinamica-cena.js").read_text(encoding="utf-8")
         cls.ent = (PASTA_STATIC / "js" / "modulos" / "entidades-mundo.js").read_text(encoding="utf-8")
 
@@ -651,7 +661,7 @@ class Onda1Cortes10e11FlagsMundoDinamicaTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.cortes = {c["nome"]: c for c in cortes_manifesto()}
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.flags = (PASTA_STATIC / "js" / "modulos" / "flags-paineis.js").read_text(encoding="utf-8")
         cls.mundo = (PASTA_STATIC / "js" / "modulos" / "estado-mundo-dinamica.js").read_text(encoding="utf-8")
 
@@ -707,7 +717,7 @@ class Onda1Corte12EstadoConstrucaoTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.corte = {c["nome"]: c for c in cortes_manifesto()}["estado-construcao"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "estado-construcao.js").read_text(encoding="utf-8")
 
     def _corpo(self):
@@ -769,7 +779,7 @@ class Onda1Corte13EstadoPosesCasaTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.corte = {c["nome"]: c for c in cortes_manifesto()}["estado-poses-casa"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "estado-poses-casa.js").read_text(encoding="utf-8")
 
     def _corpo(self):
@@ -807,7 +817,7 @@ class Onda1Corte14EstadoEditorAvatarTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.corte = {c["nome"]: c for c in cortes_manifesto()}["estado-editor-avatar"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "estado-editor-avatar.js").read_text(encoding="utf-8")
 
     def _corpo(self):
@@ -847,7 +857,7 @@ class Onda1Corte15CameraPrincipalTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.corte = {c["nome"]: c for c in cortes_manifesto()}["camera-principal"]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
         cls.modulo = (PASTA_STATIC / "js" / "modulos" / "camera-principal.js").read_text(encoding="utf-8")
 
     def _corpo(self):
@@ -884,7 +894,7 @@ class Onda1LotesFolhaTests(SimpleTestCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.lotes = [c for c in cortes_manifesto() if c.get("lote")]
-        cls.principal = (PASTA_STATIC / "js" / "modulo-principal.js").read_text(encoding="utf-8")
+        cls.principal = principal_sem_ajustes()
 
     def _corpo(self):
         marca = "const __t0Principal = __marcar('modulo-principal');\n"

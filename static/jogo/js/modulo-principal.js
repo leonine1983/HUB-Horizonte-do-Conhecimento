@@ -32738,6 +32738,7 @@ function iniciarAudioSeNecessario(){
     // e a entrada continua 'pending' — sem quebrar nada.
     if(typeof carregarAudioSerReal === 'function'){
       carregarAudioSerReal('jogador_nado_entrada');
+      carregarAudioSerReal('jogador_pulo');
       carregarAudioSerReal('jogador_nado_saida');
       carregarAudioSerReal('jogador_nado_bracada');
       carregarAudioSerReal('planta_carnivora_ataque'); // [NOVO — Etapa A7] ver tocarSomAtaquePlantaCarnivora
@@ -85898,7 +85899,7 @@ registrarAudioSer('Obscuron', ['investida', 'invocacao', 'teleporte', 'ataque_ar
 // atualizarAvatar); 'nado_bracada' toca a cada braçada real
 // (solicitarImpulsoNado já tem seu próprio limitador "uma de cada vez,
 // sem spam" — reaproveitado, nenhum limitador novo criado aqui).
-registrarAudioSer('Jogador', ['soco', 'dano', 'swoop_voo', 'nado_entrada', 'nado_saida', 'nado_bracada']);
+registrarAudioSer('Jogador', ['soco', 'dano', 'swoop_voo', 'nado_entrada', 'nado_saida', 'nado_bracada', 'pulo']);
 // Seres sem nenhum som real implementado ainda (herdados de antes da
 // Regra 27) — registrados aqui pra aparecer como pendência real em
 // listarAudiosPendentes() (Etapa 12.4), com os comportamentos que cada
@@ -87836,6 +87837,7 @@ function tocarSomSoco(acertou){
 // geral do jogo (`ctxAudio`) e o masterGainAudio, portanto não cria contexto
 // novo por salto e respeita o volume/mute global.
 function tocarSomPuloAvatarWebAudio(){
+  if(!sonsNaturaisMudo && tocarAudioSerReal('jogador_pulo')) return; // [ajuste modular] arquivo enviado; sem ele, som antigo
   if(somG1LabTocarE9('pulo')) return; // [E9] Lab
   if(!ctxAudio || !masterGainAudio) return;
   if(ctxAudio.state === 'suspended'){

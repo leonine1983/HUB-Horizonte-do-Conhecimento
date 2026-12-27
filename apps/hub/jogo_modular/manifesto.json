@@ -4878,10 +4878,27 @@
    }
   ]
  },
+ "ajustes": [
+  {
+   "nome": "pulo-registro",
+   "antigo": "'nado_entrada', 'nado_saida', 'nado_bracada']);",
+   "novo": "'nado_entrada', 'nado_saida', 'nado_bracada', 'pulo']);"
+  },
+  {
+   "nome": "pulo-carga",
+   "antigo": "      carregarAudioSerReal('jogador_nado_entrada');\n",
+   "novo": "      carregarAudioSerReal('jogador_nado_entrada');\n      carregarAudioSerReal('jogador_pulo');\n"
+  },
+  {
+   "nome": "pulo-toque",
+   "antigo": "  if(somG1LabTocarE9('pulo')) return; // [E9] Lab\n",
+   "novo": "  if(!sonsNaturaisMudo && tocarAudioSerReal('jogador_pulo')) return; // [ajuste modular] arquivo enviado; sem ele, som antigo\n  if(somG1LabTocarE9('pulo')) return; // [E9] Lab\n"
+  }
+ ],
  "modulo": {
   "arquivo": "js/modulo-principal.js",
-  "bytes": 8712955,
-  "sha256": "c213f5ebc665824a4ff53dca9a002756316b20c233372796aa29d5b8e0557dfb"
+  "bytes": 8713133,
+  "sha256": "58c462109f3f918b39ee5ee58af857add7706cf68527ac635ed4b83a5238e5e2"
  },
  "html": {
   "bytes": 203356,

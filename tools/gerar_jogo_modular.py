@@ -488,6 +488,17 @@ def extrair_generico(modulo: str, spec: dict):
     return resto, {spec["arquivo"]: spec["cab"] + corpo_trechos + rodape}, info
 
 
+# Mudanças de comportamento AUTORIZADAS, só na versão modular (o original não muda). Cada trecho antigo tem de ser único.
+AJUSTES = [  # (nome, antigo, novo)
+    ("pulo-registro", "'nado_entrada', 'nado_saida', 'nado_bracada']);", "'nado_entrada', 'nado_saida', 'nado_bracada', 'pulo']);"),
+    ("pulo-carga", "      carregarAudioSerReal('jogador_nado_entrada');\n",
+     "      carregarAudioSerReal('jogador_nado_entrada');\n      carregarAudioSerReal('jogador_pulo');\n"),
+    ("pulo-toque", "  if(somG1LabTocarE9('pulo')) return; // [E9] Lab\n",
+     "  if(!sonsNaturaisMudo && tocarAudioSerReal('jogador_pulo')) return; // [ajuste modular] arquivo enviado; sem ele, som antigo\n"
+     "  if(somG1LabTocarE9('pulo')) return; // [E9] Lab\n"),
+]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--static-url", default="/static/jogo/")
@@ -631,6 +642,9 @@ def main():
         for rel, texto in g_arquivos.items():
             dados = texto.encode("utf-8"); escrever(saida_static / rel, dados)
             manifesto["onda1"]["cortes"][-1]["arquivos"].append({"arquivo": rel, "bytes": len(dados), "sha256": sha(dados)})
+    for nome, antigo, novo in AJUSTES:
+        modulo = trocar_unico(modulo, antigo, novo, nome)
+    manifesto["ajustes"] = [{"nome": n, "antigo": a, "novo": b} for n, a, b in AJUSTES]
     escrever(saida_static / "js" / "modulo-principal.js", modulo.encode("utf-8"))
     manifesto["modulo"] = {"arquivo": "js/modulo-principal.js", "bytes": len(modulo.encode("utf-8")),
                            "sha256": sha(modulo.encode("utf-8"))}
