@@ -8,7 +8,7 @@
   </a>
   <nav class="hz-nav" aria-label="Menu da conta">
     <a class="hz-item" href="{% url 'site_publico:inicio' %}">Página inicial</a>
-    <a class="hz-item" href="{% url 'hub:jogo' %}"{% if barra.rota|slice:':3' == 'hub' %} aria-current="page"{% endif %}>Jogo</a>
+    <a class="hz-item" href="{% url 'jogo_modular' %}"{% if barra.rota == 'jogo_modular' or barra.rota == 'hub:jogo' %} aria-current="page"{% endif %}>Jogo</a>
     <a class="hz-item" href="{% url 'perfil:meu' %}"{% if barra.rota == 'perfil:meu' %} aria-current="page"{% endif %}>Meu perfil</a>
   </nav>
   <form class="hz-saida" method="post" action="{% url 'account_logout' %}" data-hz-sair>

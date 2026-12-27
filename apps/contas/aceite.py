@@ -30,7 +30,7 @@ def exige_aceite(view):
 def aceite(request):
     destino = request.POST.get("next") or request.GET.get("next") or ""
     if not url_has_allowed_host_and_scheme(destino, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
-        destino = "/jogo/"
+        destino = "/jogo-modular/"
     form = CadastroForm(request.POST if request.method == "POST" else None)
     form.fields["aceite"].error_messages["required"] = "Para continuar é preciso aceitar."
     if form.is_valid():

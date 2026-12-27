@@ -9,5 +9,5 @@ def boas_vindas(request):
     if not (destino and url_has_allowed_host_and_scheme(
         destino, allowed_hosts={request.get_host()}, require_https=request.is_secure()
     )):
-        destino = "/jogo/"
+        destino = "/jogo-modular/"
     return render(request, "account/boas_vindas.html", {"destino": destino})

@@ -40,7 +40,7 @@ class LoginLayoutTests(TestCase):
         for url in ("/accounts/login/", "/accounts/signup/"):
             h = self.client.get(url).content.decode()
             self.assertNotIn("Jogar sem entrar", h)
-            self.assertNotIn('href="/jogo/"', h)
+            self.assertNotIn('href="/jogo-modular/"', h)
             self.assertNotIn("Não é preciso", h)
 
     @override_settings(SOCIALACCOUNT_PROVIDERS=GOOGLE)
@@ -57,7 +57,7 @@ from django.contrib.auth import get_user_model
 class BotaoUnicoDoCabecalhoTests(TestCase):
     def test_visitante_passa_pela_tela_de_entrada(self):
         h = self.client.get("/").content.decode()
-        self.assertIn('href="/accounts/login/?next=/jogo/"', h)
+        self.assertIn('href="/accounts/login/?next=/jogo-modular/"', h)
         self.assertIn("Jogar agora", h)
         self.assertNotIn("Entrar na conta", h)
 
@@ -65,4 +65,4 @@ class BotaoUnicoDoCabecalhoTests(TestCase):
         self.client.force_login(get_user_model().objects.create_user("jogador"))
         h = self.client.get("/").content.decode()
         self.assertIn("Jogar agora", h)
-        self.assertNotIn("/accounts/login/?next=/jogo/", h)
+        self.assertNotIn("/accounts/login/?next=/jogo-modular/", h)

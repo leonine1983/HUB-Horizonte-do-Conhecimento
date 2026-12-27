@@ -311,3 +311,10 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - `/jogo-modular/`: 14,95 MB na 1ª e 8,33 MB na 2ª, 171 pedidos. **Não confirmado** se os 8,3 MB de `modulo-principal.js` voltam num navegador real: o contexto de teste usa cache em memória.
 - Sem erros nas duas versões.
 - **NÃO EXECUTADO:** rede móvel, aparelho real, vários jogadores ao mesmo tempo (este teste mede um só).
+
+---
+
+### T-HUB009-2026-12-26 — Botões passam a abrir a versão modular (PR #37)
+- Autorizado pelo responsável ("usar a modular"). Links do site, menu da conta e destino padrão após cadastro/aceite apontam para `/jogo-modular/`. `/jogo/` continua no ar.
+- Testes: ver CI do PR.
+- **NÃO EXECUTADO:** jogar do começo ao fim na modular, continuar um progresso salvo no original, aparelho real.

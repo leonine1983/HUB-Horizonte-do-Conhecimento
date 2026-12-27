@@ -40,7 +40,7 @@
     <nav class="topo__nav" id="menu-principal" aria-label="Principal">
       <ul class="menu">
         {% for m in menu %}<li><a href="{% if m.pagina %}{% url m.pagina %}{% elif m.alvo == 'inicio' %}{% url 'site_publico:inicio' %}{% else %}{% url 'site_publico:inicio' %}#{{ m.alvo }}{% endif %}" data-secao="{{ m.alvo }}"{% if m.alvo == pagina_atual %} aria-current="page"{% endif %}>{{ m.rotulo }}</a></li>{% endfor %}
-        <li class="menu__jogar"><a class="botao botao--mini" href="{% if user.is_authenticated %}{% url 'hub:jogo' %}{% else %}{% url 'account_login' %}?next={% url 'hub:jogo' %}{% endif %}" data-portal>Jogar agora</a></li>
+        <li class="menu__jogar"><a class="botao botao--mini" href="{% if user.is_authenticated %}{% url 'jogo_modular' %}{% else %}{% url 'account_login' %}?next={% url 'jogo_modular' %}{% endif %}" data-portal>Jogar agora</a></li>
         {% if user.is_authenticated %}<li><a href="{% url 'perfil:meu' %}">Meu perfil</a></li>{% endif %}
       </ul>
     </nav>
@@ -60,7 +60,7 @@
       <h2 class="pe__titulo" id="pe-explorar">Explorar</h2>
       <ul class="pe__lista">
         {% for m in menu %}{% if m.alvo != 'inicio' %}<li><a href="{% if m.pagina %}{% url m.pagina %}{% else %}{% url 'site_publico:inicio' %}#{{ m.alvo }}{% endif %}">{{ m.rotulo }}</a></li>{% endif %}{% endfor %}
-        <li><a href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a></li>
+        <li><a href="{% url 'jogo_modular' %}" data-portal>Entrar no jogo</a></li>
       </ul>
     </nav>
     <section class="pe__bloco" aria-labelledby="pe-inst">

@@ -9,7 +9,7 @@
 
 ## B. Contexto
 HUB é um portal Django 5.2 com um jogo Three.js r185, contas, perfis, saves e a fundação do multiplayer.
-`/jogo/` serve o original; `/jogo-modular/` a versão gerada.
+`/jogo/` serve o original; `/jogo-modular/` a versão gerada. Desde 2026-12-26 (autorizado pelo responsável) os botões do site abrem a modular (PR #37).
 
 ## C. Histórico
 - **Implementado:** Cortes 1–15 e 5 passadas de lotes; principal de ~11,5 MB para ~8,7 MB (números do checkpoint antigo).

@@ -26,7 +26,7 @@ class NovoAceiteTests(TestCase):
         self.assertContains(self.client.post("/accounts/aceite/", {}), "Para continuar é preciso aceitar.")
         self.assertFalse(AceiteTermos.objects.exists())
         r = self.client.post("/accounts/aceite/", {"aceite": "on", "next": "https://mau.example/"})
-        self.assertEqual(r["Location"], "/jogo/")
+        self.assertEqual(r["Location"], "/jogo-modular/")
 
     def test_excluir_a_conta_continua_livre(self):
         self.assertEqual(self.client.get("/perfil/excluir/").status_code, 200)

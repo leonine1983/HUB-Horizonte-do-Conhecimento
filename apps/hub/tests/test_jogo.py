@@ -41,4 +41,4 @@ class JogoOriginalTests(TestCase):
     def test_portal_provisorio_aponta_para_jogo(self):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
-        self.assertContains(r, 'href="/jogo/"')
+        self.assertContains(r, 'href="/jogo-modular/"')

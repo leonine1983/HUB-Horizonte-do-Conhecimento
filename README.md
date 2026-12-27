@@ -1,6 +1,6 @@
 # Horizonte do Conhecimento — projeto Django
 
-Portal (`/`, `/sobre/`), jogo com login (`/jogo/`, original, e `/jogo-modular/`, gerado), contas, perfil, saves por conta e fundação do multiplayer (`/ws/`, ainda não implantada). Estado atual em `docs/CHECKPOINT.md`.
+Portal (`/`, `/sobre/`), jogo com login (os botões abrem `/jogo-modular/`, gerado; `/jogo/` serve o original), contas, perfil, saves por conta e fundação do multiplayer (`/ws/`, ainda não implantada). Estado atual em `docs/CHECKPOINT.md`.
 
 ## Documentação de continuidade (comece aqui)
 - `docs/CHECKPOINT.md` — estado comprovado e próxima ação

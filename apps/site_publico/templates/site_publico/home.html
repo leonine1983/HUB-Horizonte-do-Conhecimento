@@ -21,7 +21,7 @@
       <p class="viagem__acoes">
         <a class="botao botao--grande" href="#reinos">Explorar o universo</a>
         <a class="botao botao--sec botao--grande" href="#historia">Conhecer a jornada</a>
-        <a class="botao botao--sec botao--grande" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a>
+        <a class="botao botao--sec botao--grande" href="{% url 'jogo_modular' %}" data-portal>Entrar no jogo</a>
       </p>
     </div>
 
@@ -376,7 +376,7 @@
 <section class="chamada" aria-labelledby="titulo-chamada">
   <div class="contorno">
     <h2 id="titulo-chamada" class="revela">Pronto para explorar o horizonte?</h2>
-    <p><a class="botao botao--grande" href="{% url 'hub:jogo' %}" data-portal>Entrar no jogo</a></p>
+    <p><a class="botao botao--grande" href="{% url 'jogo_modular' %}" data-portal>Entrar no jogo</a></p>
   </div>
 </section>
 {{ dados_cena|json_script:"dados-cena" }}

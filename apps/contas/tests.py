@@ -107,13 +107,13 @@ class BoasVindasTests(TestCase):
         h = self.client.get("/accounts/boas-vindas/").content.decode()
         self.assertIn("Conta criada!", h)
         self.assertIn("jogador01", h)
-        self.assertIn('href="/jogo/"', h)
+        self.assertIn('href="/jogo-modular/"', h)
 
     def test_destino_externo_na_pagina_cai_no_jogo(self):
         self.client.post("/accounts/signup/", DADOS)
         h = self.client.get("/accounts/boas-vindas/", {"next": "https://malicioso.example/"}).content.decode()
         self.assertNotIn("malicioso.example", h)
-        self.assertIn('href="/jogo/"', h)
+        self.assertIn('href="/jogo-modular/"', h)
 
     def test_pagina_de_cadastro_envia_destino_e_nao_next(self):
         h = self.client.get("/accounts/signup/", {"next": "/jogo/"}).content.decode()

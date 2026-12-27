@@ -25,7 +25,7 @@ Login nos testes integrado (PR #29) e no teste de carga (PR #36).
 **Arquivos:** `testes_e2e/`, `tools/`, `README.md`
 
 ## E. Próxima tarefa
-1. Responsável decide sobre o download repetido do jogo: o botão Jogar usa `/jogo/`, que baixa cerca de 15 MB comprimidos a cada acesso (`no-store`). 2. Adaptar os demais scripts.
+Adaptar os demais scripts. Depois da publicação, medir num celular o download na segunda visita.
 
 ## F. Critérios de aceite
 - Paridade roda com login e passa (cumprido no CI).
