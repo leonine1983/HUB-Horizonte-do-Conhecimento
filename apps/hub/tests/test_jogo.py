@@ -34,6 +34,13 @@ class JogoOriginalTests(TestCase):
         self.assertEqual(n, 1)  # só o mapa de importação, desempenho.js e o bloco da conta são acrescentados
         self.assertEqual(hashlib.sha256(html).hexdigest(), settings.JOGO_ORIGINAL_SHA256)
 
+    def test_fase_de_teste_so_com_endereco_proprio(self):
+        script = f'<script src="{static("conta/fase-rio.js")}"></script>'.encode()
+        for caminho in ("/jogo/", "/jogo-modular/"):
+            self.assertNotIn(script, b"".join(self.client.get(caminho).streaming_content))
+            self.assertNotIn(script, b"".join(self.client.get(caminho + "?fase=outra").streaming_content))
+            self.assertIn(script, b"".join(self.client.get(caminho + "?fase=rio").streaming_content))
+
     def test_apenas_get(self):
         r = self.client.post("/jogo/")
         self.assertEqual(r.status_code, 405)
