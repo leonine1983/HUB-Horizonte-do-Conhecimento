@@ -15,17 +15,17 @@ Desde 2026-12-12 o jogo exige login; os scripts são anteriores.
 - **Implementado:** Paridade aceita `HUB_SESSIONID`; `telas_conta.py`; job `navegador` no CI.
 - **Modificado:** `testes_e2e/{paridade_jogo.mjs,sessao_teste.py,telas_conta.py}`, `.github/workflows/ci.yml`, `README.md`.
 - **Decisões:** —
-- **Problemas:** Os demais scripts (carga, capturas, estados) ainda não autenticam. A falha do `BufferGeometryUtils` é tratada na HUB-010.
+- **Problemas:** Os demais scripts (capturas, estados) ainda não autenticam. `/jogo/` é baixado inteiro (cerca de 15 MB comprimidos) a cada acesso. A falha do `BufferGeometryUtils` é tratada na HUB-010.
 - **Testes:** CI: paridade original x modular OK com login; telas de conta e perfil OK em desktop e 360 px.
 - **Pendências:** Demais scripts; conferir as capturas do CI.
 
 ## D. Estado atual
-Login nos testes integrado (PR #29).
+Login nos testes integrado (PR #29) e no teste de carga (PR #36).
 
 **Arquivos:** `testes_e2e/`, `tools/`, `README.md`
 
 ## E. Próxima tarefa
-Adaptar o teste de carga com o mesmo cookie.
+1. Responsável decide sobre o download repetido do jogo: o botão Jogar usa `/jogo/`, que baixa cerca de 15 MB comprimidos a cada acesso (`no-store`). 2. Adaptar os demais scripts.
 
 ## F. Critérios de aceite
 - Paridade roda com login e passa (cumprido no CI).

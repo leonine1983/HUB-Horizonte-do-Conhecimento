@@ -302,3 +302,12 @@ Emojis de `/` e `/sobre/` trocados por ícones de linha. `manage.py test apps.si
 - **REPROVADO e corrigido:** `/instalar/` e `/quest/` tinham 383 px de conteúdo numa tela de 320 px (título ao lado do ícone). O cabeçalho agora quebra a linha.
 - **APROVADO na primeira rodada do CI:** `/`, `/sobre/`, `/privacidade/`, `/regras/` (axe A/AA, Tab, refluxo), desktop e celular. O resultado das páginas corrigidas está no CI do PR.
 - **NÃO EXECUTADO:** menu móvel aberto, leitor de tela, avaliação visual do portal por pessoa.
+
+---
+
+### T-HUB013-2026-12-26-B — Carga do jogo com login (PR #36)
+- **DESEMPENHO** (CI, `runserver`, Chromium sem placa de vídeo, rede local; os tempos não representam aparelhos reais).
+- `/jogo/`: 14,93 MB na 1ª visita e 14,88 MB na 2ª (`Cache-Control: private, no-store`). Pronto para jogar em cerca de 4-5 s na 1ª.
+- `/jogo-modular/`: 14,95 MB na 1ª e 8,33 MB na 2ª, 171 pedidos. **Não confirmado** se os 8,3 MB de `modulo-principal.js` voltam num navegador real: o contexto de teste usa cache em memória.
+- Sem erros nas duas versões.
+- **NÃO EXECUTADO:** rede móvel, aparelho real, vários jogadores ao mesmo tempo (este teste mede um só).
