@@ -34,15 +34,24 @@ await page.waitForTimeout(3000);
 
 const mb = (n) => +(n / 1048576).toFixed(2);
 const maiores = [...arquivos].sort((a, b) => b.bytes - a.bytes).slice(0, 6);
+const primeira = { pedidos: arquivos.length, baixados: arquivos.reduce((s, a) => s + a.bytes, 0), maiores: [...maiores] };
+// Segunda visita no mesmo navegador: mostra o quanto o cache poupa.
+arquivos.length = 0;
+const t1 = Date.now();
+await page.reload({ waitUntil: "domcontentloaded", timeout: 180000 });
+const pronto2 = await page.waitForSelector("#ra-jogar:not([disabled])", { timeout: 180000 }).then(() => Date.now() - t1, () => null);
+await page.waitForTimeout(3000);
+
 console.log(JSON.stringify({
   url: new URL(url).pathname,
   status: resp.status(),
   compressao_html: resp.headers()["content-encoding"] || "nenhuma",
   dcl_ms: dcl,
   pronto_para_jogar_ms: pronto,
-  pedidos: arquivos.length,
-  baixados_mb: mb(arquivos.reduce((s, a) => s + a.bytes, 0)),
-  maiores: maiores.map((a) => `${mb(a.bytes)} MB ${a.url}`),
+  pedidos: primeira.pedidos,
+  baixados_mb: mb(primeira.baixados),
+  segunda_visita: { pronto_para_jogar_ms: pronto2, baixados_mb: mb(arquivos.reduce((s, a) => s + a.bytes, 0)) },
+  maiores: primeira.maiores.map((a) => `${mb(a.bytes)} MB ${a.url}`),
   erros,
 }, null, 2));
 await browser.close();
