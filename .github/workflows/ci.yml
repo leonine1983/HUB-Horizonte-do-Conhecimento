@@ -143,6 +143,12 @@ jobs:
       - name: Paridade original x modular
         working-directory: testes_e2e
         run: node paridade_jogo.mjs http://127.0.0.1:8000/jogo/ http://127.0.0.1:8000/jogo-modular/ ../apps/hub/jogo_modular/manifesto.json
+      - name: Carga do jogo
+        if: always()
+        working-directory: testes_e2e
+        run: |
+          node carga_jogo.mjs http://127.0.0.1:8000/jogo/
+          node carga_jogo.mjs http://127.0.0.1:8000/jogo-modular/
       - name: Acessibilidade do portal, conta e perfil
         if: always()
         run: |
