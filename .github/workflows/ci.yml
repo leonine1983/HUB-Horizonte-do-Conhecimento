@@ -143,6 +143,11 @@ jobs:
       - name: Paridade original x modular
         working-directory: testes_e2e
         run: node paridade_jogo.mjs http://127.0.0.1:8000/jogo/ http://127.0.0.1:8000/jogo-modular/ ../apps/hub/jogo_modular/manifesto.json
+      - name: Acessibilidade de conta e perfil
+        if: always()
+        run: |
+          npm install --prefix /tmp/axe --no-save --ignore-scripts axe-core@4.10.2
+          AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js python testes_e2e/acessibilidade.py http://127.0.0.1:8000
       - name: Guardar capturas
         if: always()
         uses: actions/upload-artifact@v4
