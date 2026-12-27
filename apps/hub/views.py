@@ -35,8 +35,9 @@ def _entregar(request, caminho):
            "url": reverse("hub:salvar"), "sair": reverse("account_logout"), "saves": dados_do_usuario(u),
            "barra": {"html": render_to_string("perfil/_barra.html", {"barra": contexto_barra(request)}, request),
                      "css": static("conta/barra.css"), "js": static("conta/barra.js")}}
-    # O mapa de importação precisa vir antes de qualquer módulo.
+    # O mapa de importação precisa vir antes de qualquer módulo; desempenho.js, antes do jogo criar materiais.
     bloco = (format_html('<script type="importmap">{}</script>', mark_safe(conteudo_importmap()))
+             + format_html('<script src="{}"></script>', static("conta/desempenho.js"))
              + json_script(cfg, "hz-conta") + format_html('<script src="{}"></script>', static("conta/saves.js"))).encode()
 
     def partes():
