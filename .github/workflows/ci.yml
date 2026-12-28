@@ -154,6 +154,9 @@ jobs:
         run: |
           npm install --prefix /tmp/axe --no-save --ignore-scripts axe-core@4.10.2
           AXE_JS=/tmp/axe/node_modules/axe-core/axe.min.js python testes_e2e/acessibilidade.py http://127.0.0.1:8000
+      - name: Fase de teste "Voo no Rio" (versão modular)
+        if: always()
+        run: python testes_e2e/fase_rio.py http://127.0.0.1:8000 /tmp/capturas jogo-modular
       - name: Guardar capturas
         if: always()
         uses: actions/upload-artifact@v4
