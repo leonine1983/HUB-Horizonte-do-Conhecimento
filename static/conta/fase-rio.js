@@ -183,6 +183,17 @@
     return { cena: cena, camera: camera, voo: voo, corpo: corpo, itens: itens, floresta: floresta, chuva: chuva, P: P };
   }
 
+  // O mundo continua rodando por baixo, e morrer apaga o progresso: durante a fase a vida não diminui.
+  function protegerVida() {
+    var est = window.estadoJogador;
+    if (!est || typeof est.vida !== "number") return null;
+    var vida = est.vida;
+    Object.defineProperty(est, "vida", { configurable: true, enumerable: true,
+      get: function () { return vida; },
+      set: function (v) { if (v > vida) vida = v; } });
+    return function () { Object.defineProperty(est, "vida", { configurable: true, enumerable: true, writable: true, value: vida }); };
+  }
+
   function entrar() {
     var r = window.__frRenderer, T = window.HUB_API.THREE;
     if (F || !r) return;
@@ -190,6 +201,7 @@
     try { m = montar(T); } catch (e) { console.error("[fase-rio] não foi possível abrir:", e); return; }
     F = m; F.d = 0; F.x = 0; F.y = 2.2; F.sementes = 0; F.batidas = 0; F.lento = 0; F.pausa = false; F.fim = false; F.t = performance.now();
     teclas = {};
+    F.soltarVida = protegerVida();
     var tela = el("div", { id: "fr-tela", role: "application", "aria-label": "Voo no Rio" });
     var topo = el("div", { class: "fr-topo" });
     F.info = el("div", { class: "fr-info" });
@@ -281,6 +293,7 @@
     var r = window.__frRenderer, velho = F;
     if (r.render === velho.render) r.render = velho.original;
     F = null; teclas = {};
+    if (velho.soltarVida) velho.soltarVida();
     document.body.classList.remove("fr-ativa");
     document.querySelectorAll(".fr-caminho").forEach(function (n) { n.classList.remove("fr-caminho"); });
     velho.tela.remove();
