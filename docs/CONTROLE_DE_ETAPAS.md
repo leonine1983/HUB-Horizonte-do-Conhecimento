@@ -238,6 +238,6 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 EM DESENVOLVIME
 | Dependências | Integrada (PR #38, 2026-12-27); autorização para ligar a fase ao mundo |
 | Arquivos envolvidos | `static/conta/fase-rio.js`, `apps/hub/views.py`, `apps/hub/tests/test_jogo.py`, `testes_e2e/fase_rio.py` |
 | Critérios de aceite | Sem o parâmetro nada muda; original imutável; usa o personagem e a aparência do jogo; sai e devolve o jogo como estava. |
-| Testes | Suíte Django; `testes_e2e/fase_rio.py` no original e no modular (fora do CI). |
+| Testes | Suíte Django; `testes_e2e/fase_rio.py` no original e no modular (local); a modular também no CI, job `navegador`. |
 | Evidências | 2026-12-27, local, GPU por software: 244 testes OK (2 pulados); navegador sem falhas; percurso completo no modular. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-015-fase-voo-no-rio.md) |
