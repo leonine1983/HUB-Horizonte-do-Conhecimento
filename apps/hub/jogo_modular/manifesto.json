@@ -4913,12 +4913,47 @@
    "nome": "malignos-busca",
    "antigo": "    } else if (ia.estadoMaligno === 'alerta') {\n",
    "novo": "    } else if (ia.estadoMaligno === 'busca') {\n      const dir = new THREE.Vector3().subVectors(ia.hubUltimaPos, pos);\n      dir.y = 0;\n      if (dir.length() > 1) {\n        dir.normalize();\n        pos.x += dir.x * ia.velocidade * delta * (perfil.alertaMov || 0.5);\n        pos.z += dir.z * ia.velocidade * delta * (perfil.alertaMov || 0.5);\n        ent.obj.rotation.y = Math.atan2(dir.x, dir.z);\n      } else {\n        ent.obj.rotation.y += delta * 1.8; // chegou: olha em volta\n      }\n    } else if (ia.estadoMaligno === 'alerta') {\n"
+  },
+  {
+   "nome": "lobos-passo-funcao",
+   "antigo": "function atualizarLobosSelvagens(delta){\n",
+   "novo": "function atualizarLobosSelvagens(deltaQuadro){\n"
+  },
+  {
+   "nome": "lobos-passo",
+   "antigo": "    if(lobo._emVinganca) return;\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX",
+   "novo": "    let delta = deltaQuadro; // [ajuste modular] passo próprio de cada lobo\n    if(lobo._emVinganca) return;\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX"
+  },
+  {
+   "nome": "lobos-distantes",
+   "antigo": "      if(distAvatar > RAIO_LOD_LOBO_ATIVO){\n        lobo._proximaAtualizacaoLOD = (lobo._proximaAtualizacaoLOD||0) - delta;\n        if(lobo._proximaAtualizacaoLOD > 0) return; // mantém o último estado/posição até o próximo tick\n        lobo._proximaAtualizacaoLOD = INTERVALO_LOD_LOBO_THROTTLE;\n      }\n",
+   "novo": "      if(distAvatar > RAIO_LOD_LOBO_ATIVO){\n        lobo.hubTempoAcumulado = (lobo.hubTempoAcumulado || 0) + delta;\n        lobo._proximaAtualizacaoLOD = (lobo._proximaAtualizacaoLOD||0) - delta;\n        if(lobo._proximaAtualizacaoLOD > 0) return; // mantém o último estado/posição até o próximo tick\n        lobo._proximaAtualizacaoLOD = INTERVALO_LOD_LOBO_THROTTLE;\n        delta = lobo.hubTempoAcumulado; // [ajuste modular] anda o tempo todo que passou, não só um quadro\n        lobo.hubTempoAcumulado = 0;\n      }else{\n        lobo.hubTempoAcumulado = 0;\n      }\n"
+  },
+  {
+   "nome": "lobos-aviso",
+   "antigo": "          if(ameacaMaisPerto === grupoAvatar.position) vibrarCelular(120); // [NOVO — vibração] só quando o rosnado é contra o jogador\n",
+   "novo": "          if(ameacaMaisPerto === grupoAvatar.position) vibrarCelular(120); // [NOVO — vibração] só quando o rosnado é contra o jogador\n          // [ajuste modular] quem rosna avisa os companheiros próximos, que também ficam em alerta\n          for(const outro of matilha.lobos){\n            if(outro === lobo || outro.estado !== 'territorial' || outro.domesticado || outro._emVinganca || outro.confianca > 0) continue;\n            if(outro.obj.position.distanceTo(p) > RAIO_DETECCAO_BASE_LOBO) continue;\n            outro.estado = 'alerta';\n            outro.hubAvisado = true; // avisado mantém o alerta mesmo sem ver quem chegou\n            outro.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);\n            outro.alvo = null;\n            if(!outro.enfurecido) aplicarCorOlhosLobo(outro, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);\n          }\n"
+  },
+  {
+   "nome": "lobos-retorno",
+   "antigo": "      case 'retornando':\n        {\n          const dirOrigem = new THREE.Vector3().subVectors(lobo.origem, p);\n          dirOrigem.y = 0;\n          const distOrigem = dirOrigem.length();\n          if(distOrigem < 1){\n",
+   "novo": "      case 'retornando':\n        {\n          // [ajuste modular] já de volta ao território, o lobo torna a notar quem chega perto\n          if(distAmeaca < raioDeteccao*0.75 && Math.hypot(p.x-matilha.centro.x, p.z-matilha.centro.z) < matilha.raio){\n            lobo.estado = 'alerta';\n            lobo.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);\n            if(!lobo.enfurecido) aplicarCorOlhosLobo(lobo, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);\n            tocarSomRosnadoLobo(lobo);\n            break;\n          }\n          const dirOrigem = new THREE.Vector3().subVectors(lobo.origem, p);\n          dirOrigem.y = 0;\n          const distOrigem = dirOrigem.length();\n          if(distOrigem < 1){\n"
+  },
+  {
+   "nome": "lobos-aviso-mantem",
+   "antigo": "        if(distAmeaca > raioDeteccao * 1.3){\n          // ameaça foi embora antes do lobo terminar de avaliar — volta a patrulhar sem perseguir\n          lobo.estado = 'territorial';\n",
+   "novo": "        if(distAmeaca > raioDeteccao * (lobo.hubAvisado ? 2.2 : 1.3)){\n          // ameaça foi embora antes do lobo terminar de avaliar — volta a patrulhar sem perseguir\n          lobo.hubAvisado = false;\n          lobo.estado = 'territorial';\n"
+  },
+  {
+   "nome": "lobos-aviso-persegue",
+   "antigo": "        if(lobo.timerEstado <= 0) lobo.estado = 'perseguindo';\n",
+   "novo": "        if(lobo.timerEstado <= 0){ lobo.estado = 'perseguindo'; lobo.hubAvisado = false; }\n"
   }
  ],
  "modulo": {
   "arquivo": "js/modulo-principal.js",
-  "bytes": 8714759,
-  "sha256": "78b98837f98f5e5093f908a25037755e0072e0299ab8aa046cea9a53861e7a14"
+  "bytes": 8716521,
+  "sha256": "5e1ac5f8ea8b3598395ed30ab1632822d5956dae4eb4317ce9ebf5d1bac6cf1e"
  },
  "html": {
   "bytes": 203356,

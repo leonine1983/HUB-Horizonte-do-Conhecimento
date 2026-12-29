@@ -8,13 +8,20 @@ Consultadas: `game-ai` e `ai-behavior-trees-utility-ai` (gamedev-skills/awesome-
 - Defeito corrigido: o alvo da perseguição sobrescrevia o destino da patrulha, e os malignos ficavam parados.
 - `hubPercepcaoMaligno`: atraso de reação (0,35 s), só desiste além de 1,3x o alcance, busca de 4 s no último lugar visto (rótulo ❓).
 
+PR #43, integrado em `3514f76`.
+
+### Lobos (segunda parte, mesma data, só modular)
+- Defeito corrigido: lobos entre 40 e 80 de distância andavam a cerca de 0,2 por segundo em vez de 1,4 (só o tempo de um quadro era contado a cada 0,4 s).
+- Já de volta ao território, o lobo que retorna torna a notar quem chega perto (alcance 0,75x, para não ficar indo e voltando).
+- Quem rosna avisa os companheiros de matilha a até 14. A vaga de um só atacante por matilha continua.
+
 ## C. Não verificado
 Sensação de dificuldade para 10 a 15 anos, desempenho em aparelho real, invasões e noite longa.
 Com a patrulha funcionando, encontros podem ficar mais frequentes.
 
 ## D. Fora desta etapa
-Lobos, plantas e errantes; linha de visão (ver através de paredes); o mesmo defeito continua em `/jogo/` (original).
+Plantas e errantes; linha de visão (ver através de paredes); o mesmo defeito continua em `/jogo/` (original).
 
 ## E. Prompt para continuar
-"Leia este arquivo e `tools/gerar_jogo_modular.py` (`AJUSTES`). Não edite o original. Rode `testes_e2e/percepcao_inimigos.mjs` e `testes_e2e/inimigos.py`.
-Próximos passos, um por vez e com autorização: lobos; linha de visão atrás de construções; aviso entre inimigos próximos."
+"Leia este arquivo e `tools/gerar_jogo_modular.py` (`AJUSTES`). Não edite o original. Rode `testes_e2e/percepcao_inimigos.mjs`, `testes_e2e/inimigos.py` e `testes_e2e/lobos.py`.
+Próximos passos, um por vez e com autorização: linha de visão atrás de construções; aviso entre malignos próximos."
