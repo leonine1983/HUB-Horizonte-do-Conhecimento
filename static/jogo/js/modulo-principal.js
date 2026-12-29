@@ -93073,6 +93073,23 @@ function matarNpcPorMaligno(npcEnt,malignoEnt){
   }
   mostrarToast(`💀 ${npcEnt.item.nome} foi derrotado por ${malignoEnt?.item?.nome||'um maligno'}!`);
 }
+// [ajuste modular] Percepção dos malignos: reage após um instante, não desiste na borda do alcance e,
+// ao perder o jogador de vista, procura por alguns segundos onde o viu por último.
+function hubPercepcaoMaligno(ia, dist, perfil, alvoPos, delta){
+  const perseguindo = ia.estadoMaligno === 'hostil' && dist <= perfil.hostil * 1.3;
+  if(perseguindo || dist < perfil.alerta || dist <= perfil.hostil){
+    ia.hubUltimaPos = (ia.hubUltimaPos || new THREE.Vector3()).copy(alvoPos);
+    ia.hubMemoria = 4;
+    if(perseguindo) return 'hostil';
+    if(dist > perfil.hostil){ ia.hubReacao = 0; return 'alerta'; }
+    ia.hubReacao = (ia.hubReacao || 0) + delta;
+    return ia.hubReacao >= 0.35 ? 'hostil' : 'alerta';
+  }
+  ia.hubReacao = 0;
+  if(ia.hubMemoria > 0){ ia.hubMemoria -= delta; return 'busca'; }
+  return 'patrulha';
+}
+
 function atualizarMalignos(delta) {
   auditarFisicaSuperficies329(delta);
   window.__ultimoDeltaMaligno328 = Math.min(0.05, Math.max(0, delta || 0));
@@ -93246,7 +93263,7 @@ function atualizarMalignos(delta) {
         alvoMalignoObj=npcAlvoMaligno.obj; alvoMalignoPos=npcAlvoMaligno.obj.position; alvoMalignoTipo='npc'; distAlvoMaligno=dNpc;
       }
     }
-    ia.alvo=alvoMalignoObj;
+    // [ajuste modular] o alvo da perseguição não sobrescreve mais o destino da patrulha (eles ficavam parados)
     if(ia.ataquePreparandoTimer>0 && ia.ataquePreparandoAlvo!==alvoMalignoObj){
       ia.ataquePreparandoTimer=0; ia.ataquePreparandoAlvo=null;
     }
@@ -93284,10 +93301,11 @@ function atualizarMalignos(delta) {
     // partem pra cima do avatar de mais longe. Único ponto que decide os
     // 3 estados (patrulha/alerta/hostil) pra todos os 12 subtipos de
     // maligno, então basta mudar aqui.
-    if (distAlvoMaligno < perfil.alerta && distAlvoMaligno > perfil.hostil) {
+    const estadoPercebido = hubPercepcaoMaligno(ia, distAlvoMaligno, perfil, alvoMalignoPos, delta);
+    if (estadoPercebido === 'alerta') {
       ia.estadoMaligno = 'alerta';
       if (ia.sprite) ia.sprite.userData.atualizarTexto(alvoMalignoTipo === 'npc' ? '😨 ' + ent.item.nome : '⚠️ ' + ent.item.nome);
-    } else if (distAlvoMaligno <= perfil.hostil) {
+    } else if (estadoPercebido === 'hostil') {
       // NOVO (v86, IA de curiosidade): registra o barulho só na TRANSIÇÃO
       // pra hostil (não repete todo frame enquanto durar o combate) — um
       // NFT maligno engajando o jogador de perto é um evento notável que
@@ -93299,6 +93317,9 @@ function atualizarMalignos(delta) {
       }
       ia.estadoMaligno = 'hostil';
       if (ia.sprite) ia.sprite.userData.atualizarTexto('⚔️ ' + ent.item.nome);
+    } else if (estadoPercebido === 'busca') {
+      ia.estadoMaligno = 'busca';
+      if (ia.sprite) ia.sprite.userData.atualizarTexto('❓ ' + ent.item.nome);
     } else {
       ia.estadoMaligno = 'patrulha';
       if (ia.sprite) ia.sprite.userData.atualizarTexto(ent.item.nome);
@@ -93554,6 +93575,17 @@ function atualizarMalignos(delta) {
             }
           }
         }
+      }
+    } else if (ia.estadoMaligno === 'busca') {
+      const dir = new THREE.Vector3().subVectors(ia.hubUltimaPos, pos);
+      dir.y = 0;
+      if (dir.length() > 1) {
+        dir.normalize();
+        pos.x += dir.x * ia.velocidade * delta * (perfil.alertaMov || 0.5);
+        pos.z += dir.z * ia.velocidade * delta * (perfil.alertaMov || 0.5);
+        ent.obj.rotation.y = Math.atan2(dir.x, dir.z);
+      } else {
+        ent.obj.rotation.y += delta * 1.8; // chegou: olha em volta
       }
     } else if (ia.estadoMaligno === 'alerta') {
       const dir = new THREE.Vector3().subVectors(alvoMalignoPos, pos);

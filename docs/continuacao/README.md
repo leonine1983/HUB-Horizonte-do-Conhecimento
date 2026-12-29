@@ -19,3 +19,4 @@ Um arquivo por etapa. Comece pelo [checkpoint](../CHECKPOINT.md) e pelo [control
 | HUB-013 Testes de navegador compatíveis com login | EM DESENVOLVIMENTO | [HUB-013-testes-e2e-documentacao.md](HUB-013-testes-e2e-documentacao.md) |
 | HUB-014 Destravar o CI: vulnerabilidade no Pillow | EM TESTES | [HUB-014-ci-pillow.md](HUB-014-ci-pillow.md) |
 | HUB-015 Fase de teste "Voo no Rio" | EM TESTES | [HUB-015-fase-voo-no-rio.md](HUB-015-fase-voo-no-rio.md) |
+| HUB-016 Inteligência dos inimigos | EM TESTES | [HUB-016-ia-inimigos.md](HUB-016-ia-inimigos.md) |
