@@ -29001,6 +29001,7 @@ function atualizarLobosSelvagens(deltaQuadro){
             if(outro === lobo || outro.estado !== 'territorial' || outro.domesticado || outro._emVinganca || outro.confianca > 0) continue;
             if(outro.obj.position.distanceTo(p) > RAIO_DETECCAO_BASE_LOBO) continue;
             outro.estado = 'alerta';
+            outro.hubAvisado = true; // avisado mantém o alerta mesmo sem ver quem chegou
             outro.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);
             outro.alvo = null;
             if(!outro.enfurecido) aplicarCorOlhosLobo(outro, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);
@@ -29046,14 +29047,15 @@ function atualizarLobosSelvagens(deltaQuadro){
         break;
       case 'alerta': // "observar"+"avaliar" do pedido original, unificados no MVP
         encararAlvoLobo(lobo, delta, 4, ameacaMaisPerto);
-        if(distAmeaca > raioDeteccao * 1.3){
+        if(distAmeaca > raioDeteccao * (lobo.hubAvisado ? 2.2 : 1.3)){
           // ameaça foi embora antes do lobo terminar de avaliar — volta a patrulhar sem perseguir
+          lobo.hubAvisado = false;
           lobo.estado = 'territorial';
           if(!lobo.enfurecido) aplicarCorOlhosLobo(lobo, 0x000000, 0); // [NOVO — Item 10-13, sub-item 3] olho volta ao normal junto com a calma
           break;
         }
         lobo.timerEstado -= delta;
-        if(lobo.timerEstado <= 0) lobo.estado = 'perseguindo';
+        if(lobo.timerEstado <= 0){ lobo.estado = 'perseguindo'; lobo.hubAvisado = false; }
         break;
       case 'perseguindo':
         {
@@ -29192,7 +29194,7 @@ function atualizarLobosSelvagens(deltaQuadro){
       case 'retornando':
         {
           // [ajuste modular] já de volta ao território, o lobo torna a notar quem chega perto
-          if(distAmeaca < raioDeteccao*0.75 && matilha.centro.distanceTo(p) < matilha.raio){
+          if(distAmeaca < raioDeteccao*0.75 && Math.hypot(p.x-matilha.centro.x, p.z-matilha.centro.z) < matilha.raio){
             lobo.estado = 'alerta';
             lobo.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);
             if(!lobo.enfurecido) aplicarCorOlhosLobo(lobo, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);

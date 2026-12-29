@@ -24,13 +24,15 @@ def rota(r):
 
 # o jogo desfaz saltos de um lobo, então o teste move o jogador; o jogador anda armado para o lobo não se acalmar
 PREPARAR = """()=>{const I=window.__ia;
-const par=()=>{for(const a of I.l)for(const b of a.matilha.lobos){const d=a.obj.position.distanceTo(b.obj.position);if(a!==b&&d>3.5&&d<13.9)return [a,b]}};
+const par=()=>{for(const a of I.l)for(const b of a.matilha.lobos){const d=a.obj.position.distanceTo(b.obj.position);if(a!==b&&d>8&&d<12)return [a,b]}};
 for(let i=0;i<30&&!par();i++)I.spawn();[window.__w,window.__o]=par();
 window.__armar=()=>{window.estadoJogador.armaEquipada=window.estadoJogador.armaEquipada||'teste';window.estadoJogador.vida=window.estadoJogador.vidaMax};
 setInterval(window.__armar,50)}"""
 # jogador a 14 de quem vê, do lado oposto ao companheiro (que assim fica fora do próprio alcance de visão)
 AVISAR = """()=>{const I=window.__ia,w=window.__w,o=window.__o,p=w.obj.position;
-for(const x of w.matilha.lobos){x.estado='territorial';x.fome=0}
+// só os dois: um terceiro lobo poderia rosnar primeiro e mudar o que está sendo medido
+for(const x of w.matilha.lobos.slice())if(x!==w&&x!==o){w.matilha.lobos.splice(w.matilha.lobos.indexOf(x),1);I.l.splice(I.l.indexOf(x),1)}
+for(const x of w.matilha.lobos){x.estado='territorial';x.fome=0;x.confianca=0}
 w.matilha.agressividade=0.5;const v=p.clone().sub(o.obj.position);v.y=0;v.normalize();
 I.av.position.x=p.x+v.x*14;I.av.position.z=p.z+v.z*14;window.__armar()}"""
 # o lobo ainda está voltando, mas já dentro do território, com o jogador perto
@@ -66,7 +68,7 @@ WebGL2RenderingContext.prototype[n]=function(){};""")
     pg.evaluate(PREPARAR)
     pg.wait_for_timeout(500)
     pg.evaluate(AVISAR)
-    pg.wait_for_function("()=>window.__w.estado!=='territorial'", timeout=60000, polling=50)
+    pg.wait_for_function("()=>['perseguindo','atacar'].includes(window.__w.estado)", timeout=60000, polling=50)
     r = pg.evaluate("()=>({lobo:window.__w.estado,companheiro:window.__o.estado})")
     confere("o companheiro que não viu o jogador é avisado", r["companheiro"] != "territorial", r)
     pg.evaluate(VOLTAR)
