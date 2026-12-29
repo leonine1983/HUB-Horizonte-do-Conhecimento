@@ -25,3 +25,11 @@ Plantas e errantes; linha de visão (ver através de paredes); o mesmo defeito c
 ## E. Prompt para continuar
 "Leia este arquivo e `tools/gerar_jogo_modular.py` (`AJUSTES`). Não edite o original. Rode `testes_e2e/percepcao_inimigos.mjs`, `testes_e2e/inimigos.py` e `testes_e2e/lobos.py`.
 Próximos passos, um por vez e com autorização: linha de visão atrás de construções; aviso entre malignos próximos."
+
+## F. Serpente do Vale e pedra de gelo (2026-12-29, só modular)
+Pedido do responsável após jogar: a cobra ficava parada e a bola de gelo não transformava o inimigo em pedra de gelo.
+- A serpente persegue o avatar que chega a menos de 19, até 40 do ninho, e volta quando ele escapa.
+- A bola de gelo envolve o alvo em um bloco de gelo por 3 s (chefes: 1,5 s), inclusive a serpente.
+- Malignos, lobos e a serpente param de agir. Outros seres ficam presos no lugar, mas ainda podem atacar quem encostar.
+- Não verificado: aparência em aparelho real (o teste não desenha a tela) e equilíbrio de dificuldade.
+- Teste: `testes_e2e/cobra_gelo.py`.

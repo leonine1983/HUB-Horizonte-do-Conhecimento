@@ -4922,7 +4922,7 @@
   {
    "nome": "lobos-passo",
    "antigo": "    if(lobo._emVinganca) return;\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX",
-   "novo": "    let delta = deltaQuadro; // [ajuste modular] passo próprio de cada lobo\n    if(lobo._emVinganca) return;\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX"
+   "novo": "    let delta = deltaQuadro; // [ajuste modular] passo próprio de cada lobo\n    if(lobo._emVinganca) return;\n    if(lobo.hubGeloAte > tempoTotal) return; // preso na pedra de gelo\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX"
   },
   {
    "nome": "lobos-distantes",
@@ -4948,12 +4948,37 @@
    "nome": "lobos-aviso-persegue",
    "antigo": "        if(lobo.timerEstado <= 0) lobo.estado = 'perseguindo';\n",
    "novo": "        if(lobo.timerEstado <= 0){ lobo.estado = 'perseguindo'; lobo.hubAvisado = false; }\n"
+  },
+  {
+   "nome": "gelo-pedra",
+   "antigo": "function ativarCongelamentoVisualEntidade(ent){\n",
+   "novo": "// [ajuste modular] a bola de gelo prende o inimigo dentro de uma pedra de gelo\nvar hubPedrasGelo = [];\nfunction hubPedraGelo(ent, segundos){\n  if(!ent || !ent.obj || !ent.obj.parent) return;\n  const ate = tempoTotal + segundos;\n  ent.hubGeloAte = ate;\n  const antiga = hubPedrasGelo.find(r => r.ent === ent);\n  if(antiga){ antiga.ate = ate; return; }\n  const caixa = new THREE.Box3();\n  ent.obj.updateWorldMatrix(true, true);\n  ent.obj.traverse(o => { if(o.isMesh && o.visible) caixa.expandByObject(o); });\n  if(caixa.isEmpty()) caixa.setFromCenterAndSize(ent.obj.position, new THREE.Vector3(1.5, 1.5, 1.5));\n  const tam = caixa.getSize(new THREE.Vector3());\n  const raio = Math.min(4, Math.max(0.9, Math.max(tam.x, tam.y, tam.z) * 0.62));\n  const bloco = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: 0xbfeaff, emissive: 0x1d4a66, transparent: true, opacity: 0.62, depthWrite: false, flatShading: true }));\n  bloco.scale.setScalar(raio);\n  caixa.getCenter(bloco.position);\n  bloco.name = 'hub-pedra-gelo';\n  cena.add(bloco);\n  hubPedrasGelo.push({ ent, bloco, ate, x: ent.obj.position.x, z: ent.obj.position.z, giro: ent.obj.rotation.y });\n}\nfunction hubAtualizarPedrasGelo(){\n  for(let i = hubPedrasGelo.length - 1; i >= 0; i--){\n    const r = hubPedrasGelo[i], o = r.ent.obj;\n    if(tempoTotal >= r.ate || !o || !o.parent || !o.visible){\n      cena.remove(r.bloco); r.bloco.geometry.dispose(); r.bloco.material.dispose();\n      r.ent.hubGeloAte = 0; hubPedrasGelo.splice(i, 1);\n      continue;\n    }\n    o.position.x = r.x; o.position.z = r.z; o.rotation.y = r.giro; // preso no lugar\n  }\n}\nfunction ativarCongelamentoVisualEntidade(ent){\n"
+  },
+  {
+   "nome": "gelo-acerto",
+   "antigo": "    aplicarEfeito(ent, 'congelamento', { duracao: DURACAO_CONGELAMENTO_FLOR });\n",
+   "novo": "    aplicarEfeito(ent, 'congelamento', { duracao: DURACAO_CONGELAMENTO_FLOR });\n    hubPedraGelo(ent, chefesAtivos.includes(ent) ? DURACAO_CONGELAMENTO_FLOR / 2 : DURACAO_CONGELAMENTO_FLOR);\n"
+  },
+  {
+   "nome": "gelo-quadro",
+   "antigo": "    atualizarEntidadesMundo(delta);\n",
+   "novo": "    atualizarEntidadesMundo(delta);\n    hubAtualizarPedrasGelo(); // [ajuste modular] depois das IAs: quem está no gelo não se move\n"
+  },
+  {
+   "nome": "gelo-cobra",
+   "antigo": "    ch6SerpFerir(b.tipo === 'fogo' ? K.danoFogo : K.danoGelo, b.tipo === 'fogo' ? K.pesoFogo : K.pesoGelo, b.tipo);\n",
+   "novo": "    if(b.tipo === 'gelo' && ch6SerpAtordoar(DURACAO_CONGELAMENTO_FLOR, tempoTotal)) hubPedraGelo({ obj: HUB_SERP_EST.grupo }, DURACAO_CONGELAMENTO_FLOR);\n    ch6SerpFerir(b.tipo === 'fogo' ? K.danoFogo : K.danoGelo, b.tipo === 'fogo' ? K.pesoFogo : K.pesoGelo, b.tipo);\n"
+  },
+  {
+   "nome": "cobra-persegue",
+   "antigo": "  const d = Math.hypot(jx - E.pos.x, jz - E.pos.z); S.dist = d; const vis = d <= K.distVisivel;",
+   "novo": "  // [ajuste modular] a serpente sai do ninho atrás do avatar e volta quando ele escapa\n  if(!E.hubCasa) E.hubCasa = { x: E.pos.x, z: E.pos.z };\n  if(!S.forcado && !(HUB_SERP5_EST && HUB_SERP5_EST.pacCalc) && !ch6S.derrotada){\n    const longeDoNinho = Math.hypot(jx - E.hubCasa.x, jz - E.hubCasa.z);\n    const persegue = Math.hypot(jx - E.pos.x, jz - E.pos.z) < C.curiosa && longeDoNinho < 40 && S.estado !== 'dormindo';\n    const ax = persegue ? jx : E.hubCasa.x, az = persegue ? jz : E.hubCasa.z;\n    const falta = Math.hypot(ax - E.pos.x, az - E.pos.z), pare = persegue ? 5 : 0.2;\n    if(falta > pare){\n      const passo = Math.min(falta - pare, (persegue ? 3.2 : 2) * dt);\n      const nx = E.pos.x + (ax - E.pos.x) / falta * passo, nz = E.pos.z + (az - E.pos.z) / falta * passo;\n      if(!(typeof estaEmAguaReal === 'function' && estaEmAguaReal(nx, nz))){\n        const ny = alturaTerrenoAvatar(nx, nz);\n        if(Number.isFinite(ny)){ E.pos.x = nx; E.pos.y = ny; E.pos.z = nz; E.grupo.position.set(nx, ny, nz); }\n      }\n    }\n  }\n  const d = Math.hypot(jx - E.pos.x, jz - E.pos.z); S.dist = d; const vis = d <= K.distVisivel;"
   }
  ],
  "modulo": {
   "arquivo": "js/modulo-principal.js",
-  "bytes": 8716521,
-  "sha256": "5e1ac5f8ea8b3598395ed30ab1632822d5956dae4eb4317ce9ebf5d1bac6cf1e"
+  "bytes": 8719633,
+  "sha256": "9e30ae0f78de2aa867fb4adb57ed2ba3e976856b55215d9d9d5a98e71bb6c501"
  },
  "html": {
   "bytes": 203356,

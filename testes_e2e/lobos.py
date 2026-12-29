@@ -38,9 +38,9 @@ I.av.position.x=p.x+v.x*14;I.av.position.z=p.z+v.z*14;window.__armar()}"""
 # o lobo ainda está voltando, mas já dentro do território, com o jogador perto
 VOLTAR = """()=>{const I=window.__ia,w=window.__w,p=w.obj.position;w.matilha.centro.set(p.x,0,p.z);
 w.origem.set(p.x-12,p.y,p.z);w.estado='retornando';w.fome=0;I.av.position.x=p.x+9;I.av.position.z=p.z;window.__armar()}"""
-PATRULHAR = """d=>{const I=window.__ia,w=window.__w,p=w.obj.position;I.i.length=0;// sem caçadores por perto: eles também são ameaça
+PATRULHAR = """([d,lado])=>{const I=window.__ia,w=window.__w,p=w.obj.position;I.i.length=0;// sem caçadores por perto: eles também são ameaça
 w.matilha.centro.set(p.x,0,p.z);w.origem.copy(p);
-w.estado='territorial';w.fome=0;w.timerDecisao=999;w.alvo=p.clone();w.alvo.x-=40;
+w.estado='territorial';w.fome=0;w.timerDecisao=999;w.alvo=p.clone();w.alvo.x+=lado[0]*40;w.alvo.z+=lado[1]*40;
 I.av.position.x=p.x+d;I.av.position.z=p.z;window.__p=[p.x,p.z];window.__g=I.t}"""
 LER = """()=>{const w=window.__w,a=Math.hypot(w.obj.position.x-window.__p[0],w.obj.position.z-window.__p[1]),s=window.__ia.t-window.__g;
 return {estado:w.estado,andou:+a.toFixed(2),segundos:+s.toFixed(2),porSegundo:+(a/s).toFixed(2)}}"""
@@ -76,9 +76,12 @@ WebGL2RenderingContext.prototype[n]=function(){};""")
     r = pg.evaluate("()=>({estado:window.__w.estado})")
     confere("voltando ao território, nota o jogador próximo", r["estado"] in ("alerta", "perseguindo", "atacar"), r)
     for d in (25, 65):
-        pg.evaluate(PATRULHAR, d)
-        pg.wait_for_timeout(7000)
-        r = pg.evaluate(LER)
+        for lado in ([-1, 0], [0, 1], [0, -1]):  # uma pedra ou árvore pode barrar um dos lados
+            pg.evaluate(PATRULHAR, [d, lado])
+            pg.wait_for_timeout(7000)
+            r = pg.evaluate(LER)
+            if r["porSegundo"] > 1.0:
+                break
         confere(f"com o jogador a {d}, patrulha na velocidade normal", r["porSegundo"] > 1.0, r)
     confere("sem erros de página", not erros, erros[:3])
     nav.close()

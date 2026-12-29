@@ -114,7 +114,7 @@ jobs:
   navegador:
     name: navegador
     runs-on: ubuntu-24.04  # o Playwright usado aqui ainda não instala o Chromium no 26.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     env:
       DJANGO_SECRET_KEY: ci-chave-somente-para-testes-nao-usar-em-producao
     steps:
@@ -163,6 +163,7 @@ jobs:
           node testes_e2e/percepcao_inimigos.mjs
           python testes_e2e/inimigos.py http://127.0.0.1:8000
           python testes_e2e/lobos.py http://127.0.0.1:8000
+          python testes_e2e/cobra_gelo.py http://127.0.0.1:8000
       - name: Guardar capturas
         if: always()
         uses: actions/upload-artifact@v4

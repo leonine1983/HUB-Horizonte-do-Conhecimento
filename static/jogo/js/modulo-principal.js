@@ -28836,6 +28836,7 @@ function atualizarLobosSelvagens(deltaQuadro){
     // espírito do guard `ia._reacaoCombate` já usado pelo NPC de vila (28.7).
     let delta = deltaQuadro; // [ajuste modular] passo próprio de cada lobo
     if(lobo._emVinganca) return;
+    if(lobo.hubGeloAte > tempoTotal) return; // preso na pedra de gelo
     const p = lobo.obj.position;
     // [NOVO — Item 22a] Posição no início do frame, pra medir a
     // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).
@@ -49280,6 +49281,22 @@ function hubSerpQuadro3(dt){   // por frame (substitui a da 9b-2): gates, criaç
     if(!p){ if(E.tentativas >= K.tentativas) E.semLugar = true; return; }
     E.pos = p; E.yaw = p.yaw; hubSerpCriar(p);
   }
+  // [ajuste modular] a serpente sai do ninho atrás do avatar e volta quando ele escapa
+  if(!E.hubCasa) E.hubCasa = { x: E.pos.x, z: E.pos.z };
+  if(!S.forcado && !(HUB_SERP5_EST && HUB_SERP5_EST.pacCalc) && !ch6S.derrotada){
+    const longeDoNinho = Math.hypot(jx - E.hubCasa.x, jz - E.hubCasa.z);
+    const persegue = Math.hypot(jx - E.pos.x, jz - E.pos.z) < C.curiosa && longeDoNinho < 40 && S.estado !== 'dormindo';
+    const ax = persegue ? jx : E.hubCasa.x, az = persegue ? jz : E.hubCasa.z;
+    const falta = Math.hypot(ax - E.pos.x, az - E.pos.z), pare = persegue ? 5 : 0.2;
+    if(falta > pare){
+      const passo = Math.min(falta - pare, (persegue ? 3.2 : 2) * dt);
+      const nx = E.pos.x + (ax - E.pos.x) / falta * passo, nz = E.pos.z + (az - E.pos.z) / falta * passo;
+      if(!(typeof estaEmAguaReal === 'function' && estaEmAguaReal(nx, nz))){
+        const ny = alturaTerrenoAvatar(nx, nz);
+        if(Number.isFinite(ny)){ E.pos.x = nx; E.pos.y = ny; E.pos.z = nz; E.grupo.position.set(nx, ny, nz); }
+      }
+    }
+  }
   const d = Math.hypot(jx - E.pos.x, jz - E.pos.z); S.dist = d; const vis = d <= K.distVisivel; E.grupo.visible = vis; E.visivel = vis; if(!vis) return;
   S.t += dt; if(S.estado === 'alerta' || S.estado === 'bote') S.tAlerta += dt; if(S.respiro > 0) S.respiro -= dt;
   const prox = hubSerpDecidir({ estado: S.estado, t: S.t, tAlerta: S.tAlerta, respiro: S.respiro, forcado: S.forcado }, d, C); if(prox !== S.estado) hubSerpTrocar(prox);
@@ -63168,6 +63185,7 @@ function ch6SerpProjeteis(){   // bolas de fogo/gelo e flechas do AVATAR (roda A
     if(!toca) continue;
     try{ explodirEstrelas(p.clone(), b.tipo === 'fogo' ? 0xff7a3d : 0x8fe1ff); removerObjetoDaCena(b.obj); }catch(_){}
     projeteisElementaisAtivos.splice(i, 1);
+    if(b.tipo === 'gelo' && ch6SerpAtordoar(DURACAO_CONGELAMENTO_FLOR, tempoTotal)) hubPedraGelo({ obj: HUB_SERP_EST.grupo }, DURACAO_CONGELAMENTO_FLOR);
     ch6SerpFerir(b.tipo === 'fogo' ? K.danoFogo : K.danoGelo, b.tipo === 'fogo' ? K.pesoFogo : K.pesoGelo, b.tipo);
   }
   if(typeof flechasArcoAtivas !== 'undefined') for(let i = flechasArcoAtivas.length - 1; i >= 0; i--){
@@ -89273,6 +89291,38 @@ function ativarCombustaoVisualEntidade(ent){
   ent.obj.add(spr);
   entidadesComVisualElemental.push({ ent, sprite: spr, tipo: 'fogo', timer: 0 });
 }
+// [ajuste modular] a bola de gelo prende o inimigo dentro de uma pedra de gelo
+var hubPedrasGelo = [];
+function hubPedraGelo(ent, segundos){
+  if(!ent || !ent.obj || !ent.obj.parent) return;
+  const ate = tempoTotal + segundos;
+  ent.hubGeloAte = ate;
+  const antiga = hubPedrasGelo.find(r => r.ent === ent);
+  if(antiga){ antiga.ate = ate; return; }
+  const caixa = new THREE.Box3();
+  ent.obj.updateWorldMatrix(true, true);
+  ent.obj.traverse(o => { if(o.isMesh && o.visible) caixa.expandByObject(o); });
+  if(caixa.isEmpty()) caixa.setFromCenterAndSize(ent.obj.position, new THREE.Vector3(1.5, 1.5, 1.5));
+  const tam = caixa.getSize(new THREE.Vector3());
+  const raio = Math.min(4, Math.max(0.9, Math.max(tam.x, tam.y, tam.z) * 0.62));
+  const bloco = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshLambertMaterial({ color: 0xbfeaff, emissive: 0x1d4a66, transparent: true, opacity: 0.62, depthWrite: false, flatShading: true }));
+  bloco.scale.setScalar(raio);
+  caixa.getCenter(bloco.position);
+  bloco.name = 'hub-pedra-gelo';
+  cena.add(bloco);
+  hubPedrasGelo.push({ ent, bloco, ate, x: ent.obj.position.x, z: ent.obj.position.z, giro: ent.obj.rotation.y });
+}
+function hubAtualizarPedrasGelo(){
+  for(let i = hubPedrasGelo.length - 1; i >= 0; i--){
+    const r = hubPedrasGelo[i], o = r.ent.obj;
+    if(tempoTotal >= r.ate || !o || !o.parent || !o.visible){
+      cena.remove(r.bloco); r.bloco.geometry.dispose(); r.bloco.material.dispose();
+      r.ent.hubGeloAte = 0; hubPedrasGelo.splice(i, 1);
+      continue;
+    }
+    o.position.x = r.x; o.position.z = r.z; o.rotation.y = r.giro; // preso no lugar
+  }
+}
 function ativarCongelamentoVisualEntidade(ent){
   if (ent._congeladoVisual || !ent.obj) return;
   ent._congeladoVisual = true;
@@ -90357,6 +90407,7 @@ function aplicarConsequenciaElementalEntidade(ent, tipo){
   } else {
     aplicarDanoStatusEffectAEntidade(ent, DANO_IMEDIATO_BOLA_GELO * auraFlorPoder, 'gelo');
     aplicarEfeito(ent, 'congelamento', { duracao: DURACAO_CONGELAMENTO_FLOR });
+    hubPedraGelo(ent, chefesAtivos.includes(ent) ? DURACAO_CONGELAMENTO_FLOR / 2 : DURACAO_CONGELAMENTO_FLOR);
     if (ent.ia && ent.ia.hp > 0) {
       ent.acertosGelo = (ent.acertosGelo || 0) + 1;
       if (ent.acertosGelo >= obterAcertosParaCombustao(ent)) ativarCongelamentoVisualEntidade(ent);
@@ -99909,6 +99960,7 @@ function animarInterno(){
     atualizarFloresColetaveis(delta, tempoTotal); // NOVO (Etapa 1/4 — flores coletáveis fogo/gelo)
     atualizarAsasMagicas(delta, tempoTotal);
     atualizarEntidadesMundo(delta);
+    hubAtualizarPedrasGelo(); // [ajuste modular] depois das IAs: quem está no gelo não se move
     atualizarMarcadorPiramideObjetivo(delta); // NOVO (v290): pirâmide colorida sobre o objetivo, visível a distância
     atualizarMarcadorAreaObjetivo(delta);
     // definição de marcadoresDirecaoAvatar] atualizarMarcadoresDirecaoAvatar();
