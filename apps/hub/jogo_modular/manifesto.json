@@ -4893,12 +4893,32 @@
    "nome": "pulo-toque",
    "antigo": "  if(somG1LabTocarE9('pulo')) return; // [E9] Lab\n",
    "novo": "  if(!sonsNaturaisMudo && tocarAudioSerReal('jogador_pulo')) return; // [ajuste modular] arquivo enviado; sem ele, som antigo\n  if(somG1LabTocarE9('pulo')) return; // [E9] Lab\n"
+  },
+  {
+   "nome": "malignos-patrulha",
+   "antigo": "    ia.alvo=alvoMalignoObj;\n",
+   "novo": "    // [ajuste modular] o alvo da perseguição não sobrescreve mais o destino da patrulha (eles ficavam parados)\n"
+  },
+  {
+   "nome": "malignos-percepcao-funcao",
+   "antigo": "function atualizarMalignos(delta) {\n",
+   "novo": "// [ajuste modular] Percepção dos malignos: reage após um instante, não desiste na borda do alcance e,\n// ao perder o jogador de vista, procura por alguns segundos onde o viu por último.\nfunction hubPercepcaoMaligno(ia, dist, perfil, alvoPos, delta){\n  const perseguindo = ia.estadoMaligno === 'hostil' && dist <= perfil.hostil * 1.3;\n  if(perseguindo || dist < perfil.alerta || dist <= perfil.hostil){\n    ia.hubUltimaPos = (ia.hubUltimaPos || new THREE.Vector3()).copy(alvoPos);\n    ia.hubMemoria = 4;\n    if(perseguindo) return 'hostil';\n    if(dist > perfil.hostil){ ia.hubReacao = 0; return 'alerta'; }\n    ia.hubReacao = (ia.hubReacao || 0) + delta;\n    return ia.hubReacao >= 0.35 ? 'hostil' : 'alerta';\n  }\n  ia.hubReacao = 0;\n  if(ia.hubMemoria > 0){ ia.hubMemoria -= delta; return 'busca'; }\n  return 'patrulha';\n}\n\nfunction atualizarMalignos(delta) {\n"
+  },
+  {
+   "nome": "malignos-percepcao-estado",
+   "antigo": "    if (distAlvoMaligno < perfil.alerta && distAlvoMaligno > perfil.hostil) {\n      ia.estadoMaligno = 'alerta';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto(alvoMalignoTipo === 'npc' ? '😨 ' + ent.item.nome : '⚠️ ' + ent.item.nome);\n    } else if (distAlvoMaligno <= perfil.hostil) {\n      // NOVO (v86, IA de curiosidade): registra o barulho só na TRANSIÇÃO\n      // pra hostil (não repete todo frame enquanto durar o combate) — um\n      // NFT maligno engajando o jogador de perto é um evento notável que\n      // NPCs livres nas proximidades podem notar e ir espiar.\n      if (ia.estadoMaligno !== 'hostil') {\n        registrarBarulho(pos.x, pos.z, 20, 5, tempoTotal);\n        registrarPressaoTerritorialDinamicaMaligno(pos.x, pos.z, 1.2);\n        registrarEventoTerritorialMaligno(pos.x, pos.z, 'engajamento', 1.0);\n      }\n      ia.estadoMaligno = 'hostil';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto('⚔️ ' + ent.item.nome);\n    } else {\n      ia.estadoMaligno = 'patrulha';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto(ent.item.nome);\n    }\n",
+   "novo": "    const estadoPercebido = hubPercepcaoMaligno(ia, distAlvoMaligno, perfil, alvoMalignoPos, delta);\n    if (estadoPercebido === 'alerta') {\n      ia.estadoMaligno = 'alerta';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto(alvoMalignoTipo === 'npc' ? '😨 ' + ent.item.nome : '⚠️ ' + ent.item.nome);\n    } else if (estadoPercebido === 'hostil') {\n      // NOVO (v86, IA de curiosidade): registra o barulho só na TRANSIÇÃO\n      // pra hostil (não repete todo frame enquanto durar o combate) — um\n      // NFT maligno engajando o jogador de perto é um evento notável que\n      // NPCs livres nas proximidades podem notar e ir espiar.\n      if (ia.estadoMaligno !== 'hostil') {\n        registrarBarulho(pos.x, pos.z, 20, 5, tempoTotal);\n        registrarPressaoTerritorialDinamicaMaligno(pos.x, pos.z, 1.2);\n        registrarEventoTerritorialMaligno(pos.x, pos.z, 'engajamento', 1.0);\n      }\n      ia.estadoMaligno = 'hostil';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto('⚔️ ' + ent.item.nome);\n    } else if (estadoPercebido === 'busca') {\n      ia.estadoMaligno = 'busca';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto('❓ ' + ent.item.nome);\n    } else {\n      ia.estadoMaligno = 'patrulha';\n      if (ia.sprite) ia.sprite.userData.atualizarTexto(ent.item.nome);\n    }\n"
+  },
+  {
+   "nome": "malignos-busca",
+   "antigo": "    } else if (ia.estadoMaligno === 'alerta') {\n",
+   "novo": "    } else if (ia.estadoMaligno === 'busca') {\n      const dir = new THREE.Vector3().subVectors(ia.hubUltimaPos, pos);\n      dir.y = 0;\n      if (dir.length() > 1) {\n        dir.normalize();\n        pos.x += dir.x * ia.velocidade * delta * (perfil.alertaMov || 0.5);\n        pos.z += dir.z * ia.velocidade * delta * (perfil.alertaMov || 0.5);\n        ent.obj.rotation.y = Math.atan2(dir.x, dir.z);\n      } else {\n        ent.obj.rotation.y += delta * 1.8; // chegou: olha em volta\n      }\n    } else if (ia.estadoMaligno === 'alerta') {\n"
   }
  ],
  "modulo": {
   "arquivo": "js/modulo-principal.js",
-  "bytes": 8713133,
-  "sha256": "58c462109f3f918b39ee5ee58af857add7706cf68527ac635ed4b83a5238e5e2"
+  "bytes": 8714759,
+  "sha256": "78b98837f98f5e5093f908a25037755e0072e0299ab8aa046cea9a53861e7a14"
  },
  "html": {
   "bytes": 203356,

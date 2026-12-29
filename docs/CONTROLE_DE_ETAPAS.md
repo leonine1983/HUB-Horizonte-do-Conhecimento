@@ -241,3 +241,16 @@ Etapas abertas: 6 EM TESTES · 3 BLOQUEADA · 2 EM ANÁLISE · 2 EM DESENVOLVIME
 | Testes | Suíte Django; `testes_e2e/fase_rio.py` no original e no modular (local); a modular também no CI, job `navegador`. |
 | Evidências | 2026-12-27, local, GPU por software: 244 testes OK (2 pulados); navegador sem falhas; percurso completo no modular. |
 | Próxima ação | [seção E do prompt](continuacao/HUB-015-fase-voo-no-rio.md) |
+
+### HUB-016 — Inteligência dos inimigos: percepção dos malignos
+| Campo | Descrição |
+|---|---|
+| Objetivo | Malignos que patrulham, reagem com um instante de atraso e procuram o jogador que perderam. Só versão modular. |
+| Situação | **EM TESTES** |
+| Prioridade | Média |
+| Dependências | Autorização para integrar; teste do responsável |
+| Arquivos envolvidos | `tools/gerar_jogo_modular.py` (`AJUSTES`), `testes_e2e/inimigos.py`, `testes_e2e/percepcao_inimigos.mjs` |
+| Critérios de aceite | Longe: patrulha se move. Perto: hostil após ~0,35 s. Perdeu: procura ~4 s no último lugar visto e volta. Original imutável. |
+| Testes | Node (sem navegador) e Chromium; ambos no CI. |
+| Evidências | 2026-12-28: antes, 3 malignos longe do jogador andaram 0 em 30 s (o alvo da patrulha era sobrescrito pelo jogador). |
+| Próxima ação | [seção E do prompt](continuacao/HUB-016-ia-inimigos.md) |

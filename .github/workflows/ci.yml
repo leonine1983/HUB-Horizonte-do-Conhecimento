@@ -114,7 +114,7 @@ jobs:
   navegador:
     name: navegador
     runs-on: ubuntu-24.04  # o Playwright usado aqui ainda não instala o Chromium no 26.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       DJANGO_SECRET_KEY: ci-chave-somente-para-testes-nao-usar-em-producao
     steps:
@@ -157,6 +157,11 @@ jobs:
       - name: Fase de teste "Voo no Rio" (versão modular)
         if: always()
         run: python testes_e2e/fase_rio.py http://127.0.0.1:8000 /tmp/capturas jogo-modular
+      - name: Inimigos (percepção, patrulha e busca, versão modular)
+        if: always()
+        run: |
+          node testes_e2e/percepcao_inimigos.mjs
+          python testes_e2e/inimigos.py http://127.0.0.1:8000
       - name: Guardar capturas
         if: always()
         uses: actions/upload-artifact@v4

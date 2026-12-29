@@ -24,6 +24,7 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 - **2026-12-27:** sons novos entram por `audio/audio/` e vão para `static/sons/` (ver [audio/README.md](../audio/README.md)).
 - **2026-12-27:** som de pulo ligado só na versão modular (autorizado), pela lista `AJUSTES` do gerador; o original não mudou.
 - **2026-12-28:** PRs #38 a #41 integrados. O teste da fase "Voo no Rio" passa a rodar no CI (job `navegador`, versão modular).
+- **2026-12-28:** [HUB-016](continuacao/HUB-016-ia-inimigos.md), percepção dos malignos (só modular), no ramo `ia/percepcao-inimigos`, aguardando autorização.
 
 ## Testes desta auditoria
 | Verificação | Resultado |
