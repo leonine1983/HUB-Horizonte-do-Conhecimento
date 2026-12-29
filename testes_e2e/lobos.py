@@ -7,7 +7,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1].rstrip("/")
-EXTRA = "\nwindow.__ia={get l(){return lobosSelvagens},get t(){return tempoTotal},spawn:()=>criarMatilhaLobos().lobos.forEach(l=>lobosSelvagens.push(l)),av:grupoAvatar};\n"
+EXTRA = "\nwindow.__ia={get l(){return lobosSelvagens},get t(){return tempoTotal},get i(){return indiosCacadores},spawn:()=>criarMatilhaLobos().lobos.forEach(l=>lobosSelvagens.push(l)),av:grupoAvatar};\n"
 falhas = []
 
 
@@ -36,7 +36,8 @@ I.av.position.x=p.x+v.x*14;I.av.position.z=p.z+v.z*14;window.__armar()}"""
 # o lobo ainda está voltando, mas já dentro do território, com o jogador perto
 VOLTAR = """()=>{const I=window.__ia,w=window.__w,p=w.obj.position;w.matilha.centro.set(p.x,0,p.z);
 w.origem.set(p.x-12,p.y,p.z);w.estado='retornando';w.fome=0;I.av.position.x=p.x+9;I.av.position.z=p.z;window.__armar()}"""
-PATRULHAR = """d=>{const I=window.__ia,w=window.__w,p=w.obj.position;w.matilha.centro.set(p.x,0,p.z);w.origem.copy(p);
+PATRULHAR = """d=>{const I=window.__ia,w=window.__w,p=w.obj.position;I.i.length=0;// sem caçadores por perto: eles também são ameaça
+w.matilha.centro.set(p.x,0,p.z);w.origem.copy(p);
 w.estado='territorial';w.fome=0;w.timerDecisao=999;w.alvo=p.clone();w.alvo.x-=40;
 I.av.position.x=p.x+d;I.av.position.z=p.z;window.__p=[p.x,p.z];window.__g=I.t}"""
 LER = """()=>{const w=window.__w,a=Math.hypot(w.obj.position.x-window.__p[0],w.obj.position.z-window.__p[1]),s=window.__ia.t-window.__g;
