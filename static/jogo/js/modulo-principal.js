@@ -28818,7 +28818,7 @@ function atualizarVingancaLobos(delta){
   }
 }
 // ════════════════ [FIM] VINGANÇA — LOBOS (Etapa 28.8) ════════════════
-function atualizarLobosSelvagens(delta){
+function atualizarLobosSelvagens(deltaQuadro){
   // atingiam confiança máxima eram coletados aqui e domesticados direto,
   // em lote, depois do forEach (pra não fazer splice de matilha.lobos/
   // lobosSelvagens durante a própria iteração). Agora a decisão é do
@@ -28834,6 +28834,7 @@ function atualizarLobosSelvagens(delta){
     // estados normal deste indivíduo (matilha, confiança/domesticação, fome/
     // caça, decaimento do enfurecido por tempo) enquanto durar. Mesmo
     // espírito do guard `ia._reacaoCombate` já usado pelo NPC de vila (28.7).
+    let delta = deltaQuadro; // [ajuste modular] passo próprio de cada lobo
     if(lobo._emVinganca) return;
     const p = lobo.obj.position;
     // [NOVO — Item 22a] Posição no início do frame, pra medir a
@@ -28869,9 +28870,14 @@ function atualizarLobosSelvagens(delta){
         return;
       }
       if(distAvatar > RAIO_LOD_LOBO_ATIVO){
+        lobo.hubTempoAcumulado = (lobo.hubTempoAcumulado || 0) + delta;
         lobo._proximaAtualizacaoLOD = (lobo._proximaAtualizacaoLOD||0) - delta;
         if(lobo._proximaAtualizacaoLOD > 0) return; // mantém o último estado/posição até o próximo tick
         lobo._proximaAtualizacaoLOD = INTERVALO_LOD_LOBO_THROTTLE;
+        delta = lobo.hubTempoAcumulado; // [ajuste modular] anda o tempo todo que passou, não só um quadro
+        lobo.hubTempoAcumulado = 0;
+      }else{
+        lobo.hubTempoAcumulado = 0;
       }
     }
     // `node --check` OK. Diff aditivo. Ver CHECKPOINT-v373_571-lobos-L5-lod.md.
@@ -28990,6 +28996,15 @@ function atualizarLobosSelvagens(delta){
           if(!lobo.enfurecido) aplicarCorOlhosLobo(lobo, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);
           tocarSomRosnadoLobo(lobo);
           if(ameacaMaisPerto === grupoAvatar.position) vibrarCelular(120); // [NOVO — vibração] só quando o rosnado é contra o jogador
+          // [ajuste modular] quem rosna avisa os companheiros próximos, que também ficam em alerta
+          for(const outro of matilha.lobos){
+            if(outro === lobo || outro.estado !== 'territorial' || outro.domesticado || outro._emVinganca || outro.confianca > 0) continue;
+            if(outro.obj.position.distanceTo(p) > RAIO_DETECCAO_BASE_LOBO) continue;
+            outro.estado = 'alerta';
+            outro.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);
+            outro.alvo = null;
+            if(!outro.enfurecido) aplicarCorOlhosLobo(outro, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);
+          }
         }else if(lobo.fome >= LIMIAR_FOME_LOBO_CACA && (lobo.alvoCaca = encontrarPresaProximaLobo(lobo))){
           // [NOVO — Etapa 10/12] Só entra em modo caça se estiver com
           // fome E achar presa válida por perto — lobo saciado ignora a
@@ -29176,6 +29191,14 @@ function atualizarLobosSelvagens(delta){
         break;
       case 'retornando':
         {
+          // [ajuste modular] já de volta ao território, o lobo torna a notar quem chega perto
+          if(distAmeaca < raioDeteccao*0.75 && matilha.centro.distanceTo(p) < matilha.raio){
+            lobo.estado = 'alerta';
+            lobo.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);
+            if(!lobo.enfurecido) aplicarCorOlhosLobo(lobo, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);
+            tocarSomRosnadoLobo(lobo);
+            break;
+          }
           const dirOrigem = new THREE.Vector3().subVectors(lobo.origem, p);
           dirOrigem.y = 0;
           const distOrigem = dirOrigem.length();

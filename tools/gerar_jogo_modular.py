@@ -508,6 +508,21 @@ AJUSTES = [  # (nome, antigo, novo)
     ('malignos-busca',
      "    } else if (ia.estadoMaligno === 'alerta') {\n",
      "    } else if (ia.estadoMaligno === 'busca') {\n      const dir = new THREE.Vector3().subVectors(ia.hubUltimaPos, pos);\n      dir.y = 0;\n      if (dir.length() > 1) {\n        dir.normalize();\n        pos.x += dir.x * ia.velocidade * delta * (perfil.alertaMov || 0.5);\n        pos.z += dir.z * ia.velocidade * delta * (perfil.alertaMov || 0.5);\n        ent.obj.rotation.y = Math.atan2(dir.x, dir.z);\n      } else {\n        ent.obj.rotation.y += delta * 1.8; // chegou: olha em volta\n      }\n    } else if (ia.estadoMaligno === 'alerta') {\n"),
+    ('lobos-passo-funcao',
+     'function atualizarLobosSelvagens(delta){\n',
+     'function atualizarLobosSelvagens(deltaQuadro){\n'),
+    ('lobos-passo',
+     '    if(lobo._emVinganca) return;\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX',
+     '    let delta = deltaQuadro; // [ajuste modular] passo próprio de cada lobo\n    if(lobo._emVinganca) return;\n    const p = lobo.obj.position;\n    // [NOVO — Item 22a] Posição no início do frame, pra medir a\n    // velocidade REAL de deslocamento no fim (ver `animarPatasLobo`).\n    const _posAntesPatasLoboX'),
+    ('lobos-distantes',
+     '      if(distAvatar > RAIO_LOD_LOBO_ATIVO){\n        lobo._proximaAtualizacaoLOD = (lobo._proximaAtualizacaoLOD||0) - delta;\n        if(lobo._proximaAtualizacaoLOD > 0) return; // mantém o último estado/posição até o próximo tick\n        lobo._proximaAtualizacaoLOD = INTERVALO_LOD_LOBO_THROTTLE;\n      }\n',
+     '      if(distAvatar > RAIO_LOD_LOBO_ATIVO){\n        lobo.hubTempoAcumulado = (lobo.hubTempoAcumulado || 0) + delta;\n        lobo._proximaAtualizacaoLOD = (lobo._proximaAtualizacaoLOD||0) - delta;\n        if(lobo._proximaAtualizacaoLOD > 0) return; // mantém o último estado/posição até o próximo tick\n        lobo._proximaAtualizacaoLOD = INTERVALO_LOD_LOBO_THROTTLE;\n        delta = lobo.hubTempoAcumulado; // [ajuste modular] anda o tempo todo que passou, não só um quadro\n        lobo.hubTempoAcumulado = 0;\n      }else{\n        lobo.hubTempoAcumulado = 0;\n      }\n'),
+    ('lobos-aviso',
+     '          if(ameacaMaisPerto === grupoAvatar.position) vibrarCelular(120); // [NOVO — vibração] só quando o rosnado é contra o jogador\n',
+     "          if(ameacaMaisPerto === grupoAvatar.position) vibrarCelular(120); // [NOVO — vibração] só quando o rosnado é contra o jogador\n          // [ajuste modular] quem rosna avisa os companheiros próximos, que também ficam em alerta\n          for(const outro of matilha.lobos){\n            if(outro === lobo || outro.estado !== 'territorial' || outro.domesticado || outro._emVinganca || outro.confianca > 0) continue;\n            if(outro.obj.position.distanceTo(p) > RAIO_DETECCAO_BASE_LOBO) continue;\n            outro.estado = 'alerta';\n            outro.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);\n            outro.alvo = null;\n            if(!outro.enfurecido) aplicarCorOlhosLobo(outro, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);\n          }\n"),
+    ('lobos-retorno',
+     "      case 'retornando':\n        {\n          const dirOrigem = new THREE.Vector3().subVectors(lobo.origem, p);\n          dirOrigem.y = 0;\n          const distOrigem = dirOrigem.length();\n          if(distOrigem < 1){\n",
+     "      case 'retornando':\n        {\n          // [ajuste modular] já de volta ao território, o lobo torna a notar quem chega perto\n          if(distAmeaca < raioDeteccao*0.75 && matilha.centro.distanceTo(p) < matilha.raio){\n            lobo.estado = 'alerta';\n            lobo.timerEstado = TEMPO_ALERTA_LOBO_MIN + Math.random()*(TEMPO_ALERTA_LOBO_MAX-TEMPO_ALERTA_LOBO_MIN);\n            if(!lobo.enfurecido) aplicarCorOlhosLobo(lobo, COR_OLHO_ALERTA_LOBO, INTENSIDADE_OLHO_ALERTA_LOBO);\n            tocarSomRosnadoLobo(lobo);\n            break;\n          }\n          const dirOrigem = new THREE.Vector3().subVectors(lobo.origem, p);\n          dirOrigem.y = 0;\n          const distOrigem = dirOrigem.length();\n          if(distOrigem < 1){\n"),
 ]
 
 
