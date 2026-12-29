@@ -52,6 +52,7 @@ AUDIOS = {  # constante -> (arquivo, extensão esperada)
     "SOM_COLETA_MOEDA_DATAURL": "som-coleta-moeda",
 }
 EXT_POR_MIME = {"audio/mpeg": "mp3", "audio/wav": "wav"}
+PASTA_AUDIO_LEVE = Path(__file__).resolve().parent / "audio_leve"
 
 
 def sha(b: bytes) -> str:
@@ -657,10 +658,16 @@ def main():
             sys.exit(f"ERRO: definição de {const} não encontrada/única.")
         ext = EXT_POR_MIME[m.group(1)]
         dados = base64.b64decode(m.group(2))
+        mime = m.group(1)
+        sha_embutido = sha(dados)
+        leve = PASTA_AUDIO_LEVE / f"{nome}.mp3"  # [desempenho] versão menor, só na modular
+        if leve.exists():
+            dados, ext, mime = leve.read_bytes(), "mp3", "audio/mpeg"
         rel = f"audio/{nome}.{ext}"
         escrever(saida_static / rel, dados)
         modulo = modulo[:m.start()] + f'const {const} = "{base}{rel}";' + modulo[m.end():]
-        manifesto["audio"].append({"constante": const, "arquivo": rel, "mime": m.group(1),
+        manifesto["audio"].append({"constante": const, "arquivo": rel, "mime": mime,
+                                   "embutido_sha256": sha_embutido,
                                    "bytes": len(dados), "sha256": sha(dados)})
     modulo = patch_decodificacao(modulo, "MUSICA_ABERTURA_DATA_URL", "ctxMusica")
     modulo = patch_decodificacao(modulo, "AUDIO_FAIRYTAIL_QUEST", "ctxFairytail")
