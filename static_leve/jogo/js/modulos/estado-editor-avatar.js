@@ -1,0 +1,1 @@
+import{marcar,concluir}from"../nucleo/registro-modulos.js";const __t0=marcar("estado-editor-avatar");let editorAvatarObj=null;export function trocarEditorAvatarObj(fn){return editorAvatarObj=fn,fn}export{editorAvatarObj};concluir("estado-editor-avatar",__t0);

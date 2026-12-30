@@ -1,0 +1,661 @@
+{
+ "esbuild": "0.28.2",
+ "arquivos": {
+  "css/000-bloco.css": {
+   "origem_sha256": "c02a88cf047c02ec29ac3cc98e621c3f6db964de48ec925a6823ae0d22469294",
+   "leve_sha256": "795b4e5c096b810680bf223ed249e4f286f5e0cc0c33f407a0be51b2a88e83ed"
+  },
+  "css/001-bloco.css": {
+   "origem_sha256": "07f42f55fe9a711a3d70e311a4ecb7b975188c56432ab119fe14118f928cc988",
+   "leve_sha256": "5127e6b25e45dc46ff842308716fe97055d7094341a8ca6785764e5d3d9cc023"
+  },
+  "css/002-bloco.css": {
+   "origem_sha256": "6d4377cd609e7a5ae90340801f6033562b5b358d20d323e24631b56661a5d9db",
+   "leve_sha256": "33931eb61b9de43a1ee4283a96f2ec4074dd0621b1204e1ef6d42e8fc1d20890"
+  },
+  "css/003-bloco.css": {
+   "origem_sha256": "111f8973034293011478ef61bef745aed97189f0d69c053191a40d82f7e575cd",
+   "leve_sha256": "67d366f9ea1adffbe8fa584eb272ceeccd40ea382b6fa5c6d1a8082adbeb8c72"
+  },
+  "css/004-bloco.css": {
+   "origem_sha256": "c51c478e08fea382cfcb94d7b06fb61b97924ae095c22783b90df7d100f42c39",
+   "leve_sha256": "a90516675f8335521f0269d1968dd3ef66640cba30ba66823260799c9f736f26"
+  },
+  "css/005-bloco.css": {
+   "origem_sha256": "242a6050d6f1850bef644b7c67a858c82cdbe0afeae13cba979764ab19e907ce",
+   "leve_sha256": "0cbd3a71f5d945f5b433dada7523cfbdce95844524622f92e6cf9f597253a93f"
+  },
+  "css/006-bloco.css": {
+   "origem_sha256": "15653077b9e2500c1d2cf0acb43b95f50682cd819d5be6397383270b840e2bee",
+   "leve_sha256": "013b6a0d1236d5d8ed15c8ebd9d59f8601affef1624a008fea9421a548f86496"
+  },
+  "css/007-bloco.css": {
+   "origem_sha256": "f8d65379d120b71f26763689473074742abd716f556274bec8efed6e76f56e55",
+   "leve_sha256": "335599d0ef992dbefe4418daa60f1d76cc3648ee1a762c87a928cff26e00f7a6"
+  },
+  "css/008-bloco.css": {
+   "origem_sha256": "48c521491eb6bf0ca28074d4b3d0a493dddfd09ea4921e08f835e07ddfd695de",
+   "leve_sha256": "2f23e5f5f7746042eed04dff1ee107af21fb09d98836aa18545d32585735171c"
+  },
+  "css/009-ra-estilo.css": {
+   "origem_sha256": "1ddc61074173a640b68ba550f16d3ac22becd6444d4886c9a8748ca59b72fd6b",
+   "leve_sha256": "65a3d6164fef0b631dadfc5ebde4a54309b5843bef1bd62af9650651140f189b"
+  },
+  "css/017-bloco.css": {
+   "origem_sha256": "80ca221362b3eee85dba795cdcb8e60772defbeed4d88a63bff2a7eb2d50eb43",
+   "leve_sha256": "4dccd93e7e082d9352e6c0bd1699c3dddb94c0c6415ddcfcbff67c27e9cf42d4"
+  },
+  "css/019-bloco.css": {
+   "origem_sha256": "8a43a2ccf466ae120abe162c5562a69e74a73af13af1e11d59624e4ff4acbb9d",
+   "leve_sha256": "fea544affa304130ba60fab6567d8579570af12e7b8c88db1d60d5116740a983"
+  },
+  "css/021-bloco.css": {
+   "origem_sha256": "c46fd4ab585f763f5883fa3dd1cfe2d67abe67ef8cc67a829646d05ccacd570a",
+   "leve_sha256": "388b93bd9ad3ccaa95bff453471240d0b400f2b8f355baa09f38e6dc8e94eaca"
+  },
+  "css/023-bloco.css": {
+   "origem_sha256": "0c8c7f01ab87d0337b8075a279afa85ad53ca5ee515b1c5e8fc0fe16a9e1d67f",
+   "leve_sha256": "997f7dd4d1886f243b8888e4f32e35a309da778704748e70557a6cb34d9182dc"
+  },
+  "css/025-bloco.css": {
+   "origem_sha256": "c5fff3d38115c38cf470a4f51c197d64e56412e73e048774e99dfa60c262281c",
+   "leve_sha256": "0c4090ab3a324f6fcd82c0459d41556ae160cad52f6f728ac34ad1a07e257219"
+  },
+  "css/027-bloco.css": {
+   "origem_sha256": "392f8e45e636b3534d2ab060adcb1a202791ad49e384e46d57913be0ce4ec504",
+   "leve_sha256": "977a86334c52ba57dc227fab282a5bcf6a2b43bb307781f0acfb8e2b72f4701f"
+  },
+  "css/032-bloco.css": {
+   "origem_sha256": "9b44875e97c02c16eb41962488addc9a6b82b4c299968e7138bfac015d503589",
+   "leve_sha256": "688e6acb692946661bf1f5553e8963ae9d98b6a33492a6685220b5d460b93035"
+  },
+  "css/040-p1-botoes-estilo.css": {
+   "origem_sha256": "873a66a30caeca420f792090cfa97629f977ab352d2260a7ac0274b9dcf02e17",
+   "leve_sha256": "7d0acf21bd6f97bffe52d5dc3680802b54a2b769d7cd75affbebdcb10f9c5536"
+  },
+  "css/042-p2-avisos-estilo.css": {
+   "origem_sha256": "9311f87b9687e10a37fdf22c280a7012f3b1cd0b519b20a2934e5f0b7c2e3221",
+   "leve_sha256": "d77acab3c4ba17a80df7df0a2fcfab3c9fef3c8d0454982a8331d638f58a0fb5"
+  },
+  "css/044-p3-nav-estilo.css": {
+   "origem_sha256": "ec5fc59fc404a3ed41bdf974f7ff4c6324b2fa0b66f558a9d9b123f6ba58c806",
+   "leve_sha256": "f88b7873411b311bf41353938c93ba55bd7f86cd560ab308db7cb84e46514673"
+  },
+  "css/046-p6-barra-estilo.css": {
+   "origem_sha256": "8419518fd1f54a175f9925a085dea9476c66da256e657700212bcd465189caa7",
+   "leve_sha256": "fbf281e7c0e66d1fcce44a8c745f39485b589b0fc7b306977bd57ea73f18844d"
+  },
+  "css/049-p7b-estilo.css": {
+   "origem_sha256": "bb98d84ecc4b490ca5d7cb806ce31e390632f188b076a7e4cace0bbbf45618f6",
+   "leve_sha256": "2d95773c08773cf70b400a34d5e88cd657f0c08f759822e14043b77d070e7889"
+  },
+  "css/051-p8a-estilo.css": {
+   "origem_sha256": "d52e96258e6ba4c987608bac67fed00d45b3e9a56f36c8a4473eb72ec1a1bdd2",
+   "leve_sha256": "90e239a13246d816c14c97c7e329c7c284918ec29c449609eb8d6bb471767089"
+  },
+  "css/053-p7c-estilo.css": {
+   "origem_sha256": "83f343fb01d30ba6b02730b42ed10f1f81d96e8ef04b8e5f29a4ed3a435f8e6f",
+   "leve_sha256": "f2eb689b85b69150fc782a0a066ecb1cc73a9d7c942f2ae979c7155432943855"
+  },
+  "css/055-p7d-estilo.css": {
+   "origem_sha256": "20c97ae83bf753bb34a35a67a45c2b7e7e45806c86cecfa20f4392c30ffaa7c3",
+   "leve_sha256": "c184fc5b77ccb6ae120406de8c63d5ea631548a550649a4366fc99d197bc69c6"
+  },
+  "css/057-p8b-estilo.css": {
+   "origem_sha256": "a9c173c751ce6c05a365cf23e2abdad8c62b6b54a0dbe06787575265405ed0f5",
+   "leve_sha256": "16bc6014ed9a6a601a5bebdcb4ffe6cf802b5cf64cf5a9bd4086450dd758c69b"
+  },
+  "css/059-hubc-css.css": {
+   "origem_sha256": "3c807a35ae8a16e6469bf0c29627ec90c7113678b31a3e8b4a352f3de8524ed2",
+   "leve_sha256": "f3e45ffe55652376cfd3d9cac59e2c161e741c98459c3a6da89d1d8589bfd077"
+  },
+  "css/068-e1-esc-css.css": {
+   "origem_sha256": "780549c1eb86b87392cb74c84ad29c43e97b4d5151024508a0c4140dc7e20967",
+   "leve_sha256": "6d914940445fac01dfad63fd90efb2ceb115482f7c68326a1ca580ace1e3f309"
+  },
+  "css/102-hub-retrato-css.css": {
+   "origem_sha256": "67a9198a2d9715d03bba08172e4b386733f5a09c91c3919e1131d2aa0524ba45",
+   "leve_sha256": "1bf3ed36d8483b730174faaa23ac51f76ed764c4c7ea6232ac9595f21088b64b"
+  },
+  "css/103-hub-paisagem-css.css": {
+   "origem_sha256": "ed4bd7e5dbf87ad566adc007f149e5b75250d61c63dd3c9977fbdf77e2095366",
+   "leve_sha256": "f49fa7798a8689a646de90970b7d2376396e8f4c7c13bbe7af56d01c916950ab"
+  },
+  "css/105-hub-paisagem-limpo-css.css": {
+   "origem_sha256": "67b88b89566119c384db3e20131e6f15ec940bc5076ef7daa784732706403818",
+   "leve_sha256": "2da0783043a759f7e0d75536873c27f02aeb4283bc79d56291f5ac152ebc0eca"
+  },
+  "css/106-hub-pc-css.css": {
+   "origem_sha256": "5c3db429fbecc6946eb2efe6f1228194e00e04ec4b90a6468d1601401d10a7d4",
+   "leve_sha256": "d8ff21061e82d04e560d449f30da7e7d055fd14c2605c3140d10bb4a7eb04669"
+  },
+  "css/107-hub-interacao-css.css": {
+   "origem_sha256": "a1c6f71dd38422de2d510628a6d13fc9f16e6c9379458a60c64609cec5210936",
+   "leve_sha256": "eabbcd59abe0cd9438f8ac0f075eccd52ab6aa0a7a7cb92680f4833c66df322a"
+  },
+  "css/109-hub-avisos-css.css": {
+   "origem_sha256": "d26a6271d4f320f94b4eb753b9764219841d78274cc86e1a3a80cde8c7ee08f7",
+   "leve_sha256": "e6eeec5ce2c4d265bcca2f5c539e70e7513f3e70de5f69d161694421ce4e82b6"
+  },
+  "css/111-hub-a11y-css.css": {
+   "origem_sha256": "5fb8530356195f5e228dcaa1329468d874ad39ebc68e0692566aec74b6e744c2",
+   "leve_sha256": "1b2a49cb889d26fa586f044daa81d5e1a4c94c97cae7665d4887e558907a491e"
+  },
+  "css/114-hub-tela-limpa-css.css": {
+   "origem_sha256": "ea53e4170e00011b38a257eec2eb98a997b1fe09531ff85b047f1fc4bc07ba7c",
+   "leve_sha256": "41ffdf17c8596fb36ab5c81de7e2d052ed3406c78b6fcb9db377a72be6b05e5e"
+  },
+  "css/115-hub-tela-limpa3-css.css": {
+   "origem_sha256": "1bf32636c250fb5767c349d6c96a9854c8240bbcefe44cc9771fe3e78b2ec3fa",
+   "leve_sha256": "360ba95f7a8c9f9cf6b468bb0fe67fe2ebd27dd493f96aef017dbc5cb86ef536"
+  },
+  "css/117-hub-rotacao-css.css": {
+   "origem_sha256": "6f4c6f51f3f85254cce05673ca0bb583ed72bd24f1d608e74746123be5509446",
+   "leve_sha256": "075cc50c28f0661b426ccf8b1dfddc1c8ad71347e36d259e31952662fd3791da"
+  },
+  "css/119-hub-tela-limpa5-css.css": {
+   "origem_sha256": "5d29bfc5fe32cf180b77ff182d526efdaed59b16ca81dc8ffb92ad6e5432c022",
+   "leve_sha256": "983e95550cd3227227487c8c7b925fe68c8d0a1027461046084154fd0f63b36d"
+  },
+  "js/classicos/010-ra-abertura.js": {
+   "origem_sha256": "8580dd39fa5a14f1638b838969c8e16c00d09d0df212e0128f0fa74f1dff055f",
+   "leve_sha256": "86e044d0cb933555624e94a39be0416f8ae30d0d28fb4e85ed5abbd16759d7f1"
+  },
+  "js/classicos/011-bloco.js": {
+   "origem_sha256": "f82124f36af6918b1c78ff828f8d3f0c204858876446b0f0c0996f8cdef59819",
+   "leve_sha256": "fe8c82c5d0070aa45548b0654f71039a05f84068c537c426ee75091f224f0bcc"
+  },
+  "js/classicos/012-hub-reconstrucao-ativa.js": {
+   "origem_sha256": "5a465a333854a6f2116e253b0fdfa9a9f6c88074f32ee6d8ec8e7c4019b11412",
+   "leve_sha256": "f835299100b39002a0fc2cf1ce5a239460fc89c5667654e4d750c988121becb0"
+  },
+  "js/classicos/013-bloco.js": {
+   "origem_sha256": "32d8879158a1dda71f9b10f27c2803aca0313d6ef0c61ea8968044452977c877",
+   "leve_sha256": "6da90d9f57c53ee8727342377601c3ca276c7fae471db0ae182128a6fb073fc1"
+  },
+  "js/classicos/014-mw-mapa-barra.js": {
+   "origem_sha256": "8e453ed96774bd36b5ba7ef43941bccaa034acbbeba8b3f201550cb10f53c79d",
+   "leve_sha256": "376c8dfff72da9719a430f9118ddd4e851fe5cdd61609478a7e6ee29371c1f59"
+  },
+  "js/classicos/018-bloco.js": {
+   "origem_sha256": "4e7a27337cfbe9dc8816212e504e50d0de26fbd3bea57bb6988265f7c437eccf",
+   "leve_sha256": "a6de7db4162439e75762e03a4af2140d9def7cce5d8f38e23c878759dd3e5a7c"
+  },
+  "js/classicos/020-bloco.js": {
+   "origem_sha256": "28083eb4c385d1729d6206ae099c624f50dbf99864f15be4a96b34979856c56e",
+   "leve_sha256": "c29648357aa958018065d829d3a2dcd746ed44d4062766cafedf34e9fbf2ab34"
+  },
+  "js/classicos/022-bloco.js": {
+   "origem_sha256": "36d77b15147d30e749a7b64360907ae9b74f49a745d4425ab9ab2eaedb1e2a3c",
+   "leve_sha256": "d3e217042018d16d05c05974911637293e560fb62fea5de3538806c482d6965a"
+  },
+  "js/classicos/024-bloco.js": {
+   "origem_sha256": "85b44d3a969f21610ac7448f499e0f48b69cf408bc2b0d1ac03ed20882f236e1",
+   "leve_sha256": "25ef95c72676d2d455becace3e8a67fe92262e691f692aaab93b629714424ea2"
+  },
+  "js/classicos/026-bloco.js": {
+   "origem_sha256": "1bbeef0152be602ae6c0056c94e183dbaf589cf7507e28418a2b55ca55e6e261",
+   "leve_sha256": "323d73493c4864f8df57c2af292f2c7050a0cf4d7752d6f186b715f74ee25c8d"
+  },
+  "js/classicos/028-bloco.js": {
+   "origem_sha256": "d929e6b7f2bdfd0d7e53a04851305d95dfa588ed0230572fc67a07cbf9a5af61",
+   "leve_sha256": "c44b4d5c2923f276ebc6c8e49ca4964eaa398e77df28234bafcfa05d957a6b7a"
+  },
+  "js/classicos/029-bloco.js": {
+   "origem_sha256": "63346458491e464f68506d040cdac1aa18b8ccc53676e2a1c5e1c372eff78347",
+   "leve_sha256": "3e11efdc6a039e5cf943725f01398076fe5dcdcbdcccc20ec159e8b00f156711"
+  },
+  "js/classicos/030-max-jogadores-coop-5e.js": {
+   "origem_sha256": "880b6befc2970d69ef65f39c2f34408ae613209739febe20ccc5e948ed14aeaa",
+   "leve_sha256": "2748f4e91318a6eb27083e2ba5c3f5bda6908f0db49af923f1cbfc3fe4a77353"
+  },
+  "js/classicos/031-max-players.js": {
+   "origem_sha256": "7625121b239a9153e39a6af343af2c47ca947bb81c28320772790ffa8666d45f",
+   "leve_sha256": "0d26c04df39a2dbb5168f866ae0571e5610abdfc12d42213110207fa55e2de2d"
+  },
+  "js/classicos/033-catalogo-galeria.js": {
+   "origem_sha256": "b5455ab45f539b17ce029909552b201182c7714871d7239ba3ef102a50cb2a2d",
+   "leve_sha256": "39d86063353af5fb8a065e44bdadf8f105b8c28170826f576b00473d570ff154"
+  },
+  "js/classicos/034-bloco.js": {
+   "origem_sha256": "9f733f422ebfad52352f79e97e6df361db0910652a7b9b5ea8d341ab73d49727",
+   "leve_sha256": "ff56fa80ef48cf521f30b2f1f0c1fc545a2e8da6f2dd3daffc662e6a4d1037bd"
+  },
+  "js/classicos/035-bloco.js": {
+   "origem_sha256": "0049d9566172eab45da052b5e7f73cd2fef2baa977856a0029926ed78d6e51fe",
+   "leve_sha256": "264e1baed7faaceb0ea719f77187a7b0eaf148c63e7281f14e60e63410c200b9"
+  },
+  "js/classicos/036-bloco.js": {
+   "origem_sha256": "0045436c5f911ebe9a7262acfdd8435f038e062b94e5f08c2e7d8eeef0c71d8b",
+   "leve_sha256": "142ecbd1482a111b0f866adf316e29cdb5095f1ec6f2b56f69b581ad2a857aba"
+  },
+  "js/classicos/037-bloco.js": {
+   "origem_sha256": "717dd285203e35de91ad5cad72fb751873485d6cdc15ebd979620f0b9fa0a0d7",
+   "leve_sha256": "1a2341e251abb2fc294f3088fa0dd0c8a18c1dc8c013993cd5863ccb44211cd6"
+  },
+  "js/classicos/038-bloco.js": {
+   "origem_sha256": "4841184cfa0dd8f5b74177aa0fbf6e97b6ce48f4c063509011f66b90de5fdd26",
+   "leve_sha256": "11a9385e7810a47a995b8fd9a489164c9da10a1431ce91f8bf40036258a2bef1"
+  },
+  "js/classicos/039-bloco.js": {
+   "origem_sha256": "1f2aecf1b76f8bd140df82c0574dd347a237e8d167adfc306d511fe0c9a15f72",
+   "leve_sha256": "3f832dec67f9d18932063461a521ab0b110e3c2ac3065635440237c20d0a3901"
+  },
+  "js/classicos/041-p1-botoes-js.js": {
+   "origem_sha256": "93067ecec8a8721c49e2d9e8042cc747f4ef4a2582e9a7698caed16539e92cda",
+   "leve_sha256": "6975f0fae27617f23a2cdcd8df6f8e830267353f927d9eedad7a04a00dc7c351"
+  },
+  "js/classicos/043-p2-avisos-js.js": {
+   "origem_sha256": "2155d91a79d22d9e8739030acf344f8d0f408f750b31470ec7808ed43704de6f",
+   "leve_sha256": "4725a3ea8a5b4aa03834233dd2f5b5c2a88d28732b3895e3cd5bcf846f91e059"
+  },
+  "js/classicos/045-p3-nav-js.js": {
+   "origem_sha256": "5274db0dd397574be0b15cb8145954133d475a41de65524cc8c2e853b971df5f",
+   "leve_sha256": "4b87c61e7018f982ecf1a99f68c8beeb1d7c4004e64f335358cb0d535a41c1b2"
+  },
+  "js/classicos/047-p6-barra-js.js": {
+   "origem_sha256": "139a78e1f219a35f161b195de2e03de30cfd3da98e1ba6f1ba1cfaa1bcff8d59",
+   "leve_sha256": "93fada136001fd89da2d541811a60738f4193f6af3f171cfe37cd91937d03f4c"
+  },
+  "js/classicos/048-p7-rotacao-js.js": {
+   "origem_sha256": "d208dd42f73daee282ebedce6ff5f3f3cfa0520a2d36627d39ecfc68ea76ceaa",
+   "leve_sha256": "2bd24320fb42ade65ce37b07d5fcf3caebd95d192872179b5919d6d828a3c28a"
+  },
+  "js/classicos/050-p7b-toque-js.js": {
+   "origem_sha256": "70589a99d47018a83e48354ad01ce38891cb44e760c701734e1139e6ef053315",
+   "leve_sha256": "efe8adb224a46d91271fda640438157494ef8218252a91034063836e8cf887c8"
+  },
+  "js/classicos/052-p8a-js.js": {
+   "origem_sha256": "069d3fd36ee71fe5ac5e0c3c963d7e2615755046efac8480e2e1c1ee9804b4da",
+   "leve_sha256": "e26aff92855a3f5608034e1cd81e940fa4c97321f9f930da1ae6ffb988f00bbe"
+  },
+  "js/classicos/054-p7c-js.js": {
+   "origem_sha256": "92fb4d5603f70875e5d9da65c7ce04eaf495d303b26ebcaab28378a9a8f5bd78",
+   "leve_sha256": "d31d80c16f02c08d8c8f89246de46a41ffc9380b7f192a8d8836693aa0d648c1"
+  },
+  "js/classicos/056-p7d-js.js": {
+   "origem_sha256": "fb58a76743bab71be59b079919b4cb0259f7b90726ae9804e5c4a0e2cd458ca6",
+   "leve_sha256": "ec3d1a2706dc71c8109fc1e4f694b48c470164a733bb906e9a801f839871be52"
+  },
+  "js/classicos/058-p8b-js.js": {
+   "origem_sha256": "5b47f06eccf487c03601cb016819a10ebb0920fa6220bdbcd760c7e0731e2897",
+   "leve_sha256": "5abd9c3999e1ea3847ab4b1520ee1d49c63ed8f2e186f541fb31235678e5161c"
+  },
+  "js/classicos/060-hub-controles.js": {
+   "origem_sha256": "8e124042b256f2c7abda0f34f3afd18843d561d776d13697ef86826fed77a169",
+   "leve_sha256": "113b19864c4fd8c357f89bc55bd3ba779b494b96146e6c1ca7691ad14ed1a62a"
+  },
+  "js/classicos/061-hub-controles.js": {
+   "origem_sha256": "25c4632e6174b46efdc1e7ce28627649cb15bcf4da08bbfee7b6fa397f0fc792",
+   "leve_sha256": "a0c6ecb0cf2c2b805c0f5fe144eb9949b6a75d8b34a790ac0b6a1c0290ac0188"
+  },
+  "js/classicos/062-hub-controles.js": {
+   "origem_sha256": "8103a216d6fcde3e3219c2e3e4f851125ed311115bf885a76bea85fe05cf27e4",
+   "leve_sha256": "058df2e945701837b3a63c1279ca26474675a06d71ea1d4b2735b319af767221"
+  },
+  "js/classicos/063-hub-controles.js": {
+   "origem_sha256": "3caca9b1e0c3a69bd0d9ad351664c092e0de246bcb3dd19a68e37342f37a33ef",
+   "leve_sha256": "b0448fb2e9ca7b0f67f423d83390038909375266dd8a708d397046ac27f4d679"
+  },
+  "js/classicos/064-hub-controles.js": {
+   "origem_sha256": "17717947442c6742a7b5c5f2b62d1548ef416dd64f346cdebec00cabe2ccc2c9",
+   "leve_sha256": "46e59edfed1a2649ccc3598f89789fd11d90ad765a84721d4f061aa7cbe0997f"
+  },
+  "js/classicos/065-hub-controles.js": {
+   "origem_sha256": "fff15361d5fdc117ec812e1e29fea12d2823f258c66764295df90aa3885991dc",
+   "leve_sha256": "ae6acde63f278bbba0410c17d89cbb403ef416a2cd8dca3115f9e3f13c2adf03"
+  },
+  "js/classicos/066-hub-controles.js": {
+   "origem_sha256": "aa61d15c43c403597e8288fd962aa80a92044a47bb0286476323594c6c51ba68",
+   "leve_sha256": "b4df18a08d07484c804d4d0efc23e73833f4c7c7985cdc51ed1731514f4516d5"
+  },
+  "js/classicos/067-hub-api.js": {
+   "origem_sha256": "177bc2b8461d915cf96df1ca75622d468dff4c37866be1fe57c3e8d8cd1b4899",
+   "leve_sha256": "799e8e27cdc5fd4a9d96b4c81e61be9fb59f7ea0b03a63ec3424b29133d55169"
+  },
+  "js/classicos/069-e1-esc-js.js": {
+   "origem_sha256": "2ffd650a140e56dc0e3de2d87afa26df1bc448cfcd4adcc0cd4482cde21f8f04",
+   "leve_sha256": "73670d1965bdbfa24544ec6c8ba5bd628cca84b93734f6fa1984fd96c4eaf9ab"
+  },
+  "js/classicos/070-criaturas.js": {
+   "origem_sha256": "df8ffe8200e77040e6760e0bd2415f1d47c446e77dfa2ab4f508796cd504d27a",
+   "leve_sha256": "cf3ce4283a62985661b8a949244e9f3a53ef1367d9b0b448e818824b971f1979"
+  },
+  "js/classicos/071-ferramenta.js": {
+   "origem_sha256": "7d2084cf1f10c67bc50df652ea8f8ee5747ebd88b58a6a83f5c8d619e4a665dd",
+   "leve_sha256": "545f098e06b0f17200c8c871dc8a4df1874474e57df0b2868b4643d61fbf24a2"
+  },
+  "js/classicos/072-recursos.js": {
+   "origem_sha256": "1ba59785b6718601c517865280e792b23f127b5b2e05065b29baa5010801a89c",
+   "leve_sha256": "042114ffa42a562cc3c0ede9c7c3701436ce70787eef2fcb53467e5e11c9a91f"
+  },
+  "js/classicos/073-desafios.js": {
+   "origem_sha256": "54a54b91263144d98225f40d4678f9ca5818dcf41b9b5a1a2c6e83719fcc7c8d",
+   "leve_sha256": "e481ac53c2a2a655a781042eb87717b4359940cb5df9512491f59276323ff76a"
+  },
+  "js/classicos/074-avatar.js": {
+   "origem_sha256": "5cdd4288432baf9d414635b48410796eea73c86d0969a3e0864e8a91e406bf69",
+   "leve_sha256": "cb931e8e58889a5db6e24b8c61bcae4ab8ef3e1f99a386d2a7d9fe6df813cf3e"
+  },
+  "js/classicos/075-funcional.js": {
+   "origem_sha256": "74271b5c6d3c893b609b4586451ff31cd56556ad2b0ff911e80813e1aa0d4174",
+   "leve_sha256": "ec42be7d72b104b36db1095ff4b574e5d9f8a864eacbccdf0f62ef25eb2ee152"
+  },
+  "js/classicos/076-registro.js": {
+   "origem_sha256": "312af4da4f3df4b6a4ef7fe5a620138b12a9a8867870639fa38e54c4d8becda5",
+   "leve_sha256": "335ac9739daf9c5c772599b3889c73e68c347421dc74697eaca0527b8630228f"
+  },
+  "js/classicos/077-derivada.js": {
+   "origem_sha256": "9cfe4da8415077b02ca5e47ad0f81cc99fd737fffd5942e3ce51affd4c647774",
+   "leve_sha256": "e598e1753a9a63d3938e5e6efb3f1d655b37f22c9d91ee903064112d289427be"
+  },
+  "js/classicos/078-acontecimentos.js": {
+   "origem_sha256": "388c91362f8d9df0f6900a41af1f72372c23f7f174cf6724214cd4a95c924b94",
+   "leve_sha256": "bb29b8b8bcf9162c1ef219bdd2641de8d5da1fa6b556dab826645df46d48e5ec"
+  },
+  "js/classicos/079-mundos-v375.js": {
+   "origem_sha256": "686aab99cc6378643299df9670aa148b5b2ccab8d00bd2278be3faa4a82ce2f2",
+   "leve_sha256": "8bc132a1574d2cd286b143b7e8426f21c0bf7ef108a6c44da64ae49ce9d67b93"
+  },
+  "js/classicos/080-somente.js": {
+   "origem_sha256": "52ee1e6c9cd43f39b902673b9e35aa98f97fedfd68b2745619a043ee4b2e9819",
+   "leve_sha256": "b0468e954a288f8e639af59d1d984bd1a6adedae04ef1b3ae1e75a3ad44b2fbc"
+  },
+  "js/classicos/081-ecologia-viva-global-v1.js": {
+   "origem_sha256": "599852cb509a77471fd91d7dd989d7b121cb67b46af0d101ded325e0ef56c51b",
+   "leve_sha256": "f35bd1d328d491e5538b3a9fe52233e938576114bcc36302169c4d89c3cf6121"
+  },
+  "js/classicos/082-ecologia-solos-v1.js": {
+   "origem_sha256": "de6a4c3e6597050b10f550fc84040aafd9c6cd598511ccf3bf0e6d8927171991",
+   "leve_sha256": "22deed2e1a729f0d75d971095c6ea075fb2f37d129d784f82ca2edae6791a572"
+  },
+  "js/classicos/083-ecologia-vegetacao-v1.js": {
+   "origem_sha256": "decec0ebd56a4bc659ef8c6fd043065c23c5f7352c0e1aa2150394abaaefc431",
+   "leve_sha256": "c01b15a21db4fc9a90ba42eca61f5df647565aafcce0a48320fca3875ca39a29"
+  },
+  "js/classicos/084-ecologia-ciclo-v1.js": {
+   "origem_sha256": "6c77f10461c4b0d43af49f0a217c28a199a835dac9585e0d7b6a8b39135187ed",
+   "leve_sha256": "c5484bbb672dd1db2f513004cc39848913592bbbade1b54fda8c125ef2638fd6"
+  },
+  "js/classicos/085-ecologia-nutrientes-v1.js": {
+   "origem_sha256": "1a76f2c61be943c9871efffd7ab1eed27f11d3fa75f35c197fcaffde2f4dfbcc",
+   "leve_sha256": "a38189adbff4eabc54537635b5187346d0a46874fd3157856c0ffa50d7e8ec5d"
+  },
+  "js/classicos/086-ecologia-chuva-v1.js": {
+   "origem_sha256": "aa5034327ee9afaec06fc99d8a1a30608d4c0c17c9e89af9a2c91826fe89d20a",
+   "leve_sha256": "c1c4f15762ce9a952592c84c67b70e6507a93a91d374db5d73dcd229a34e3ae7"
+  },
+  "js/classicos/087-ecologia-pisoteio-v1.js": {
+   "origem_sha256": "b4c1d6cfebbb7055eb37b6215fdf1c4451a39c02e0f86e2ccaf3c21b3f8bf08d",
+   "leve_sha256": "6bf9f7e43d53468e7aac2f6e204ccf8248ba58cdda5040406e02f3472ca6bf9c"
+  },
+  "js/classicos/088-ecologia-fauna-v1.js": {
+   "origem_sha256": "6fd7b0c5d17d42291b75cbe7bc6abbc228ab4c3e6940eef41929ef0f86020f56",
+   "leve_sha256": "7c8cc6cbaa787e36f3ec0e6235333485baab6ba9b7b9a002ac37ac1c5045fca4"
+  },
+  "js/classicos/089-ecologia-fogo-v1.js": {
+   "origem_sha256": "020537b3d5db9fb6197267355a354dbd8808adf4aa9d669f4f2302d9df360205",
+   "leve_sha256": "bca6a987f90befa104c24721cc1a5300e98a4dd1e0dca789edb6abb767184d4a"
+  },
+  "js/classicos/090-ecologia-regeneracao-v1.js": {
+   "origem_sha256": "e15fb64c6db7b947c7e664380cdf06a59522db70acfd509c93cd657a146a1091",
+   "leve_sha256": "d1dd1d01b26c038e7453f53f4f3372d6cf006aecbd7b7a826de61f8ec1b50263"
+  },
+  "js/classicos/091-ecologia-caverna-v1.js": {
+   "origem_sha256": "52ce08b39ec83e31ab6f05efeeb6cd1f036f0224b93ec1bf179acbb5e171fa8a",
+   "leve_sha256": "b2616d162f36fad546cbc2751f5a985361d58016c26184f7d713434b6141074e"
+  },
+  "js/classicos/092-ecologia-oceano-v1.js": {
+   "origem_sha256": "db94a7a043c081cc541dbad6257773caec3992b0731eb333e2063a6a604f8b81",
+   "leve_sha256": "e7c6ad561847d9d2f8b09e9ec74ba93d420bcc06d37cabd4472b03a53deb8b21"
+  },
+  "js/classicos/093-ecologia-submersa-v1.js": {
+   "origem_sha256": "199cbddb1c7c1b70326a09da698a8757ad995a42608af2fadc69a91792caca6e",
+   "leve_sha256": "295042930d9c9054527f09db8ee2aa2d56d46d8e6479906743c3af3cd5a679be"
+  },
+  "js/classicos/094-ecologia-observacao-v1.js": {
+   "origem_sha256": "f287a0ba802128d0b50ca3be0c60305595d99243951abaa4d6cc3a3975fc1200",
+   "leve_sha256": "4be0b6984e947a7017f9c30b9e1097ed9dfc8869a83140f78222ad156afcae6e"
+  },
+  "js/classicos/095-ecologia-caderno-v1.js": {
+   "origem_sha256": "d66f6cdefae92c4628f339d36f0321b796741717a5e127b0a12cac1011a06ae5",
+   "leve_sha256": "4037454520e338314d95b1904f2c9c0d3becedfe8194e434193d64d48e484572"
+  },
+  "js/classicos/096-ecologia-persistencia-v1.js": {
+   "origem_sha256": "e697d10ff77d7d1dc812fd192384a49ddadbab0f054c1fc34f66a0ca6f5b2fd0",
+   "leve_sha256": "f30fbe83a2cf29be5d3e93dd952e98843021edf1237292eaa247150bab9c5908"
+  },
+  "js/classicos/097-ecologia-atalho-v1.js": {
+   "origem_sha256": "2319fcebec0f6f641d169650537177ab7f527cb20bdeb7ae706766c991f2928a",
+   "leve_sha256": "9b7c6db047640b17662035ebe22fab0753e25857cf14dc1725c9841d1bf5518f"
+  },
+  "js/classicos/098-arvores-obj-v1.js": {
+   "origem_sha256": "42393f5ad88169b89de2330c32b83d27c503e52f7482358c1e872c5231857b7f",
+   "leve_sha256": "8a889d12c7915a651e04df1d44eccfa1f19b3f2489abb2278a3a3039e1a0bb54"
+  },
+  "js/classicos/099-percursos-hub-v375.js": {
+   "origem_sha256": "7a5c0aa6015b686281634917e6710cfc1e2dd9759dde08ebd7be4a97c48f553f",
+   "leve_sha256": "0215aceec54d907b008df3027f7b95d505fdaeeb21fead16e792af2a01e96416"
+  },
+  "js/classicos/100-opcional.js": {
+   "origem_sha256": "765d19d0b9fd9d5f7064be010c314aefd2fafacfdff37a3ade8b9fbd2bf7da0b",
+   "leve_sha256": "ce130e2282a362146853d6fb64783aa0a87ba1114d5e8dcf7af4fd101734755f"
+  },
+  "js/classicos/101-hub-layout-js.js": {
+   "origem_sha256": "dfe2f61e6b360eb54da203d27a9c0d5203627cdb2be381f6b69ef61dfbb65fc6",
+   "leve_sha256": "723bcd3edc0c4fb61d1e2935c726cad67bb361398c77c8e271ec6538618b1fc5"
+  },
+  "js/classicos/104-bloco.js": {
+   "origem_sha256": "e9f22fbc51cca1a7d3f3728207ff889cf6451353ac847f70223678e90b041bce",
+   "leve_sha256": "9e7bf2e6812db4d5686352816a4454dd4e2298ae5d4539e8d3cbe08f2baa4747"
+  },
+  "js/classicos/108-hub-interacao-js.js": {
+   "origem_sha256": "e047911b9b39e9386a109e431d0480e34a20f4e4e59833532998b9b8b83e2e75",
+   "leve_sha256": "336609175cf9d3286359abf6cacd3e110b7d92c3f586494ef6aff9c124d0d8c9"
+  },
+  "js/classicos/110-hub-avisos-js.js": {
+   "origem_sha256": "536d9d2466dd3bbfd52d109f3f62cbe61c5641bb5e2ed9fc77ce59c6f75310c8",
+   "leve_sha256": "5a5d883f5fe27079560a3bbdfe4d1623b525bb66fb576b5a531ace7b67cc4145"
+  },
+  "js/classicos/112-hub-a11y-js.js": {
+   "origem_sha256": "d2f86f546f785d6898147be45222c2e5521ca7a6abcb77e26e1aae7c92a743e0",
+   "leve_sha256": "7ce9ec01e3c14a2d662070c7dce72dbe7b799249ee912aec01da17bc4f2e229a"
+  },
+  "js/classicos/113-gelatinas-mundo-v375.js": {
+   "origem_sha256": "8fd1031053ad22bb6b85766623a2557ab003e0bcbe3f5440b8bcef81d9ea6736",
+   "leve_sha256": "066356747e1ca2c3731ea9294762be27e74b6be486eee02ecc7cb53537f21fcc"
+  },
+  "js/classicos/116-hub-tela-limpa-js.js": {
+   "origem_sha256": "92800c5e96559215748e1aa4ca2211c691e583c84483ec5165ed05d825455c3b",
+   "leve_sha256": "b15e78c355ca79557c8f69279589232a0d9f88794b8c3d889119375febee1e7e"
+  },
+  "js/classicos/118-hub-rotacao-js.js": {
+   "origem_sha256": "0794a407bc419a7c886260ef67f2fea02b522b2220f008ce6c4cfbc6bc08cf9e",
+   "leve_sha256": "0578cc05bca793f26f7ebef8925e9f7afb6c8f33f9dd3ecb9da6d31b025fe90c"
+  },
+  "js/classicos/120-mochila-v2-js.js": {
+   "origem_sha256": "c4b0cfa6addf34580ce225d1e73a49faafbc69ef52c911ee6c20d395c995c552",
+   "leve_sha256": "e90da42911dd7cac7b748c6b6bb94e6ed479f9058f43dec5a269e4a3fdc80c7a"
+  },
+  "js/modulo-principal.js": {
+   "origem_sha256": "9e30ae0f78de2aa867fb4adb57ed2ba3e976856b55215d9d9d5a98e71bb6c501",
+   "leve_sha256": "2beed42f963e2d7e4a647012884116bb7e26765a4189c4a5d7a79c1f21fa026f"
+  },
+  "js/modulos/avatar-grupo.js": {
+   "origem_sha256": "3ac747b580b0f460359262b49cfa9d0343b9fdab563c564f588967862b697451",
+   "leve_sha256": "9ecc8286f46d97e73331bfbf1a8c5d304a8c01bc031b5404ad66c0f7944028d4"
+  },
+  "js/modulos/camera-principal.js": {
+   "origem_sha256": "9c8c8893893f59356507751e14cf727d2799ce5cf52373253abe796ba64cac31",
+   "leve_sha256": "0a98acd16b8da7542b8d7a0cb94b6447c2aa76e025c75be9b7984558b59bc500"
+  },
+  "js/modulos/cena-base.js": {
+   "origem_sha256": "d5aa6e4e9f6c0647f0af0200002f5f06ca639d05ebb215ec631131783a894779",
+   "leve_sha256": "6913eb0b2f95cf3d17496000af280f4b995a17bad0c5f43f10819ecc5ff72519"
+  },
+  "js/modulos/entidades-mundo.js": {
+   "origem_sha256": "d5e52bd368542e860e172435757dad2d4229cf706f15919926117f98a2a23f28",
+   "leve_sha256": "6bab7909fa519193acf4cdc7d5658d7a937caff0a7f02c2191723a1d9c0a61f0"
+  },
+  "js/modulos/estado-construcao.js": {
+   "origem_sha256": "85778252e9c97dcc9f1992e913e9078e2685a8290ee76486e62ffc0e14dc5165",
+   "leve_sha256": "92a70e731b68672f189efa3d2cf7734968cd071078288e7b46cbe1d6d010f50a"
+  },
+  "js/modulos/estado-editor-avatar.js": {
+   "origem_sha256": "e1cbcd52e2ead9a9751b23014eadab4b489a39ab110126e56b96ed699aeaf71c",
+   "leve_sha256": "905397b1c5045f0f788cb71bdc90cc01ddec281c1e8081754ce94d843a2db572"
+  },
+  "js/modulos/estado-interior.js": {
+   "origem_sha256": "9244da61e0abad71722de9d15fed42e1886f7490f2412984524b8a0eef25e91a",
+   "leve_sha256": "11a66d62105db3c4f7112c4b29c3fe02ec32c54b9275f29910bfbe2b79f89737"
+  },
+  "js/modulos/estado-jogador.js": {
+   "origem_sha256": "7e52d0b81a38c68ae2eb7bad15b0161405d143ee490624ed38896f4f4a19a3f5",
+   "leve_sha256": "4710f560dd57720c6bfb4e319fc4739abaad95c87c8ca5de8509001da52dce40"
+  },
+  "js/modulos/estado-mundo-dinamica.js": {
+   "origem_sha256": "585eb8d8a58bab3ca7d556926b55866e271675cd43b5bdb3d62d0131bd58efa9",
+   "leve_sha256": "8a1a381e583cb4ee997294954c583092d0221b121bb59d624b28661d1f46a0d6"
+  },
+  "js/modulos/estado-padrao.js": {
+   "origem_sha256": "4174c13a5fd9b01a7b2344f8082104a4652164ffc0cb36c68d72623eb04eeb14",
+   "leve_sha256": "4f486cfdc7d9af19ebf1b6072ee4903ab836eb1dff6d2b856f703d114c550ba5"
+  },
+  "js/modulos/estado-poses-casa.js": {
+   "origem_sha256": "e6371d91a9694da1f1dc9343e787d424a6b01113dca9a2b75f6f7a04d0f18236",
+   "leve_sha256": "2b053ebf1954cd6181f6a0b1f120a911dfdb845fc77c05d1268316bca130ce3b"
+  },
+  "js/modulos/flags-paineis.js": {
+   "origem_sha256": "7f072de3ffcd7b287f44482dcd1a75b1dac3c85d83d64c5ffc866e7d31d07c6a",
+   "leve_sha256": "99a635f2fbd81a6f4888dc69ced8312eae72713dda890ae90be582141dd1ad06"
+  },
+  "js/modulos/log-diagnostico.js": {
+   "origem_sha256": "1080c0f5f92da54e5e7348bddff0b4b199b8005b5b074e8dfb68146406daeb27",
+   "leve_sha256": "a059fbaf3a0079cc78f6e89eeec361ccf57ff5157768707032d2ed1159c49c0c"
+  },
+  "js/modulos/lote-folha-01.js": {
+   "origem_sha256": "80cf947d019b17bb024de59b54fe189f549b2f1c8afeaa28d5514df9b74ef628",
+   "leve_sha256": "0f85f8d4cb54de7f69453af8bc18be06091d7106dc0b03fa2ad6ea4f06d16ca6"
+  },
+  "js/modulos/lote-folha-02.js": {
+   "origem_sha256": "42cf0ff4a0f6ffa82193dbddf7b17adaf5bddda3da8c65355e60f56295155314",
+   "leve_sha256": "876588d0aa9ca476f3d92fbc33f45ce3841d3366574ba1fd16ea0a097c944eac"
+  },
+  "js/modulos/lote-folha-03.js": {
+   "origem_sha256": "61b4ba0aaea88c00ffbff626aa4f7e82b5d2f9aa51d3b15d2741616f2d4c44bf",
+   "leve_sha256": "416b4e4c532023347c7c0627ff818682eca32b415466281b2d4c18f594b201a1"
+  },
+  "js/modulos/lote-folha-04.js": {
+   "origem_sha256": "aaa9e50c807719b8e9bf16f9426680952a3429a344dfc9461e37bf78c880bb0e",
+   "leve_sha256": "def63e181046affcb4ae42b0ad48808156cef4bad75fb1d98af0bfdcce9934e7"
+  },
+  "js/modulos/lote-folha-05.js": {
+   "origem_sha256": "7eabfed8f6d0697612278fe29396e15f9fa52b0eb6ed2f3474dbd8014ecb9a3c",
+   "leve_sha256": "91d68347788b9bdb558c597e803bd7e07be3b8e608f280d016cc41e86c960f39"
+  },
+  "js/modulos/lote-folha-06.js": {
+   "origem_sha256": "4e068d4f81804c384631b9f065d1bd7cc377421a71ae925bfbb92cbeba43cf59",
+   "leve_sha256": "1a4bfd7af91d152d1181d1c744657bbc09d82a32d1f267510878107a3536cab2"
+  },
+  "js/modulos/lote-folha-07.js": {
+   "origem_sha256": "594fc9480db2146e8697c6c17f02348a0e5b2f149e1ef808bf7a12e30d891773",
+   "leve_sha256": "6a083fd1294023b84d60f1bc0acdb487feb84cdb38e19f2ac85f6f6449bb2658"
+  },
+  "js/modulos/lote-folha-08.js": {
+   "origem_sha256": "f43e2c87ce3381ca608e113ae0107685e54b173fb0310d5750f2523813db1825",
+   "leve_sha256": "ca7358ff34f8b3ada503bd262fed773743766f2059ed3682eef75c43fe50485f"
+  },
+  "js/modulos/lote-folha-09.js": {
+   "origem_sha256": "af9878429cf28424fe4143a7ccbef056206728a77b6c5d49012a0533c7f9af4c",
+   "leve_sha256": "05489bda8cf5f78f321f6ad8862c5e013985e6d198a122753fee869ea5817295"
+  },
+  "js/modulos/lote-folha-10.js": {
+   "origem_sha256": "e730cda7d6ea9685deb4d3bb6e6b774c4741652c401821b3c49f045d1acc26de",
+   "leve_sha256": "0c4c77f30b15c9dd0ede2a9141ec8fc9c89ccab0ed59e30fbef00a00c45a1973"
+  },
+  "js/modulos/lote-folha-11.js": {
+   "origem_sha256": "061fb8e49a08f46b936af1812fbd48409ed082acbbc010b6650c1208634f56a0",
+   "leve_sha256": "ca67c2fdc900527adaa739d3f907c2b6ded529c15ec06eca6b59d4dce0925d49"
+  },
+  "js/modulos/lote-folha-12.js": {
+   "origem_sha256": "d74da47f0675dfbd00b03806c2c9139bfc9a6049dc75bcaa81c3f6e0c1b99ad1",
+   "leve_sha256": "2175995fa86f7a9239c097491bebaa501559a62b008e8dec1260aa5b1cbfc887"
+  },
+  "js/modulos/lote-folha-13.js": {
+   "origem_sha256": "c24e416052c98d0dcac7a732e1232696a04b0389b0bea5c003401be76d98afa9",
+   "leve_sha256": "6020af80d1a8b8a6eaed1df332fe6fc0a24bd2adb7f63fa0ce61514f82eb9ebe"
+  },
+  "js/modulos/lote-folha-14.js": {
+   "origem_sha256": "23a051b456c21bc595bc625c2b56bdac1028d292f8ebbf916af6a0096d334e10",
+   "leve_sha256": "360c479eb4e98467fb5077b818f169d77a1f93a31cd0597b19e83db2d0145183"
+  },
+  "js/modulos/lote-folha-15.js": {
+   "origem_sha256": "f9319b1f1d704a1ba42610f27f709da9270421e992537a63f70e19e542e20621",
+   "leve_sha256": "15784a3a01de95d5cbd2092e62e63464e3487621e8a9560c1f65c83d97848933"
+  },
+  "js/modulos/lote-folha-16.js": {
+   "origem_sha256": "eaca2d8f67c3d4af31f12c25e76ec0aa8e43668a9f394b033c5e7f34ad849e92",
+   "leve_sha256": "4d3bb0992073b7db4b5899a268cc2468d011c1fb641d4f838489c0c1b11fee17"
+  },
+  "js/modulos/lote-folha-17.js": {
+   "origem_sha256": "0d4f9f9ea08ae7122903d9418c2561ea45769ad6a4bfedec668f5e001cb8b16a",
+   "leve_sha256": "f2842e99b6e08950a58a9cb174385090b649414836c91593e487e47928728878"
+  },
+  "js/modulos/lote-folha-18.js": {
+   "origem_sha256": "c5a192f0c7c2c9c2a7cdceab9924fdcbdaa38db0901c6abbb9d2af049e2ef863",
+   "leve_sha256": "8a4dbfd2e94bb9974a187424001cb5ae99d8649118a3c1816e3fb789f4ae7b1f"
+  },
+  "js/modulos/lote-folha-19.js": {
+   "origem_sha256": "77bcbfc35cef7bf559f5a1b29b012ce3138cc61e83fb9fa8432fc6710accfe71",
+   "leve_sha256": "660d229a57c9c5b2e95ac30287d5a13b6fa85aaef5427513c92727f7ffdf5e9a"
+  },
+  "js/modulos/lote-folha-20.js": {
+   "origem_sha256": "479f6e16b5bff58bd59af4dd34b22a55681efcb90f8032cd521163877295d3b6",
+   "leve_sha256": "d334baffe80a01fb00e6bfcfedf9f58692ab4cc27d0fa80bb4f697dea1711d6a"
+  },
+  "js/modulos/lote-folha-21.js": {
+   "origem_sha256": "e9386bb07997a95121448438afe62522b7ee350965f7f9cd3d98a785a62e1cdb",
+   "leve_sha256": "8cbdf5d7b61e4c5d6ee45a26dd3aeb3ee7ab796c8a1ec550716fbb1ed8c9079e"
+  },
+  "js/modulos/mundo-dinamica-cena.js": {
+   "origem_sha256": "2c4e9197234703e782299b07efc93d427cebf8cfac91a68bae91db9be62c2344",
+   "leve_sha256": "df3661e1057237805b193c019b7e3ce2f2a4158a497df11a593adafe66fe5f6a"
+  },
+  "js/modulos/toast.js": {
+   "origem_sha256": "681c1eb9c14641be6964e1318b82bb5381c1961c0b2329164232163a4cead45c",
+   "leve_sha256": "26000ccd1370913f798b31576daad87d263ae4235afdc5e304b3122b3d146d83"
+  },
+  "js/nucleo/bootstrap.js": {
+   "origem_sha256": "b72af80909a4d4477eae8d7029c0eee95d485b1e0776a64555f477894f7521fd",
+   "leve_sha256": "d5c1b850d3d2e483cfee91a77e797c33588e8f13223517b315f383efa4e9c74e"
+  },
+  "js/nucleo/carregador-three.js": {
+   "origem_sha256": "53dc5e05327bbb97c26badd0d8b04aa7a8dbbb834ce0fbf93fd41213f4fd5045",
+   "leve_sha256": "e37ccf8f50fb33c9613f9ecad4667150103545dae11195ad36d1a9efddf41fb7"
+  },
+  "js/nucleo/registro-modulos.js": {
+   "origem_sha256": "628d55f98cf3716f27187346e234ffd85e81c3c87a77476a3400968db07081d5",
+   "leve_sha256": "64619a8cecc5a0c34031663e130828a00c48efa78764157bd9c3ee69994a1358"
+  },
+  "vendor/jsqr/1.4.0/jsQR.js": {
+   "origem_sha256": "bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859",
+   "leve_sha256": "4e40bfad3b425ef38344c81b6f4abd8fc3406fd5f63b3be3cd2ad8684e37315a"
+  },
+  "vendor/qrcode/1.5.3/qrcode.min.js": {
+   "origem_sha256": "7a975637303554950a346bf7e7f167650c882b29270344e9269f388c1169d449",
+   "leve_sha256": "3df0087373e881ca6e428fc2a84e204cee391ffa9ef6df050395c8650b683b99"
+  },
+  "vendor/three/0.185.0/examples/jsm/utils/BufferGeometryUtils.js": {
+   "origem_sha256": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595",
+   "leve_sha256": "15abb9d7f696597a836142e6f8a6b306bea0f582ec736438b587534355673f27"
+  },
+  "vendor/three/0.185.0/three.core.js": {
+   "origem_sha256": "78b2c4218834ca8670547ed2315bfc21a00ff4dc3403bbffc8c31493d31d14de",
+   "leve_sha256": "41e992ad27036f7de023dd3e7cf6d5e177ca82d188f98185e0154f60cee23efa"
+  },
+  "vendor/three/0.185.0/three.module.js": {
+   "origem_sha256": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
+   "leve_sha256": "4fc601d252a01b81a000a300c65c9893e80e245749ce6f49aeb0ff672709ca30"
+  }
+ }
+}
