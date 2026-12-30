@@ -156,7 +156,7 @@ function tocarSomMordidaLobo(){
 // tocado depois via Web Audio API normal (createBufferSource), passando
 // pelo mesmo masterGainAudio que controla o volume geral do jogo -- assim
 // ele respeita mute/volume global igual a qualquer outro som procedural.
-const SOM_APROXIMACAO_DRAGAO_DATAURL = "/static/jogo/audio/som-aproximacao-dragao.wav";
+const SOM_APROXIMACAO_DRAGAO_DATAURL = "/static/jogo/audio/som-aproximacao-dragao.mp3";
 //<<< FIM DO TRECHO ORIGINAL 1
 //>>> TRECHO ORIGINAL 2
 function reverterRupturaVeuObscuron(chefe){

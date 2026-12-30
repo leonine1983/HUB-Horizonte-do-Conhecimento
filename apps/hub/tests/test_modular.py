@@ -1,4 +1,6 @@
 """Testes da Onda 0 (M3): a versão modular é fiel ao original."""
+import base64
+from pathlib import Path
 import functools
 import hashlib
 import json
@@ -16,6 +18,9 @@ from apps.hub.importmap import conteudo_importmap
 
 PASTA_HTML = settings.BASE_DIR / "apps" / "hub" / "jogo_modular"
 PASTA_STATIC = settings.BASE_DIR / "static" / "jogo"
+
+
+RAIZ_AUDIO = Path(__file__).resolve().parents[3]
 
 
 def sha(b):
@@ -209,6 +214,17 @@ class JogoModularTests(TestCase):
             dados = (PASTA_STATIC / it["arquivo"]).read_bytes()
             self.assertEqual(sha(dados), it["sha256"], it["arquivo"])
         self.assertEqual(sha(self.html.encode("utf-8")), self.manifesto["html"]["sha256"])
+
+    def test_audio_leve_substitui_o_embutido_sem_passar_do_limite(self):
+        original = (RAIZ_AUDIO / "jogo_original" / "HUB_ECO_E33_leve.html").read_text(encoding="utf-8")
+        total = 0
+        for it in self.manifesto["audio"]:
+            m = re.search(r'const ' + it["constante"] + r' = "data:audio/[a-z]+;base64,([A-Za-z0-9+/=]+)";', original)
+            self.assertEqual(sha(base64.b64decode(m.group(1))), it["embutido_sha256"], it["arquivo"])
+            leve = RAIZ_AUDIO / "tools" / "audio_leve" / Path(it["arquivo"]).name
+            self.assertEqual(sha(leve.read_bytes()), it["sha256"], it["arquivo"])
+            total += it["bytes"]
+        self.assertLess(total, 3_500_000)
 
     def test_modulo_sem_data_urls_de_audio_e_com_patches(self):
         modulo = principal_sem_ajustes()

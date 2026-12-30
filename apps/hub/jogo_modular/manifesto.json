@@ -1216,43 +1216,49 @@
    "constante": "AUDIO_DATAURL_UIVO_LOBO",
    "arquivo": "audio/uivo-lobo.mp3",
    "mime": "audio/mpeg",
-   "bytes": 229041,
-   "sha256": "e0c79c9c3a1dc5b5150a1ee835436d94446f088909b14012bab9b5f447207003"
+   "embutido_sha256": "e0c79c9c3a1dc5b5150a1ee835436d94446f088909b14012bab9b5f447207003",
+   "bytes": 72143,
+   "sha256": "e5f382b13c6790bd9ae6e16b5eb7f4fe6ad30c68bd311523b69e057acfc2dc6b"
   },
   {
    "constante": "AUDIO_DATAURL_ROSNADO_LOBO",
    "arquivo": "audio/rosnado-lobo.mp3",
    "mime": "audio/mpeg",
-   "bytes": 769044,
-   "sha256": "1bbd40336f6f3969e03ea22a501f87b25232368de0b2336e9a396ecb6d332e30"
+   "embutido_sha256": "1bbd40336f6f3969e03ea22a501f87b25232368de0b2336e9a396ecb6d332e30",
+   "bytes": 240894,
+   "sha256": "b21bc9ea13fc7e118c90396261a756122edb5712448c46111f4314efba538000"
   },
   {
    "constante": "MUSICA_ABERTURA_DATA_URL",
    "arquivo": "audio/musica-abertura.mp3",
    "mime": "audio/mpeg",
-   "bytes": 3310236,
-   "sha256": "0890e9e7fbd8eeac69b081dd25eb3aaac9f56346c5d17436062c3d72c9ebc67a"
+   "embutido_sha256": "0890e9e7fbd8eeac69b081dd25eb3aaac9f56346c5d17436062c3d72c9ebc67a",
+   "bytes": 1035016,
+   "sha256": "4470e6540e956f30c8a23fc8b9d9bc79675198f4ffe00286f71735e024d9b98e"
   },
   {
    "constante": "AUDIO_FAIRYTAIL_QUEST",
    "arquivo": "audio/fairytail-quest.mp3",
    "mime": "audio/mpeg",
-   "bytes": 4526592,
-   "sha256": "9367a6509f9235a4dd62d63d9fa59f329ab7a8965345b41a6d18af4251c8e356"
+   "embutido_sha256": "9367a6509f9235a4dd62d63d9fa59f329ab7a8965345b41a6d18af4251c8e356",
+   "bytes": 1415085,
+   "sha256": "6b13b119891cd32bd63c8d489e06fcc36eb05ac813706ac9ce716b000d5d1e57"
   },
   {
    "constante": "SOM_APROXIMACAO_DRAGAO_DATAURL",
-   "arquivo": "audio/som-aproximacao-dragao.wav",
-   "mime": "audio/wav",
-   "bytes": 2107326,
-   "sha256": "695ad48cd28c56a9e032cc9090a1aaeca3333d98a9f8bbc395ca67ee3bb8c509"
+   "arquivo": "audio/som-aproximacao-dragao.mp3",
+   "mime": "audio/mpeg",
+   "embutido_sha256": "695ad48cd28c56a9e032cc9090a1aaeca3333d98a9f8bbc395ca67ee3bb8c509",
+   "bytes": 110445,
+   "sha256": "3a4ea8902ba0de3a8117ab0efa04f0215e92f2cf505b231fac063764f9838ef2"
   },
   {
    "constante": "SOM_COLETA_MOEDA_DATAURL",
    "arquivo": "audio/som-coleta-moeda.mp3",
    "mime": "audio/mpeg",
-   "bytes": 162168,
-   "sha256": "8ccd03d56639ac78798b6b9f7adddc1e89e7ec397fc5368809f09fa8c5bc1821"
+   "embutido_sha256": "8ccd03d56639ac78798b6b9f7adddc1e89e7ec397fc5368809f09fa8c5bc1821",
+   "bytes": 51245,
+   "sha256": "22cca4a5bf40b0855e2a1d5e20d3eb2c754e41f730f9c5d7a1721af96f13f53b"
   }
  ],
  "vendor": [
@@ -1305,9 +1311,9 @@
     "sha256": "53dc5e05327bbb97c26badd0d8b04aa7a8dbbb834ce0fbf93fd41213f4fd5045"
    }
   ],
-  "modulo_anterior_sha256": "8d25d19c07cb74a38af960ee2641c9502aba18d1538aa5e61d912c1ae1a269d3",
+  "modulo_anterior_sha256": "ef22795dd0454244687bc13a4cd0aa7996f0401afeca1392e9b7f7d795d36f7f",
   "prefixo_sha256": "82a3b79b9ec9e8ec9c5a2d615a21eb7544929822a3a95e399af09f2d0c812608",
-  "resto_sha256": "66f891ee9c22bd275a43dfd8eca86cb8930385e402ebd6dafb6b279e782edc52",
+  "resto_sha256": "9ef0ca4d7a3602c22565d66bfbd59fb7d2829c8195fe899cae75d3ec2883e8a5",
   "prefixo_linhas": 26
  },
  "onda1": {
@@ -1316,8 +1322,8 @@
     "nome": "log-diagnostico",
     "trecho_sha256": "9b6153998d943e10f4de3accd4623686f4642f5e2b5cbf02a72c542b223be542",
     "trecho_bytes": 3720,
-    "anterior_sha256": "66f891ee9c22bd275a43dfd8eca86cb8930385e402ebd6dafb6b279e782edc52",
-    "resto_sha256": "b32b1173322117e062ff6ea99899bfe1b7590d33290b9fae6da544b2929fc5a9",
+    "anterior_sha256": "9ef0ca4d7a3602c22565d66bfbd59fb7d2829c8195fe899cae75d3ec2883e8a5",
+    "resto_sha256": "b0bbf50a4f56069e2f1e421b05a283442eae7f501a0e14659f289ec8e0ff79f1",
     "arquivos": [
      {
       "arquivo": "js/modulos/log-diagnostico.js",
@@ -1330,8 +1336,8 @@
     "nome": "estado-padrao",
     "trecho_sha256": "2a9a14a05f533ce38e11eba5e7b2fa60b10bb9d4d595de9cd0559fc9258a95a1",
     "trecho_bytes": 11986,
-    "anterior_sha256": "b32b1173322117e062ff6ea99899bfe1b7590d33290b9fae6da544b2929fc5a9",
-    "resto_sha256": "68342a2146d9614658130968aee57b117e2e81724945db4839e93a2f96644bcb",
+    "anterior_sha256": "b0bbf50a4f56069e2f1e421b05a283442eae7f501a0e14659f289ec8e0ff79f1",
+    "resto_sha256": "dcd645c618b3fc3230dadf812d93a5acb13e500f9a61a4bda283936bd4082a9c",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-padrao.js",
@@ -1354,8 +1360,8 @@
     ],
     "stubs_salvarEstado": 45,
     "morte_permanente_sites": 2,
-    "anterior_sha256": "68342a2146d9614658130968aee57b117e2e81724945db4839e93a2f96644bcb",
-    "resto_sha256": "319921704f0814b2ad11fc5e57f15f53bf33659467d4f8bc0c9651481f3746ef",
+    "anterior_sha256": "dcd645c618b3fc3230dadf812d93a5acb13e500f9a61a4bda283936bd4082a9c",
+    "resto_sha256": "16f83dadd78e5f88eb791d51b2fe63ec26fd1b0e502eeef577bec0814722b4c0",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-jogador.js",
@@ -1377,8 +1383,8 @@
     ],
     "edicoes": [],
     "lote": false,
-    "anterior_sha256": "319921704f0814b2ad11fc5e57f15f53bf33659467d4f8bc0c9651481f3746ef",
-    "resto_sha256": "db0b9bbc0751013dc48a4c1216138cdfbc818e81309b229ddb2cb62fa50aadfd",
+    "anterior_sha256": "16f83dadd78e5f88eb791d51b2fe63ec26fd1b0e502eeef577bec0814722b4c0",
+    "resto_sha256": "f17ef21504caa7991ae3d6e063d1ed21cde3a04c6fec14352d9e077485868801",
     "arquivos": [
      {
       "arquivo": "js/modulos/cena-base.js",
@@ -1436,8 +1442,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "db0b9bbc0751013dc48a4c1216138cdfbc818e81309b229ddb2cb62fa50aadfd",
-    "resto_sha256": "5152cf7c0a7caba49a980360538330dbacf7582db3791bd25a07bfc3d7988faf",
+    "anterior_sha256": "f17ef21504caa7991ae3d6e063d1ed21cde3a04c6fec14352d9e077485868801",
+    "resto_sha256": "539cf31e8fd3e7364d9302d1d4350758fa9240886c379f5795b66c466a40774f",
     "arquivos": [
      {
       "arquivo": "js/modulos/toast.js",
@@ -1545,8 +1551,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "5152cf7c0a7caba49a980360538330dbacf7582db3791bd25a07bfc3d7988faf",
-    "resto_sha256": "cfb404f8a67a0248f648c1963134b313f1439eaa42d0ebd456321933b81c74c6",
+    "anterior_sha256": "539cf31e8fd3e7364d9302d1d4350758fa9240886c379f5795b66c466a40774f",
+    "resto_sha256": "d8109d61e6a89017b73f43160d4786d0d7b6851df9f3c2a2a430e574e733c2cc",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-interior.js",
@@ -1568,8 +1574,8 @@
     ],
     "edicoes": [],
     "lote": false,
-    "anterior_sha256": "cfb404f8a67a0248f648c1963134b313f1439eaa42d0ebd456321933b81c74c6",
-    "resto_sha256": "39bf36448c234c6771327fabc52bd0a2f9872a945a98f038324792cc158c19ce",
+    "anterior_sha256": "d8109d61e6a89017b73f43160d4786d0d7b6851df9f3c2a2a430e574e733c2cc",
+    "resto_sha256": "fc84f46c093732eeb0e02b11bb471499c8fd5dd44f732c5d6517998335690595",
     "arquivos": [
      {
       "arquivo": "js/modulos/avatar-grupo.js",
@@ -1591,8 +1597,8 @@
     ],
     "edicoes": [],
     "lote": false,
-    "anterior_sha256": "39bf36448c234c6771327fabc52bd0a2f9872a945a98f038324792cc158c19ce",
-    "resto_sha256": "61f377ea101ee20838b618054019402295efdf5c8a04efbd37020b1ee45282cf",
+    "anterior_sha256": "fc84f46c093732eeb0e02b11bb471499c8fd5dd44f732c5d6517998335690595",
+    "resto_sha256": "1bbc9eb5efec20a9443751baaa187956b7bd601f06c3133e368f3a8815e53862",
     "arquivos": [
      {
       "arquivo": "js/modulos/mundo-dinamica-cena.js",
@@ -1614,8 +1620,8 @@
     ],
     "edicoes": [],
     "lote": false,
-    "anterior_sha256": "61f377ea101ee20838b618054019402295efdf5c8a04efbd37020b1ee45282cf",
-    "resto_sha256": "91753b3b29e06cebf499df3527903bddf942df580619b827a2de1c38d0fba502",
+    "anterior_sha256": "1bbc9eb5efec20a9443751baaa187956b7bd601f06c3133e368f3a8815e53862",
+    "resto_sha256": "21e69f80e9bab022b259244f314ceb770f551961aa3f35446033f7e755a621e6",
     "arquivos": [
      {
       "arquivo": "js/modulos/entidades-mundo.js",
@@ -1688,8 +1694,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "91753b3b29e06cebf499df3527903bddf942df580619b827a2de1c38d0fba502",
-    "resto_sha256": "1e304d661eeeb29ca65e16c2509066be1727b06ef89e8e560bbff9da38f19c0f",
+    "anterior_sha256": "21e69f80e9bab022b259244f314ceb770f551961aa3f35446033f7e755a621e6",
+    "resto_sha256": "feb830b51cdeb6ab408aa18a46f861456f42ab1cfc752ed975882c6976125e56",
     "arquivos": [
      {
       "arquivo": "js/modulos/flags-paineis.js",
@@ -1758,8 +1764,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "1e304d661eeeb29ca65e16c2509066be1727b06ef89e8e560bbff9da38f19c0f",
-    "resto_sha256": "3e1eccaff81ad79d92afa4cdc89de6ebc60e5dc4d9eb7ca943532e45aaf3a56c",
+    "anterior_sha256": "feb830b51cdeb6ab408aa18a46f861456f42ab1cfc752ed975882c6976125e56",
+    "resto_sha256": "dfa6c186fcc1ea7667c2d31dccd9691c94383254e17ee03ffc5d190c0330da55",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-mundo-dinamica.js",
@@ -1847,8 +1853,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "3e1eccaff81ad79d92afa4cdc89de6ebc60e5dc4d9eb7ca943532e45aaf3a56c",
-    "resto_sha256": "9617d365adbb651d0564a83b2b405deebad24c7e8cd1db6a1c95e9685b30ddb8",
+    "anterior_sha256": "dfa6c186fcc1ea7667c2d31dccd9691c94383254e17ee03ffc5d190c0330da55",
+    "resto_sha256": "7aeedbff73a69bf7945405aabba723c6e6b3e8fafb0c4a47ed7f87de580f0a20",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-construcao.js",
@@ -1971,8 +1977,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "9617d365adbb651d0564a83b2b405deebad24c7e8cd1db6a1c95e9685b30ddb8",
-    "resto_sha256": "cd83bb0d1004b0146f819bcb472b7a1fded8a58e4680d59a0c9fc08d631c1645",
+    "anterior_sha256": "7aeedbff73a69bf7945405aabba723c6e6b3e8fafb0c4a47ed7f87de580f0a20",
+    "resto_sha256": "2ce9a40839c0c094e7416c183631d6addebc2d8c01a5c69e0234675681dc2884",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-poses-casa.js",
@@ -2005,8 +2011,8 @@
      }
     ],
     "lote": false,
-    "anterior_sha256": "cd83bb0d1004b0146f819bcb472b7a1fded8a58e4680d59a0c9fc08d631c1645",
-    "resto_sha256": "8f44b290506bb4bda36db0325818047db1d6fb87a1c96f270066f90eac039076",
+    "anterior_sha256": "2ce9a40839c0c094e7416c183631d6addebc2d8c01a5c69e0234675681dc2884",
+    "resto_sha256": "e8204b5c8ebdd3aae2d91316bb829561d494f69ab71f69e91c2582fca827c421",
     "arquivos": [
      {
       "arquivo": "js/modulos/estado-editor-avatar.js",
@@ -2028,8 +2034,8 @@
     ],
     "edicoes": [],
     "lote": false,
-    "anterior_sha256": "8f44b290506bb4bda36db0325818047db1d6fb87a1c96f270066f90eac039076",
-    "resto_sha256": "093c7f230ca9db31a827e16b33fbc14bd3e4478f360b9d27f9f7af1836399217",
+    "anterior_sha256": "e8204b5c8ebdd3aae2d91316bb829561d494f69ab71f69e91c2582fca827c421",
+    "resto_sha256": "18d0987cadae67866cacbf03b1b03abb6bb8cf1cbbdaf1576a7dea200d9c5013",
     "arquivos": [
      {
       "arquivo": "js/modulos/camera-principal.js",
@@ -2102,8 +2108,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "093c7f230ca9db31a827e16b33fbc14bd3e4478f360b9d27f9f7af1836399217",
-    "resto_sha256": "f8aca69679e18ac0ec83c53711f96abff60bc1f8ddff3dbc1ba5e790dd8aa41d",
+    "anterior_sha256": "18d0987cadae67866cacbf03b1b03abb6bb8cf1cbbdaf1576a7dea200d9c5013",
+    "resto_sha256": "a8f02d7cc078232e231feb0e6f618f4a255b9332190d4298aec518c260e90251",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-01.js",
@@ -2149,8 +2155,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "f8aca69679e18ac0ec83c53711f96abff60bc1f8ddff3dbc1ba5e790dd8aa41d",
-    "resto_sha256": "01e5e37b04587b3460f34c47c5c159b5ceecd05fc0c65b7d2f7e409e094b422d",
+    "anterior_sha256": "a8f02d7cc078232e231feb0e6f618f4a255b9332190d4298aec518c260e90251",
+    "resto_sha256": "5547219bd0e5e50f82980c9805219dd004de88502832142e6394b190bd518e1b",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-02.js",
@@ -2223,8 +2229,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "01e5e37b04587b3460f34c47c5c159b5ceecd05fc0c65b7d2f7e409e094b422d",
-    "resto_sha256": "2f4d63342538503343d3afa460e5bc905b583f1de5ba3a2ae88bf5cc835c1396",
+    "anterior_sha256": "5547219bd0e5e50f82980c9805219dd004de88502832142e6394b190bd518e1b",
+    "resto_sha256": "b2105620f1a9abec0cd1eeb0f18ca8e25fcad2d5805c4f356d50f9df88bfd260",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-03.js",
@@ -2300,8 +2306,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "2f4d63342538503343d3afa460e5bc905b583f1de5ba3a2ae88bf5cc835c1396",
-    "resto_sha256": "51ef514a5ca78e3f1b4d9677176dcbf930647cc06714468cd11c083532cc05fc",
+    "anterior_sha256": "b2105620f1a9abec0cd1eeb0f18ca8e25fcad2d5805c4f356d50f9df88bfd260",
+    "resto_sha256": "f5277b33a4cd57f3c23c0495aa40e7e09cdfefa2e4fb2498f9e2e36341209671",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-04.js",
@@ -2353,8 +2359,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "51ef514a5ca78e3f1b4d9677176dcbf930647cc06714468cd11c083532cc05fc",
-    "resto_sha256": "f1d6bcee675ec2ea2dc041c396b4d8965e58ab28f3b8ba787b0d7273a7af0682",
+    "anterior_sha256": "f5277b33a4cd57f3c23c0495aa40e7e09cdfefa2e4fb2498f9e2e36341209671",
+    "resto_sha256": "b59087a4e98bce0600c96690d9822fc36d2e9ed0f22a3349b520809a6f2c8ddb",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-05.js",
@@ -2403,8 +2409,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "f1d6bcee675ec2ea2dc041c396b4d8965e58ab28f3b8ba787b0d7273a7af0682",
-    "resto_sha256": "5cbe4a5c537eaf242d080ae2ce4cca01c8c3a465ca5837dd191861c4f13728cc",
+    "anterior_sha256": "b59087a4e98bce0600c96690d9822fc36d2e9ed0f22a3349b520809a6f2c8ddb",
+    "resto_sha256": "673eb978e145511b81cad817a216a0a9587372ed5e26fec7dcd1d2913617b5f7",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-06.js",
@@ -2465,8 +2471,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "5cbe4a5c537eaf242d080ae2ce4cca01c8c3a465ca5837dd191861c4f13728cc",
-    "resto_sha256": "e6ccd20ea2e28794632455494f255e12ee7205fc33731d44f73a1c93680d0c05",
+    "anterior_sha256": "673eb978e145511b81cad817a216a0a9587372ed5e26fec7dcd1d2913617b5f7",
+    "resto_sha256": "6df985aaa1970a4cb8bbaf76ff005a2d06f2a056ffe5ac069abbc6aa7b9a2cdc",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-07.js",
@@ -2527,8 +2533,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "e6ccd20ea2e28794632455494f255e12ee7205fc33731d44f73a1c93680d0c05",
-    "resto_sha256": "afdc96a9bda494b609bf45936e841c5ce7f76c64ee3ac64334c99749b872929a",
+    "anterior_sha256": "6df985aaa1970a4cb8bbaf76ff005a2d06f2a056ffe5ac069abbc6aa7b9a2cdc",
+    "resto_sha256": "a7e73e3de90179c3805b241b295932700e1d417a894c86be2f8f407c526716c0",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-08.js",
@@ -2550,8 +2556,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "afdc96a9bda494b609bf45936e841c5ce7f76c64ee3ac64334c99749b872929a",
-    "resto_sha256": "3091a9b7b8ae9bbc041b276e2fde937809131db561560f95341ce4b8acd86281",
+    "anterior_sha256": "a7e73e3de90179c3805b241b295932700e1d417a894c86be2f8f407c526716c0",
+    "resto_sha256": "f8c50fd270c971f7f17d7fabf7e6e8a0023c7007b9c61fed9f666a54711e4f7b",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-09.js",
@@ -2819,8 +2825,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "3091a9b7b8ae9bbc041b276e2fde937809131db561560f95341ce4b8acd86281",
-    "resto_sha256": "68113f956a0b3eb6ab4cf2522b3883c18de98871349e74a7cb7c3d1a3207b75a",
+    "anterior_sha256": "f8c50fd270c971f7f17d7fabf7e6e8a0023c7007b9c61fed9f666a54711e4f7b",
+    "resto_sha256": "fec5319c99a0ea32a450b5e624c683d28dffefc987e9128416b253212472b2c7",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-10.js",
@@ -3088,8 +3094,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "68113f956a0b3eb6ab4cf2522b3883c18de98871349e74a7cb7c3d1a3207b75a",
-    "resto_sha256": "ad7966bbefe21b8ef3706b8520a663acf92a35200db6ab87a054b8b6b99a2c3d",
+    "anterior_sha256": "fec5319c99a0ea32a450b5e624c683d28dffefc987e9128416b253212472b2c7",
+    "resto_sha256": "d4405a024d4c198adb92140935fee393d67a218448e37803c84754dd33acb6a6",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-11.js",
@@ -3363,8 +3369,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "ad7966bbefe21b8ef3706b8520a663acf92a35200db6ab87a054b8b6b99a2c3d",
-    "resto_sha256": "7122d70e98fd65b0c8292d81c31410f46e2bce087224f656559528ee2e497b34",
+    "anterior_sha256": "d4405a024d4c198adb92140935fee393d67a218448e37803c84754dd33acb6a6",
+    "resto_sha256": "7a2a51a7c984a6a6d490be745eb8b38a9fbd937ef7a92f05c2c3d293c28f878d",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-12.js",
@@ -3653,8 +3659,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "7122d70e98fd65b0c8292d81c31410f46e2bce087224f656559528ee2e497b34",
-    "resto_sha256": "eda5fbbe13d483ac3f67b1b1c49bfca30f7e618b70afb3574e39bfa0ea38b20c",
+    "anterior_sha256": "7a2a51a7c984a6a6d490be745eb8b38a9fbd937ef7a92f05c2c3d293c28f878d",
+    "resto_sha256": "3379da97b4f74f5b6c5936d191fc9667b6f22183fb1274e03016d77491e7da0c",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-13.js",
@@ -3940,8 +3946,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "eda5fbbe13d483ac3f67b1b1c49bfca30f7e618b70afb3574e39bfa0ea38b20c",
-    "resto_sha256": "839da0caed70b0a5587ae807baea8441ab50427010ce5554216af455c9b540bb",
+    "anterior_sha256": "3379da97b4f74f5b6c5936d191fc9667b6f22183fb1274e03016d77491e7da0c",
+    "resto_sha256": "1ed146f4aeb15c71c8201c57f426fa4e3797d2b3ea0e93f6533cd5bdd84edd78",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-14.js",
@@ -3999,8 +4005,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "839da0caed70b0a5587ae807baea8441ab50427010ce5554216af455c9b540bb",
-    "resto_sha256": "336b038b61a65ebdb5590f134ff8e29679b8bb9deb1e2eb47001470e52d6ce9a",
+    "anterior_sha256": "1ed146f4aeb15c71c8201c57f426fa4e3797d2b3ea0e93f6533cd5bdd84edd78",
+    "resto_sha256": "784ad9d37ada9278898fa38af5ad63a2fd4ecc6f42845bb3a5d553b194221cc8",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-15.js",
@@ -4133,8 +4139,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "336b038b61a65ebdb5590f134ff8e29679b8bb9deb1e2eb47001470e52d6ce9a",
-    "resto_sha256": "0f5f5458349f558af57caf1404e252b3546475af02a55cab90d001fdd4d8ca8c",
+    "anterior_sha256": "784ad9d37ada9278898fa38af5ad63a2fd4ecc6f42845bb3a5d553b194221cc8",
+    "resto_sha256": "88feecaa8c3b85030d84867d76b692a2dfdc3bcae8398a63c1d41ba51d1178c3",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-16.js",
@@ -4291,8 +4297,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "0f5f5458349f558af57caf1404e252b3546475af02a55cab90d001fdd4d8ca8c",
-    "resto_sha256": "13becf5f1a3230e52b235b5484a2b35c60e573646d056fdbc525e415c86f06a4",
+    "anterior_sha256": "88feecaa8c3b85030d84867d76b692a2dfdc3bcae8398a63c1d41ba51d1178c3",
+    "resto_sha256": "73fc622b9d6051cb8e11dcc5591f94227bbcde62b97b433394bb290206e4fa9d",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-17.js",
@@ -4491,8 +4497,8 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "13becf5f1a3230e52b235b5484a2b35c60e573646d056fdbc525e415c86f06a4",
-    "resto_sha256": "32213fb82921c4625b279a27312263aa67d8c27d386605b7569de1e9db3e634f",
+    "anterior_sha256": "73fc622b9d6051cb8e11dcc5591f94227bbcde62b97b433394bb290206e4fa9d",
+    "resto_sha256": "be39707ba00c1fcb439ae611187dd93a7128ff793826f4f43e78a98a42f2d9b3",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-18.js",
@@ -4504,7 +4510,7 @@
    {
     "nome": "lote-folha-19",
     "trechos_sha256": [
-     "c7e5254abd7802d3ad4daa07e54e4ca7c4e4c6050cb9c09110e19f9bb2933930",
+     "ae72e3e6d5b0b09f7ee4d259824eccd01a4a3f9162bd3ddab69ba15e2de33082",
      "6244f0077413fc803c6ebbf73a50b15008a4c4f0966efa3e1f485ad332253a0f",
      "dcd65969ecd310519f8f60f135b0aa4686a6228da253fac3aa49d76ebee1d039",
      "03e792512be0bb94b95adc2cc4a405b305d202a8f60a98de63e606ed2f37f4db",
@@ -4634,13 +4640,13 @@
     ],
     "edicoes": [],
     "lote": true,
-    "anterior_sha256": "32213fb82921c4625b279a27312263aa67d8c27d386605b7569de1e9db3e634f",
+    "anterior_sha256": "be39707ba00c1fcb439ae611187dd93a7128ff793826f4f43e78a98a42f2d9b3",
     "resto_sha256": "ad81ebb1c29bc817708ab912430d37a429279c2c8956ce5f9dfaaad6d94231d8",
     "arquivos": [
      {
       "arquivo": "js/modulos/lote-folha-19.js",
       "bytes": 100325,
-      "sha256": "1b2577662d30e2177fad3ba8f6559f7a17de04c32d300fe1bc9e85ad881f6c0b"
+      "sha256": "77bcbfc35cef7bf559f5a1b29b012ce3138cc61e83fb9fa8432fc6710accfe71"
      }
     ]
    },

@@ -2132,7 +2132,7 @@
    "pecas": [
     {
      "ini": "function listarAudiosPendentes(){\n  const porSer = new Map();\n  for(const entrada of registroAudioSe",
-     "fim": "procedural.\nconst SOM_APROXIMACAO_DRAGAO_DATAURL = \"/static/jogo/audio/som-aproximacao-dragao.wav\";\n",
+     "fim": "procedural.\nconst SOM_APROXIMACAO_DRAGAO_DATAURL = \"/static/jogo/audio/som-aproximacao-dragao.mp3\";\n",
      "apos": "let bufferSomAproximacaoDragao = null;\n// carregamento da página, momento em que",
      "nomes": [
       "listarAudiosPendentes",
