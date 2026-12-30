@@ -99,7 +99,11 @@ USE_TZ = True
 
 MEDIA_ROOT = os.environ.get("DJANGO_MEDIA_ROOT") or BASE_DIR / "media"  # privado: servido só por views
 STATIC_URL = "static/"
+# static_leve/ (tools/compactar_jogo.py) tem o código do jogo compactado, nos mesmos endereços; vem antes e por isso é o
+# servido. HUB_JOGO_LEVE=0 volta para o código legível de static/jogo (para depurar).
 STATICFILES_DIRS = [BASE_DIR / "static"]
+if os.environ.get("HUB_JOGO_LEVE", "1") != "0":
+    STATICFILES_DIRS.insert(0, BASE_DIR / "static_leve")
 STATIC_ROOT = BASE_DIR / "staticfiles"
 # M7 (carga): `collectstatic` grava .gz e .br ao lado de cada arquivo comprimível (sem hash no nome: os módulos do jogo
 # se importam por caminho relativo). Cache: revalida por ETag (max-age curto); não usar "immutable" sem nome com hash.

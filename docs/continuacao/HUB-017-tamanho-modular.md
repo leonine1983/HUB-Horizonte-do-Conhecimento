@@ -7,5 +7,10 @@
 - Verificado: `test_modular` e `test_jogo` (78 testes, 1 ignorado); os seis sons carregam e decodificam no Chromium.
 - Não verificado: qualidade percebida do som (precisa ouvir) e aparelho real. Navegadores podem manter o áudio antigo em cache por até 7 dias.
 
-## Próxima parte (não iniciada)
-- Compactar o código (medido em cópia: de 13,9 MB para 7,5 MB). Levaria os arquivos a cerca de 12,5 MB, ainda acima de 10 MB.
+## Parte 2: código compactado (2026-12-29)
+- `tools/compactar_jogo.py` (esbuild 0.28.2) gera `static_leve/jogo/`, servida no lugar de `static/jogo` nos mesmos endereços.
+- **Depois de rodar `tools/gerar_jogo_modular.py` ou editar JS/CSS de `static/jogo`, rode `tools/compactar_jogo.py`** (o teste `test_jogo_leve` falha se esquecer).
+- Depurar com o código legível: `HUB_JOGO_LEVE=0`.
+- Arquivos carregados pelo jogo: de 18,8 MB para 12,8 MB. Meta de 10 MB **não atingida**. O repositório cresce cerca de 9,9 MB.
+- Verificado: `test_jogo_leve`, `test_jogo`, `test_modular`; `lobos.py`, `cobra_gelo.py`, `inimigos.py` com o código compactado; demais testes de navegador no CI.
+- Não verificado: aparelho real e ganho de tempo de carregamento.

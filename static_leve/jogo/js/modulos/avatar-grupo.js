@@ -1,0 +1,1 @@
+import{marcar,concluir}from"../nucleo/registro-modulos.js";import{THREE}from"../nucleo/carregador-three.js";const __t0=marcar("avatar-grupo"),grupoAvatar=new THREE.Group;export{grupoAvatar};concluir("avatar-grupo",__t0);
