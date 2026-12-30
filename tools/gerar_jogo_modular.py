@@ -547,6 +547,13 @@ AJUSTES = [  # (nome, antigo, novo)
      "  // [ajuste modular] a serpente sai do ninho atrás do avatar e volta quando ele escapa\n  if(!E.hubCasa) E.hubCasa = { x: E.pos.x, z: E.pos.z };\n  if(!S.forcado && !(HUB_SERP5_EST && HUB_SERP5_EST.pacCalc) && !ch6S.derrotada){\n    const longeDoNinho = Math.hypot(jx - E.hubCasa.x, jz - E.hubCasa.z);\n    const persegue = Math.hypot(jx - E.pos.x, jz - E.pos.z) < C.curiosa && longeDoNinho < 40 && S.estado !== 'dormindo';\n    const ax = persegue ? jx : E.hubCasa.x, az = persegue ? jz : E.hubCasa.z;\n    const falta = Math.hypot(ax - E.pos.x, az - E.pos.z), pare = persegue ? 5 : 0.2;\n    if(falta > pare){\n      const passo = Math.min(falta - pare, (persegue ? 3.2 : 2) * dt);\n      const nx = E.pos.x + (ax - E.pos.x) / falta * passo, nz = E.pos.z + (az - E.pos.z) / falta * passo;\n      if(!(typeof estaEmAguaReal === 'function' && estaEmAguaReal(nx, nz))){\n        const ny = alturaTerrenoAvatar(nx, nz);\n        if(Number.isFinite(ny)){ E.pos.x = nx; E.pos.y = ny; E.pos.z = nz; E.grupo.position.set(nx, ny, nz); }\n      }\n    }\n  }\n  const d = Math.hypot(jx - E.pos.x, jz - E.pos.z); S.dist = d; const vis = d <= K.distVisivel;"),
 ]
 
+# Correções em blocos clássicos, só na versão modular: índice do bloco -> [(nome, antigo, novo)]
+AJUSTES_BLOCOS = {
+    18: [("mundo-sombrio-vazamento",
+          "    cena.add(g); d.mesh=g; return d;\n",
+          "    cena.add(g); d.mesh=g; estado4e.ativos.set(d.id,d); return d; // [ajuste modular] sem isto, cada quadro criava tudo de novo\n")],
+}
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -605,6 +612,9 @@ def main():
             partes.append(f'<link rel="stylesheet"{idattr} href="{base}{rel}">')
         else:
             rel = f"js/classicos/{i:03d}-{ident or slug(conteudo)}.js"
+            for nome, antigo, novo in AJUSTES_BLOCOS.get(i, []):
+                conteudo = trocar_unico(conteudo, antigo, novo, nome)
+                reg.setdefault("ajustes", []).append({"nome": nome, "antigo": antigo, "novo": novo})
             escrever(saida_static / rel, conteudo.encode("utf-8"))
             idattr = f' id="{ident}"' if ident else ""
             partes.append(f'<script{idattr} src="{base}{rel}"></script>')

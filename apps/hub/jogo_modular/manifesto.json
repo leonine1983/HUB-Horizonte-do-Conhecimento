@@ -187,8 +187,15 @@
    "tipo": null,
    "bytes_originais": 7129,
    "sha256_original": "4e7a27337cfbe9dc8816212e504e50d0de26fbd3bea57bb6988265f7c437eccf",
+   "ajustes": [
+    {
+     "nome": "mundo-sombrio-vazamento",
+     "antigo": "    cena.add(g); d.mesh=g; return d;\n",
+     "novo": "    cena.add(g); d.mesh=g; estado4e.ativos.set(d.id,d); return d; // [ajuste modular] sem isto, cada quadro criava tudo de novo\n"
+    }
+   ],
    "destino": "js/classicos/018-bloco.js",
-   "sha256_arquivo": "4e7a27337cfbe9dc8816212e504e50d0de26fbd3bea57bb6988265f7c437eccf"
+   "sha256_arquivo": "d6c1541488d4b482754cf40d5e496f1ade0efee529dc543e7cb3901d46b8cc35"
   },
   {
    "indice": 19,

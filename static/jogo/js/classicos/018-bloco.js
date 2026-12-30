@@ -52,7 +52,7 @@
       const p=new THREE.Mesh(new THREE.OctahedronGeometry(.48,0),m);p.position.y=.62;g.add(p);
     }
     g.position.set(d.x, (typeof alturaTerrenoAvatar==='function'?alturaTerrenoAvatar(d.x,d.z):0)+.02, d.z);
-    cena.add(g); d.mesh=g; return d;
+    cena.add(g); d.mesh=g; estado4e.ativos.set(d.id,d); return d; // [ajuste modular] sem isto, cada quadro criava tudo de novo
   }
   function remover(d){if(d?.mesh){cena.remove(d.mesh);d.mesh.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});}estado4e.ativos.delete(d.id);}
   function atualizarStreaming(){
