@@ -162,6 +162,7 @@ jobs:
         run: |
           node testes_e2e/percepcao_inimigos.mjs
           python testes_e2e/inimigos.py http://127.0.0.1:8000
+          python testes_e2e/cena_estavel.py http://127.0.0.1:8000
           python testes_e2e/lobos.py http://127.0.0.1:8000
           python testes_e2e/cobra_gelo.py http://127.0.0.1:8000
       - name: Guardar capturas

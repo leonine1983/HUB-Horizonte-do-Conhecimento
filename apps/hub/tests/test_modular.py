@@ -188,6 +188,9 @@ class JogoModularTests(TestCase):
             if b["indice"] in (15, 16):
                 continue
             dados = (PASTA_STATIC / b["destino"]).read_bytes()
+            for a in reversed(b.get("ajustes", [])):  # desfaz as correções declaradas, cada uma presente uma única vez
+                self.assertEqual(dados.count(a["novo"].encode("utf-8")), 1, a["nome"])
+                dados = dados.replace(a["novo"].encode("utf-8"), a["antigo"].encode("utf-8"))
             self.assertEqual(sha(dados), b["sha256_original"], f"bloco {b['indice']} difere do original")
             n += 1
         self.assertEqual(n, 119)
