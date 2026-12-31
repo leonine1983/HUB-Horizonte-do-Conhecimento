@@ -128,17 +128,18 @@
       E.ccT = E.t; var cs = []; try{ cs = g.casas(); }catch(_){}
       E.lista.forEach(function(e2){ if(!e2.vivo && e2.volta > 1e11) return; for(var q = 0; q < cs.length; q++){ if(Math.hypot(e2.cx - cs[q].x, e2.cz - cs[q].z) < DIST_CASA){ e2.vivo = false; e2.morte = 0; e2.volta = 1e12; e2.g.visible = false; break; } } });
     }
-    if(!noHub || ocupado){ E.lista.forEach(function(e){ if(e.g.visible) e.g.visible = false; e.perto = false; }); E.prevY = av.position.y; return; }
+    if(!noHub || ocupado){ limparTiros(); E.lista.forEach(function(e){ if(e.g.visible) e.g.visible = false; e.perto = false; }); E.prevY = av.position.y; return; }
     var caindo = (E.prevY !== undefined) && (E.prevY - av.position.y > 0.01); E.prevY = av.position.y;
-    if(typeof p.ataque === 'function'){ var a0 = null; try{ a0 = p.ataque(); }catch(_){} if(a0){ if(E.atqT === undefined) E.atqT = a0.t; else if(a0.t !== E.atqT){ E.atqT = a0.t; E.atq = a0; E.atqJanela = 0.35; E.atqId++; } } }
+    if(typeof p.ataque === 'function'){ var a0 = null; try{ a0 = p.ataque(); }catch(_){} if(a0){ if(E.atqT === undefined) E.atqT = a0.t; else if(a0.t !== E.atqT){ E.atqT = a0.t; E.atq = a0; E.atqJanela = 0.35; E.atqId++; alertar(av.position.x, av.position.z); } } }
     var atq = null; if(E.atqJanela > 0){ E.atqJanela -= dt; atq = E.atq; }
     if(E.danoCd > 0) E.danoCd -= dt;
+    moverTiros(dt, p, av);
     var ax = av.position.x, az = av.position.z;
     for(var i = 0; i < E.lista.length; i++){ var e = E.lista[i];
       var dx0 = e.x - ax, dz0 = e.z - az, d2 = dx0 * dx0 + dz0 * dz0, perto = d2 <= RAIO_VISAO2;
       if(!e.vivo){
         if(e.morte > 0){ e.morte -= dt; var kk = Math.max(0, e.morte / 0.3); e.g.scale.set(1 + (1 - kk) * 0.6, Math.max(0.05, kk), 1 + (1 - kk) * 0.6); if(e.morte <= 0) e.g.visible = false; }
-        else if(Math.sqrt(d2) > RAIO_RESPAWN_LONGE){ e.volta -= dt; if(e.volta <= 0){ e.vivo = true; e.hp = (e.k === 'ar' ? 2 : 1); e.g.scale.set(1, 1, 1); e.g.visible = perto; } }
+        else if(Math.sqrt(d2) > RAIO_RESPAWN_LONGE){ e.volta -= dt; if(e.volta <= 0){ e.x = e.cx; e.z = e.cz; e.modo = false; e.alerta = 0; e.bote = 0; e.pausa = 0; e.h = undefined; e.vivo = true; e.hp = (e.k === 'ar' ? 2 : 1); e.g.scale.set(1, 1, 1); e.g.visible = perto; } }
         continue;
       }
       if(e.perto !== perto){ e.perto = perto; e.g.visible = perto; } if(!perto) continue;
@@ -149,20 +150,70 @@
       ter = p.terreno(x, z);
       if(e.k === 'ar'){ y = ter + e.alt + Math.sin(E.t * 2 + i) * 0.5; if(e.asas){ var fl = Math.sin(E.t * 14 + i) * 0.6; e.asas[0].rotation.z = fl; e.asas[1].rotation.z = -fl; } }
       else y = ter + Math.abs(Math.sin(e.ang * 3)) * 0.12;
+      var br = brava(e, x, z, dt, g, p, av, i); if(br){ x = br.x; y = br.y; z = br.z; }
       e.x = x; e.y = y; e.z = z; e.g.position.set(x, y, z);
       if(e.flash > 0) e.flash -= dt; if(e.rec > 0) e.rec -= dt;
       var dx = ax - x, dz = az - z, dist2 = dx * dx + dz * dz, golpe = false;
       if(atq && atq.alcance > 0 && e.atqId !== E.atqId){ var dist = Math.sqrt(dist2), ddy = y - av.position.y;
         if(dist <= atq.alcance + 1.0 && ddy > -1.5 && ddy < 2.2 && (dist < 0.9 || (-dx * atq.dx - dz * atq.dz) / dist >= 0.3)){ e.atqId = E.atqId; golpe = true; } }
       if(!golpe && e.rec <= 0 && typeof p.flecha === 'function'){ try{ if(p.flecha(x, y + 0.5, z, 1.2)) golpe = true; }catch(_){} }
-      if(golpe){ e.hp -= 1; e.rec = 0.25; e.flash = 0.2; som(380, 240, 0.1, 0.18, 'square'); emitir(x, y + 0.5, z, 0xffc4cf, 6); e.g.scale.set(1.25, 0.75, 1.25);
+      if(golpe){ alertar(e.x, e.z); e.hp -= 1; e.rec = 0.25; e.flash = 0.2; som(380, 240, 0.1, 0.18, 'square'); emitir(x, y + 0.5, z, 0xffc4cf, 6); e.g.scale.set(1.25, 0.75, 1.25);
         if(e.hp <= 0){ derrotar(e, x, y, z); continue; } }
-      else if(e.g.scale.x !== 1 && e.rec <= 0) e.g.scale.set(1, 1, 1);
+      else if(e.g.scale.x !== 1 && e.rec <= 0 && !(e.bote > 0) && !e.aviso) e.g.scale.set(1, 1, 1);
       var raio = (e.k === 'ar' ? 1.2 : 0.9); if(dist2 > raio * raio) continue;
       var dy = av.position.y - y; if(dy < -0.3 || dy > 1.7) continue;
       if(caindo && dy >= 0.55){ derrotar(e, x, y, z); try{ if(p.impulso) p.impulso(16); }catch(_){} }
       else if(dy < 0.9 && E.danoCd <= 0){ E.danoCd = 1.4; try{ p.danoJogador(1, 'Gelatina'); }catch(_){} }
     }
+  }
+  /* [ajuste modular] Gelatinas bravas: reagem quando ameaçadas. ?gelatinasBravas=off desliga. */
+  var MANSA = /[?&]gelatinasBravas=off(?:&|$)/.test(Q), TIROS = [], gTiro = null;
+  function alertar(x, z){ if(MANSA) return; E.lista.forEach(function(o){ if(o.vivo && Math.hypot(o.x - x, o.z - z) < 12) o.alerta = 6; }); }
+  function limparTiros(){ TIROS.forEach(function(t){ window.cena.remove(t.m); }); TIROS.length = 0; }
+  function atirar(e, av){
+    if(TIROS.length >= 6) return; if(!gTiro) gTiro = new T.SphereGeometry(0.24, 8, 6);
+    var m = new T.Mesh(gTiro, mat.ar); m.name = 'gelTiro'; m.position.set(e.x, e.y + 0.4, e.z); window.cena.add(m);
+    var dx = av.position.x - e.x, dy = av.position.y + 0.9 - (e.y + 0.4), dz = av.position.z - e.z, d = Math.hypot(dx, dy, dz) || 1;
+    TIROS.push({ m:m, vx:dx / d * 9, vy:dy / d * 9, vz:dz / d * 9, vida:2.5 });
+  }
+  function moverTiros(dt, p, av){
+    for(var i = TIROS.length - 1; i >= 0; i--){ var t = TIROS[i], q = t.m.position; q.x += t.vx * dt; q.y += t.vy * dt; q.z += t.vz * dt; t.vida -= dt;
+      var acertou = Math.hypot(q.x - av.position.x, q.z - av.position.z) < 0.7 && Math.abs(q.y - av.position.y - 0.9) < 1.1;
+      if(acertou && E.danoCd <= 0){ E.danoCd = 1.4; try{ p.danoJogador(1, 'Gelatina'); }catch(_){} }
+      if(acertou || t.vida <= 0 || q.y < p.terreno(q.x, q.z)){ window.cena.remove(t.m); TIROS.splice(i, 1); } }
+  }
+  /* devolve a posição de quem está bravo ou voltando para casa; null = passeio normal */
+  function brava(e, px, pz, dt, g, p, av, i){
+    if(MANSA) return null;
+    var ar = e.k === 'ar', ax = av.position.x, az = av.position.z, d = Math.hypot(ax - e.x, az - e.z);
+    if(d < (ar ? 12 : 7)) e.alerta = Math.max(e.alerta || 0, 4);
+    if(e.alerta > 0) e.alerta -= dt;
+    var bravo = e.alerta > 0 && d < (ar ? 24 : 18) && Math.hypot(ax - e.cx, az - e.cz) < (ar ? 26 : 18) && Math.hypot(ax, az) >= DIST_PRACA;
+    e.aviso = false;
+    if(!bravo && !e.modo) return null;
+    e.modo = true;
+    var x = e.x, z = e.z, y, mx = bravo ? ax : px, mz = bravo ? az : pz, dx = mx - x, dz = mz - z, L = Math.hypot(dx, dz), andou = false;
+    if(e.bote > 0){ /* 0,45 s encolhida (aviso) e 0,5 s de salto */
+      e.bote -= dt;
+      if(e.bote > 0.5) e.g.scale.set(1.3, 0.65, 1.3);
+      else { var f = 1 - Math.max(0, e.bote) / 0.5; x = e.bx0 + (e.bx1 - e.bx0) * f; z = e.bz0 + (e.bz1 - e.bz0) * f; e.g.scale.set(0.85, 1.25, 0.85); }
+      if(e.bote <= 0){ e.g.scale.set(1, 1, 1); e.pausa = 1.5; }
+    }
+    else if(e.pausa > 0) e.pausa -= dt;
+    else if(!ar && bravo && L < 3.5){ e.bote = 0.95; e.bx0 = x; e.bz0 = z; e.bx1 = mx; e.bz1 = mz; }
+    else if(L > 0.01 && !(ar && bravo && L < 6)){
+      var v = Math.min(L, (ar ? 4 : 3.2) * dt), nx = x + dx / L * v, nz = z + dz / L * v;
+      if(ar || !bravo || (!g.agua(nx, nz) && Math.hypot(nx - e.cx, nz - e.cz) < 14)){ x = nx; z = nz; andou = true; } }
+    if(ar){
+      var alvoAlt = bravo ? 2.6 : e.alt; if(e.h === undefined) e.h = e.alt; e.h += (alvoAlt - e.h) * Math.min(1, dt * 2);
+      y = p.terreno(x, z) + e.h + Math.sin(E.t * 2 + i) * 0.4;
+      if(bravo && d < 14){ if(e.tiro === undefined) e.tiro = 0.9; e.tiro -= dt;
+        if(e.tiro < 0.45){ e.aviso = true; e.g.scale.set(1.25, 1.25, 1.25); }
+        if(e.tiro <= 0){ e.tiro = 2.5; e.aviso = false; e.g.scale.set(1, 1, 1); atirar(e, av); } }
+    } else y = p.terreno(x, z) + (e.bote > 0 && e.bote <= 0.5 ? Math.sin((1 - e.bote / 0.5) * Math.PI) * 0.9 : andou ? Math.abs(Math.sin(E.t * 9 + i)) * 0.18 : 0);
+    if(L > 0.05) e.g.rotation.y = Math.atan2(dx, dz);
+    if(!bravo && Math.hypot(px - x, pz - z) < 0.3 && (!ar || Math.abs(e.h - e.alt) < 0.3)){ e.modo = false; e.h = undefined; }
+    return { x:x, y:y, z:z };
   }
   var ultimo = 0, rodando = false;
   function laco(t){
