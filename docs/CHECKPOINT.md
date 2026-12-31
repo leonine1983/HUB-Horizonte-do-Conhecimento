@@ -25,7 +25,8 @@ Repositório: https://github.com/leonine1983/HUB-Horizonte-do-Conhecimento (`mai
 - **2026-12-27:** som de pulo ligado só na versão modular (autorizado), pela lista `AJUSTES` do gerador; o original não mudou.
 - **2026-12-28:** PRs #38 a #41 integrados. O teste da fase "Voo no Rio" passa a rodar no CI (job `navegador`, versão modular).
 - **2026-12-28:** [HUB-016](continuacao/HUB-016-ia-inimigos.md), percepção dos malignos (só modular), integrado pelo PR #43; lobos (#44), serpente e gelo (#45) integrados. HUB-017 parte 1 (áudio) integrada pelo PR #46; parte 2 (código) integrada pelo PR #47. HUB-018 (cena que crescia sem parar) integrada pelo PR #48.
-- **2026-12-31:** [HUB-019](continuacao/HUB-019-pecas-minusculas.md), peças minúsculas não são desenhadas (só modular), no ramo `desempenho/pecas-minusculas`, aguardando autorização.
+- **2026-12-31:** [HUB-019](continuacao/HUB-019-pecas-minusculas.md), peças minúsculas não são desenhadas (só modular), integrada pelo PR #49.
+- **2026-12-31:** [HUB-020](continuacao/HUB-020-gelatinas-bravas.md), Gelatinas reagem quando ameaçadas (só modular), no ramo `inimigos/gelatinas-bravas`, aguardando autorização.
 
 ## Testes desta auditoria
 | Verificação | Resultado |
