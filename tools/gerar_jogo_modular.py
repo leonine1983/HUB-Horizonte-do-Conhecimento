@@ -549,7 +549,13 @@ AJUSTES = [  # (nome, antigo, novo)
 
 # Correções em blocos clássicos, só na versão modular: índice do bloco -> [(nome, antigo, novo)]
 AJUSTES_BLOCOS = {
-    18: [("mundo-sombrio-vazamento",
+    18: [("mundo-sombrio-estruturas",
+          "  function remover(d){",
+          "  function remover(d){ /* [ajuste modular] leva junto a estrutura, a luz e os selos do ponto */ "
+          "if(d?.fisico){cena.remove(d.fisico);d.fisico.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&!Array.isArray(o.material))o.material.dispose();});d.fisico=null;} "
+          "if(d?._selos295){d._selos295.forEach(o=>{cena.remove(o);o.geometry.dispose();o.material.dispose();});d._selos295=null;} "
+          "window.__mundoSombrio4EFisico?.pontos.delete(d?.id);"),
+         ("mundo-sombrio-vazamento",
           "    cena.add(g); d.mesh=g; return d;\n",
           "    cena.add(g); d.mesh=g; estado4e.ativos.set(d.id,d); return d; // [ajuste modular] sem isto, cada quadro criava tudo de novo\n")],
 }

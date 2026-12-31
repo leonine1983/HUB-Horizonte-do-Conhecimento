@@ -54,6 +54,16 @@ WebGL2RenderingContext.prototype[n]=function(){};""")
     pg.wait_for_timeout(8000)
     c = pg.evaluate(CONTAR)
     confere("longe dali, os pontos antigos dão lugar aos novos", c["pontos"] <= 49, c)
+    # viajar várias vezes não pode acumular as estruturas (cada uma traz uma luz)
+    LUZES = "()=>{let l=0;window.__ia.cena.traverse(o=>{if(o.isPointLight)l++});return l}"
+    x0 = pg.evaluate("window.__x")
+    medidas = []
+    for _ in range(3):
+        for dx in (0, 600):
+            pg.evaluate("x=>{window.__ia.av.position.x=x}", x0 + dx)
+            pg.wait_for_timeout(5000)
+            medidas.append(pg.evaluate(LUZES))
+    confere("ir e voltar não acumula luzes", max(medidas[2:]) <= max(medidas[:2]), medidas)
     confere("sem erros de página", not erros, erros[:3])
     nav.close()
 print("falhas:", falhas)
